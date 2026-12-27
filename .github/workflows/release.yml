@@ -10,6 +10,8 @@ concurrency:
   group: runic-release
   cancel-in-progress: false
 
+# Third-party actions are pinned to reviewed commits. Jobs that hold write or
+# publish rights install only the root tools, with lifecycle scripts disabled.
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
@@ -22,12 +24,15 @@ jobs:
       mode: ${{ steps.select.outputs.mode }}
       plan: ${{ steps.select.outputs.publish-plan-artifact-id }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          filter: runic-workspace
+          ignore-scripts: "true"
       - id: select
-        uses: changesets/action/select-mode@v2
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
 
   version:
     needs: changes
@@ -37,14 +42,18 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - uses: changesets/action/version@v2
+        with:
+          filter: runic-workspace
+          ignore-scripts: "true"
+      - uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pr-title: Release Runic
 
+  # Builds with the full install, but holds no write or publish rights.
   pack:
     needs: changes
     if: needs.changes.outputs.mode == 'publish'
@@ -52,31 +61,38 @@ jobs:
     outputs:
       artifact: ${{ steps.pack.outputs.pack-dir-artifact-id }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm build:lib
       - id: pack
-        uses: changesets/action/pack@v2
+        uses: changesets/action/pack@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-plan-artifact-id: ${{ needs.changes.outputs.plan }}
 
+  # Publishes the tarballs from pack. Only @changesets/cli and the root tools
+  # are installed here, without scripts. The environment can require approval
+  # and should match the npm trusted publisher.
   publish:
     needs: pack
     runs-on: ubuntu-latest
+    environment: npm
     permissions:
       contents: write
       id-token: write
     outputs:
       published: ${{ steps.publish.outputs.published }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          filter: runic-workspace
+          ignore-scripts: "true"
       - id: publish
-        uses: changesets/action/publish@v2
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.artifact }}
 
@@ -84,13 +100,19 @@ jobs:
     needs: publish
     if: needs.publish.outputs.published == 'true'
     runs-on: ubuntu-latest
+    environment: production
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
+      # The CLI comes from its own lockfile, installed before any secret is in
+      # scope and with lifecycle scripts disabled.
+      - name: Install the pinned Vercel CLI
+        working-directory: .github/deploy
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Deploy the exact release checkout
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -98,4 +120,4 @@ jobs:
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
         run: |
           : "${VERCEL_ORG_ID:?}" "${VERCEL_PROJECT_ID:?}" "${VERCEL_TOKEN:?}"
-          npx --yes vercel@69.10.0 deploy --prod --yes --token="$VERCEL_TOKEN"
+          .github/deploy/node_modules/.bin/vercel deploy --prod --yes --token="$VERCEL_TOKEN"

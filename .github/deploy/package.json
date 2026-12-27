@@ -1,0 +1,8 @@
+{
+  "name": "runic-deploy",
+  "private": true,
+  "description": "Pins the Vercel CLI for the production deploy job, with its own lockfile outside the workspace.",
+  "devDependencies": {
+    "vercel": "69.10.0"
+  }
+}

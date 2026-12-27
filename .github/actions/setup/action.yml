@@ -1,11 +1,29 @@
 name: Set up Runic
 description: Install the workspace with the pinned version of pnpm
+inputs:
+  filter:
+    description: >
+      Optional pnpm filter. Use runic-workspace to install only the root tools,
+      such as @changesets/cli, without the library and docs dependencies.
+    required: false
+    default: ""
+  ignore-scripts:
+    description: Set to "true" to skip dependency lifecycle scripts.
+    required: false
+    default: "false"
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v6
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
         node-version: 24
-    - uses: pnpm/action-setup@v4
-    - run: pnpm install --frozen-lockfile
-      shell: bash
+    - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+    - shell: bash
+      env:
+        FILTER: ${{ inputs.filter }}
+        IGNORE_SCRIPTS: ${{ inputs.ignore-scripts }}
+      run: |
+        args=(--frozen-lockfile)
+        if [ -n "$FILTER" ]; then args+=(--filter "$FILTER"); fi
+        if [ "$IGNORE_SCRIPTS" = "true" ]; then args+=(--ignore-scripts); fi
+        pnpm install "${args[@]}"
