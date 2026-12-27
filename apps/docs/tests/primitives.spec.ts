@@ -222,8 +222,8 @@ test("marks the current page with a stroke on a tint, not an ink fill", async ({
       return { scale: after.scale, background: after.backgroundColor };
     });
   await expect.poll(() => bar(current)).toEqual({ scale: "1", background: "rgb(36, 95, 134)" });
-  await expect(current).not.toHaveCSS("background-color", "rgb(42, 38, 34)");
-  await expect(current).toHaveCSS("color", "rgb(42, 38, 34)");
+  await expect(current).not.toHaveCSS("background-color", "rgb(34, 39, 42)");
+  await expect(current).toHaveCSS("color", "rgb(34, 39, 42)");
   expect((await bar(other)).scale).toBe("0 1");
   await expect(other).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
@@ -234,5 +234,5 @@ test("sets the current page on a tint", async ({ page }) => {
   const current = page
     .getByRole("navigation", { name: "Departures" })
     .getByRole("link", { name: "Page 1" });
-  await expect(current).toHaveCSS("background-color", "rgb(226, 220, 207)", { timeout: 2000 });
+  await expect(current).toHaveCSS("background-color", "rgb(217, 221, 213)", { timeout: 2000 });
 });

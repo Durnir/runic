@@ -9,7 +9,7 @@ export const metadata = { icons: { icon: "/runic.svg" } };
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f2eb" },
+    { media: "(prefers-color-scheme: light)", color: "#eef0ec" },
     { media: "(prefers-color-scheme: dark)", color: "#16191d" },
   ],
 };

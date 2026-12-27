@@ -44,7 +44,7 @@ async function expectRounded(locator: Locator, radius: string) {
   expect(["", "round", "superellipse(1)"]).toContain(corner.shape);
 }
 
-const lichen = "rgb(76, 106, 44)";
+const lichen = "rgb(73, 103, 42)";
 const fjord = "rgb(36, 95, 134)";
 
 test("keyboard focus draws a slate inner ring, and on states show only their fill or stroke", async ({
@@ -90,7 +90,7 @@ test("keyboard focus draws a slate inner ring, and on states show only their fil
         getComputedStyle(el).getPropertyValue(name).trim(),
       ),
     );
-    expect(accent).toBe("#4c6a2c");
+    expect(accent).toBe("#49672a");
     // Fields light their border in the accent. Every other control keeps focus off the accent.
     if (field) expect(key).toBe(accent);
     else expect(key).not.toBe(accent);
@@ -350,7 +350,7 @@ test("hovered options and menu rows use only the neutral background", async ({ p
       await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
       await expect(item).toHaveCSS(
         "background-color",
-        colorScheme === "light" ? "rgb(227, 221, 209)" : "rgb(47, 53, 61)",
+        colorScheme === "light" ? "rgb(221, 225, 217)" : "rgb(47, 53, 61)",
       );
       await expect(item).toHaveCSS("box-shadow", "none");
       await expect(item).toHaveCSS("outline-style", "none");

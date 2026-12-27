@@ -83,11 +83,11 @@ test("accents stay independent of ink actions and persist across pages", async (
   const action = page.getByRole("button", { name: "Save changes" });
   const link = page.getByRole("button", { name: "View code" });
   const choose = async (name: string) => page.getByRole("button", { name, exact: true }).click();
-  await expect(action).toHaveCSS("background-color", "rgb(42, 38, 34)");
+  await expect(action).toHaveCSS("background-color", "rgb(34, 39, 42)");
   await expect(link).toHaveCSS("color", "rgb(36, 95, 134)");
   await choose("Ice");
   await expect(link).toHaveCSS("color", "rgb(22, 100, 110)");
-  await expect(action).toHaveCSS("background-color", "rgb(42, 38, 34)");
+  await expect(action).toHaveCSS("background-color", "rgb(34, 39, 42)");
   await choose("Accent");
   await expect(action).toHaveCSS("background-color", "rgb(22, 100, 110)");
   await choose("Dark");
@@ -101,7 +101,7 @@ test("accents stay independent of ink actions and persist across pages", async (
   );
   await page.goto("/docs/v0/theming");
   await choose("Reset");
-  await expect(action).toHaveCSS("background-color", "rgb(42, 38, 34)");
+  await expect(action).toHaveCSS("background-color", "rgb(34, 39, 42)");
   await expect(link).toHaveCSS("color", "rgb(36, 95, 134)");
   expect(errors).toEqual([]);
 });
@@ -139,8 +139,8 @@ test("the light canvas matches the page all the way to the end", async ({ page }
       ),
     )
     .toBe(true);
-  await expect(page.locator("html")).toHaveCSS("background-color", "rgb(245, 242, 235)");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(245, 242, 235)");
+  await expect(page.locator("html")).toHaveCSS("background-color", "rgb(238, 240, 236)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(238, 240, 236)");
 });
 
 test("code is set in Commit Mono", async ({ page }) => {
@@ -170,8 +170,8 @@ test("header nav links use the button radius and the current page is a tint with
   }
   const current = links.and(page.locator('[aria-current="page"]'));
   await expect(current).toHaveText("Theming");
-  await expect(current).toHaveCSS("background-color", "rgb(226, 220, 207)");
-  await expect(current).toHaveCSS("color", "rgb(42, 38, 34)");
+  await expect(current).toHaveCSS("background-color", "rgb(217, 221, 213)");
+  await expect(current).toHaveCSS("color", "rgb(34, 39, 42)");
   const bar = await current.evaluate((el) => {
     const after = getComputedStyle(el, "::after");
     return { content: after.content, background: after.backgroundColor, height: after.height };

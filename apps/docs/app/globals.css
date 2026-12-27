@@ -278,7 +278,7 @@ header[data-scrolled="true"]::after {
 header[data-scrolled="true"] .bar nav {
   box-shadow:
     inset 0 0 0 1px var(--runic-border),
-    0 4px 14px rgb(40 30 18 / 9%);
+    0 4px 14px rgb(20 28 24 / 9%);
 }
 .bar nav a,
 .drawer nav a,
@@ -798,7 +798,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: rgb(30 24 16 / 33%);
+  background: rgb(20 26 24 / 33%);
 }
 html:has(dialog[open]) {
   overflow: hidden;

@@ -38,20 +38,20 @@
     --runic-button-radius: 0.375rem;
     --runic-ease: cubic-bezier(0.23, 1, 0.32, 1);
     --runic-indicator: 220ms cubic-bezier(0.32, 0.72, 0, 1);
-    --runic-scrim: rgb(30 24 16 / 22%);
-    --runic-shadow: 0 1px 2px rgb(40 30 18 / 8%), 0 10px 28px rgb(40 30 18 / 12%);
+    --runic-scrim: rgb(20 26 24 / 22%);
+    --runic-shadow: 0 1px 2px rgb(20 28 24 / 8%), 0 10px 28px rgb(20 28 24 / 12%);
     /* Only the slider grip and switch thumb cast a small shadow. */
-    --runic-shade: rgb(58 42 22 / 20%);
-    --runic-background: #f5f2eb;
-    --runic-surface: #fcfaf6;
-    --runic-ink: #2a2622;
-    --runic-muted: #ebe6dc;
-    --runic-inlay: #e2dccf;
-    --runic-secondary: #655e55;
-    --runic-popover: #fffdf9;
-    --runic-hover: #e3ddd1;
-    --runic-border: #dcd4c6;
-    --runic-input: #8a8173;
+    --runic-shade: rgb(30 40 34 / 20%);
+    --runic-background: #eef0ec;
+    --runic-surface: #f8f9f6;
+    --runic-ink: #22272a;
+    --runic-muted: #e4e7e1;
+    --runic-inlay: #d9ddd5;
+    --runic-secondary: #575f59;
+    --runic-popover: #fcfdfb;
+    --runic-hover: #dde1d9;
+    --runic-border: #d2d7cf;
+    --runic-input: #7a8279;
     --runic-success: #2d6a4c;
     --runic-warning: #845610;
     --runic-destructive: #9a2c21;
@@ -86,7 +86,7 @@
     --runic-signal-dark: #f0907f;
   }
   [data-runic-accent="lichen"] {
-    --runic-signal-light: #4c6a2c;
+    --runic-signal-light: #49672a;
     --runic-signal-dark: #b4cf88;
   }
   [data-runic-accent="ice"] {
