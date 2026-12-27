@@ -1,5 +1,5 @@
+import { IconAlertCircle, IconAlertTriangle, IconInfoCircle } from "@tabler/icons-react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { CircleAlert, Info, TriangleAlert } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../classes.js";
 
@@ -21,7 +21,7 @@ const noticeVariants = cva(
   },
 );
 
-const ICONS = { tip: Info, warning: TriangleAlert, error: CircleAlert };
+const ICONS = { tip: IconInfoCircle, warning: IconAlertTriangle, error: IconAlertCircle };
 
 type NoticeProps = ComponentProps<"div"> &
   VariantProps<typeof noticeVariants> & {

@@ -1,5 +1,14 @@
 "use client";
-import { ChevronDown, Command, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { useStrokeGlide } from "@durnir/runic";
+import {
+  IconChevronDown,
+  IconCommand,
+  IconMenu2,
+  IconMoon,
+  IconSearch,
+  IconSun,
+  IconX,
+} from "@tabler/icons-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
@@ -54,10 +63,11 @@ export function Shell({
       document.removeEventListener("focusin", outside);
     };
   }, []);
+  const glide = useStrokeGlide("a");
   const base = `/docs/${version}`;
   const tabs = pages.filter((p) => p.group !== "Components" || p.slug === "components/button");
   const nav = (
-    <nav aria-label="Documentation">
+    <nav ref={glide} aria-label="Documentation">
       {tabs.map((p) => {
         const component = p.group === "Components";
         const active = component ? url.startsWith(`${base}/components/`) : url === p.url;
@@ -100,7 +110,7 @@ export function Shell({
                 onClick={() => toggle(!open)}
               >
                 {version}
-                <ChevronDown size={14} />
+                <IconChevronDown aria-hidden="true" size={14} />
               </button>
               {open && (
                 <div className="versions">
@@ -127,10 +137,10 @@ export function Shell({
               aria-keyshortcuts="Meta+k Control+k"
               onClick={() => dialog.current?.showModal()}
             >
-              <Search />
+              <IconSearch aria-hidden="true" />
               <span>Search docs</span>
               <kbd>
-                <Command size={12} />
+                <IconCommand aria-hidden="true" size={12} />
               </kbd>
             </button>
             <a
@@ -149,8 +159,8 @@ export function Shell({
               aria-label="Toggle theme"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             >
-              <Sun />
-              <Moon />
+              <IconSun aria-hidden="true" />
+              <IconMoon aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -158,7 +168,7 @@ export function Shell({
               className="mobile icon runic-control"
               onClick={() => drawer.current?.showModal()}
             >
-              <Menu />
+              <IconMenu2 aria-hidden="true" />
             </button>
           </div>{" "}
         </div>
@@ -171,7 +181,7 @@ export function Shell({
           className="runic-control icon"
           onClick={() => drawer.current?.close()}
         >
-          <X />
+          <IconX aria-hidden="true" />
         </button>
         {nav}
         <a className="repo" href="https://github.com/Durnir/runic">
@@ -185,7 +195,7 @@ export function Shell({
         onClose={() => setQuery("")}
       >
         <div className="runic-control">
-          <Search />
+          <IconSearch aria-hidden="true" />
           <input
             type="search"
             name="q"
@@ -201,7 +211,7 @@ export function Shell({
             aria-label="Close search"
             onClick={() => dialog.current?.close()}
           >
-            <X />
+            <IconX aria-hidden="true" />
           </button>
         </div>
         {results.map((p) => (

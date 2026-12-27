@@ -1,9 +1,12 @@
-import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react";
+"use client";
+
+import { IconChevronLeft, IconChevronRight, IconDots } from "@tabler/icons-react";
 import type * as React from "react";
 
 import { buttonVariants } from "../../button-variants.js";
 import { cn } from "../../classes.js";
 import type { ButtonProps } from "./button.js";
+import { useMergedRef, useStrokeGlide } from "./glide.js";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -16,9 +19,11 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   );
 }
 
-function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) {
+function PaginationContent({ className, ref, ...props }: React.ComponentProps<"ul">) {
+  const glide = useMergedRef(ref, useStrokeGlide());
   return (
     <ul
+      ref={glide}
       data-slot="pagination-content"
       className={cn("flex flex-wrap items-center justify-center gap-1", className)}
       {...props}
@@ -63,7 +68,7 @@ function PaginationPrevious({
       className={cn("max-sm:size-8 max-sm:p-0 pointer-coarse:max-sm:size-11", className)}
       {...props}
     >
-      <ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />
+      <IconChevronLeft aria-hidden="true" className="rtl:rotate-180" />
       <span className="hidden sm:block">{text}</span>
     </PaginationLink>
   );
@@ -82,7 +87,7 @@ function PaginationNext({
       {...props}
     >
       <span className="hidden sm:block">{text}</span>
-      <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />
+      <IconChevronRight aria-hidden="true" className="rtl:rotate-180" />
     </PaginationLink>
   );
 }
@@ -95,7 +100,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
       className={cn("flex size-8 items-center justify-center text-runic-secondary", className)}
       {...props}
     >
-      <MoreHorizontalIcon className="size-4" />
+      <IconDots aria-hidden="true" className="size-4" />
     </span>
   );
 }

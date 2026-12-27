@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+import { IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 import type * as React from "react";
 import { cn } from "../../classes.js";
 import { field } from "../../field.js";
@@ -50,7 +50,10 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon>
-        <ChevronDownIcon className="pointer-events-none size-4 text-runic-secondary" />
+        <IconChevronDown
+          aria-hidden="true"
+          className="pointer-events-none size-4 text-runic-secondary"
+        />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -158,7 +161,7 @@ function SelectScrollUpButton({
       )}
       {...props}
     >
-      <ChevronUpIcon />
+      <IconChevronUp aria-hidden="true" />
     </SelectPrimitive.ScrollUpArrow>
   );
 }
@@ -176,7 +179,7 @@ function SelectScrollDownButton({
       )}
       {...props}
     >
-      <ChevronDownIcon />
+      <IconChevronDown aria-hidden="true" />
     </SelectPrimitive.ScrollDownArrow>
   );
 }

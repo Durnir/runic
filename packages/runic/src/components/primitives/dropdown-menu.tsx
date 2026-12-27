@@ -1,9 +1,10 @@
 "use client";
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { ChevronRightIcon } from "lucide-react";
+import { IconChevronRight } from "@tabler/icons-react";
 import type * as React from "react";
 import { cn } from "../../classes.js";
+import { useMergedRef, useStrokeGlide } from "./glide.js";
 import { RuneCheck } from "./marks.js";
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
@@ -125,7 +126,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <IconChevronRight aria-hidden="true" className="ml-auto" />
     </MenuPrimitive.SubmenuTrigger>
   );
 }
@@ -187,8 +188,9 @@ function DropdownMenuCheckboxItem({
   );
 }
 
-function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
-  return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
+function DropdownMenuRadioGroup({ ref, ...props }: MenuPrimitive.RadioGroup.Props) {
+  const glide = useMergedRef(ref, useStrokeGlide());
+  return <MenuPrimitive.RadioGroup ref={glide} data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
 /** One part of a segmented tray of radio items (put them in a `DropdownMenuRadioGroup` with the tray's classes); no check mark. The checked segment shows a light bar. */

@@ -3,6 +3,7 @@
 import { ToggleGroup as Primitive } from "@base-ui/react/toggle-group";
 import { createContext, useContext } from "react";
 import { cn } from "../../classes.js";
+import { useMergedRef, useStrokeGlide } from "./glide.js";
 import { Toggle, type ToggleProps } from "./toggle.js";
 
 type Options = Pick<ToggleProps, "size" | "variant"> & {
@@ -19,10 +20,13 @@ export function ToggleGroup<Value extends string>({
   orientation = "horizontal",
   style,
   children,
+  ref,
   ...props
 }: Primitive.Props<Value> & Options) {
+  const glide = useMergedRef(ref, useStrokeGlide());
   return (
     <Primitive
+      ref={glide}
       data-slot="toggle-group"
       className={cn(
         "inline-flex w-fit items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",

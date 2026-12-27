@@ -1,7 +1,7 @@
 "use client";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@durnir/runic";
-import { ChevronDown } from "lucide-react";
+import { IconChevronDown } from "@tabler/icons-react";
 
 export default function Example() {
   return (
@@ -10,7 +10,7 @@ export default function Example() {
         <strong>Bergen to Oslo</strong>
         <CollapsibleTrigger className="group text-runic-signal">
           3 stops{" "}
-          <ChevronDown aria-hidden="true" className="size-4 group-aria-expanded:rotate-180" />
+          <IconChevronDown aria-hidden="true" className="size-4 group-aria-expanded:rotate-180" />
         </CollapsibleTrigger>
       </div>
       <CollapsibleContent>

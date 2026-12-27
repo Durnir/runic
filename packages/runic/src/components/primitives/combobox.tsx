@@ -1,7 +1,7 @@
 "use client";
 
 import { Combobox as Primitive } from "@base-ui/react/combobox";
-import { ChevronDownIcon } from "lucide-react";
+import { IconChevronDown } from "@tabler/icons-react";
 import { cn } from "../../classes.js";
 import { textField } from "../../field.js";
 import { RuneCheck } from "./marks.js";
@@ -31,7 +31,7 @@ export function ComboboxInput({
         aria-label={triggerLabel}
         className="runic-control absolute end-0 inline-flex size-8 cursor-pointer items-center justify-center rounded-runic text-runic-secondary pointer-coarse:size-11 disabled:cursor-not-allowed"
       >
-        <ChevronDownIcon className="size-4" />
+        <IconChevronDown aria-hidden="true" className="size-4" />
       </Primitive.Trigger>
     </Primitive.InputGroup>
   );

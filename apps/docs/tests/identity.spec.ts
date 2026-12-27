@@ -99,7 +99,7 @@ test("icons have square ends and sharp joins, and section labels are mono capita
   page,
 }) => {
   await page.goto("/docs/v0/theming");
-  const icon = page.locator("main svg.lucide").first();
+  const icon = page.locator("main svg.tabler-icon").first();
   await expect(icon).toHaveCSS("stroke-linecap", "butt");
   await expect(icon).toHaveCSS("stroke-linejoin", "miter");
   const legend = page.locator(".controls legend").first();

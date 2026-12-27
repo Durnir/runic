@@ -1,7 +1,7 @@
 "use client";
 
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
-import { ChevronDownIcon } from "lucide-react";
+import { IconChevronDown } from "@tabler/icons-react";
 import { cn } from "../../classes.js";
 
 function Accordion<Value = string>({ className, ...props }: AccordionPrimitive.Root.Props<Value>) {
@@ -36,7 +36,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
         {...props}
       >
         {children}
-        <ChevronDownIcon
+        <IconChevronDown
           aria-hidden="true"
           className="size-4 shrink-0 text-runic-secondary group-aria-expanded/accordion-trigger:rotate-180"
         />

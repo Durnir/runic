@@ -2,7 +2,7 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { MoreHorizontalIcon } from "lucide-react";
+import { IconDots } from "@tabler/icons-react";
 import type * as React from "react";
 import { cn } from "../../classes.js";
 import { RuneDot } from "./marks.js";
@@ -97,7 +97,7 @@ function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<"span"
       className={cn("inline-flex items-center justify-center [&>svg]:size-4", className)}
       {...props}
     >
-      <MoreHorizontalIcon />
+      <IconDots aria-hidden="true" />
     </span>
   );
 }

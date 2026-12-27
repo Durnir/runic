@@ -140,6 +140,36 @@
   }
 }
 
+@keyframes runic-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+/* The spinner's stroke draws out and retracts along the ring. */
+@keyframes runic-etch {
+  0% {
+    stroke-dasharray: 0.06 1;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 0.55 1;
+    stroke-dashoffset: -0.1;
+  }
+  100% {
+    stroke-dasharray: 0.06 1;
+    stroke-dashoffset: -0.94;
+  }
+}
+/* A skeleton's stroke crosses its lower edge, then rests before it repeats. */
+@keyframes runic-scan {
+  0% {
+    translate: -100% 0;
+  }
+  65%,
+  100% {
+    translate: 260% 0;
+  }
+}
 @keyframes runic-progress {
   from {
     transform: translateX(0);
@@ -212,6 +242,33 @@
   }
   .runic-checkbox:not([data-checked], [data-indeterminate], [data-disabled]):hover {
     background-color: var(--runic-muted);
+  }
+
+  /* A skeleton is a flat placeholder. While it waits, one faint stroke
+     crosses its lower edge instead of the whole block pulsing. */
+  .runic-skeleton {
+    position: relative;
+    overflow: hidden;
+  }
+  .runic-skeleton::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    height: 2px;
+    background: var(--runic-ink);
+    opacity: 0.18;
+    translate: -100% 0;
+    pointer-events: none;
+  }
+
+  /* A still spinner shows a quarter of the ring, starting at twelve o’clock. */
+  .runic-spinner-arc {
+    stroke-dasharray: 0.25 1;
+    rotate: -90deg;
+    transform-origin: center;
+    transform-box: fill-box;
   }
 
   /* The check is etched along its path. Butt caps keep the hidden end clean. */
@@ -458,7 +515,7 @@
   }
 
   /* Icons are drawn like the check: square ends and sharp joins. */
-  :where([data-slot]) :where(svg.lucide) {
+  :where([data-slot]) :where(svg.tabler-icon) {
     stroke-linecap: butt;
     stroke-linejoin: miter;
   }
@@ -543,7 +600,8 @@
       [data-slot="select-content"],
       [data-slot="dropdown-menu-content"],
       [data-slot="dropdown-menu-sub-content"],
-      [data-slot="popover-content"]
+      [data-slot="popover-content"],
+      [data-slot="tooltip-content"]
     ) {
       --runic-shift: 0 -4px;
       transform-origin: var(--transform-origin);
@@ -567,6 +625,11 @@
         translate: var(--runic-shift);
         scale: 0.96;
       }
+    }
+    /* A tooltip opened by focus, or moved straight to the next trigger, shows
+       at once so scanning a toolbar stays immediate. */
+    .runic-overlay[data-slot="tooltip-content"][data-instant] {
+      transition-duration: 0ms;
     }
     .runic-progress {
       transition: transform 150ms var(--runic-ease);
@@ -592,8 +655,14 @@
         transition: rotate var(--runic-reveal);
       }
     }
+    /* Fills ease between rest and hover so a pointer sweeping across a row of
+       buttons reads as one gesture. The focus ring never transitions. */
     .runic-button {
-      transition: transform 180ms var(--runic-ease);
+      transition:
+        transform 180ms var(--runic-ease),
+        background-color 120ms var(--runic-ease),
+        border-color 120ms var(--runic-ease),
+        color 120ms var(--runic-ease);
     }
     .runic-button:enabled:active {
       transition-duration: 90ms;
@@ -639,6 +708,15 @@
     .runic-radio-mark {
       transition: scale 150ms var(--runic-ease);
     }
+    .runic-spinner {
+      animation: runic-spin 1.1s linear infinite;
+    }
+    .runic-skeleton::after {
+      animation: runic-scan 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    .runic-spinner-arc {
+      animation: runic-etch 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
     .runic-grip {
       transition: transform 140ms var(--runic-ease);
     }
@@ -647,6 +725,17 @@
     }
     .runic-tabs .runic-indicator {
       transition: transform var(--runic-indicator);
+    }
+
+    /* While a stroke travels to its new item, the strokes skip their own
+       grow and retract. */
+    [data-runic-glide]
+      :where(
+        [data-slot="toggle-group-item"],
+        [data-slot="pagination-link"],
+        [data-slot="dropdown-menu-segment-item"]
+      )::after {
+      transition: none;
     }
   }
 

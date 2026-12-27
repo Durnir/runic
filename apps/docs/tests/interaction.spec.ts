@@ -113,7 +113,9 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(button).toHaveCSS("transition-duration", "0.09s");
   await expect(button).toHaveCSS("transform", /0.975/);
   await page.mouse.up();
-  await expect(button).toHaveCSS("transition-duration", "0.18s");
+  // The press settles in 180ms; fills ease in 120ms. The focus ring never moves.
+  await expect(button).toHaveCSS("transition-duration", "0.18s, 0.12s, 0.12s, 0.12s");
+  await expect(button).not.toHaveCSS("transition-property", /box-shadow|outline/);
   await button.focus();
   await page.keyboard.down("Space");
   await expect(button).toHaveCSS("transform", /0.975/);
@@ -517,4 +519,87 @@ test("anchored popups grow out of their trigger on open and close", async ({ pag
     await expect(popup).toHaveCSS("scale", "none");
     await page.keyboard.press("Escape");
   }
+});
+
+test("current-page strokes draw in, tooltips grow and the spinner etches", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs/v0/components/spinner");
+  const current = page.locator(".component-nav a[aria-current]");
+  await expect(current).toHaveCount(1);
+  expect(await current.evaluate((link) => getComputedStyle(link, "::after").animationName)).toBe(
+    "draw-y",
+  );
+  const spinner = page.locator('[data-slot="spinner"]').first();
+  await expect(spinner).toHaveCSS("animation-name", "runic-spin");
+  await expect(spinner.locator(".runic-spinner-arc")).toHaveCSS("animation-name", "runic-etch");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(spinner).toHaveCSS("animation-name", "none");
+  expect(await current.evaluate((link) => getComputedStyle(link, "::after").animationName)).toBe(
+    "none",
+  );
+});
+
+// Records every stroke glide the page starts, by item label.
+async function recordGlides(page: import("@playwright/test").Page) {
+  await page.addInitScript(() => {
+    const log: string[] = [];
+    Object.assign(window, { glides: log });
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      if (typeof options === "object" && options?.pseudoElement === "::after") {
+        log.push(this.textContent?.trim() ?? "");
+      }
+      return animate.call(this, keyframes, options);
+    };
+  });
+}
+const glides = (page: import("@playwright/test").Page) =>
+  page.evaluate(() => (window as unknown as { glides: string[] }).glides);
+
+test("the state stroke travels to the newly current item", async ({ page }) => {
+  await recordGlides(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs/v0/components/pagination");
+  const pages = page.getByRole("navigation", { name: "Departures" });
+  await pages.getByRole("link", { name: "Page 2" }).click();
+  await expect.poll(() => glides(page)).toContain("2");
+  await pages.getByRole("link", { name: "Page 3" }).press("Enter");
+  await expect.poll(() => glides(page)).toContain("3");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await pages.getByRole("link", { name: "Page 1" }).click();
+  await expect(pages.getByRole("link", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
+  expect(await glides(page)).not.toContain("1");
+});
+
+test("theme segments glide, but a restored setting does not", async ({ page }) => {
+  await recordGlides(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs/v0/theming");
+  await page.waitForTimeout(300);
+  expect(await glides(page)).toEqual([]);
+  await page.getByRole("button", { name: "Pill" }).click();
+  await expect.poll(() => glides(page)).toContain("Pill");
+});
+
+test("the sidebar stroke travels to the next page", async ({ page }) => {
+  await recordGlides(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs/v0/components/button");
+  await page.locator(".component-nav").getByRole("link", { name: "Checkbox" }).click();
+  await expect(page).toHaveURL(/checkbox$/);
+  await expect.poll(() => glides(page)).toContain("Checkbox");
+});
+
+test("a skeleton waits with one faint stroke instead of pulsing", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs/v0/components/skeleton");
+  const skeleton = page.locator('[data-slot="skeleton"]').first();
+  await expect(skeleton).toHaveCSS("animation-name", "none");
+  expect(await skeleton.evaluate((node) => getComputedStyle(node, "::after").animationName)).toBe(
+    "runic-scan",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await skeleton.evaluate((node) => getComputedStyle(node, "::after").animationName)).toBe(
+    "none",
+  );
 });

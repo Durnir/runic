@@ -10,6 +10,7 @@ export * from "./components/primitives/collapsible.js";
 export * from "./components/primitives/combobox.js";
 export * from "./components/primitives/dialog.js";
 export * from "./components/primitives/dropdown-menu.js";
+export { useStrokeGlide } from "./components/primitives/glide.js";
 export { Input } from "./components/primitives/input.js";
 export * from "./components/primitives/kbd.js";
 export * from "./components/primitives/label.js";

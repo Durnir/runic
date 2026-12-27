@@ -1,4 +1,5 @@
 "use client";
+import { useStrokeGlide } from "@durnir/runic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -30,6 +31,7 @@ const overlays = new Set([
 const navigation = new Set(["accordion", "breadcrumb", "collapsible", "pagination", "tabs"]);
 export function ComponentNav({ pages, url }: { pages: Entry[]; url: string }) {
   const router = useRouter();
+  const glide = useStrokeGlide("a");
   const active = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     const link = active.current;
@@ -51,7 +53,7 @@ export function ComponentNav({ pages, url }: { pages: Entry[]; url: string }) {
     ].push(page);
   }
   return (
-    <nav className="component-nav" aria-label="Components">
+    <nav ref={glide} className="component-nav" aria-label="Components">
       <select
         className="runic-control runic-input"
         aria-label="Browse components"

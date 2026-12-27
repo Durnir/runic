@@ -1,7 +1,27 @@
 "use client";
 import { Button, Card } from "@durnir/runic";
-import { Check, Code2, Copy, Eye } from "lucide-react";
+import { IconCode, IconCopy, IconEye } from "@tabler/icons-react";
 import { useState } from "react";
+
+/** Runic's angular check, etched along its path when the copy succeeds. */
+function EtchedCheck() {
+  return (
+    <svg
+      className="etched"
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinejoin="miter"
+      strokeLinecap="butt"
+    >
+      <path pathLength={1} d="M2.75 8.25 6.25 11.75 13.25 3.5" />
+    </svg>
+  );
+}
 
 export function CopyCode({ code }: { code: string }) {
   const [status, set] = useState("Copy code");
@@ -22,7 +42,7 @@ export function CopyCode({ code }: { code: string }) {
       aria-label={status}
       onClick={copy}
     >
-      {status === "Copied" ? <Check /> : <Copy />}
+      {status === "Copied" ? <EtchedCheck /> : <IconCopy aria-hidden="true" />}
       <span className="sr-only" aria-live="polite">
         {status}
       </span>
@@ -79,7 +99,7 @@ export function Preview({ code, children }: { code: string; children: React.Reac
           aria-pressed={!source}
           onClick={() => show(false)}
         >
-          <Eye /> Preview
+          <IconEye aria-hidden="true" /> Preview
         </button>
         <button
           className="runic-control"
@@ -87,7 +107,7 @@ export function Preview({ code, children }: { code: string; children: React.Reac
           aria-pressed={source}
           onClick={() => show(true)}
         >
-          <Code2 /> Code
+          <IconCode aria-hidden="true" /> Code
         </button>
         <CopyCode code={code} />
       </div>

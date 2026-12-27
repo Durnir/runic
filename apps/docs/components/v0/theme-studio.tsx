@@ -11,8 +11,19 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  useStrokeGlide,
 } from "@durnir/runic";
-import { Check, Code2, Eye, Folder, Monitor, Moon, RotateCcw, Sun, Users } from "lucide-react";
+import {
+  IconCheck,
+  IconCode,
+  IconDeviceDesktop,
+  IconEye,
+  IconFolder,
+  IconMoon,
+  IconRotate,
+  IconSun,
+  IconUsers,
+} from "@tabler/icons-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
@@ -82,9 +93,9 @@ export function TokenTable() {
 }
 
 const modes = [
-  ["light", Sun],
-  ["dark", Moon],
-  ["system", Monitor],
+  ["light", IconSun],
+  ["dark", IconMoon],
+  ["system", IconDeviceDesktop],
 ] as const;
 const initialWorkspace = {
   name: "Runic",
@@ -97,6 +108,7 @@ const initialWorkspace = {
 
 export function ThemeStudio() {
   const { settings, update } = useAppearance();
+  const glide = useStrokeGlide("button");
   const { theme, setTheme } = useTheme();
   const [ready, mount] = useState(false);
   useEffect(() => mount(true), []);
@@ -135,13 +147,13 @@ export function ThemeStudio() {
                 setTheme("system");
               }}
             >
-              <RotateCcw />
+              <IconRotate aria-hidden="true" />
               Reset
             </Button>
           </div>
           <fieldset>
             <legend>Mode</legend>
-            <div className="segments">
+            <div ref={glide} className="segments">
               {modes.map(([mode, Icon]) => (
                 <button
                   className="runic-control"
@@ -150,7 +162,7 @@ export function ThemeStudio() {
                   aria-pressed={(ready ? theme : "system") === mode}
                   onClick={() => setTheme(mode)}
                 >
-                  <Icon size={15} />
+                  <Icon aria-hidden="true" size={15} />
                   {label(mode)}
                 </button>
               ))}
@@ -159,7 +171,7 @@ export function ThemeStudio() {
           <AccentChoices />
           <fieldset>
             <legend>Primary buttons</legend>
-            <div className="segments">
+            <div ref={glide} className="segments">
               {(["ink", "accent"] as const).map((style) => (
                 <button
                   className="runic-control"
@@ -175,7 +187,7 @@ export function ThemeStudio() {
           </fieldset>
           <fieldset>
             <legend>Corners</legend>
-            <div className="segments">
+            <div ref={glide} className="segments">
               {corners.map((shape) => (
                 <button
                   className="runic-control"
@@ -198,7 +210,7 @@ export function ThemeStudio() {
               aria-pressed={!code}
               onClick={() => show(false)}
             >
-              <Eye />
+              <IconEye aria-hidden="true" />
               Preview
             </button>
             <button
@@ -207,7 +219,7 @@ export function ThemeStudio() {
               aria-pressed={code}
               onClick={() => show(true)}
             >
-              <Code2 />
+              <IconCode aria-hidden="true" />
               Code
             </button>
             <CopyCode code={snippet} />
@@ -243,11 +255,11 @@ export function ThemeStudio() {
                   className={stacked ? "w-full" : undefined}
                 >
                   <TabsTrigger value="workspace">
-                    <Folder />
+                    <IconFolder aria-hidden="true" />
                     Workspace
                   </TabsTrigger>
                   <TabsTrigger value="sharing">
-                    <Users />
+                    <IconUsers aria-hidden="true" />
                     Sharing
                   </TabsTrigger>
                 </TabsList>
@@ -355,7 +367,7 @@ function AccentChoices() {
             aria-pressed={settings.accent === accent}
             onClick={() => update({ ...settings, accent })}
           >
-            <span>{settings.accent === accent && <Check size={16} />}</span>
+            <span>{settings.accent === accent && <IconCheck aria-hidden="true" size={16} />}</span>
             {label(accent)}
           </button>
         ))}
