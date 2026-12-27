@@ -1,0 +1,49 @@
+---
+title: Theming
+description: Choose an accent, button style and corners. Your preferences follow you across the docs.
+---
+
+<ThemeStudio />
+
+## Using a preset
+
+After importing Runic’s styles, choose **Code** in the preview and copy the attributes to your root element. Runic defaults to Fjord, with ink buttons on birch surfaces in light mode and polar-night surfaces in dark mode. The presets are Fjord, Falu, Lichen, Ice, Plum, Latte and Graphite. The accent colours links, light bars, checked controls, field focus borders, slider fills and the active line tab. Select **Accent** under primary buttons to use the same colour for actions.
+
+Falu is the iron-oxide red of Scandinavian cabins. Destructive actions and errors use the same red, so with the Falu preset the accent and errors share a hue. Errors never rely on colour alone: error notices carry an icon, and invalid fields need a visible message linked with `aria-describedby`.
+
+## Custom colours
+
+Set your own light and dark values after the imports. Aim for at least 4.5:1 contrast for links, light bars and button labels against their backgrounds, including the inlay behind pressed controls. Keep the 1px field border (`--runic-input`) at 3:1 or higher against adjacent surfaces.
+
+```css
+:root {
+  --runic-signal-light: #3f4a8c;
+  --runic-signal-dark: #b4bdec;
+  --runic-radius: 0.75rem;
+  --runic-button-radius: 0.5rem;
+}
+```
+
+## Shape
+
+Choose **Corners** above, or set `data-runic-corners` on the root element. It accepts `pill`, `rounded` or `sharp`, and defaults to `pill`.
+
+- `pill`: 12px surfaces and fields, fully rounded buttons and controls.
+- `rounded`: 12px surfaces and fields, 8px buttons and controls.
+- `sharp`: 4px everywhere.
+
+For other values, set the two tokens directly. `--runic-radius` rounds cards, notices, fields, popovers, menus, dialogs and sheets. `--runic-button-radius` rounds buttons, toggles, segmented tabs, switches, badges and the slider thumb. Checkboxes and keys use a third of `--runic-radius`.
+
+Radios are round, and their accent dot grows from the centre when selected. Checkboxes draw an angular check.
+
+## State, focus and motion
+
+On states are carved into the surface, not lit. A pressed toggle or toggle group item and the current page sink into an inlay with a shaded upper edge and a lit lower edge. These controls, the selected segmented tab and the checked menu segment show a short accent light bar under the label. That bar is the only sign of their state. Off states carry no mark, and disabled bars turn grey. Checked checkboxes and switches that are on fill with the accent. Switches use a neutral track when off. Line tabs show the selection and keyboard focus with a single moving bar.
+
+Try moving through the workspace preview with Tab: keyboard focus draws a 2px ink ring inside each control's edge, and fields light their border in the accent. Filled controls draw the ring in the background colour. Focus stays out of the accent, so the accent always means state. Increased contrast and forced colours use a solid outline. Input, Textarea, Combobox and Select share a recessed surface, and menus highlight the active row with a neutral background.
+
+Motion is etched. Checks draw along their path, radio marks wipe in, light bars grow from their centre and tab indicators glide between tabs. Presses compress buttons and stretch the switch thumb. Accordion and Collapsible panels slide and fade as their chevrons turn, and Combobox, Select, DropdownMenu and Popover grow out of their triggers. Keyboard activation plays the same animations as the pointer, and moving focus stays immediate. With reduced motion, every change is instant. When the workspace tabs stack, use the up and down arrow keys to navigate.
+
+## Dark mode
+
+Apply the `dark` class to the root element. Dark mode uses polar-night surfaces, and each preset has a light and a dark colour. Mode and accent can change independently.

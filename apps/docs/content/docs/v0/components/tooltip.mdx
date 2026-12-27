@@ -1,0 +1,20 @@
+---
+title: Tooltip
+description: Explain an action on hover or keyboard focus.
+---
+
+import Example from "@/examples/v0/tooltip";
+
+## Preview
+
+<ExamplePreview name="tooltip">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Wrap related hints in `TooltipProvider` and set the delay in milliseconds. Put the hint in `TooltipContent`.
+
+## Accessibility
+
+Keep essential information visible on touch screens. The trigger needs an accessible name even when the tooltip is closed. Escape dismisses the hint.

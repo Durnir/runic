@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm check
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm --filter @durnir/runic exec npm pack --dry-run
+      - run: pnpm --filter @durnir/docs exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:e2e

@@ -1,0 +1,21 @@
+---
+title: Input
+description: Collect a single line of text with a labelled field.
+---
+
+## Preview
+
+<InputExample />
+
+## Usage
+
+```tsx
+import { Input } from "@durnir/runic";
+
+<label htmlFor="name">Name</label>
+<Input id="name" name="name" autoComplete="name" />
+```
+
+## Accessibility
+
+Keep the label visible. Use `aria-invalid` and `aria-describedby` to connect a field to an error message.

@@ -1,0 +1,20 @@
+---
+title: Breadcrumb
+description: Show the current page within a hierarchy.
+---
+
+import Example from "@/examples/v0/breadcrumb";
+
+## Preview
+
+<ExamplePreview name="breadcrumb">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Wrap each page in a `BreadcrumbItem`. Use `BreadcrumbLink` for ancestors and `BreadcrumbPage` for the current location. Pass your router’s link component through `render` when needed.
+
+## Accessibility
+
+Give the navigation a distinct label. Separators are decorative and the current page is marked with `aria-current="page"`.

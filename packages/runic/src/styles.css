@@ -1,0 +1,703 @@
+@source "./**/*.js";
+
+@custom-variant runic-dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --radius-runic-md: calc(var(--runic-radius) * 0.8);
+  --radius-runic-xl: calc(var(--runic-radius) * 4 / 3);
+  --color-runic-background: var(--runic-background);
+  --color-runic-surface: var(--runic-surface);
+  --color-runic-ink: var(--runic-ink);
+  --color-runic-primary: var(--runic-primary);
+  --color-runic-foreground: var(--runic-foreground);
+  --color-runic-signal: var(--runic-signal);
+  --color-runic-muted: var(--runic-muted);
+  --color-runic-inlay: var(--runic-inlay);
+  --color-runic-secondary: var(--runic-secondary);
+  --color-runic-border: var(--runic-border);
+  --color-runic-input: var(--runic-input);
+  --color-runic-success: var(--runic-success);
+  --color-runic-warning: var(--runic-warning);
+  --color-runic-popover: var(--runic-popover);
+  --color-runic-hover: var(--runic-hover);
+  --color-runic-destructive: var(--runic-destructive);
+  --radius-runic: var(--runic-radius);
+  --radius-runic-sm: calc(var(--runic-radius) / 3);
+  --radius-runic-button: var(--runic-button-radius);
+  --font-runic: var(--runic-font);
+  --font-runic-mono: var(--runic-mono);
+}
+
+@layer base {
+  :root {
+    --runic-font: "Familjen Grotesk Variable", "Familjen Grotesk", system-ui, sans-serif;
+    --runic-mono: "Commit Mono Variable", "Commit Mono", ui-monospace, monospace;
+    /* Surfaces and fields use the radius. Buttons, toggles, tabs, switches
+       and badges use the button radius. data-runic-corners sets both. */
+    --runic-radius: 0.75rem;
+    --runic-button-radius: 9999px;
+    --runic-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --runic-indicator: 220ms cubic-bezier(0.32, 0.72, 0, 1);
+    --runic-scrim: rgb(30 24 16 / 22%);
+    --runic-shadow: 0 1px 2px rgb(40 30 18 / 8%), 0 10px 28px rgb(40 30 18 / 12%);
+    /* Carved edges: shade falls on the upper lip, the lower lip catches light. */
+    --runic-shade: rgb(58 42 22 / 20%);
+    --runic-catch: rgb(255 255 255 / 80%);
+    --runic-background: #f5f2eb;
+    --runic-surface: #fcfaf6;
+    --runic-ink: #2a2622;
+    --runic-muted: #ebe6dc;
+    --runic-inlay: #e2dccf;
+    --runic-secondary: #655e55;
+    --runic-popover: #fffdf9;
+    --runic-hover: #e3ddd1;
+    --runic-border: #dcd4c6;
+    --runic-input: #8a8173;
+    --runic-success: #2d6a4c;
+    --runic-warning: #845610;
+    --runic-destructive: #9a2c21;
+  }
+
+  .dark {
+    --runic-scrim: rgb(5 6 8 / 55%);
+    --runic-shadow: 0 10px 28px rgb(0 0 0 / 40%);
+    --runic-shade: rgb(0 0 0 / 55%);
+    --runic-catch: rgb(255 255 255 / 9%);
+    --runic-background: #16191d;
+    --runic-surface: #1c2026;
+    --runic-ink: #e9e5dd;
+    --runic-muted: #262b32;
+    --runic-inlay: #111418;
+    --runic-secondary: #a9a59d;
+    --runic-popover: #22272e;
+    --runic-hover: #2f353d;
+    --runic-border: #363c45;
+    --runic-input: #737b86;
+    --runic-success: #8dcfa8;
+    --runic-warning: #e2bd78;
+    --runic-destructive: #f2927f;
+  }
+
+  :root,
+  [data-runic-accent="fjord"] {
+    --runic-signal-light: #245f86;
+    --runic-signal-dark: #93c9e6;
+  }
+  [data-runic-accent="falu"] {
+    --runic-signal-light: #8f2a1f;
+    --runic-signal-dark: #f0907f;
+  }
+  [data-runic-accent="lichen"] {
+    --runic-signal-light: #4c6a2c;
+    --runic-signal-dark: #b4cf88;
+  }
+  [data-runic-accent="ice"] {
+    --runic-signal-light: #16646e;
+    --runic-signal-dark: #9fd8de;
+  }
+  [data-runic-accent="plum"] {
+    --runic-signal-light: #7a437f;
+    --runic-signal-dark: #d6a6df;
+  }
+  [data-runic-accent="latte"] {
+    --runic-signal-light: #76492b;
+    --runic-signal-dark: #d0a47f;
+  }
+  [data-runic-accent="graphite"] {
+    --runic-signal-light: #4a4c50;
+    --runic-signal-dark: #c4c0b8;
+  }
+
+  :root,
+  [data-runic-accent] {
+    --runic-signal: var(--runic-signal-light);
+  }
+  .dark,
+  .dark [data-runic-accent] {
+    --runic-signal: var(--runic-signal-dark);
+  }
+  :root,
+  .dark,
+  [data-runic-buttons="ink"] {
+    --runic-primary: var(--runic-ink);
+    --runic-foreground: var(--runic-background);
+  }
+  [data-runic-buttons="accent"],
+  [data-runic-buttons="accent"] .dark {
+    --runic-primary: var(--runic-signal);
+    --runic-foreground: var(--runic-background);
+  }
+
+  [data-runic-corners="pill"] {
+    --runic-radius: 0.75rem;
+    --runic-button-radius: 9999px;
+  }
+  [data-runic-corners="rounded"] {
+    --runic-radius: 0.75rem;
+    --runic-button-radius: 0.5rem;
+  }
+  [data-runic-corners="sharp"] {
+    --runic-radius: 0.25rem;
+    --runic-button-radius: 0.25rem;
+  }
+}
+
+@keyframes runic-progress {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+
+@layer components {
+  /* Colours are mixed at the control so nested accent presets work, too. */
+  .runic-control {
+    --runic-light: var(--runic-signal);
+    --runic-depth: inset 0 0 transparent;
+    /* Focus is slate, so the accent always means state. Filled controls
+       switch the key to the background colour to keep the ring visible. */
+    --runic-key: var(--runic-ink);
+    box-shadow: var(--runic-depth);
+  }
+
+  /* The carve resolves on each element, so nested .dark and accent
+     subtrees use their own shade and catch light. */
+  :where(.runic-control, .runic-groove, .runic-indicator) {
+    --runic-carve: inset 0 1px 2px var(--runic-shade), inset 0 -1px 0 var(--runic-catch);
+  }
+
+  .runic-control:where([aria-invalid="true"], [data-runic-variant="destructive"]) {
+    --runic-light: var(--runic-destructive);
+  }
+
+  .runic-button {
+    position: relative;
+  }
+  .runic-button[data-runic-variant="primary"] {
+    --runic-key: var(--runic-foreground);
+    --runic-depth: inset 0 1px 0 rgb(255 255 255 / 20%), inset 0 -1px 0 rgb(40 30 18 / 16%);
+    background-image: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 9%),
+      transparent 62%,
+      rgb(40 30 18 / 6%)
+    );
+  }
+
+  .runic-button:is([data-runic-variant="secondary"], [data-runic-variant="outline"]) {
+    --runic-depth: inset 0 1px 0 rgb(255 255 255 / 14%), inset 0 -1px 1px rgb(40 30 18 / 6%);
+  }
+
+  .runic-button:enabled:active {
+    --runic-depth: inset 0 2px 4px rgb(40 30 18 / 16%);
+  }
+
+  .runic-input,
+  .runic-groove,
+  .runic-checkbox {
+    --runic-depth:
+      inset 0 1px 3px color-mix(in srgb, var(--runic-shade) 50%, transparent),
+      inset 0 -1px 0 rgb(255 255 255 / 5%);
+  }
+  .runic-groove {
+    --runic-depth: var(--runic-carve);
+    box-shadow: var(--runic-depth);
+  }
+
+  /* A round radio. The accent dot grows from the centre when checked. */
+  .runic-radio-mark[data-unchecked] {
+    scale: 0;
+  }
+  .runic-radio-mark[data-checked] {
+    scale: 1;
+  }
+
+  .runic-input {
+    --runic-key: var(--runic-light);
+    border-color: var(--runic-input);
+  }
+  .runic-grip {
+    background-color: var(--runic-surface);
+    color: var(--runic-secondary);
+    border-color: currentColor;
+  }
+  .runic-checkbox {
+    background-color: var(--runic-surface);
+  }
+  .runic-input:where(:enabled:hover:not(:focus, [aria-invalid="true"])) {
+    border-color: var(--runic-secondary);
+  }
+  .runic-input:focus {
+    --runic-depth: inset 0 1px 4px color-mix(in srgb, var(--runic-light) 14%, transparent);
+    border-color: var(--runic-light);
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--runic-light) 4%, transparent),
+      transparent 65%
+    );
+  }
+  .runic-checkbox:is([data-checked], [data-indeterminate]),
+  .runic-control[data-slot="badge"][data-variant="default"],
+  .runic-switch[data-checked] {
+    --runic-key: var(--runic-background);
+  }
+  .runic-switch {
+    --runic-thumb-fill: var(--runic-secondary);
+    --runic-depth: inset 0 0 0 1px var(--runic-input), var(--runic-carve);
+  }
+  .runic-switch[data-checked] {
+    --runic-thumb-fill: var(--runic-background);
+  }
+  /* On states are carved into the surface rather than lit. */
+  :is([data-slot="toggle"], [data-slot="toggle-group-item"])[aria-pressed="true"],
+  [data-slot="pagination-link"][aria-current="page"],
+  .runic-checkbox:is([data-checked], [data-indeterminate]),
+  .runic-switch[data-checked] {
+    --runic-depth: var(--runic-carve);
+  }
+  .runic-checkbox:not([data-checked], [data-indeterminate], [data-disabled]):hover {
+    background-color: var(--runic-muted);
+  }
+
+  /* The check is etched along its path. Butt caps keep the hidden end clean. */
+  .runic-stroke {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+  }
+  .runic-checkbox:is([data-checked], [data-indeterminate]) .runic-stroke {
+    stroke-dashoffset: 0;
+  }
+
+  .runic-thumb,
+  .runic-grip {
+    --runic-depth:
+      inset 0 1px 0 rgb(255 255 255 / 28%), inset 0 -1px 1px rgb(40 30 18 / 12%),
+      0 1px 3px var(--runic-shade);
+  }
+  .runic-thumb {
+    background-color: var(--runic-thumb-fill);
+    --runic-travel: 0%;
+    --runic-stretch: 1;
+    box-shadow: var(--runic-depth);
+    transform: translateX(var(--runic-travel)) scaleX(var(--runic-stretch));
+    transform-origin: left;
+  }
+  .runic-switch[data-checked] .runic-thumb {
+    --runic-travel: 100%;
+    transform-origin: right;
+  }
+  .runic-switch:dir(rtl) .runic-thumb {
+    transform-origin: right;
+  }
+  .runic-switch:dir(rtl)[data-checked] .runic-thumb {
+    --runic-travel: -100%;
+    transform-origin: left;
+  }
+
+  /* Two engraved lines make the slider's grip distinct from a switch thumb. */
+  .runic-grip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 5px;
+    height: 8px;
+    border-inline: 1px solid currentColor;
+    pointer-events: none;
+  }
+  .runic-grip[data-orientation="vertical"]::after {
+    transform: rotate(90deg);
+  }
+  .runic-grip:where(:hover, :focus-within):where(:not([data-disabled])) {
+    color: var(--runic-light);
+    border-color: currentColor;
+  }
+
+  .runic-tabs[data-variant="default"] {
+    --runic-tab-inset: 3px;
+    padding: var(--runic-tab-inset);
+  }
+
+  .runic-indicator {
+    top: 0;
+    left: 0;
+  }
+  .runic-tabs[data-variant="default"] .runic-indicator {
+    width: var(--active-tab-width);
+    height: var(--active-tab-height);
+    transform: translate(var(--active-tab-left), var(--active-tab-top));
+    border-radius: var(--runic-button-radius);
+    background: var(--runic-surface);
+    /* A raised plate. The light bar on top is the only state sign. */
+    box-shadow:
+      inset 0 1px 0 var(--runic-catch),
+      0 1px 2px var(--runic-shade);
+  }
+  .runic-tabs[data-variant="default"]:where(:not(:has(.runic-indicator:not([hidden]))))
+    .runic-tab[data-active] {
+    background-color: var(--runic-surface);
+  }
+  .runic-tabs[data-variant="default"] .runic-tab[data-active] {
+    color: var(--runic-ink);
+  }
+  .runic-tabs[data-variant="default"] .runic-tab {
+    flex: 1;
+    padding: 2px 12px;
+    border-radius: var(--runic-button-radius);
+  }
+  .runic-tabs[data-variant="line"] .runic-tab {
+    flex: none;
+    padding: 4px 2px 8px;
+    border-radius: 5px;
+  }
+  .runic-tabs[data-variant="line"] .runic-tab:focus {
+    box-shadow: none;
+  }
+  .runic-tabs[data-variant="line"] .runic-tab[data-active] {
+    color: var(--runic-signal);
+    font-weight: 600;
+  }
+  .runic-tabs[data-variant="line"] .runic-indicator,
+  .runic-tabs[data-variant="line"] .runic-tab:focus-visible::after {
+    border-radius: 4px;
+    background: var(--runic-signal);
+    box-shadow: none;
+  }
+  .runic-tabs[data-variant="line"] .runic-indicator {
+    top: auto;
+    bottom: -1px;
+    height: 3px;
+    width: 24px;
+    transform: translateX(calc(var(--active-tab-left) + var(--active-tab-width) / 2 - 50%));
+  }
+  .runic-tabs[data-variant="line"][data-orientation="vertical"] .runic-indicator {
+    inset: 0 -1px auto auto;
+    height: 20px;
+    width: 3px;
+    transform: translateY(calc(var(--active-tab-top) + var(--active-tab-height) / 2 - 50%));
+  }
+  .runic-tabs[data-variant="line"][data-orientation="vertical"]:dir(rtl) .runic-indicator {
+    inset: 0 auto auto -1px;
+  }
+
+  /* Arrow keys can move focus before activation. Show one bar at the focused label. */
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    .runic-tabs[data-variant="line"]:has(.runic-tab:focus-visible) .runic-indicator {
+      visibility: hidden;
+    }
+    .runic-tabs[data-variant="line"] .runic-tab:focus-visible::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -2px;
+      margin: auto;
+      width: 32px;
+      height: 3px;
+    }
+    .runic-tabs[data-variant="line"][data-orientation="vertical"] .runic-tab:focus-visible::after {
+      inset: 0 auto;
+      inset-inline-end: -2px;
+      width: 3px;
+      height: 24px;
+    }
+  }
+
+  /* A short light bar is the only sign of an on state. It is keyed on library
+     slots, so look-alike pressed buttons elsewhere stay unmarked. */
+  :where(
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"],
+    [data-slot="pagination-link"],
+    [data-slot="dropdown-menu-segment-item"]
+  ) {
+    position: relative;
+  }
+  :where(
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"],
+    [data-slot="pagination-link"],
+    [data-slot="dropdown-menu-segment-item"]
+  )::after,
+  :where(.runic-tabs[data-variant="default"] .runic-indicator)::after,
+  :where(
+    .runic-tabs[data-variant="default"]:not(:has(.runic-indicator:not([hidden])))
+      .runic-tab[data-active]
+  )::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 3px;
+    margin-inline: auto;
+    width: min(1rem, 45%);
+    height: 2px;
+    border-radius: 1px;
+    pointer-events: none;
+    background: var(--runic-light, var(--runic-signal));
+  }
+  :where(
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"],
+    [data-slot="pagination-link"],
+    [data-slot="dropdown-menu-segment-item"]
+  )::after {
+    scale: 0 1;
+  }
+  :where(
+    [data-slot="toggle"][aria-pressed="true"],
+    [data-slot="toggle-group-item"][aria-pressed="true"],
+    [data-slot="pagination-link"][aria-current="page"],
+    [data-slot="dropdown-menu-segment-item"][data-checked]
+  )::after {
+    scale: 1;
+  }
+  :where(
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"],
+    [data-slot="pagination-link"],
+    [data-slot="dropdown-menu-segment-item"]
+  ):where([data-disabled], :disabled, [aria-disabled="true"])::after {
+    background: var(--runic-secondary);
+  }
+
+  /* Keys in a group are joined by a small dot outside each key. */
+  [data-slot="kbd-group"] > [data-slot="kbd"] + [data-slot="kbd"] {
+    position: relative;
+  }
+  [data-slot="kbd-group"] > [data-slot="kbd"] + [data-slot="kbd"]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    inset-inline-start: -0.4375rem;
+    width: 3px;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 50%;
+    background: var(--runic-secondary);
+    pointer-events: none;
+  }
+
+  /* Active descendants need a cue even while focus stays in the search field. */
+  .runic-row:is([data-highlighted], :focus-visible) {
+    outline: none;
+    background-color: var(--runic-hover);
+  }
+
+  .runic-control:focus,
+  .runic-grip:focus-within {
+    outline: none;
+    box-shadow: var(--runic-depth);
+  }
+
+  /* Keyboard focus is a ring inside the edge. It never transitions. */
+  .runic-control:focus-visible,
+  .runic-grip:has(:focus-visible) {
+    box-shadow:
+      inset 0 0 0 2px var(--runic-key),
+      var(--runic-depth);
+  }
+
+  /* Fields already light their border, so keyboard focus adds one inner edge. */
+  .runic-input:focus-visible {
+    box-shadow:
+      inset 0 -1px 0 var(--runic-key),
+      var(--runic-depth);
+  }
+
+  /* One row lets the panel reveal content of any length without scaling the text. */
+  .runic-disclosure:not([hidden]) {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Pointer and keyboard activation share the same motion. Moving focus
+       stays immediate because the focus ring never transitions. */
+    .runic-overlay {
+      transition:
+        opacity 180ms var(--runic-ease),
+        translate 180ms var(--runic-ease);
+    }
+    .runic-overlay[data-ending-style] {
+      transition-duration: 120ms;
+    }
+    /* Anchored popups grow out of their trigger: a small shift and scale from
+       the anchored edge, away from the side they open on. Exits reverse the
+       motion faster. */
+    .runic-overlay:where(
+      [data-slot="combobox-content"],
+      [data-slot="select-content"],
+      [data-slot="dropdown-menu-content"],
+      [data-slot="dropdown-menu-sub-content"],
+      [data-slot="popover-content"]
+    ) {
+      --runic-shift: 0 -4px;
+      transform-origin: var(--transform-origin);
+      transition-property: opacity, translate, scale;
+      &[data-side="top"] {
+        --runic-shift: 0 4px;
+      }
+      &:is([data-side="right"], [data-side="inline-end"]) {
+        --runic-shift: -4px 0;
+      }
+      &:is([data-side="left"], [data-side="inline-start"]) {
+        --runic-shift: 4px 0;
+      }
+      &[data-side="inline-end"]:dir(rtl) {
+        --runic-shift: 4px 0;
+      }
+      &[data-side="inline-start"]:dir(rtl) {
+        --runic-shift: -4px 0;
+      }
+      &:is([data-starting-style], [data-ending-style]) {
+        translate: var(--runic-shift);
+        scale: 0.96;
+      }
+    }
+    .runic-progress {
+      transition: transform 150ms var(--runic-ease);
+    }
+    :where([data-slot="accordion"], [data-slot="collapsible"]) {
+      --runic-reveal: 220ms cubic-bezier(0.32, 0.72, 0, 1);
+      & .runic-disclosure {
+        transition:
+          grid-template-rows var(--runic-reveal),
+          opacity 160ms var(--runic-ease);
+      }
+      & .runic-disclosure > div {
+        transition: transform var(--runic-reveal);
+      }
+      & .runic-disclosure:is([data-starting-style], [data-ending-style]) {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        & > div {
+          transform: translateY(-6px);
+        }
+      }
+      & :is([data-slot="accordion-trigger"], [data-slot="collapsible-trigger"]) > svg {
+        transition: rotate var(--runic-reveal);
+      }
+    }
+    .runic-button {
+      transition: transform 180ms var(--runic-ease);
+    }
+    .runic-button:enabled:active {
+      transition-duration: 90ms;
+      transform: scale(0.975);
+    }
+    .runic-switch .runic-thumb {
+      transition: transform 220ms var(--runic-ease);
+    }
+    .runic-switch:not([data-disabled]):active .runic-thumb {
+      --runic-stretch: 1.18;
+      transition-duration: 90ms;
+    }
+    /* The bar draws out from its centre when a state turns on and retracts
+       faster when it turns off. */
+    :where(
+      [data-slot="toggle"],
+      [data-slot="toggle-group-item"],
+      [data-slot="pagination-link"],
+      [data-slot="dropdown-menu-segment-item"]
+    )::after {
+      transition: scale 100ms var(--runic-ease);
+    }
+    :where(
+      [data-slot="toggle"][aria-pressed="true"],
+      [data-slot="toggle-group-item"][aria-pressed="true"],
+      [data-slot="pagination-link"][aria-current="page"],
+      [data-slot="dropdown-menu-segment-item"][data-checked]
+    )::after {
+      transition-duration: 160ms;
+    }
+    .runic-checkbox .runic-stroke {
+      transition: stroke-dashoffset 90ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .runic-checkbox:is([data-checked], [data-indeterminate]) .runic-stroke {
+      transition-duration: 180ms;
+    }
+    .runic-radio-mark {
+      transition: scale 150ms var(--runic-ease);
+    }
+    .runic-grip {
+      transition: transform 140ms var(--runic-ease);
+    }
+    .runic-grip:active:not([data-disabled]) {
+      transform: scale(1.08);
+    }
+    .runic-tabs .runic-indicator {
+      transition: transform var(--runic-indicator);
+    }
+  }
+
+  @media (forced-colors: active), (prefers-contrast: more) {
+    .runic-row:is([data-highlighted], :focus-visible) {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+    .runic-control:focus,
+    .runic-grip:focus-within {
+      outline: 2px solid var(--runic-ink);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .runic-switch {
+      outline: 1px solid ButtonText;
+    }
+    .runic-groove[data-slot="slider-track"] {
+      outline: 1px solid ButtonText;
+    }
+    .runic-groove [data-slot="slider-range"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+    .runic-checkbox {
+      color: ButtonText;
+    }
+    .runic-thumb,
+    .runic-grip {
+      forced-color-adjust: none;
+      color: ButtonFace;
+      background: ButtonText;
+      box-shadow: none;
+    }
+    .runic-control:focus,
+    .runic-grip:focus-within {
+      outline: 2px solid Highlight;
+    }
+    .runic-tabs .runic-tab[data-active] {
+      text-decoration: underline;
+    }
+    .runic-tabs .runic-indicator {
+      display: none;
+    }
+    :where(
+      [data-slot="toggle"],
+      [data-slot="toggle-group-item"],
+      [data-slot="pagination-link"],
+      [data-slot="dropdown-menu-segment-item"]
+    )::after,
+    :where(
+      .runic-tabs[data-variant="default"]:not(:has(.runic-indicator:not([hidden])))
+        .runic-tab[data-active]
+    )::after,
+    .runic-radio-mark {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+    :where(
+      [data-slot="toggle"],
+      [data-slot="toggle-group-item"],
+      [data-slot="pagination-link"],
+      [data-slot="dropdown-menu-segment-item"]
+    ):where([data-disabled], :disabled, [aria-disabled="true"])::after,
+    .runic-radio-mark:where([data-disabled]) {
+      background: GrayText;
+    }
+    [data-slot="kbd-group"] > [data-slot="kbd"] + [data-slot="kbd"]::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+}

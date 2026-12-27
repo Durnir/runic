@@ -1,0 +1,20 @@
+---
+title: Spinner
+description: Signal that a task with an unknown duration is in progress.
+---
+
+import Example from "@/examples/v0/spinner";
+
+## Preview
+
+<ExamplePreview name="spinner">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Use a standalone `Spinner` with an `aria-label`, or put it beside a visible status. The spinner inherits the surrounding text colour and stays still when reduced motion is enabled.
+
+## Accessibility
+
+Announce the task once. When a surrounding status already describes the work, set `aria-hidden="true"` on the spinner.

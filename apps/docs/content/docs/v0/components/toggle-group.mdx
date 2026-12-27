@@ -1,0 +1,20 @@
+---
+title: Toggle group
+description: Choose one or more options from a row of related buttons.
+---
+
+import Example from "@/examples/v0/toggle-group";
+
+## Preview
+
+<ExamplePreview name="toggle-group">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Each item needs a unique string `value`. Use an array for the group value. Set `multiple` to allow several selections or omit it for single selection. Use `spacing={0}` to join the buttons.
+
+## Accessibility
+
+Name the group and keep each label visible. Arrow keys move focus, then Enter or Space toggles the focused item. Use a radio group if one choice must always stay selected.

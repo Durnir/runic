@@ -1,0 +1,28 @@
+"use client";
+
+import { Kbd, KbdGroup, Separator } from "@durnir/runic";
+
+export default function Example() {
+  return (
+    <div className="grid w-full max-w-xs gap-3 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        Search docs
+        <div className="flex flex-wrap items-center gap-2">
+          <KbdGroup>
+            <Kbd aria-label="Command">⌘</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
+          <span className="text-runic-secondary">or</span>
+          <KbdGroup>
+            <Kbd>Ctrl</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
+        </div>
+      </div>
+      <Separator />
+      <div className="flex flex-wrap items-center justify-between">
+        Close search<Kbd>Esc</Kbd>
+      </div>
+    </div>
+  );
+}

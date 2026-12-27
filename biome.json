@@ -1,0 +1,24 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!!**/.changeset/*.md",
+      "!!**/.next",
+      "!!**/dist",
+      "!!**/next-env.d.ts",
+      "!!**/.source",
+      "!!**/test-results",
+      "!!**/playwright-report"
+    ]
+  },
+  "formatter": { "enabled": true, "indentStyle": "space", "lineWidth": 100 },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "overrides": [
+    {
+      "includes": ["apps/docs/app/globals.css"],
+      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+    }
+  ]
+}

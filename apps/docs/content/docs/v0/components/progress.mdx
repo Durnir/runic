@@ -1,0 +1,20 @@
+---
+title: Progress
+description: Show how much of a task is complete.
+---
+
+import Example from "@/examples/v0/progress";
+
+## Preview
+
+<ExamplePreview name="progress">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Pass a numeric `value` between `min` and `max`. The default range is 0 to 100. Use `value={null}` for an indeterminate task. The root includes its own track and indicator.
+
+## Accessibility
+
+Provide a `ProgressLabel` or an accessible name. Use `ProgressValue` for a visible percentage. Keep the label stable while the value changes.

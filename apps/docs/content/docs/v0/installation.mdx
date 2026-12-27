@@ -1,0 +1,44 @@
+---
+title: Installation
+description: Set up Runic in a React 19 project with Tailwind CSS v4.
+---
+
+## Add the package
+
+<Install />
+
+## Import the styles
+
+Add both imports to the global stylesheet that your app loads. Runic registers its compiled components as Tailwind sources.
+
+```css
+@import "tailwindcss";
+@import "@durnir/runic/styles.css";
+```
+
+## Render a button
+
+Import the component from the package root.
+
+```tsx
+import { Button } from "@durnir/runic";
+
+export function Save() {
+  return <Button type="submit">Save changes</Button>;
+}
+```
+
+With Next.js, put event handlers in a Client Component. A simple submit button can be rendered from a Server Component.
+
+## Typography
+
+Runic uses Familjen Grotesk for text and Commit Mono for code and numeric data when available. Install them in the consuming application to match these docs, or set `--runic-font` and `--runic-mono` to your own font stacks.
+
+```sh
+pnpm add @fontsource-variable/familjen-grotesk @fontsource-variable/commit-mono
+```
+
+```tsx
+import "@fontsource-variable/familjen-grotesk";
+import "@fontsource-variable/commit-mono";
+```

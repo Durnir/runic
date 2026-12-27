@@ -1,0 +1,92 @@
+import { readFileSync } from "node:fs";
+import { Card, Input } from "@durnir/runic";
+import Link from "next/link";
+import Markdown from "react-markdown";
+import { release } from "@/lib/docs";
+import { CopyCode, Demo, Preview } from "./demo";
+import { AccentPicker, ThemeStudio } from "./theme-studio";
+
+const version = "v0";
+const install = "pnpm add @durnir/runic@0";
+function Changelog() {
+  const text = readFileSync("../../packages/runic/CHANGELOG.md", "utf8");
+  const notes = text
+    .split(/^## /m)
+    .slice(1)
+    .filter((entry) => entry.startsWith(`${version.slice(1)}.`));
+  return notes.length ? (
+    <Markdown>{notes.map((note) => `## ${note}`).join("\n")}</Markdown>
+  ) : (
+    <p>No published releases yet. Release notes will appear here with the first npm release.</p>
+  );
+}
+
+const Install = () =>
+  release === "0.0.0" ? (
+    <p>
+      This is a workspace preview. From the repository root, run <code>pnpm install</code> and{" "}
+      <code>pnpm dev</code> to try Runic before its first npm release.
+    </p>
+  ) : (
+    <pre className="command">
+      <code>{install}</code>
+      <CopyCode code={install} />
+    </pre>
+  );
+function NextSteps() {
+  return (
+    <div className="steps">
+      <Link className="runic-control" href="/docs/v0/installation">
+        Get started
+      </Link>
+      <Link className="runic-control" href="/docs/v0/components/button">
+        Browse components
+      </Link>
+    </div>
+  );
+}
+function InputExample() {
+  return (
+    <Card className="quick">
+      <label htmlFor="name">Name</label>
+      <Input id="name" name="name" autoComplete="name" />
+    </Card>
+  );
+}
+function CardExample() {
+  return (
+    <Card className="gap-1 p-4">
+      <h3>Workspace</h3>
+      <p>Manage your team preferences.</p>
+    </Card>
+  );
+}
+function ExamplePreview({
+  name,
+  scene = false,
+  children,
+}: {
+  name: string;
+  /** A full app scene: drops the centred demo stage for plain padding. */
+  scene?: boolean;
+  children: React.ReactNode;
+}) {
+  if (!/^[a-z-]+$/.test(name)) throw new Error("Invalid example name");
+  const code = readFileSync(`examples/v0/${name}.tsx`, "utf8");
+  return (
+    <Preview code={code}>
+      <div className={scene ? "p-3 sm:p-6" : "primitive-demo"}>{children}</div>
+    </Preview>
+  );
+}
+export const v0Components = {
+  ExamplePreview,
+  Demo,
+  Changelog,
+  Install,
+  NextSteps,
+  ThemeStudio,
+  AccentPicker,
+  InputExample,
+  CardExample,
+};

@@ -1,0 +1,20 @@
+---
+title: Slider
+description: Adjust a number or choose both ends of a range.
+---
+
+import Example from "@/examples/v0/slider";
+
+## Preview
+
+<ExamplePreview name="slider">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Use a number for one thumb and an array for a range. Set `min`, `max` and `step` to constrain values. Use `onValueChange` for live feedback and `onValueCommitted` to save a finished change.
+
+## Accessibility
+
+Give each thumb a distinct name with `getAriaLabel` and describe units with `getAriaValueText`. Arrow keys adjust the value by one step. Home and End move to the allowed limits.

@@ -1,0 +1,69 @@
+# @durnir/runic
+
+React 19 components built on Base UI and styled with Tailwind CSS v4.
+
+```css
+@import "tailwindcss";
+@import "@durnir/runic/styles.css";
+```
+
+```tsx
+import { Button } from "@durnir/runic";
+
+export function Save() {
+  return <Button type="submit">Save changes</Button>;
+}
+```
+
+## Components
+
+- **Forms** — Button, Checkbox, Combobox, Input, Label, RadioGroup, Select, Slider, Switch, Textarea, Toggle and ToggleGroup.
+- **Navigation** — Accordion, Breadcrumb, Collapsible, Pagination and Tabs.
+- **Overlays** — AlertDialog, Dialog, DropdownMenu, Popover, Sheet and Tooltip.
+- **Display** — Avatar, Badge, Card, Kbd, Notice, Progress, Separator, Skeleton, Spinner and Table.
+
+Compound components use named exports. Import the parts you need from the package root.
+
+```tsx
+import { Checkbox, Label } from "@durnir/runic";
+
+export function Preferences() {
+  return (
+    <Label>
+      <Checkbox name="updates" defaultChecked />
+      Email updates
+    </Label>
+  );
+}
+```
+
+Several primitives are adapted from [shadcn/ui’s Base UI components](https://github.com/shadcn-ui/ui/tree/main/apps/v4/registry/bases/base/ui). See NOTICE for the MIT license.
+
+## Appearance
+
+The default Fjord palette pairs ink actions with fjord blue links on birch surfaces. Dark mode uses polar-night surfaces and pale fjord accents. Choose an accent independently of the primary button fill on the root element.
+
+```html
+<html data-runic-accent="lichen" data-runic-buttons="accent">
+```
+
+- `data-runic-accent` accepts `fjord`, `falu`, `lichen`, `ice`, `plum`, `latte` and `graphite`.
+- `data-runic-buttons` accepts `ink` or `accent`.
+- `data-runic-corners` accepts `pill`, `rounded` or `sharp`. The default is `pill`.
+- Add the `dark` class on the root to switch the whole palette.
+- Provide Familjen Grotesk and Commit Mono in your app to match the docs. The package leaves font loading to the consumer.
+
+On states are carved into the surface rather than lit. Pressed toggles and toggle group items, the current page, the selected segmented tab and checked menu segments show one short accent light bar, and off states show none. Radios grow an accent dot and checkboxes draw an angular check. Destructive actions and errors use Falu red and never rely on colour alone.
+
+Keyboard focus draws a 2px ink ring inside the control's edge, and fields light their border in the accent. High contrast and forced colours use solid outlines. Checks draw, light bars grow and indicators glide the same way for pointer and keyboard activation. Reduced motion makes every change instant.
+
+`--runic-radius` rounds surfaces and fields, and `--runic-button-radius` rounds buttons and other controls. To use your own accent and radii, set them after the Runic import.
+
+```css
+:root {
+  --runic-signal-light: #3f4a8c;
+  --runic-signal-dark: #b4bdec;
+  --runic-radius: 0.75rem;
+  --runic-button-radius: 0.5rem;
+}
+```

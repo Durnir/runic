@@ -1,0 +1,20 @@
+---
+title: Pagination
+description: Move between pages of results with links.
+---
+
+import Example from "@/examples/v0/pagination";
+
+## Preview
+
+<ExamplePreview name="pagination">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Give each `PaginationLink` a real destination and set `isActive` on the current page. This example stores the page in the URL fragment so your browser’s Back and Forward buttons work. The current page sinks into the surface and shows a short accent bar.
+
+## Accessibility
+
+Label the navigation by the results it controls. The active link exposes `aria-current="page"`. Omit the destination and set `aria-disabled` when no previous or next page exists.

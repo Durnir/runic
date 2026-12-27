@@ -1,0 +1,1051 @@
+@import "tailwindcss";
+@import "@durnir/runic/styles.css";
+
+/* The canvas matches the page so overscroll and short pages never show white. */
+html {
+  scroll-padding-top: 4.75rem;
+  background: var(--runic-background);
+}
+body {
+  container: docs / inline-size;
+  background: var(--runic-background);
+  color: var(--runic-ink);
+  font: 1rem / 1.5 var(--runic-font);
+}
+.dark {
+  color-scheme: dark;
+}
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+/* Leave component focus styles in charge of their own indicators. Focus is
+   slate ink, so the accent only ever means state. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--runic-ink);
+    outline-offset: 2px;
+  }
+}
+.lucide {
+  stroke-width: 1.7;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  font-weight: 600;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 1rem;
+}
+code,
+pre,
+.search kbd,
+dd,
+.micro {
+  font-family: var(--runic-mono);
+  font-variant-numeric: tabular-nums;
+}
+.micro,
+.toc .micro {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--runic-secondary);
+}
+.skip {
+  position: fixed;
+  top: -10rem;
+  left: 12px;
+  padding: 8px;
+  background: var(--runic-background);
+  z-index: 6;
+}
+.skip:focus {
+  top: 8px;
+}
+.sentinel {
+  position: absolute;
+  top: 0;
+  height: 1px;
+}
+/* The header has no bar of its own. Its controls float over a gradient blur
+   that is strongest at the top edge and fades into the page. */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -32px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+}
+header::before {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--runic-background) 78%, transparent),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+header::after {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 62%);
+}
+header[data-scrolled="true"]::before,
+header[data-scrolled="true"]::after {
+  opacity: 1;
+}
+
+/* Floating controls carry their own frosted surface and hairline. */
+.bar nav,
+.picker button,
+.utilities .icon,
+.utilities .search {
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+.picker button,
+.utilities .icon,
+.utilities .search {
+  background: color-mix(in srgb, var(--runic-surface) 72%, transparent);
+  border: 1px solid var(--runic-border);
+}
+.bar {
+  height: 64px;
+  padding: 0 24px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+}
+.identity,
+.brand,
+.picker button,
+.utilities,
+.icon,
+.search,
+.search kbd,
+.bar nav,
+.steps,
+.steps a,
+.toolbar,
+.toolbar button,
+.panel-title,
+.form-actions,
+.segments,
+.segments button,
+.swatches,
+.swatches button,
+.token-table dt,
+.find > div,
+.find a,
+.command {
+  display: flex;
+  align-items: center;
+}
+.identity,
+.utilities,
+.brand {
+  gap: 8px;
+}
+.brand {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--runic-ink);
+  mask: url("/runic.svg") center / contain no-repeat;
+}
+.picker {
+  position: relative;
+}
+.picker button,
+.icon,
+.search {
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--runic-button-radius);
+}
+.picker button {
+  font: 0.75rem var(--runic-mono);
+  color: var(--runic-secondary);
+}
+.versions,
+.find {
+  border-radius: calc(var(--runic-radius) * 4 / 3);
+  padding: 8px;
+  background: var(--runic-popover);
+  border: 1px solid var(--runic-border);
+  box-shadow: var(--runic-shadow);
+}
+.versions {
+  position: absolute;
+  top: calc(100% + 6px);
+  min-width: 148px;
+  left: 0;
+}
+.versions a {
+  display: block;
+  font-size: 0.875rem;
+  padding: 8px;
+  border-radius: calc(var(--runic-radius) * 0.8);
+}
+.utilities {
+  justify-content: flex-end;
+}
+.icon {
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.icon > svg,
+.search > svg {
+  width: 17px;
+  height: 17px;
+}
+.theme,
+.search {
+  border: 1px solid var(--runic-border);
+}
+.theme svg:first-child,
+.dark .theme svg:last-child,
+.mobile {
+  display: none;
+}
+.dark .theme svg:first-child {
+  display: block;
+}
+.search {
+  font-size: 0.875rem;
+  color: var(--runic-secondary);
+  gap: 8px;
+  padding: 0 12px;
+}
+.search kbd {
+  font-size: 0.6875rem;
+  gap: 2px;
+}
+.search kbd::after {
+  content: "K";
+}
+.bar nav,
+.segments {
+  padding: 4px;
+  gap: 2px;
+  background: var(--runic-muted);
+  border-radius: calc(var(--runic-button-radius) + 4px);
+}
+.bar nav {
+  background: color-mix(in srgb, var(--runic-muted) 78%, transparent);
+  box-shadow: inset 0 0 0 1px var(--runic-border);
+}
+/* Only the nav casts a shadow: header buttons keep the library's focus ring. */
+header[data-scrolled="true"] .bar nav {
+  box-shadow:
+    inset 0 0 0 1px var(--runic-border),
+    0 4px 14px rgb(40 30 18 / 9%);
+}
+.bar nav a,
+.drawer nav a,
+.segments button {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 16px;
+  border-radius: var(--runic-button-radius);
+  color: var(--runic-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.steps a:first-child {
+  --runic-key: var(--runic-background);
+}
+.bar nav a:hover,
+.drawer nav a:hover,
+.segments button:hover {
+  color: var(--runic-ink);
+}
+/* Docs chrome follows the library's state language: a carved inlay plus a
+   short light bar, never a solid fill. */
+.bar nav a,
+.drawer nav a,
+.segments button {
+  position: relative;
+}
+.bar nav a[aria-current],
+.drawer nav a[aria-current],
+.segments button[aria-pressed="true"] {
+  background: var(--runic-inlay);
+  color: var(--runic-ink);
+}
+/* Unlayered docs CSS would beat the library's focus ring, so the carve
+   steps aside while a selected item has keyboard focus. */
+.bar nav a[aria-current]:not(:focus-visible),
+.drawer nav a[aria-current]:not(:focus-visible),
+.segments button[aria-pressed="true"]:not(:focus-visible) {
+  box-shadow:
+    inset 0 1px 2px var(--runic-shade),
+    inset 0 -1px 0 var(--runic-catch);
+}
+.bar nav a[aria-current]::after,
+.drawer nav a[aria-current]::after,
+.segments button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 3px;
+  margin-inline: auto;
+  width: min(1rem, 45%);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--runic-signal);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .bar nav a[aria-current]::after,
+  .drawer nav a[aria-current]::after,
+  .segments button[aria-pressed="true"]::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+.icon:hover,
+.picker button:hover,
+.search:hover,
+.versions a:hover,
+.find a:hover,
+.steps a:hover {
+  background: var(--runic-muted);
+  color: var(--runic-ink);
+}
+main {
+  padding: 24px;
+}
+.component-layout {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  gap: 32px;
+}
+.component-nav {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 5px 12px 4px 0;
+}
+.component-nav select {
+  display: none;
+}
+.component-nav div + div {
+  margin-top: 18px;
+}
+.component-nav h2 {
+  margin: 0 10px 6px;
+}
+.component-nav a {
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+  min-height: 30px;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  color: var(--runic-secondary);
+}
+.component-nav a:focus-visible {
+  outline-offset: -2px;
+}
+.component-nav a:hover {
+  color: var(--runic-ink);
+}
+.component-nav a[aria-current] {
+  background: var(--runic-muted);
+  color: var(--runic-signal);
+  font-weight: 600;
+}
+@media (pointer: coarse) {
+  .component-nav a {
+    min-height: 44px;
+  }
+}
+@container docs (width <= 56.25rem) {
+  .component-layout {
+    display: block;
+  }
+  .component-nav {
+    position: static;
+    padding: 0 0 16px;
+  }
+  .component-nav div {
+    display: none;
+  }
+  .component-nav select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 12px;
+    background-color: var(--runic-surface);
+    border-width: 1px;
+    border-radius: var(--runic-radius);
+  }
+}
+.page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+.page-heading p,
+.studio-preview p,
+.quick label {
+  color: var(--runic-secondary);
+  font-size: 0.875rem;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 224px;
+  align-items: start;
+  gap: 32px;
+}
+article {
+  min-width: 0;
+  font-size: 0.9375rem;
+}
+.toc {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 10px;
+  padding-left: 16px;
+  border-left: 1px solid var(--runic-border);
+}
+.toc a {
+  color: var(--runic-secondary);
+  font-size: 0.875rem;
+}
+.toc a:hover,
+.quick a,
+article p a,
+main > p a {
+  color: var(--runic-signal);
+  text-underline-offset: 4px;
+}
+.toc a:hover,
+.quick a:hover,
+article p a {
+  text-decoration: underline;
+}
+article > h2 {
+  margin: 28px 0 8px;
+}
+article > h2:first-child {
+  margin-top: 24px;
+}
+article > p,
+article > li,
+article > ul {
+  color: var(--runic-secondary);
+  max-width: 76ch;
+  margin-bottom: 16px;
+}
+article > ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+article p code {
+  padding: 1px 4px;
+  background: var(--runic-muted);
+  color: var(--runic-ink);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+article code {
+  font-size: 0.8125rem;
+}
+article pre {
+  max-width: 100%;
+  padding: 16px;
+  background: var(--runic-muted);
+  border-radius: var(--runic-radius);
+  overflow: auto;
+  line-height: 1.7;
+}
+article pre + * {
+  margin-top: 16px;
+}
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.command,
+.panel-title {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.steps,
+.form-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.steps a {
+  border: 1px solid var(--runic-border);
+  border-radius: var(--runic-button-radius);
+  min-height: 32px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.steps a:first-child {
+  background: var(--runic-primary);
+  color: var(--runic-foreground);
+  border-color: transparent;
+}
+.steps a:first-child:hover {
+  opacity: 0.92;
+}
+.toolbar {
+  container: toolbar / inline-size;
+  flex-wrap: wrap;
+  gap: 0 min(20px, 3vw);
+  border-bottom: 1px solid var(--runic-border);
+  margin: 0 16px;
+  min-height: 48px;
+}
+.toolbar button {
+  color: var(--runic-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  gap: 6px;
+  position: relative;
+  padding: 0;
+  line-height: 1.4;
+}
+.toolbar button:not(.icon) {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border-radius: 4px;
+}
+.toolbar button:hover,
+.toolbar button[aria-pressed="true"] {
+  color: var(--runic-ink);
+}
+.toolbar button[aria-pressed="true"]:not(:focus-visible)::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--runic-signal);
+}
+.toolbar svg {
+  width: 16px;
+  height: 16px;
+}
+.toolbar .icon {
+  margin-left: auto;
+}
+.primitive-demo,
+.sample {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 44px 16px;
+  gap: 10px;
+  min-height: 150px;
+}
+.sample span,
+.studio-preview [role="status"] {
+  font-size: 0.8125rem;
+  color: var(--runic-secondary);
+}
+.sample span {
+  position: absolute;
+  bottom: 10px;
+}
+.example pre {
+  margin: 16px;
+}
+.quick {
+  padding: 16px;
+  gap: 12px;
+}
+.quick input {
+  max-width: 420px;
+}
+.quick a {
+  width: fit-content;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.studio {
+  display: grid;
+  grid-template-columns: minmax(330px, 2fr) minmax(0, 3fr);
+  gap: 16px;
+}
+.controls,
+.token-table {
+  padding: 16px;
+}
+.controls,
+.quick {
+  container: choices / inline-size;
+}
+.quick fieldset {
+  min-width: 0;
+}
+.controls {
+  gap: 16px;
+}
+.controls legend,
+.quick legend,
+.studio-preview label[for] {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.controls fieldset {
+  border-top: 1px dashed var(--runic-border);
+  padding-top: 14px;
+  min-width: 0;
+}
+.controls legend {
+  float: left;
+  width: 100%;
+}
+.controls .panel-title button {
+  margin-right: -8px;
+}
+.segments {
+  clear: both;
+  width: 100%;
+}
+.segments button {
+  flex: 1;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+}
+/* Seven presets fit one row in the studio and wrap as the card narrows. */
+.swatches {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+  max-width: 26rem;
+  gap: 12px 0;
+}
+.swatches button {
+  border-radius: calc(var(--runic-radius) * 2 / 3);
+  padding-top: 6px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--runic-secondary);
+  min-width: 0;
+}
+.swatches button[aria-pressed="true"],
+.swatches button:hover {
+  color: var(--runic-ink);
+}
+.swatches span {
+  display: grid;
+  place-items: center;
+  background: var(--runic-signal);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  margin-block: 3px;
+  color: var(--runic-background);
+}
+.swatches [aria-pressed="true"] span {
+  outline: 1px solid var(--runic-signal);
+  outline-offset: 3px;
+}
+.studio-preview form,
+.snippet {
+  padding: 16px;
+}
+.studio-preview form {
+  container: workspace / inline-size;
+  display: flex;
+  flex-direction: column;
+}
+.studio-preview label[for] {
+  margin-bottom: 0;
+}
+.setting-row {
+  justify-content: space-between;
+  border-block: 1px dashed var(--runic-border);
+  padding-block: 12px;
+}
+.studio-preview p {
+  margin: 4px 0 20px;
+}
+.form-actions {
+  margin: 16px 0 10px;
+}
+.token-table {
+  margin-top: 16px;
+}
+.token-table dl {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  column-gap: 32px;
+}
+.token-table dl > div,
+.token-table dt {
+  gap: 10px;
+}
+.token-table dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.token-table dt span {
+  flex-shrink: 0;
+}
+.token-table dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed var(--runic-border);
+  min-height: 44px;
+}
+.token-table dt span {
+  height: 20px;
+  width: 20px;
+  border-radius: calc(var(--runic-radius) / 3);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--runic-ink) 14%, transparent);
+}
+.token-table dd {
+  color: var(--runic-secondary);
+  font-size: 0.75rem;
+}
+dialog {
+  background: var(--runic-popover);
+  color: var(--runic-ink);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgb(30 24 16 / 33%);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.drawer {
+  margin-left: auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(320px, 90vw);
+  padding: 12px;
+}
+.drawer button {
+  margin-left: auto;
+}
+.drawer nav a,
+.repo {
+  min-height: 46px;
+  padding: 0 16px;
+}
+.repo {
+  display: block;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--runic-border);
+}
+.find {
+  margin: 12vh auto 0;
+  width: min(92vw, 560px);
+  max-height: 78dvh;
+}
+.find > div,
+.find a,
+.find p {
+  padding: 12px;
+  gap: 10px;
+  border-radius: var(--runic-radius);
+}
+.find > div {
+  border-radius: calc(var(--runic-radius) * 0.8);
+}
+/* Like a field, focus lights the search row's lower edge in the accent. */
+.find > div:has(input:focus) {
+  background-color: var(--runic-hover);
+  box-shadow: inset 0 -1px 0 var(--runic-signal);
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  .find > div:has(input:focus) {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+}
+.find input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+}
+.find small {
+  margin-left: auto;
+  color: var(--runic-secondary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  header::before,
+  header::after,
+  .bar nav {
+    transition:
+      opacity 200ms var(--runic-ease),
+      box-shadow 200ms var(--runic-ease);
+  }
+  :where(.steps a, .icon, .segments button, .swatches span, .picker button) {
+    transition: transform 150ms var(--runic-ease);
+  }
+  :where(.steps a, .icon, .segments button, .picker button):active,
+  .swatches button:active span {
+    transform: translateY(1px);
+  }
+  .swatches button:hover:not(:active):not(:focus-visible) span {
+    transform: scale(1.05);
+  }
+}
+/* Without translucency, the header falls back to a solid surface when scrolled. */
+@supports not (backdrop-filter: blur(1px)) {
+  header::before {
+    background: linear-gradient(to bottom, var(--runic-background) 55%, transparent);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  header::before,
+  header::after {
+    display: none;
+  }
+  header[data-scrolled="true"] {
+    background: var(--runic-background);
+    border-bottom: 1px solid var(--runic-border);
+  }
+  .bar nav,
+  .picker button,
+  .utilities .icon,
+  .utilities .search {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .bar nav {
+    background: var(--runic-muted);
+  }
+  .picker button,
+  .utilities .icon,
+  .utilities .search {
+    background: var(--runic-surface);
+  }
+}
+@media (forced-colors: active) {
+  header {
+    background: Canvas;
+  }
+  /* Swatches are colour samples, so they keep their colour. */
+  .swatches span {
+    forced-color-adjust: none;
+  }
+}
+@media (prefers-contrast: more) {
+  body {
+    --runic-secondary: var(--runic-ink);
+    --runic-border: var(--runic-ink);
+    --runic-input: var(--runic-ink);
+  }
+}
+@container docs (width <= 65.625rem) {
+  .search span,
+  .search kbd {
+    display: none;
+  }
+  .search {
+    padding: 0;
+    width: 32px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 24px;
+  }
+}
+@container docs (width <= 56.25rem) {
+  .bar nav,
+  .github,
+  .toc {
+    display: none;
+  }
+  .mobile {
+    display: flex;
+    border: 1px solid var(--runic-border);
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .columns {
+    display: block;
+  }
+  .studio {
+    grid-template-columns: 1fr 1fr;
+  }
+  .token-table dl {
+    column-gap: 20px;
+  }
+}
+@container docs (width < 48rem) {
+  .studio,
+  .token-table dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bar {
+    gap: 0;
+  }
+  .identity,
+  .utilities {
+    gap: 4px;
+  }
+  .icon,
+  .search,
+  .picker button,
+  .toolbar button,
+  .steps a,
+  .form-actions button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .toolbar {
+    gap: 0 10px;
+  }
+  .token-table code {
+    font-size: 0.75rem;
+  }
+  .token-table dl > div {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sample {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .segments button {
+    min-height: 44px;
+  }
+  .studio-preview form {
+    padding-top: 16px;
+  }
+}
+@container docs (width <= 26.25rem) {
+  .segments button {
+    font-size: 0.8125rem;
+    padding: 0 4px;
+    gap: 3px;
+  }
+  .token-table dt {
+    gap: 6px;
+  }
+  .token-table code {
+    font-size: 0.6875rem;
+  }
+  .panel-title {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .token-table dd {
+    font-size: 0.6875rem;
+  }
+}
+@container docs (width < 22.5rem) {
+  .utilities .search {
+    border: none;
+  }
+  .utilities,
+  .identity {
+    gap: 0;
+  }
+  .bar {
+    padding: 0 14px;
+  }
+}
+
+/* Match the available space in the card, including when text is enlarged. */
+@container choices (width < 17rem) {
+  .segments button svg {
+    display: none;
+  }
+}
+@container choices (width < 10rem) {
+  .segments {
+    flex-direction: column;
+  }
+  .segments button {
+    width: 100%;
+  }
+}
+@container toolbar (width < 12rem) {
+  button:not(.icon) svg {
+    display: none;
+  }
+}
+@container workspace (width < 14rem) {
+  .runic-tab svg {
+    display: none;
+  }
+  .setting-row {
+    flex-wrap: wrap;
+  }
+  .studio-preview [data-slot="tabs-list"] {
+    max-width: 100%;
+  }
+}
+@container docs (width < 11rem) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  .brand-mark {
+    display: none;
+  }
+}

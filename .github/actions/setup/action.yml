@@ -1,0 +1,11 @@
+name: Set up Runic
+description: Install the workspace with the pinned version of pnpm
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+    - uses: pnpm/action-setup@v4
+    - run: pnpm install --frozen-lockfile
+      shell: bash
