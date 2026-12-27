@@ -49,7 +49,7 @@ The default Fjord palette pairs ink actions with fjord blue links on birch surfa
 
 - `data-runic-accent` accepts `fjord`, `falu`, `lichen`, `ice`, `plum`, `latte` and `graphite`.
 - `data-runic-buttons` accepts `ink` or `accent`.
-- `data-runic-corners` accepts `rounded`, `pill` or `sharp`. The default is `rounded`.
+- `data-runic-corners` accepts `sharp`, `rounded` or `pill`. The default is `sharp`.
 - Add the `dark` class on the root to switch the whole palette.
 - Provide Familjen Grotesk and Commit Mono in your app to match the docs. The package leaves font loading to the consumer.
 

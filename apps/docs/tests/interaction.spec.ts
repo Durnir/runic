@@ -288,7 +288,7 @@ test("textarea uses a single accent edge, rounded corners and a solid high-contr
   await notes.click();
   await expect(notes).toHaveCSS("outline-style", "none");
   await expect(notes).toHaveCSS("border-color", "rgb(208, 164, 127)");
-  await expectRounded(notes, "8px");
+  await expectRounded(notes, "2px");
   expect(await outerShadow(notes)).toBe(false);
   await notes.press("Shift+Tab");
   await page.keyboard.press("Tab");
@@ -311,7 +311,7 @@ test("fields share one focus edge, with a solid high-contrast alternative", asyn
     const field = page.locator(`article [data-slot="${slot}"]`).first();
     await page.keyboard.press("Tab");
     await field.focus();
-    await expectRounded(field, "8px");
+    await expectRounded(field, "2px");
     await expect(field).toHaveCSS("border-color", "rgb(208, 164, 127)");
     await expect(field).toHaveCSS("outline-style", "none");
     expect(await outerShadow(field)).toBe(false);
@@ -322,7 +322,7 @@ test("fields share one focus edge, with a solid high-contrast alternative", asyn
   await page.keyboard.press("Enter");
   await page.keyboard.press("ArrowDown");
   const popup = page.locator('[data-slot="select-content"]');
-  await expectRounded(popup, "10.6667px");
+  await expectRounded(popup, "2.66667px");
   await expect(popup).toHaveCSS("transition-duration", "0.18s, 0.18s");
   const row = popup.locator("[data-highlighted]");
   await expect(row).toHaveCSS("outline-style", "none");

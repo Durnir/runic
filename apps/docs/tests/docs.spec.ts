@@ -166,7 +166,7 @@ test("header nav links use the button radius and the current page is a tint with
   await page.goto("/docs/v0/theming");
   const links = page.locator("header .bar nav a");
   for (const link of await links.all()) {
-    await expect(link).toHaveCSS("border-top-left-radius", "6px");
+    await expect(link).toHaveCSS("border-top-left-radius", "0px");
   }
   const current = links.and(page.locator('[aria-current="page"]'));
   await expect(current).toHaveText("Theming");

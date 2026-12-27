@@ -52,11 +52,12 @@ test("nothing is drawn as a diamond", async ({ page }) => {
   }
 });
 
-test("buttons and surfaces are softly rounded by default", async ({ page }) => {
+test("corners are sharp by default: square buttons, barely rounded surfaces", async ({ page }) => {
   await page.goto(`${root}button`);
-  expect(await geometry(page.getByRole("button", { name: "Primary" }))).toEqual(all("6px"));
+  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "sharp");
+  expect(await geometry(page.getByRole("button", { name: "Primary" }))).toEqual(all("0px"));
   await page.goto(`${root}card`);
-  expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("8px"));
+  expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("2px"));
 });
 
 test("controls are flat: no carved or raised edges", async ({ page }) => {
@@ -126,11 +127,16 @@ test("the corners preset sets surface and button radii", async ({ page }) => {
 test("the corners choice on the theming page is saved", async ({ page }) => {
   await page.goto("/docs/v0/theming");
   const choices = page.getByRole("group", { name: "Corners" });
-  await choices.getByRole("button", { name: "Sharp" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "sharp");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "sharp");
+  await expect(choices.getByRole("button")).toHaveText(["Sharp", "Rounded", "Pill"]);
   await expect(choices.getByRole("button", { name: "Sharp" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await choices.getByRole("button", { name: "Rounded" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "rounded");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "rounded");
+  await expect(choices.getByRole("button", { name: "Rounded" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -141,11 +147,11 @@ test("the corners choice on the theming page is saved", async ({ page }) => {
 test("checkbox and switch follow the radii and radio is round", async ({ page }) => {
   await page.goto(`${root}checkbox`);
   for (const radius of await geometry(page.getByRole("checkbox", { name: "Email updates" })))
-    expect(Number.parseFloat(radius)).toBeCloseTo(8 / 3, 1);
+    expect(Number.parseFloat(radius)).toBeCloseTo(2 / 3, 1);
   await page.goto(`${root}switch`);
   const toggle = page.getByRole("switch", { name: "Automatic backups" });
-  expect(await geometry(toggle)).toEqual(all("6px"));
-  expect(await geometry(toggle.locator('[data-slot="switch-thumb"]'))).toEqual(all("4px"));
+  expect(await geometry(toggle)).toEqual(all("0px"));
+  expect(await geometry(toggle.locator('[data-slot="switch-thumb"]'))).toEqual(all("0px"));
   await page.goto(`${root}radio-group`);
   const radio = page.getByRole("radio", { name: "Weekly" });
   await expect(radio).toHaveCSS("rotate", "none");

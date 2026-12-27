@@ -33,9 +33,10 @@
     --runic-font: "Familjen Grotesk Variable", "Familjen Grotesk", system-ui, sans-serif;
     --runic-mono: "Commit Mono Variable", "Commit Mono", ui-monospace, monospace;
     /* Surfaces and fields use the radius. Buttons, toggles, tabs, switches
-       and badges use the button radius. data-runic-corners sets both. */
-    --runic-radius: 0.5rem;
-    --runic-button-radius: 0.375rem;
+       and badges use the button radius. Corners are sharp by default;
+       data-runic-corners switches to rounded or pill. */
+    --runic-radius: 0.125rem;
+    --runic-button-radius: 0;
     --runic-ease: cubic-bezier(0.23, 1, 0.32, 1);
     --runic-indicator: 220ms cubic-bezier(0.32, 0.72, 0, 1);
     --runic-scrim: rgb(20 26 24 / 22%);
@@ -126,17 +127,17 @@
     --runic-foreground: var(--runic-background);
   }
 
-  [data-runic-corners="pill"] {
-    --runic-radius: 0.75rem;
-    --runic-button-radius: 9999px;
+  [data-runic-corners="sharp"] {
+    --runic-radius: 0.125rem;
+    --runic-button-radius: 0;
   }
   [data-runic-corners="rounded"] {
     --runic-radius: 0.5rem;
     --runic-button-radius: 0.375rem;
   }
-  [data-runic-corners="sharp"] {
-    --runic-radius: 0.125rem;
-    --runic-button-radius: 0;
+  [data-runic-corners="pill"] {
+    --runic-radius: 0.75rem;
+    --runic-button-radius: 9999px;
   }
 }
 

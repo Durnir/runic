@@ -377,7 +377,7 @@ main {
   padding-inline: 10px;
   min-height: 30px;
   font-size: 0.875rem;
-  border-radius: 8px;
+  border-radius: var(--runic-radius);
   color: var(--runic-secondary);
 }
 .component-nav a:focus-visible {
@@ -528,7 +528,7 @@ article p code {
   padding: 1px 4px;
   background: var(--runic-muted);
   color: var(--runic-ink);
-  border-radius: 4px;
+  border-radius: calc(var(--runic-radius) / 2);
   overflow-wrap: anywhere;
 }
 article code {
@@ -595,7 +595,7 @@ article pre + * {
   display: flex;
   align-items: center;
   min-height: 46px;
-  border-radius: 4px;
+  border-radius: calc(var(--runic-radius) / 2);
 }
 .toolbar button:hover,
 .toolbar button[aria-pressed="true"] {

@@ -4,10 +4,10 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from "
 
 export const accents = ["fjord", "falu", "lichen", "ice", "plum", "latte", "graphite"] as const;
 type Accent = (typeof accents)[number];
-export const corners = ["rounded", "pill", "sharp"] as const;
+export const corners = ["sharp", "rounded", "pill"] as const;
 type Corners = (typeof corners)[number];
 type Appearance = { accent: Accent; buttons: "ink" | "accent"; corners: Corners };
-export const defaults: Appearance = { accent: "fjord", buttons: "ink", corners: "rounded" };
+export const defaults: Appearance = { accent: "fjord", buttons: "ink", corners: "sharp" };
 const key = "runic-appearance";
 const Preferences = createContext({ settings: defaults, update: (_next: Appearance) => {} });
 export function useAppearance() {
