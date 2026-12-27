@@ -31,10 +31,20 @@ export function RadioGroupItem<Value>({ className, ...props }: Radio.Root.Props<
       )}
       {...props}
     >
+      {/* The checked ring is etched by one accent stroke around the dot. */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        width="16"
+        height="16"
+        className="runic-radio-ring pointer-events-none absolute -inset-px"
+      >
+        <circle cx="8" cy="8" r="7" pathLength={1} />
+      </svg>
       <Radio.Indicator
         keepMounted
         data-slot="radio-group-indicator"
-        className="runic-radio-mark size-1.5 rounded-full bg-runic-signal"
+        className="runic-radio-mark size-1.5 rounded-full"
       />
     </Radio.Root>
   );

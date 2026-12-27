@@ -4,7 +4,6 @@ import { Combobox as Primitive } from "@base-ui/react/combobox";
 import { IconChevronDown } from "@tabler/icons-react";
 import { cn } from "../../classes.js";
 import { textField } from "../../field.js";
-import { RuneCheck } from "./marks.js";
 
 export const Combobox = Primitive.Root;
 export const ComboboxList = Primitive.List;
@@ -70,15 +69,12 @@ export function ComboboxItem({ className, children, ...props }: Primitive.Item.P
     <Primitive.Item
       data-slot="combobox-item"
       className={cn(
-        "flex cursor-default items-center justify-between gap-2 rounded-runic-md px-1.5 py-1 runic-row select-none pointer-coarse:min-h-11 data-highlighted:bg-runic-hover data-disabled:pointer-events-none data-disabled:opacity-50",
+        "flex cursor-default items-center justify-between gap-2 rounded-runic-md py-1 pr-2 pl-2.5 runic-row select-none pointer-coarse:min-h-11 data-highlighted:bg-runic-hover data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
       {...props}
     >
       {children}
-      <Primitive.ItemIndicator>
-        <RuneCheck className="size-4" />
-      </Primitive.ItemIndicator>
     </Primitive.Item>
   );
 }

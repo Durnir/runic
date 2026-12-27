@@ -5,7 +5,6 @@ import { IconChevronRight } from "@tabler/icons-react";
 import type * as React from "react";
 import { cn } from "../../classes.js";
 import { useMergedRef, useStrokeGlide } from "./glide.js";
-import { RuneCheck } from "./marks.js";
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
@@ -155,6 +154,7 @@ function DropdownMenuSubContent({
   );
 }
 
+/** A menu item that turns an option on or off. Each checked item carries the leading accent stroke. */
 function DropdownMenuCheckboxItem({
   className,
   children,
@@ -169,20 +169,12 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-runic-md py-1 pr-8 pl-1.5 text-sm runic-row select-none data-highlighted:bg-runic-hover focus:bg-runic-hover focus:text-runic-ink focus:**:text-runic-ink data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-runic-md py-1 pr-2 pl-2.5 text-sm runic-row select-none data-highlighted:bg-runic-hover focus:bg-runic-hover focus:text-runic-ink focus:**:text-runic-ink data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       checked={checked}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute right-2 flex items-center justify-center"
-        data-slot="dropdown-menu-checkbox-item-indicator"
-      >
-        <MenuPrimitive.CheckboxItemIndicator keepMounted>
-          <RuneCheck etched />
-        </MenuPrimitive.CheckboxItemIndicator>
-      </span>
       {children}
     </MenuPrimitive.CheckboxItem>
   );
@@ -207,6 +199,7 @@ function DropdownMenuSegmentItem({ className, ...props }: MenuPrimitive.RadioIte
   );
 }
 
+/** One choice of a `DropdownMenuRadioGroup`. The checked item carries the leading accent stroke, which travels when the choice changes. */
 function DropdownMenuRadioItem({
   className,
   children,
@@ -220,17 +213,11 @@ function DropdownMenuRadioItem({
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-runic-md py-1 pr-8 pl-1.5 text-sm runic-row select-none data-highlighted:bg-runic-hover focus:bg-runic-hover focus:text-runic-ink focus:**:text-runic-ink data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-runic-md py-1 pr-2 pl-2.5 text-sm runic-row select-none data-highlighted:bg-runic-hover focus:bg-runic-hover focus:text-runic-ink focus:**:text-runic-ink data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute right-2 flex size-4 items-center justify-center"
-        data-slot="dropdown-menu-radio-item-indicator"
-      >
-        <MenuPrimitive.RadioItemIndicator className="size-1.5 rounded-full bg-current" />
-      </span>
       {children}
     </MenuPrimitive.RadioItem>
   );

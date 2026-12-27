@@ -5,7 +5,6 @@ import { IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 import type * as React from "react";
 import { cn } from "../../classes.js";
 import { field } from "../../field.js";
-import { RuneCheck } from "./marks.js";
 
 const Select = SelectPrimitive.Root;
 
@@ -119,7 +118,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-runic-md py-1 pr-8 pl-1.5 text-sm runic-row select-none data-highlighted:bg-runic-hover focus:bg-runic-hover focus:text-runic-ink not-data-[variant=destructive]:focus:**:text-runic-ink data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex w-full cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-runic-md py-1 pr-2 pl-2.5 text-sm runic-row select-none data-highlighted:bg-runic-hover focus:bg-runic-hover focus:text-runic-ink not-data-[variant=destructive]:focus:**:text-runic-ink data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className,
       )}
       {...props}
@@ -127,13 +126,6 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
       <SelectPrimitive.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
         {children}
       </SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator
-        render={
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
-        }
-      >
-        <RuneCheck className="pointer-events-none" />
-      </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
 }

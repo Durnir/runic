@@ -5,7 +5,7 @@ import { useCallback } from "react";
 
 /** Library items that mark their on state with a stroke. */
 export const STROKE_ITEMS =
-  '[data-slot="toggle-group-item"], [data-slot="pagination-link"], [data-slot="dropdown-menu-segment-item"]';
+  '[data-slot="toggle-group-item"], [data-slot="pagination-link"], [data-slot="dropdown-menu-segment-item"], [data-slot="dropdown-menu-radio-item"]';
 
 const isOn = (element: Element) =>
   element.getAttribute("aria-pressed") === "true" ||

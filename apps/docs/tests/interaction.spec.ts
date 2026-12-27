@@ -673,15 +673,81 @@ test("progress draws one stroke along a hairline", async ({ page }) => {
   );
 });
 
-test("menu checkbox items etch the same angular check", async ({ page }) => {
+test("checked menu items and selected options carry the leading stroke, not a check", async ({
+  page,
+}) => {
+  await recordGlides(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const stroke = (item: import("@playwright/test").Locator) =>
+    item.evaluate((el) => getComputedStyle(el, "::after").scale);
   await page.goto("/docs/v0/components/dropdown-menu");
   await page.getByRole("button", { name: "Map layers" }).click();
-  const item = page.getByRole("menuitemcheckbox", { name: "Ferry routes" });
-  const path = item.locator(".runic-stroke");
-  const before = await item.getAttribute("aria-checked");
-  await expect(path).toHaveCSS("stroke-dashoffset", before === "true" ? "0px" : "1px");
-  await item.press("Space");
-  await expect(item).toHaveAttribute("aria-checked", before === "true" ? "false" : "true");
-  await expect(path).toHaveCSS("stroke-dashoffset", before === "true" ? "1px" : "0px");
-  await expect(path).toHaveCSS("transition-property", "stroke-dashoffset");
+  const rail = page.getByRole("menuitemcheckbox", { name: "Rail lines" });
+  const ferry = page.getByRole("menuitemcheckbox", { name: "Ferry routes" });
+  await expect(rail).toHaveAttribute("aria-checked", "true");
+  await expect.poll(() => stroke(rail)).toBe("1");
+  await expect.poll(() => stroke(ferry)).toBe("1 0");
+  await expect(rail.locator("svg")).toHaveCount(0);
+  await ferry.press("Space");
+  await expect(ferry).toHaveAttribute("aria-checked", "true");
+  await expect.poll(() => stroke(ferry)).toBe("1");
+  // A single choice moves its stroke to the new item.
+  const satellite = page.getByRole("menuitemradio", { name: "Satellite" });
+  await expect.poll(() => stroke(page.getByRole("menuitemradio", { name: "Terrain" }))).toBe("1");
+  await satellite.click();
+  await expect(satellite).toHaveAttribute("aria-checked", "true");
+  await expect.poll(() => stroke(satellite)).toBe("1");
+  await expect.poll(() => glides(page)).toContain("Satellite");
+  await page.keyboard.press("Escape");
+  await page.goto("/docs/v0/components/select");
+  await page.getByRole("combobox").first().click();
+  const selected = page.locator('[data-slot="select-item"][data-selected]');
+  await expect(selected).toHaveCount(1);
+  await expect.poll(() => stroke(selected)).toBe("1");
+  await expect(selected.locator("svg")).toHaveCount(0);
+});
+
+test("a checked radio etches its ring, and the ring takes the ink on keyboard focus", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs/v0/components/radio-group");
+  const group = page.getByRole("radiogroup", { name: "Delivery schedule" });
+  const weekly = group.getByRole("radio", { name: "Weekly" });
+  const monthly = group.getByRole("radio", { name: "Monthly" });
+  const ring = (radio: import("@playwright/test").Locator) =>
+    radio.locator(".runic-radio-ring circle");
+  await expect(weekly).toBeChecked();
+  await expect(ring(weekly)).toHaveCSS("stroke-dashoffset", "0px");
+  await expect(ring(weekly)).toHaveCSS("stroke", fjord);
+  await expect(ring(weekly)).toHaveCSS("stroke-width", "2px");
+  await expect(ring(monthly)).toHaveCSS("stroke-dashoffset", "1px");
+  await expect(weekly.locator("svg")).toHaveCSS("transition-property", "stroke-dashoffset");
+  await monthly.click();
+  await expect(ring(monthly)).toHaveCSS("stroke-dashoffset", "0px");
+  await expect(ring(weekly)).toHaveCSS("stroke-dashoffset", "1px");
+  // Keyboard focus never uses the accent: the checked ring turns ink.
+  await page.keyboard.press("ArrowUp");
+  await expect(weekly).toBeChecked();
+  await expect(weekly).toBeFocused();
+  await expect(ring(weekly)).not.toHaveCSS("stroke", fjord);
+  await expect(weekly.locator('[data-slot="radio-group-indicator"]')).toHaveCSS(
+    "background-color",
+    fjord,
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(weekly.locator("svg")).toHaveCSS("transition-duration", "0s");
+});
+
+test("in forced colours the radio ring and dot share the highlight colour", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/docs/v0/components/radio-group");
+  const weekly = page.getByRole("radio", { name: "Weekly" });
+  const stroke = await weekly
+    .locator(".runic-radio-ring circle")
+    .evaluate((circle) => getComputedStyle(circle).stroke);
+  await expect(weekly.locator('[data-slot="radio-group-indicator"]')).toHaveCSS(
+    "background-color",
+    stroke,
+  );
 });
