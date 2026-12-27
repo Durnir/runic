@@ -60,11 +60,15 @@ const identify = (element: Element) =>
  * Returns a callback ref for the group element. `items` selects the marked
  * items inside it; their `::after` must draw the stroke. Pass `mark` to move
  * an element inside each item instead, such as a radio dot: it stretches into
- * a short stroke in flight and lands as itself. A group that is
+ * a short stroke in flight and lands as itself. Pass `follow: "scroll"` for a
+ * list that tracks the page, so scrolling also moves its stroke. A group that is
  * replaced right after a person acts in it, such as navigation rendered by
  * each page, hands its stroke to the next group with the same `aria-label`.
  */
-export function useStrokeGlide(items: string = STROKE_ITEMS, { mark }: { mark?: string } = {}) {
+export function useStrokeGlide(
+  items: string = STROKE_ITEMS,
+  { mark, follow }: { mark?: string; follow?: "scroll" } = {},
+) {
   return useCallback(
     (root: HTMLElement | null) => {
       if (!root || typeof MutationObserver === "undefined") return;
@@ -81,6 +85,10 @@ export function useStrokeGlide(items: string = STROKE_ITEMS, { mark }: { mark?: 
       };
       root.addEventListener("pointerdown", act, true);
       root.addEventListener("keydown", act, true);
+      // A list that follows the page, such as "On this page" links, also moves
+      // when the person scrolls.
+      const scrolls = follow === "scroll" ? (["wheel", "touchmove", "keydown"] as const) : [];
+      for (const type of scrolls) window.addEventListener(type, act, { passive: true });
 
       // Strokes keep their direction; a mark stretches along its path.
       const upright = (item: Element) => {
@@ -165,6 +173,7 @@ export function useStrokeGlide(items: string = STROKE_ITEMS, { mark }: { mark?: 
       return () => {
         root.removeEventListener("pointerdown", act, true);
         root.removeEventListener("keydown", act, true);
+        for (const type of scrolls) window.removeEventListener(type, act);
         observer.disconnect();
         const [on] = last;
         if (on && last.length === 1 && on.isConnected && performance.now() - acted < 1500) {
@@ -177,7 +186,7 @@ export function useStrokeGlide(items: string = STROKE_ITEMS, { mark }: { mark?: 
         flight?.cancel();
       };
     },
-    [items, mark],
+    [items, mark, follow],
   );
 }
 

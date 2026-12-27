@@ -31,10 +31,14 @@ function Progress({ className, children, value, ...props }: ProgressPrimitive.Ro
   );
 }
 
+/** A hairline; the progress is drawn along it as one accent stroke. */
 function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
-      className={cn("relative h-1.5 w-full overflow-hidden rounded-full bg-runic-muted", className)}
+      className={cn(
+        "relative h-0.5 w-full overflow-hidden before:absolute before:inset-x-0 before:top-1/2 before:h-px before:-translate-y-1/2 before:bg-runic-border",
+        className,
+      )}
       data-slot="progress-track"
       {...props}
     />
@@ -46,7 +50,7 @@ function ProgressIndicator({ className, ...props }: ProgressPrimitive.Indicator.
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
       className={cn(
-        "h-full rounded-full bg-runic-signal runic-progress origin-left rtl:origin-right data-indeterminate:w-1/3 motion-safe:data-indeterminate:animate-[runic-progress_1.4s_ease-in-out_infinite_alternate]",
+        "relative h-full rounded-[1px] bg-runic-signal runic-progress origin-left rtl:origin-right data-indeterminate:w-1/3 motion-safe:data-indeterminate:animate-[runic-progress_1.4s_ease-in-out_infinite_alternate]",
         className,
       )}
       {...props}

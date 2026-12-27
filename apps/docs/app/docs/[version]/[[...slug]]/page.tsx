@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ComponentNav } from "@/components/component-nav";
 
 import { Shell } from "@/components/shell";
+import { Toc } from "@/components/toc";
 import { v0Components } from "@/components/v0/mdx";
 import { current, isVersion, versions } from "@/lib/docs";
 
@@ -79,16 +80,7 @@ export default async function Page(props: Props) {
             <article>
               <Body components={components[version]} />
             </article>
-            {toc.length > 0 && (
-              <aside className="toc" aria-label="On this page">
-                <h2 className="micro">On this page</h2>
-                {toc.map((item) => (
-                  <a href={item.url} key={item.url}>
-                    {item.title}
-                  </a>
-                ))}
-              </aside>
-            )}
+            {toc.length > 0 && <Toc items={toc.map(({ url, title }) => ({ url, title }))} />}
           </div>
         </div>
       </main>

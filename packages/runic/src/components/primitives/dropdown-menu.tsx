@@ -179,8 +179,8 @@ function DropdownMenuCheckboxItem({
         className="pointer-events-none absolute right-2 flex items-center justify-center"
         data-slot="dropdown-menu-checkbox-item-indicator"
       >
-        <MenuPrimitive.CheckboxItemIndicator>
-          <RuneCheck />
+        <MenuPrimitive.CheckboxItemIndicator keepMounted>
+          <RuneCheck etched />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}

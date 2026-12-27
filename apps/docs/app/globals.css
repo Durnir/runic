@@ -471,8 +471,29 @@ article {
   border-left: 1px solid var(--runic-border);
 }
 .toc a {
+  position: relative;
   color: var(--runic-secondary);
   font-size: 0.875rem;
+}
+/* The section being read carries a stroke on the list's rail. */
+.toc a[aria-current] {
+  color: var(--runic-ink);
+}
+.toc a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -17.5px;
+  inset-block: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--runic-signal);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .toc a[aria-current]::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
 }
 .toc a:hover,
 .quick a,
@@ -884,7 +905,8 @@ html:has(dialog[open]) {
     animation: draw-x 160ms var(--runic-ease);
   }
   .component-nav a[aria-current]::after,
-  .drawer nav a[aria-current]::after {
+  .drawer nav a[aria-current]::after,
+  .toc a[aria-current]::after {
     animation: draw-y 160ms var(--runic-ease);
   }
   /* A stroke travelling to the new page or segment skips its draw-in. */

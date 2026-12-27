@@ -276,7 +276,8 @@
     stroke-dasharray: 1 2;
     stroke-dashoffset: 1;
   }
-  .runic-checkbox:is([data-checked], [data-indeterminate]) .runic-stroke {
+  .runic-checkbox:is([data-checked], [data-indeterminate]) .runic-stroke,
+  [data-slot="dropdown-menu-checkbox-item"][data-checked] .runic-stroke {
     stroke-dashoffset: 0;
   }
 
@@ -514,6 +515,28 @@
     scale: 1;
   }
 
+  /* Table rows are a vertical list: a selected row keeps its flat tint and
+     adds the leading stroke on its first cell. */
+  :where([data-slot="table-row"] > :first-child) {
+    position: relative;
+  }
+  :where([data-slot="table-row"] > :first-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0;
+    margin-block: auto;
+    width: 2px;
+    height: min(1rem, 55%);
+    border-radius: 1px;
+    background: var(--runic-signal);
+    scale: 1 0;
+    pointer-events: none;
+  }
+  :where([data-slot="table-row"][data-state="selected"] > :first-child)::after {
+    scale: 1;
+  }
+
   /* Icons are drawn like the check: square ends and sharp joins. */
   :where([data-slot]) :where(svg.tabler-icon) {
     stroke-linecap: butt;
@@ -699,10 +722,18 @@
     :where([data-slot="select-item"], [data-slot="combobox-item"])[data-selected]::after {
       transition-duration: 160ms;
     }
-    .runic-checkbox .runic-stroke {
+    :where([data-slot="table-row"] > :first-child)::after {
+      transition: scale 100ms var(--runic-ease);
+    }
+    :where([data-slot="table-row"][data-state="selected"] > :first-child)::after {
+      transition-duration: 160ms;
+    }
+    .runic-checkbox .runic-stroke,
+    [data-slot="dropdown-menu-checkbox-item"] .runic-stroke {
       transition: stroke-dashoffset 90ms cubic-bezier(0.65, 0, 0.35, 1);
     }
-    .runic-checkbox:is([data-checked], [data-indeterminate]) .runic-stroke {
+    .runic-checkbox:is([data-checked], [data-indeterminate]) .runic-stroke,
+    [data-slot="dropdown-menu-checkbox-item"][data-checked] .runic-stroke {
       transition-duration: 180ms;
     }
     .runic-radio-mark {
@@ -763,6 +794,14 @@
       forced-color-adjust: none;
       background-color: Highlight;
     }
+    [data-slot="progress-track"]::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    .runic-progress {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
     .runic-checkbox {
       color: ButtonText;
     }
@@ -794,6 +833,7 @@
         .runic-tab[data-active]
     )::after,
     :where([data-slot="select-item"], [data-slot="combobox-item"])::after,
+    :where([data-slot="table-row"] > :first-child)::after,
     .runic-radio-mark {
       forced-color-adjust: none;
       background: Highlight;

@@ -622,3 +622,66 @@ test("the radio dot travels to the newly checked radio as a stroke", async ({ pa
   await expect(group.getByRole("radio", { name: "Daily" })).toBeChecked();
   expect(await glides(page)).not.toContain("radio Daily");
 });
+
+test("the section being read carries a stroke that follows the scroll", async ({ page }) => {
+  await recordGlides(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto("/docs/v0/theming");
+  const toc = page.getByRole("complementary", { name: "On this page" });
+  const current = toc.locator('a[aria-current="location"]');
+  await expect(current).toHaveCount(1);
+  const first = await current.textContent();
+  await expect(current.evaluate((link) => getComputedStyle(link, "::after").width)).resolves.toBe(
+    "2px",
+  );
+  await page.mouse.move(400, 400);
+  for (let step = 0; step < 6; step++) await page.mouse.wheel(0, 500);
+  await expect.poll(() => current.textContent()).not.toBe(first);
+  await expect.poll(async () => (await glides(page)).length).toBeGreaterThan(0);
+  // Following a link marks its section as well.
+  const last = toc.getByRole("link").last();
+  await last.click();
+  await expect(last).toHaveAttribute("aria-current", "location");
+});
+
+test("a selected table row adds the leading stroke to its tint", async ({ page }) => {
+  await page.goto("/docs/v0/components/table");
+  const stroke = (name: string) =>
+    page
+      .getByRole("row", { name: new RegExp(name) })
+      .locator("td")
+      .first()
+      .evaluate((cell) => getComputedStyle(cell, "::after").scale);
+  await expect.poll(() => stroke("Trondheim")).toBe("1");
+  await expect.poll(() => stroke("Oslo")).toBe("1 0");
+  await page.getByRole("checkbox", { name: "Compare Oslo" }).click();
+  await expect.poll(() => stroke("Oslo")).toBe("1");
+});
+
+test("progress draws one stroke along a hairline", async ({ page }) => {
+  await page.goto("/docs/v0/components/progress");
+  const bar = page.getByRole("progressbar", { name: "Map download" });
+  await expect(bar.locator('[data-slot="progress-track"]')).toHaveCSS("height", "2px");
+  await expect(bar.locator('[data-slot="progress-track"]')).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+  await expect(bar.locator('[data-slot="progress-indicator"]')).toHaveCSS(
+    "background-color",
+    fjord,
+  );
+});
+
+test("menu checkbox items etch the same angular check", async ({ page }) => {
+  await page.goto("/docs/v0/components/dropdown-menu");
+  await page.getByRole("button", { name: "Map layers" }).click();
+  const item = page.getByRole("menuitemcheckbox", { name: "Ferry routes" });
+  const path = item.locator(".runic-stroke");
+  const before = await item.getAttribute("aria-checked");
+  await expect(path).toHaveCSS("stroke-dashoffset", before === "true" ? "0px" : "1px");
+  await item.press("Space");
+  await expect(item).toHaveAttribute("aria-checked", before === "true" ? "false" : "true");
+  await expect(path).toHaveCSS("stroke-dashoffset", before === "true" ? "1px" : "0px");
+  await expect(path).toHaveCSS("transition-property", "stroke-dashoffset");
+});
