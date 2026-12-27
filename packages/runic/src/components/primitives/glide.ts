@@ -12,19 +12,32 @@ const isOn = (element: Element) =>
   element.getAttribute("aria-current") != null ||
   element.hasAttribute("data-checked");
 
+/** The offset an animation currently gives a stroke or mark. */
+function offset(element: Element, pseudo?: string) {
+  const value = getComputedStyle(element, pseudo).translate;
+  const [x = 0, y = 0] = (value === "none" ? "" : value).split(" ").map(Number.parseFloat);
+  return { x: x || 0, y: y || 0 };
+}
+
 /**
  * Where an item's stroke sits: bottom centre, or the leading edge when it is
- * vertical. Includes the stroke's current offset, so a stroke still in flight
- * is measured where it is drawn.
+ * vertical. A mark, such as a radio dot, sits at its own centre. Both include
+ * their current offset, so a stroke still in flight is measured where it is
+ * drawn.
  */
-function anchor(element: Element, vertical: boolean) {
+function anchor(element: Element, vertical: boolean, mark?: string) {
+  const dot = mark ? element.querySelector(mark) : null;
+  if (dot) {
+    const box = dot.getBoundingClientRect();
+    const moved = offset(dot);
+    return { x: box.left + box.width / 2 + moved.x, y: box.top + box.height / 2 + moved.y };
+  }
   const box = element.getBoundingClientRect();
-  const offset = getComputedStyle(element, "::after").translate;
-  const [x = 0, y = 0] = (offset === "none" ? "" : offset).split(" ").map(Number.parseFloat);
+  const moved = offset(element, "::after");
   const rtl = getComputedStyle(element).direction === "rtl";
   return {
-    x: (vertical ? (rtl ? box.right : box.left) : box.left + box.width / 2) + (x || 0),
-    y: (vertical ? box.top + box.height / 2 : box.bottom) + (y || 0),
+    x: (vertical ? (rtl ? box.right : box.left) : box.left + box.width / 2) + moved.x,
+    y: (vertical ? box.top + box.height / 2 : box.bottom) + moved.y,
   };
 }
 
@@ -36,10 +49,6 @@ type Handoff = { x: number; y: number; id: string; at: number };
 const handoffs = new Map<string, Handoff>();
 const identify = (element: Element) =>
   element.getAttribute("href") ?? element.textContent?.trim() ?? "";
-const vertical = (element: Element) => {
-  const stroke = getComputedStyle(element, "::after");
-  return Number.parseFloat(stroke.height) > Number.parseFloat(stroke.width);
-};
 
 /**
  * Lets the state stroke travel. When a person changes the one on item in a
@@ -49,16 +58,18 @@ const vertical = (element: Element) => {
  * items, changes made in code, and reduced motion keep the strokes in place.
  *
  * Returns a callback ref for the group element. `items` selects the marked
- * items inside it; their `::after` must draw the stroke. A group that is
+ * items inside it; their `::after` must draw the stroke. Pass `mark` to move
+ * an element inside each item instead, such as a radio dot: it stretches into
+ * a short stroke in flight and lands as itself. A group that is
  * replaced right after a person acts in it, such as navigation rendered by
  * each page, hands its stroke to the next group with the same `aria-label`.
  */
-export function useStrokeGlide(items: string = STROKE_ITEMS) {
+export function useStrokeGlide(items: string = STROKE_ITEMS, { mark }: { mark?: string } = {}) {
   return useCallback(
     (root: HTMLElement | null) => {
       if (!root || typeof MutationObserver === "undefined") return;
       const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-      const key = `${root.getAttribute("aria-label") ?? ""}|${items}`;
+      const key = `${root.getAttribute("aria-label") ?? ""}|${items}|${mark ?? ""}`;
       const onItems = () => [...root.querySelectorAll(items)].filter(isOn);
       let last = onItems();
       let flight: Animation | undefined;
@@ -71,20 +82,46 @@ export function useStrokeGlide(items: string = STROKE_ITEMS) {
       root.addEventListener("pointerdown", act, true);
       root.addEventListener("keydown", act, true);
 
-      function fly(next: Element, start: { x: number; y: number }, upright: boolean) {
-        if (typeof next.animate !== "function" || !root) return;
+      // Strokes keep their direction; a mark stretches along its path.
+      const upright = (item: Element) => {
+        if (mark) return false;
+        const stroke = getComputedStyle(item, "::after");
+        return Number.parseFloat(stroke.height) > Number.parseFloat(stroke.width);
+      };
+
+      function fly(next: Element, start: { x: number; y: number }, vertical: boolean) {
+        const target = mark ? next.querySelector(mark) : next;
+        if (!target || typeof target.animate !== "function" || !root) return;
         if (flight) {
           flight.oncancel = null;
           flight.cancel();
         }
-        const end = anchor(next, upright);
-        flight = next.animate(
-          [
-            { translate: `${start.x - end.x}px ${start.y - end.y}px`, scale: "1" },
-            { scale: upright ? "1 1.6" : "1.6 1", offset: 0.45 },
-            { translate: "0 0", scale: "1" },
-          ],
-          { duration: 240, easing: "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: "::after" },
+        const end = anchor(next, vertical, mark);
+        const dx = start.x - end.x;
+        const dy = start.y - end.y;
+        const along = mark ? Math.abs(dy) >= Math.abs(dx) : vertical;
+        // A stroke stretches a little. A mark thins into a stroke for most of
+        // its flight: about the 2px weight of the state stroke.
+        const [length, weight] = mark ? [2.8, 0.4] : [1.6, 1];
+        const shape = along ? `${weight} ${length}` : `${length} ${weight}`;
+        flight = target.animate(
+          mark
+            ? [
+                { translate: `${dx}px ${dy}px`, scale: "1" },
+                { scale: shape, offset: 0.25 },
+                { scale: shape, offset: 0.7 },
+                { translate: "0 0", scale: "1" },
+              ]
+            : [
+                { translate: `${dx}px ${dy}px`, scale: "1" },
+                { scale: shape, offset: 0.45 },
+                { translate: "0 0", scale: "1" },
+              ],
+          {
+            duration: 240,
+            easing: "cubic-bezier(0.32, 0.72, 0, 1)",
+            ...(mark ? {} : { pseudoElement: "::after" }),
+          },
         );
         const done = () => root.removeAttribute("data-runic-glide");
         flight.onfinish = done;
@@ -103,7 +140,7 @@ export function useStrokeGlide(items: string = STROKE_ITEMS) {
         !reduce?.matches
       ) {
         root.setAttribute("data-runic-glide", "");
-        fly(current, handoff, vertical(current));
+        fly(current, handoff, upright(current));
       }
 
       const observer = new MutationObserver(() => {
@@ -116,9 +153,9 @@ export function useStrokeGlide(items: string = STROKE_ITEMS) {
         // Turn off the strokes' own transitions before anything is measured,
         // so the old stroke vanishes and the new one appears at full length.
         root.setAttribute("data-runic-glide", "");
-        const upright = vertical(next);
+        const vertical = upright(next);
         // An interrupted glide continues from where its stroke is drawn now.
-        fly(next, anchor(previous, upright), upright);
+        fly(next, anchor(previous, vertical, mark), vertical);
       });
       observer.observe(root, {
         subtree: true,
@@ -132,7 +169,7 @@ export function useStrokeGlide(items: string = STROKE_ITEMS) {
         const [on] = last;
         if (on && last.length === 1 && on.isConnected && performance.now() - acted < 1500) {
           handoffs.set(key, {
-            ...anchor(on, vertical(on)),
+            ...anchor(on, upright(on), mark),
             id: identify(on),
             at: performance.now(),
           });
@@ -140,7 +177,7 @@ export function useStrokeGlide(items: string = STROKE_ITEMS) {
         flight?.cancel();
       };
     },
-    [items],
+    [items, mark],
   );
 }
 

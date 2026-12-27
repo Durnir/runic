@@ -734,7 +734,8 @@
         [data-slot="toggle-group-item"],
         [data-slot="pagination-link"],
         [data-slot="dropdown-menu-segment-item"]
-      )::after {
+      )::after,
+    [data-runic-glide] .runic-radio-mark {
       transition: none;
     }
   }

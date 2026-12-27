@@ -548,6 +548,8 @@ async function recordGlides(page: import("@playwright/test").Page) {
     Element.prototype.animate = function (keyframes, options) {
       if (typeof options === "object" && options?.pseudoElement === "::after") {
         log.push(this.textContent?.trim() ?? "");
+      } else if (this.matches('[data-slot="radio-group-indicator"]')) {
+        log.push(`radio ${this.closest("label")?.textContent?.trim() ?? ""}`);
       }
       return animate.call(this, keyframes, options);
     };
@@ -602,4 +604,21 @@ test("a skeleton waits with one faint stroke instead of pulsing", async ({ page 
   expect(await skeleton.evaluate((node) => getComputedStyle(node, "::after").animationName)).toBe(
     "none",
   );
+});
+
+test("the radio dot travels to the newly checked radio as a stroke", async ({ page }) => {
+  await recordGlides(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs/v0/components/radio-group");
+  const group = page.getByRole("radiogroup", { name: "Delivery schedule" });
+  await group.getByRole("radio", { name: "Monthly" }).click();
+  await expect.poll(() => glides(page)).toContain("radio Monthly");
+  // Arrow keys check the next radio, and the dot follows the same way.
+  await page.keyboard.press("ArrowUp");
+  await expect(group.getByRole("radio", { name: "Weekly" })).toBeChecked();
+  await expect.poll(() => glides(page)).toContain("radio Weekly");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await group.getByRole("radio", { name: "Daily" }).click();
+  await expect(group.getByRole("radio", { name: "Daily" })).toBeChecked();
+  expect(await glides(page)).not.toContain("radio Daily");
 });

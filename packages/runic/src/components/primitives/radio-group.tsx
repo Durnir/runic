@@ -3,10 +3,17 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup as Group } from "@base-ui/react/radio-group";
 import { cn } from "../../classes.js";
+import { useMergedRef, useStrokeGlide } from "./glide.js";
 
-export function RadioGroup<Value>({ className, ...props }: Group.Props<Value>) {
+const RADIO_ITEMS = '[data-slot="radio-group-item"]';
+const RADIO_MARK = '[data-slot="radio-group-indicator"]';
+
+export function RadioGroup<Value>({ className, ref, ...props }: Group.Props<Value>) {
+  // The dot travels to the newly checked radio as a short stroke.
+  const glide = useMergedRef(ref, useStrokeGlide(RADIO_ITEMS, { mark: RADIO_MARK }));
   return (
     <Group
+      ref={glide}
       data-slot="radio-group"
       className={cn("grid gap-3 font-runic text-sm text-runic-ink", className)}
       {...props}
