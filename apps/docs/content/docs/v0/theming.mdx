@@ -13,7 +13,7 @@ Falu is the iron-oxide red of Scandinavian cabins. Destructive actions and error
 
 ## Custom colours
 
-Set your own light and dark values after the imports. Aim for at least 4.5:1 contrast for links, light bars and button labels against their backgrounds, including the inlay behind pressed controls. Keep the 1px field border (`--runic-input`) at 3:1 or higher against adjacent surfaces.
+Set your own light and dark values after the imports. Aim for at least 4.5:1 contrast for links, light bars and button labels against their backgrounds, including the tint behind pressed controls. Keep the 1px field border (`--runic-input`) at 3:1 or higher against adjacent surfaces.
 
 ```css
 :root {
@@ -26,11 +26,11 @@ Set your own light and dark values after the imports. Aim for at least 4.5:1 con
 
 ## Shape
 
-Choose **Corners** above, or set `data-runic-corners` on the root element. It accepts `pill`, `rounded` or `sharp`, and defaults to `pill`.
+Choose **Corners** above, or set `data-runic-corners` on the root element. It accepts `rounded`, `pill` or `sharp`, and defaults to `rounded`.
 
+- `rounded`: 8px surfaces and fields, 6px buttons and controls.
 - `pill`: 12px surfaces and fields, fully rounded buttons and controls.
-- `rounded`: 12px surfaces and fields, 8px buttons and controls.
-- `sharp`: 4px everywhere.
+- `sharp`: 2px surfaces and fields, square buttons and controls.
 
 For other values, set the two tokens directly. `--runic-radius` rounds cards, notices, fields, popovers, menus, dialogs and sheets. `--runic-button-radius` rounds buttons, toggles, segmented tabs, switches, badges and the slider thumb. Checkboxes and keys use a third of `--runic-radius`.
 
@@ -38,11 +38,11 @@ Radios are round, and their accent dot grows from the centre when selected. Chec
 
 ## State, focus and motion
 
-On states are carved into the surface, not lit. A pressed toggle or toggle group item and the current page sink into an inlay with a shaded upper edge and a lit lower edge. These controls, the selected segmented tab and the checked menu segment show a short accent light bar under the label. That bar is the only sign of their state. Off states carry no mark, and disabled bars turn grey. Checked checkboxes and switches that are on fill with the accent. Switches use a neutral track when off. Line tabs show the selection and keyboard focus with a single moving bar.
+Runic marks state with a single stroke, the way a rune is built from strokes. Surfaces are flat and separated by hairlines. A pressed toggle or toggle group item and the current page sit on a flat tint, and they, the selected segmented tab and the checked menu segment show a short accent stroke under the label. In vertical lists, such as a vertical toggle group, a vertical tab list or the selected option in Select and Combobox, the stroke moves to the leading edge. That stroke is the only sign of their state. Off states carry no mark, and disabled strokes turn grey. Checked checkboxes and switches that are on fill with the accent. Switches use a neutral track when off. Line tabs show the selection and keyboard focus with a single moving bar.
 
-Try moving through the workspace preview with Tab: keyboard focus draws a 2px ink ring inside each control's edge, and fields light their border in the accent. Filled controls draw the ring in the background colour. Focus stays out of the accent, so the accent always means state. Increased contrast and forced colours use a solid outline. Input, Textarea, Combobox and Select share a recessed surface, and menus highlight the active row with a neutral background.
+Try moving through the workspace preview with Tab: keyboard focus draws a 2px ink ring inside each control's edge, and fields light their border in the accent. Filled controls draw the ring in the background colour. Focus stays out of the accent, so the accent always means state. Increased contrast and forced colours use a solid outline. Input, Textarea, Combobox and Select share a flat surface with a hairline border, and menus highlight the active row with a neutral background.
 
-Motion is etched. Checks draw along their path, radio marks wipe in, light bars grow from their centre and tab indicators glide between tabs. Presses compress buttons and stretch the switch thumb. Accordion and Collapsible panels slide and fade as their chevrons turn, and Combobox, Select, DropdownMenu and Popover grow out of their triggers. Keyboard activation plays the same animations as the pointer, and moving focus stays immediate. With reduced motion, every change is instant. When the workspace tabs stack, use the up and down arrow keys to navigate.
+Motion is drawn. Checks draw along their path, radio dots grow from the centre, strokes grow from their centre and tab indicators glide between tabs. Presses compress buttons and stretch the switch thumb. Accordion and Collapsible panels slide and fade as their chevrons turn, and Combobox, Select, DropdownMenu and Popover grow out of their triggers. Keyboard activation plays the same animations as the pointer, and moving focus stays immediate. With reduced motion, every change is instant. When the workspace tabs stack, use the up and down arrow keys to navigate.
 
 ## Dark mode
 

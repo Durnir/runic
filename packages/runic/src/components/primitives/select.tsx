@@ -102,7 +102,10 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={cn("px-1.5 py-1 text-xs text-runic-secondary", className)}
+      className={cn(
+        "px-1.5 py-1 font-runic-mono text-[0.6875rem] font-medium tracking-[0.08em] text-runic-secondary uppercase",
+        className,
+      )}
       {...props}
     />
   );

@@ -49,13 +49,13 @@ The default Fjord palette pairs ink actions with fjord blue links on birch surfa
 
 - `data-runic-accent` accepts `fjord`, `falu`, `lichen`, `ice`, `plum`, `latte` and `graphite`.
 - `data-runic-buttons` accepts `ink` or `accent`.
-- `data-runic-corners` accepts `pill`, `rounded` or `sharp`. The default is `pill`.
+- `data-runic-corners` accepts `rounded`, `pill` or `sharp`. The default is `rounded`.
 - Add the `dark` class on the root to switch the whole palette.
 - Provide Familjen Grotesk and Commit Mono in your app to match the docs. The package leaves font loading to the consumer.
 
-On states are carved into the surface rather than lit. Pressed toggles and toggle group items, the current page, the selected segmented tab and checked menu segments show one short accent light bar, and off states show none. Radios grow an accent dot and checkboxes draw an angular check. Destructive actions and errors use Falu red and never rely on colour alone.
+Runic marks state with a single stroke. Surfaces are flat, with hairlines. Pressed toggles and toggle group items, the current page, the selected segmented tab and checked menu segments show one short accent stroke, which moves to the leading edge in vertical lists and on the selected option in Select and Combobox. Off states show none. Icons inside Runic components use square ends and sharp joins, and group labels use small mono capitals. Radios grow an accent dot and checkboxes draw an angular check. Destructive actions and errors use Falu red and never rely on colour alone.
 
-Keyboard focus draws a 2px ink ring inside the control's edge, and fields light their border in the accent. High contrast and forced colours use solid outlines. Checks draw, light bars grow and indicators glide the same way for pointer and keyboard activation. Reduced motion makes every change instant.
+Keyboard focus draws a 2px ink ring inside the control's edge, and fields light their border in the accent. High contrast and forced colours use solid outlines. Checks draw, strokes grow and indicators glide the same way for pointer and keyboard activation. Reduced motion makes every change instant.
 
 `--runic-radius` rounds surfaces and fields, and `--runic-button-radius` rounds buttons and other controls. To use your own accent and radii, set them after the Runic import.
 

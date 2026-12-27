@@ -209,7 +209,7 @@ test("keeps the selected component in view and keyboard hints visible on mobile"
   await expect(page.getByRole("searchbox")).toBeVisible();
 });
 
-test("marks the current page with a lit bar on an inlay, not an ink fill", async ({ page }) => {
+test("marks the current page with a stroke on a tint, not an ink fill", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto(`${root}pagination`);
   const pages = page.getByRole("navigation", { name: "Departures" });
@@ -228,7 +228,7 @@ test("marks the current page with a lit bar on an inlay, not an ink fill", async
   await expect(other).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
 
-test("sets the current page on an inlay", async ({ page }) => {
+test("sets the current page on a tint", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto(`${root}pagination`);
   const current = page

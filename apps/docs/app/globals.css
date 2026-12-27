@@ -301,8 +301,8 @@ header[data-scrolled="true"] .bar nav {
 .segments button:hover {
   color: var(--runic-ink);
 }
-/* Docs chrome follows the library's state language: a carved inlay plus a
-   short light bar, never a solid fill. */
+/* Docs chrome follows the library's state language: a flat tint plus one
+   short stroke, never a solid fill. */
 .bar nav a,
 .drawer nav a,
 .segments button {
@@ -313,15 +313,6 @@ header[data-scrolled="true"] .bar nav {
 .segments button[aria-pressed="true"] {
   background: var(--runic-inlay);
   color: var(--runic-ink);
-}
-/* Unlayered docs CSS would beat the library's focus ring, so the carve
-   steps aside while a selected item has keyboard focus. */
-.bar nav a[aria-current]:not(:focus-visible),
-.drawer nav a[aria-current]:not(:focus-visible),
-.segments button[aria-pressed="true"]:not(:focus-visible) {
-  box-shadow:
-    inset 0 1px 2px var(--runic-shade),
-    inset 0 -1px 0 var(--runic-catch);
 }
 .bar nav a[aria-current]::after,
 .drawer nav a[aria-current]::after,
@@ -395,10 +386,33 @@ main {
 .component-nav a:hover {
   color: var(--runic-ink);
 }
+/* Vertical lists carry the stroke on their leading edge. */
+.component-nav a {
+  position: relative;
+}
 .component-nav a[aria-current] {
   background: var(--runic-muted);
-  color: var(--runic-signal);
+  color: var(--runic-ink);
   font-weight: 600;
+}
+.component-nav a[aria-current]::after,
+.drawer nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 2px auto;
+  inset-block: 0;
+  margin: auto 0;
+  width: 2px;
+  height: min(1rem, 55%);
+  border-radius: 1px;
+  background: var(--runic-signal);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .component-nav a[aria-current]::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
 }
 @media (pointer: coarse) {
   .component-nav a {
@@ -637,12 +651,27 @@ article pre + * {
 .controls {
   gap: 16px;
 }
-.controls legend,
 .quick legend,
 .studio-preview label[for] {
   font-size: 0.875rem;
   font-weight: 500;
   margin-bottom: 8px;
+}
+/* Section labels are small spaced capitals in the mono face. */
+.controls legend,
+.component-nav h2 {
+  font-family: var(--runic-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--runic-secondary);
+  margin-bottom: 8px;
+}
+/* Icons follow the library: square ends and sharp joins. */
+svg.lucide {
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
 }
 .controls fieldset {
   border-top: 1px dashed var(--runic-border);

@@ -52,11 +52,59 @@ test("nothing is drawn as a diamond", async ({ page }) => {
   }
 });
 
-test("buttons are pills and surfaces use the radius by default", async ({ page }) => {
+test("buttons and surfaces are softly rounded by default", async ({ page }) => {
   await page.goto(`${root}button`);
-  expect(await geometry(page.getByRole("button", { name: "Primary" }))).toEqual(all("9999px"));
+  expect(await geometry(page.getByRole("button", { name: "Primary" }))).toEqual(all("6px"));
   await page.goto(`${root}card`);
-  expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("12px"));
+  expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("8px"));
+});
+
+test("controls are flat: no carved or raised edges", async ({ page }) => {
+  await page.goto("/docs/v0");
+  const flat = /^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px inset)$/;
+  const bicycle = page.getByRole("button", { name: "Bicycle" });
+  await expect(bicycle).toHaveAttribute("aria-pressed", "true");
+  await expect(bicycle).toHaveCSS("box-shadow", flat);
+  const book = page.getByRole("button", { name: "Book crossing" });
+  await expect(book).toHaveCSS("box-shadow", flat);
+  await expect(book).toHaveCSS("background-image", "none");
+  await expect(page.getByRole("combobox", { name: "Passengers" })).toHaveCSS("box-shadow", flat);
+});
+
+test("the selected option in a list carries a leading stroke", async ({ page }) => {
+  await page.goto(`${root}select`);
+  await page.locator("article").getByRole("combobox").first().click();
+  const stroke = (name: string) =>
+    page.getByRole("option", { name }).evaluate((el) => {
+      const after = getComputedStyle(el, "::after");
+      return { content: after.content, width: after.width, scale: after.scale };
+    });
+  await expect.poll(async () => (await stroke("Bergen")).scale).toBe("1");
+  expect(await stroke("Bergen")).toMatchObject({ content: '""', width: "2px" });
+  expect((await stroke("Oslo")).scale).toBe("1 0");
+});
+
+test("the docs sidebar marks the current page with a leading stroke", async ({ page }) => {
+  await page.goto(`${root}button`);
+  const current = page.locator('.component-nav a[aria-current="page"]');
+  await expect(current).toHaveText("Button");
+  const after = await current.evaluate((el) => {
+    const style = getComputedStyle(el, "::after");
+    return { content: style.content, width: style.width, left: style.left };
+  });
+  expect(after).toEqual({ content: '""', width: "2px", left: "2px" });
+});
+
+test("icons have square ends and sharp joins, and section labels are mono capitals", async ({
+  page,
+}) => {
+  await page.goto("/docs/v0/theming");
+  const icon = page.locator("main svg.lucide").first();
+  await expect(icon).toHaveCSS("stroke-linecap", "butt");
+  await expect(icon).toHaveCSS("stroke-linejoin", "miter");
+  const legend = page.locator(".controls legend").first();
+  await expect(legend).toHaveCSS("text-transform", "uppercase");
+  await expect(legend).toHaveCSS("font-family", /Commit Mono/);
 });
 
 test("the corners preset sets surface and button radii", async ({ page }) => {
@@ -65,9 +113,9 @@ test("the corners preset sets surface and button radii", async ({ page }) => {
   const button = page.getByRole("button", { name: "Book crossing" });
   const html = page.locator("html");
   for (const [preset, surface, control] of [
-    ["rounded", "12px", "8px"],
-    ["sharp", "4px", "4px"],
     ["pill", "12px", "9999px"],
+    ["sharp", "2px", "0px"],
+    ["rounded", "8px", "6px"],
   ] as const) {
     await html.evaluate((el, value) => el.setAttribute("data-runic-corners", value), preset);
     expect(await geometry(card)).toEqual(all(surface));
@@ -92,12 +140,12 @@ test("the corners choice on the theming page is saved", async ({ page }) => {
 
 test("checkbox and switch follow the radii and radio is round", async ({ page }) => {
   await page.goto(`${root}checkbox`);
-  expect(await geometry(page.getByRole("checkbox", { name: "Email updates" }))).toEqual(all("4px"));
+  for (const radius of await geometry(page.getByRole("checkbox", { name: "Email updates" })))
+    expect(Number.parseFloat(radius)).toBeCloseTo(8 / 3, 1);
   await page.goto(`${root}switch`);
   const toggle = page.getByRole("switch", { name: "Automatic backups" });
-  expect(await geometry(toggle)).toEqual(all("9999px"));
-  const thumb = await geometry(toggle.locator('[data-slot="switch-thumb"]'));
-  for (const radius of thumb) expect(Number.parseFloat(radius)).toBeGreaterThanOrEqual(9);
+  expect(await geometry(toggle)).toEqual(all("6px"));
+  expect(await geometry(toggle.locator('[data-slot="switch-thumb"]'))).toEqual(all("4px"));
   await page.goto(`${root}radio-group`);
   const radio = page.getByRole("radio", { name: "Weekly" });
   await expect(radio).toHaveCSS("rotate", "none");
@@ -159,7 +207,7 @@ test.describe("coarse pointers", () => {
   });
 });
 
-test("controls carve inward and cast no outer shadow, except the slider grip", async ({ page }) => {
+test("controls cast no outer shadow, except the slider grip", async ({ page }) => {
   await page.goto("/docs/v0/theming");
   await page.getByRole("button", { name: "Save changes" }).waitFor();
   for (const colorScheme of ["light", "dark"] as const) {

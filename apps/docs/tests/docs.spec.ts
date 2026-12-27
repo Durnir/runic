@@ -159,14 +159,14 @@ test("code is set in Commit Mono", async ({ page }) => {
   expect(fonts.check).toBe(true);
 });
 
-test("header nav links are pills and the current page is an inlay with a lit bar", async ({
+test("header nav links use the button radius and the current page is a tint with a stroke", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/docs/v0/theming");
   const links = page.locator("header .bar nav a");
   for (const link of await links.all()) {
-    await expect(link).toHaveCSS("border-top-left-radius", "9999px");
+    await expect(link).toHaveCSS("border-top-left-radius", "6px");
   }
   const current = links.and(page.locator('[aria-current="page"]'));
   await expect(current).toHaveText("Theming");

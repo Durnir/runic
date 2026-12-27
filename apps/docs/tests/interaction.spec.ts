@@ -1,6 +1,6 @@
 import { expect, type Locator, test } from "@playwright/test";
 
-// Runic carves states into the surface. Only overlays and the slider grip
+// Runic marks states with a single stroke on flat surfaces. Only overlays and the slider grip
 // cast a shadow, so any visible layer that is not inset counts as an outer one.
 const outerShadow = (locator: Locator) =>
   locator.evaluate((el) =>
@@ -47,7 +47,7 @@ async function expectRounded(locator: Locator, radius: string) {
 const lichen = "rgb(76, 106, 44)";
 const fjord = "rgb(36, 95, 134)";
 
-test("keyboard focus draws a slate inner ring, and on states show only their fill or light bar", async ({
+test("keyboard focus draws a slate inner ring, and on states show only their fill or stroke", async ({
   page,
 }) => {
   await page.goto("/docs/v0/theming");
@@ -64,7 +64,7 @@ test("keyboard focus draws a slate inner ring, and on states show only their fil
   ] as const;
   await expect(preview.getByRole("switch")).toBeChecked();
   await expect(preview.getByRole("checkbox")).toBeChecked();
-  // The selected tab sits on a raised plate whose light bar carries the accent.
+  // The selected tab sits on a flat plate whose stroke carries the accent.
   await expect
     .poll(() => bar(preview.locator('[data-slot="tabs-indicator"]')))
     .toMatchObject({ content: '""', background: lichen });
@@ -286,7 +286,7 @@ test("textarea uses a single accent edge, rounded corners and a solid high-contr
   await notes.click();
   await expect(notes).toHaveCSS("outline-style", "none");
   await expect(notes).toHaveCSS("border-color", "rgb(208, 164, 127)");
-  await expectRounded(notes, "12px");
+  await expectRounded(notes, "8px");
   expect(await outerShadow(notes)).toBe(false);
   await notes.press("Shift+Tab");
   await page.keyboard.press("Tab");
@@ -309,8 +309,7 @@ test("fields share one focus edge, with a solid high-contrast alternative", asyn
     const field = page.locator(`article [data-slot="${slot}"]`).first();
     await page.keyboard.press("Tab");
     await field.focus();
-    await expect(field).toHaveCSS("border-radius", "12px");
-    await expectRounded(field, "12px");
+    await expectRounded(field, "8px");
     await expect(field).toHaveCSS("border-color", "rgb(208, 164, 127)");
     await expect(field).toHaveCSS("outline-style", "none");
     expect(await outerShadow(field)).toBe(false);
@@ -321,7 +320,7 @@ test("fields share one focus edge, with a solid high-contrast alternative", asyn
   await page.keyboard.press("Enter");
   await page.keyboard.press("ArrowDown");
   const popup = page.locator('[data-slot="select-content"]');
-  await expectRounded(popup, "16px");
+  await expectRounded(popup, "10.6667px");
   await expect(popup).toHaveCSS("transition-duration", "0.18s, 0.18s");
   const row = popup.locator("[data-highlighted]");
   await expect(row).toHaveCSS("outline-style", "none");
