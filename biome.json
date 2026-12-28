@@ -3,6 +3,7 @@
     "includes": [
       "**",
       "!!**/.changeset/*.md",
+      "!!**/CHANGELOG.md",
       "!!**/.next",
       "!!**/dist",
       "!!**/next-env.d.ts",
