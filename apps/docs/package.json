@@ -11,8 +11,6 @@
   },
   "dependencies": {
     "@durnir/runic": "workspace:*",
-    "@fontsource-variable/commit-mono": "^6.0.0",
-    "@fontsource-variable/familjen-grotesk": "^6.0.0",
     "@tabler/icons-react": "3.58.0",
     "fumadocs-core": "17.0.7",
     "fumadocs-mdx": "16.1.7",

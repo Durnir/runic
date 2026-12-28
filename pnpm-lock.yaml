@@ -23,12 +23,6 @@ importers:
       '@durnir/runic':
         specifier: workspace:*
         version: link:../../packages/runic
-      '@fontsource-variable/commit-mono':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource-variable/familjen-grotesk':
-        specifier: ^6.0.0
-        version: 6.0.0
       '@tabler/icons-react':
         specifier: 3.58.0
         version: 3.58.0(react@19.3.1)
@@ -90,6 +84,12 @@ importers:
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource-variable/commit-mono':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/familjen-grotesk':
+        specifier: 6.0.0
+        version: 6.0.0
       '@tabler/icons-react':
         specifier: 3.58.0
         version: 3.58.0(react@19.3.1)

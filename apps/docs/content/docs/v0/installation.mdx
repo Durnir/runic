@@ -32,13 +32,16 @@ With Next.js, put event handlers in a Client Component. A simple submit button c
 
 ## Typography
 
-Runic uses Familjen Grotesk for text and Commit Mono for code and numeric data when available. Install them in the consuming application to match these docs, or set `--runic-font` and `--runic-mono` to your own font stacks.
+Runic sets text in Familjen Grotesk and code and numeric data in Commit Mono. `@durnir/runic/styles.css` includes both typefaces, so they work with no extra setup. Browsers download a font file only when text on the page uses it.
 
-```sh
-pnpm add @fontsource-variable/familjen-grotesk @fontsource-variable/commit-mono
-```
+To use your own fonts, set `--runic-font` and `--runic-mono` after the Runic import. Runic's font files are then never downloaded.
 
-```tsx
-import "@fontsource-variable/familjen-grotesk";
-import "@fontsource-variable/commit-mono";
+```css
+@import "tailwindcss";
+@import "@durnir/runic/styles.css";
+
+:root {
+  --runic-font: "Inter Variable", system-ui, sans-serif;
+  --runic-mono: ui-monospace, monospace;
+}
 ```

@@ -51,7 +51,7 @@ The default Fjord palette pairs ink actions with fjord blue links on birch surfa
 - `data-runic-buttons` accepts `ink` or `accent`.
 - `data-runic-corners` accepts `sharp`, `rounded` or `pill`. The default is `sharp`.
 - Add the `dark` class on the root to switch the whole palette.
-- Provide Familjen Grotesk and Commit Mono in your app to match the docs. The package leaves font loading to the consumer.
+- The stylesheet includes Familjen Grotesk and Commit Mono. Set `--runic-font` and `--runic-mono` to use your own fonts; browsers then never download Runic's font files.
 
 Runic marks state with a single stroke. Surfaces are flat, with hairlines. Pressed toggles and toggle group items, the current page, the selected segmented tab and checked menu segments show one short accent stroke, which moves to the leading edge in vertical lists, on the selected option in Select and Combobox, on checked menu items and on a selected table row. Lists and menus use the stroke instead of a check, whether one or many items can be on. Progress is one accent stroke drawn along a hairline. Off states show none. Icons inside Runic components come from Tabler Icons and use square ends and sharp joins, and group labels use small mono capitals. Checked radios etch their ring with one accent stroke and grow an accent dot that travels between radios as a short stroke, and checkboxes draw an angular check. Destructive actions and errors use Falu red and never rely on colour alone.
 

@@ -1,6 +1,4 @@
 import { AppearanceProvider } from "@/components/appearance";
-import "@fontsource-variable/familjen-grotesk";
-import "@fontsource-variable/commit-mono";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";

@@ -1,3 +1,8 @@
+/* Runic's typefaces. Browsers fetch a font file only when text uses it, so
+   setting your own --runic-font or --runic-mono skips the download. */
+@import "@fontsource-variable/familjen-grotesk";
+@import "@fontsource-variable/commit-mono";
+
 @source "./**/*.js";
 
 @custom-variant runic-dark (&:where(.dark, .dark *));
