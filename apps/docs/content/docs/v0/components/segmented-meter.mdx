@@ -1,0 +1,24 @@
+---
+title: Segmented meter
+description: Show how full something is, split by what fills it.
+---
+
+import Example from "@/examples/v0/segmented-meter";
+
+## Preview
+
+<ExamplePreview name="segmented-meter" ground>
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Pass a `total` and the `segments` that fill it, each with a `value`, a CSS `color` and a `label`. Segments are drawn in order on a hairline, one cell per unit, and the rest of the track stays empty. Values past the total are cut off. Add `showCount` for a count such as "10/20".
+
+By default (`layout="auto"`), the meter switches to one proportional run per segment once its cells would be thinner than 3px. It measures its own width with a container query, so no JavaScript runs. Set `layout="cells"` or `layout="runs"` to keep one form. Set `disabled` for a cancelled or closed record: the segments become hollow.
+
+`segmentedMeterLabel(total, segments)` and `segmentedMeterRuns(total, segments)` return the spoken label and the drawn runs if you need them elsewhere.
+
+## Accessibility
+
+The meter is one image with a generated label, such as "10 of 20: 2 tanks, 3 healers, 3 ranged, 2 melee". Write each segment label so it reads after its number, and pass `label` to say it your own way, for example when the meter is disabled. The visible count is hidden from assistive technology because the label already says it.

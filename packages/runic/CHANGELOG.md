@@ -1,5 +1,18 @@
 # @durnir/runic
 
+## 0.2.0
+
+### Minor Changes
+
+- Add roster and schedule components. None needs client JavaScript, so all of them render as server components.
+  
+  - `SlotGrid`, `SlotGroup`, `Slot` and `OpenSlot` show a fixed roster as columns of slots, in groups of any size. The grid queries its own width and wraps whole groups into full rows, such as 8, 4, 2 or 1 columns. A slot has an accent edge, media, a title that truncates with a native tooltip, a subtitle and a trailing glyph, in default or compact density. Set `selectable` with a `name` and `value` to make the whole slot the label of a real checkbox that submits with a plain form; a selected slot gets a flat tint and the short accent stroke. `OpenSlot` draws a dashed, hatched outline.
+  - `SegmentedMeter` fills a hairline against a total with coloured segments, one cell per unit, and switches to proportional runs once cells would be thinner than 3px. It is one image with a generated, overridable label such as "10 of 20: 2 tanks, 3 healers", shows an optional count and has a hollow disabled state for cancelled records.
+  - `Checklist`, `ChecklistGroup` and `ChecklistItem` list done, partial and missing items with the angular check, a dashed box or a red cross with a struck-through label, a trailing detail, group summaries, an optional legend and hidden text for each state.
+  - `DateStrip` shows a run of days, 14 by default, from a start date, with your content and an optional link for each day. Today carries the accent stroke and `aria-current="date"`, and empty days stay quiet. Weekday and month names come from `Intl` in the given locale and time zone, and the strip drops to seven days per row in a narrow container. `getDateStripDays` returns the same calendar days.
+  - `DayLedger` and `DayGroup` set a date rail beside each day's rows, which becomes a heading line in a narrow container.
+  - `TallyStrip` and `TallyCell` compare counts across equal cells with an accent cap, media, a title and stacked counts. Cells with nothing to count are drawn empty, and the strip wraps in a narrow container.
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,0 +1,33 @@
+---
+title: Date strip
+description: Show the days ahead at a glance, with a link to each day.
+---
+
+import Example from "@/examples/v0/date-strip";
+import Narrow from "@/examples/v0/date-strip-narrow";
+
+## Preview
+
+<ExamplePreview name="date-strip" scene ground>
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Pass a `start` date and the number of `days`, 14 by default. Pass an ISO date such as `"2027-01-04"`, or a `Date`, which is read in `timeZone`. Days are calendar dates, so month and year boundaries and daylight-saving changes never skip a day. `getDateStripDays` returns the same days if you need them elsewhere.
+
+`renderDay` returns the content of each day. A day with no content is drawn quietly, without a surface. `hrefFor` makes a day a link, and `linkComponent` swaps in a router's link. Keep links out of the day content when the day itself is a link.
+
+Weekday and month names come from `Intl` in the given `locale`. Today is marked with `aria-current="date"`, the accent stroke on its top edge and a "Today" label. Pass `today` to choose the day, or `null` to mark none; by default it is the current day in `timeZone`.
+
+## Narrow containers
+
+The strip puts every day on one row, up to 14, while each day keeps 3.75rem. Below that, it shows `compactPerRow` days per row, seven by default. Change the row count with `perRow` and the threshold with `minDayWidth`. Content can adapt too: query the strip's `runic-date-strip` container, for example with Tailwind's `@max-[40rem]/runic-date-strip:hidden`.
+
+<ExamplePreview name="date-strip-narrow" ground>
+  <Narrow />
+</ExamplePreview>
+
+## Accessibility
+
+The strip is a list named by its date range. Each day reads its full date, "Today" when it applies, then its content. Name a linked day yourself with `labelFor`. Pass `today` explicitly when the server and the browser may be in different time zones.

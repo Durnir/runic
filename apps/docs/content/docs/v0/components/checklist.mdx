@@ -1,0 +1,26 @@
+---
+title: Checklist
+description: Show which requirements are met, partly met or missing.
+---
+
+import Example from "@/examples/v0/checklist";
+
+## Preview
+
+<ExamplePreview name="checklist" ground>
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+Put `ChecklistItem` rows inside a `ChecklistGroup` with a `title` and an optional `summary`, such as "4/6". Set each item's `state` to `done`, `partial` or `missing`, and put a count or a note in `detail`.
+
+- **Done** draws Runic's angular check in ink, and its detail in mono figures.
+- **Partial** draws a dashed box in grey.
+- **Missing** draws a cross in red, strikes through the label and colours the detail.
+
+Set `legend` on `Checklist` to explain the marks, and pass an object to describe each state in your own words. Lay groups out in columns with a grid class on `Checklist`.
+
+## Accessibility
+
+Each item starts with hidden text for its state, "Done:", "Partial:" or "Missing:", so the state never depends on the mark or its colour. Change it per item with `stateLabel`. Each group is a region named by its heading; set `level` to fit the page outline.

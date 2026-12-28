@@ -21,6 +21,7 @@ export function Save() {
 - **Navigation** — Accordion, Breadcrumb, Collapsible, Pagination and Tabs.
 - **Overlays** — AlertDialog, Dialog, DropdownMenu, Popover, Sheet and Tooltip.
 - **Display** — Avatar, Badge, Card, Kbd, Notice, Progress, Separator, Skeleton, Spinner and Table.
+- **Rosters and schedules** — Checklist, DateStrip, DayLedger, SegmentedMeter, SlotGrid and TallyStrip. They need no client JavaScript and render as server components.
 
 Compound components use named exports. Import the parts you need from the package root.
 

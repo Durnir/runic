@@ -1,0 +1,190 @@
+import { type ComponentProps, type ReactNode, useId } from "react";
+import { cn } from "../../classes.js";
+import { RuneCheck } from "./marks.js";
+
+export type ChecklistState = "done" | "partial" | "missing";
+
+/** The default words for each state, read before each item and shown in the legend. */
+export const checklistStateLabels: Record<ChecklistState, string> = {
+  done: "Done",
+  partial: "Partial",
+  missing: "Missing",
+};
+
+const order: ChecklistState[] = ["done", "partial", "missing"];
+
+/** The mark for a state: Runic's angular check, a dashed box or a cross. Decorative. */
+export function ChecklistMark({
+  state,
+  className,
+  ...props
+}: ComponentProps<"svg"> & { state: ChecklistState }) {
+  if (state === "done") {
+    return (
+      <RuneCheck
+        data-slot="checklist-mark"
+        data-state={state}
+        className={cn("runic-checklist-mark", className)}
+        {...props}
+      />
+    );
+  }
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeLinejoin="miter"
+      strokeLinecap="butt"
+      data-slot="checklist-mark"
+      data-state={state}
+      className={cn("runic-checklist-mark", className)}
+      {...props}
+    >
+      {state === "partial" ? (
+        <rect
+          x="2.75"
+          y="2.75"
+          width="10.5"
+          height="10.5"
+          strokeWidth={1.5}
+          strokeDasharray="2 2"
+        />
+      ) : (
+        <path strokeWidth={2} d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" />
+      )}
+    </svg>
+  );
+}
+
+type ChecklistProps = ComponentProps<"div"> & {
+  /**
+   * Shows a legend of the three marks above the groups. Pass labels to
+   * describe each state in your own words.
+   */
+  legend?: boolean | Partial<Record<ChecklistState, ReactNode>>;
+  /** A name for the legend list. */
+  legendLabel?: string;
+};
+
+/** Groups of tri-state items: done, partial and missing. */
+export function Checklist({
+  className,
+  legend = false,
+  legendLabel = "Legend",
+  children,
+  ...props
+}: ChecklistProps) {
+  const words = typeof legend === "object" ? legend : {};
+  return (
+    <div
+      data-slot="checklist"
+      className={cn("flex flex-col gap-5 font-runic text-sm text-runic-ink", className)}
+      {...props}
+    >
+      {legend && (
+        <ul
+          aria-label={legendLabel}
+          data-slot="checklist-legend"
+          className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-runic-secondary"
+        >
+          {order.map((state) => (
+            <li key={state} data-state={state} className="inline-flex items-center gap-1.5">
+              <ChecklistMark state={state} className="size-3" />
+              {words[state] ?? checklistStateLabels[state]}
+            </li>
+          ))}
+        </ul>
+      )}
+      {children}
+    </div>
+  );
+}
+
+type ChecklistGroupProps = Omit<ComponentProps<"section">, "title"> & {
+  title: ReactNode;
+  /** A summary such as "6/8", shown opposite the title. */
+  summary?: ReactNode;
+  /** The heading level of the title. */
+  level?: 2 | 3 | 4 | 5 | 6;
+};
+
+/** A titled list of checklist items. */
+export function ChecklistGroup({
+  className,
+  title,
+  summary,
+  level = 3,
+  children,
+  ...props
+}: ChecklistGroupProps) {
+  const id = useId();
+  const Heading = `h${level}` as const;
+  return (
+    <section
+      data-slot="checklist-group"
+      aria-labelledby={id}
+      className={cn("min-w-0", className)}
+      {...props}
+    >
+      <div className="flex items-baseline justify-between gap-3 border-b border-runic-border pb-1.5">
+        <Heading id={id} className="text-sm font-semibold">
+          {title}
+        </Heading>
+        {summary != null && (
+          <span
+            data-slot="checklist-summary"
+            className="font-runic-mono text-xs font-medium text-runic-secondary tabular-nums"
+          >
+            {summary}
+          </span>
+        )}
+      </div>
+      <ul className="flex flex-col">{children}</ul>
+    </section>
+  );
+}
+
+type ChecklistItemProps = ComponentProps<"li"> & {
+  state: ChecklistState;
+  /** Trailing detail, such as a count or who can cover a missing item. */
+  detail?: ReactNode;
+  /** Screen-reader words for the state. Defaults to Done, Partial or Missing. */
+  stateLabel?: string;
+};
+
+/** One item. Missing items are crossed out and struck through, never shown by colour alone. */
+export function ChecklistItem({
+  className,
+  state,
+  detail,
+  stateLabel,
+  children,
+  ...props
+}: ChecklistItemProps) {
+  return (
+    <li
+      data-slot="checklist-item"
+      data-state={state}
+      className={cn(
+        "runic-checklist-item grid min-h-[30px] grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-dashed border-runic-border py-[3px]",
+        className,
+      )}
+      {...props}
+    >
+      <ChecklistMark state={state} />
+      <span data-slot="checklist-label" className="min-w-0">
+        <span className="sr-only">{stateLabel ?? checklistStateLabels[state]}: </span>
+        {children}
+      </span>
+      {detail != null && (
+        <span data-slot="checklist-detail" className="text-end text-xs text-runic-secondary">
+          {detail}
+        </span>
+      )}
+    </li>
+  );
+}

@@ -650,6 +650,620 @@
     grid-template-rows: 1fr;
   }
 
+  /* Slot grid. Groups are columns, and whole groups wrap as the grid
+     narrows: the grid lists the column counts that divide its groups evenly
+     in data-columns, and the widest count that fits wins. Each threshold is
+     the count times the column minimum plus the gaps, from slotGridMetrics
+     (10rem and 0.5rem by default, 8.5rem and 0.375rem when compact). */
+  .runic-slot-grid {
+    container: runic-slot-grid / inline-size;
+  }
+  .runic-slot-groups {
+    display: grid;
+    grid-template-columns: repeat(var(--runic-slot-columns, 1), minmax(0, 1fr));
+    gap: 0.75rem 0.5rem;
+  }
+  .runic-slot-grid[data-density="compact"] > .runic-slot-groups {
+    column-gap: 0.375rem;
+  }
+  @container runic-slot-grid (width >= 20.5rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="2"] {
+      --runic-slot-columns: 2;
+    }
+  }
+  @container runic-slot-grid (width >= 31rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="3"] {
+      --runic-slot-columns: 3;
+    }
+  }
+  @container runic-slot-grid (width >= 41.5rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="4"] {
+      --runic-slot-columns: 4;
+    }
+  }
+  @container runic-slot-grid (width >= 52rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="5"] {
+      --runic-slot-columns: 5;
+    }
+  }
+  @container runic-slot-grid (width >= 62.5rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="6"] {
+      --runic-slot-columns: 6;
+    }
+  }
+  @container runic-slot-grid (width >= 73rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="7"] {
+      --runic-slot-columns: 7;
+    }
+  }
+  @container runic-slot-grid (width >= 83.5rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="8"] {
+      --runic-slot-columns: 8;
+    }
+  }
+  @container runic-slot-grid (width >= 94rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="9"] {
+      --runic-slot-columns: 9;
+    }
+  }
+  @container runic-slot-grid (width >= 104.5rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="10"] {
+      --runic-slot-columns: 10;
+    }
+  }
+  @container runic-slot-grid (width >= 115rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="11"] {
+      --runic-slot-columns: 11;
+    }
+  }
+  @container runic-slot-grid (width >= 125.5rem) {
+    .runic-slot-grid[data-density="default"] > .runic-slot-groups[data-columns~="12"] {
+      --runic-slot-columns: 12;
+    }
+  }
+  @container runic-slot-grid (width >= 17.375rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="2"] {
+      --runic-slot-columns: 2;
+    }
+  }
+  @container runic-slot-grid (width >= 26.25rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="3"] {
+      --runic-slot-columns: 3;
+    }
+  }
+  @container runic-slot-grid (width >= 35.125rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="4"] {
+      --runic-slot-columns: 4;
+    }
+  }
+  @container runic-slot-grid (width >= 44rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="5"] {
+      --runic-slot-columns: 5;
+    }
+  }
+  @container runic-slot-grid (width >= 52.875rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="6"] {
+      --runic-slot-columns: 6;
+    }
+  }
+  @container runic-slot-grid (width >= 61.75rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="7"] {
+      --runic-slot-columns: 7;
+    }
+  }
+  @container runic-slot-grid (width >= 70.625rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="8"] {
+      --runic-slot-columns: 8;
+    }
+  }
+  @container runic-slot-grid (width >= 79.5rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="9"] {
+      --runic-slot-columns: 9;
+    }
+  }
+  @container runic-slot-grid (width >= 88.375rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="10"] {
+      --runic-slot-columns: 10;
+    }
+  }
+  @container runic-slot-grid (width >= 97.25rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="11"] {
+      --runic-slot-columns: 11;
+    }
+  }
+  @container runic-slot-grid (width >= 106.125rem) {
+    .runic-slot-grid[data-density="compact"] > .runic-slot-groups[data-columns~="12"] {
+      --runic-slot-columns: 12;
+    }
+  }
+
+  /* A slot. Its colour edge is data and always sits beside the title. The
+     glyph trails the text, and moves onto the subtitle line when slots are
+     compact or the grid is narrow, to give the title room. */
+  .runic-slot {
+    --runic-slot-media: 28px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "media title glyph"
+      "media subtitle glyph";
+    align-content: center;
+    min-height: 52px;
+    padding: 6px 10px 6px 12px;
+    background-color: var(--runic-surface);
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+  .runic-slot[data-accent]::before {
+    content: "";
+    position: absolute;
+    inset-block: -1px;
+    inset-inline-start: -1px;
+    width: 4px;
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+    background: var(--runic-slot-accent);
+    pointer-events: none;
+  }
+  .runic-slot-media {
+    grid-area: media;
+    display: flex;
+    align-self: center;
+    width: var(--runic-slot-media);
+    height: var(--runic-slot-media);
+    margin-inline-end: 10px;
+    overflow: hidden;
+  }
+  .runic-slot-media > :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .runic-slot-title {
+    grid-area: title;
+  }
+  .runic-slot-subtitle {
+    grid-area: subtitle;
+  }
+  .runic-slot-glyph {
+    grid-area: glyph;
+    display: flex;
+    align-self: start;
+    margin-block-start: 1px;
+    margin-inline-start: 8px;
+  }
+  .runic-slot-glyph > svg {
+    width: 16px;
+    height: 16px;
+  }
+  .runic-slot-grid[data-density="compact"] .runic-slot {
+    --runic-slot-media: 22px;
+    min-height: 44px;
+    padding: 4px 6px 4px 9px;
+    font-size: 0.8125rem;
+  }
+  .runic-slot-grid[data-density="compact"] .runic-slot-media {
+    margin-inline-end: 7px;
+  }
+  .runic-slot-grid[data-density="compact"] .runic-slot {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "media title title"
+      "media glyph subtitle";
+  }
+  .runic-slot-grid[data-density="compact"] .runic-slot-glyph {
+    align-self: center;
+    margin: 0;
+    margin-inline-end: 4px;
+  }
+  .runic-slot-grid[data-density="compact"] .runic-slot-glyph > svg {
+    width: 12px;
+    height: 12px;
+  }
+  @container runic-slot-grid (width < 30rem) {
+    .runic-slot {
+      grid-template-columns: auto auto minmax(0, 1fr);
+      grid-template-areas:
+        "media title title"
+        "media glyph subtitle";
+      padding-inline-end: 8px;
+    }
+    .runic-slot-media {
+      margin-inline-end: 8px;
+    }
+    .runic-slot-glyph {
+      align-self: center;
+      margin: 0;
+      margin-inline-end: 4px;
+    }
+    .runic-slot-glyph > svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+  /* A selected slot is like a pressed toggle: a flat tint and one short
+     accent stroke under the label. */
+  .runic-slot[data-selectable]:where(:hover):where(:not(:has(:disabled))) {
+    background-color: var(--runic-muted);
+  }
+  .runic-slot[data-selectable]:has(.runic-slot-input:checked) {
+    background-color: var(--runic-inlay);
+  }
+  .runic-slot[data-selectable]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 3px;
+    margin-inline: auto;
+    width: min(1rem, 45%);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--runic-signal);
+    scale: 0 1;
+    pointer-events: none;
+  }
+  .runic-slot[data-selectable]:has(.runic-slot-input:checked)::after {
+    scale: 1;
+  }
+  .runic-slot[data-selectable]:has(.runic-slot-input:disabled)::after {
+    background: var(--runic-secondary);
+  }
+  .runic-slot[data-selectable]:has(.runic-slot-input:focus-visible) {
+    box-shadow: inset 0 0 0 2px var(--runic-ink);
+  }
+  .runic-open-slot {
+    min-height: 52px;
+    border: 1px dashed var(--runic-input);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 7px,
+      color-mix(in srgb, var(--runic-border) 55%, transparent) 7px 8px
+    );
+  }
+  .runic-slot-grid[data-density="compact"] .runic-open-slot {
+    min-height: 44px;
+  }
+
+  /* Segmented meter: coloured runs on a hairline, one run per segment. An
+     automatic or cells meter cuts each run into one cell per unit with a mask;
+     the 1px cut shrinks to nothing once a cell would be thinner than
+     --runic-meter-min-cell (3px), leaving proportional runs. */
+  .runic-meter-track {
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 5rem;
+    height: var(--runic-meter-height, 8px);
+  }
+  .runic-meter-track::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--runic-border);
+  }
+  .runic-meter-run,
+  .runic-meter-rest {
+    position: relative;
+    flex-basis: 0;
+    min-width: 0;
+  }
+  .runic-meter-run {
+    background: var(--runic-meter-color);
+  }
+  [data-slot="segmented-meter"]:not([data-layout="runs"]) .runic-meter-run {
+    --runic-meter-cell: calc(100cqi / var(--runic-meter-total));
+    --runic-meter-gap: clamp(
+      0px,
+      (var(--runic-meter-cell) - var(--runic-meter-min-cell)) *
+      1000,
+      1px
+    );
+    mask-image: repeating-linear-gradient(
+      to right,
+      #000 0 calc(var(--runic-meter-cell) - var(--runic-meter-gap)),
+      transparent 0 var(--runic-meter-cell)
+    );
+  }
+  [data-slot="segmented-meter"][data-layout="cells"] .runic-meter-run {
+    --runic-meter-gap: 1px;
+  }
+  [data-slot="segmented-meter"][data-disabled] .runic-meter-run {
+    background: transparent;
+    box-shadow: inset 0 -2px 0 var(--runic-secondary);
+  }
+  [data-slot="segmented-meter"][data-layout="runs"] .runic-meter-run + .runic-meter-run {
+    margin-inline-start: 1px;
+  }
+
+  /* Checklist marks: a check in ink, a dashed box in grey, a cross in red
+     with the label struck through. */
+  [data-slot="checklist-mark"] {
+    flex: none;
+  }
+  [data-slot="checklist-mark"][data-state="done"] {
+    color: var(--runic-ink);
+  }
+  [data-slot="checklist-mark"][data-state="partial"] {
+    color: var(--runic-secondary);
+  }
+  [data-slot="checklist-mark"][data-state="missing"] {
+    color: var(--runic-destructive);
+  }
+  .runic-checklist-item[data-state="done"] [data-slot="checklist-detail"] {
+    font-family: var(--runic-mono);
+    color: var(--runic-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .runic-checklist-item[data-state="missing"]
+    :is([data-slot="checklist-label"], [data-slot="checklist-detail"]) {
+    color: var(--runic-destructive);
+  }
+  .runic-checklist-item[data-state="missing"] [data-slot="checklist-label"] {
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+
+  /* Date strip: every day on one row while each keeps --runic-day-min,
+     otherwise the compact row count. */
+  .runic-date-strip {
+    container: runic-date-strip / inline-size;
+    border-block-start: 1px solid var(--runic-border);
+    border-inline-start: 1px solid var(--runic-border);
+  }
+  .runic-date-strip-days {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          calc(
+            max(
+              100cqi /
+              var(--runic-strip-wide),
+              min(
+                100cqi /
+                var(--runic-strip-narrow),
+                (var(--runic-strip-wide) * var(--runic-day-min) - 100cqi) *
+                1000
+              )
+            ) -
+            0.05px
+          ),
+          1fr
+        )
+      );
+  }
+  .runic-date-strip-cell {
+    container: runic-day / inline-size;
+    display: flex;
+    min-width: 0;
+    border-inline-end: 1px solid var(--runic-border);
+    border-block-end: 1px solid var(--runic-border);
+  }
+  .runic-date-strip-day {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    min-height: 6.5rem;
+    padding: 8px 8px 10px;
+    background: var(--runic-surface);
+    color: var(--runic-ink);
+    text-decoration: none;
+  }
+  .runic-date-strip-day[data-empty] {
+    background: transparent;
+    color: var(--runic-secondary);
+  }
+  a.runic-date-strip-day:hover {
+    background: var(--runic-muted);
+  }
+  .runic-date-strip-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 0.75rem;
+    color: var(--runic-secondary);
+  }
+  .runic-date-strip-day[data-today] .runic-date-strip-head {
+    color: var(--runic-ink);
+    font-weight: 600;
+  }
+  .runic-date-strip-day[data-today]::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 8px;
+    top: -1px;
+    width: 16px;
+    height: 2px;
+    background: var(--runic-signal);
+    pointer-events: none;
+  }
+  .runic-date-strip-number {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 4px;
+    font-family: var(--runic-mono);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .runic-date-strip-month {
+    font-family: var(--runic-font);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--runic-secondary);
+  }
+  .runic-date-strip-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    margin-block-start: auto;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--runic-ink);
+  }
+  @container runic-day (width < 4.5rem) {
+    .runic-date-strip-day {
+      min-height: 5.25rem;
+      padding: 6px 5px 8px;
+    }
+    .runic-date-strip-day[data-today]::after {
+      inset-inline-start: 5px;
+    }
+    .runic-date-strip-today {
+      display: none;
+    }
+    .runic-date-strip-number {
+      font-size: 1rem;
+    }
+  }
+
+  /* Day ledger: a date rail beside each group of rows, or a heading line
+     over them on a narrow ledger. */
+  .runic-day-ledger {
+    container: runic-day-ledger / inline-size;
+  }
+  .runic-day-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-block-start: 1px solid var(--runic-border);
+  }
+  .runic-day-rail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 12px 0 4px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .runic-day-rail-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+  .runic-day-rail-number {
+    font-family: var(--runic-mono);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .runic-day-rail-today {
+    position: relative;
+    padding-inline-start: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--runic-signal);
+  }
+  .runic-day-rail-today::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    width: 2px;
+    height: 12px;
+    margin-top: -6px;
+    background: var(--runic-signal);
+  }
+  .runic-day-rows > * + * {
+    border-block-start: 1px dashed var(--runic-border);
+  }
+  @container runic-day-ledger (width >= 40rem) {
+    .runic-day-group {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+    .runic-day-rail {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 14px 0;
+    }
+    .runic-day-rail-date {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .runic-day-rail-number {
+      margin-block-end: 4px;
+    }
+  }
+
+  /* Tally strip: N equal cells on one row while each keeps --runic-tally-min,
+     otherwise as many as fit. */
+  .runic-tally-strip {
+    container-type: inline-size;
+    border-block-start: 1px solid var(--runic-border);
+    border-inline-start: 1px solid var(--runic-border);
+  }
+  .runic-tally-cells {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            calc(100cqi / var(--runic-tally-count) - 0.05px),
+            min(var(--runic-tally-min), 100cqi)
+          ),
+          1fr
+        )
+      );
+  }
+  .runic-tally-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px 12px 12px;
+    border-inline-end: 1px solid var(--runic-border);
+    border-block-end: 1px solid var(--runic-border);
+    background: var(--runic-surface);
+    font-size: 0.875rem;
+  }
+  .runic-tally-cell::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    height: 3px;
+    background: var(--runic-tally-accent, transparent);
+    pointer-events: none;
+  }
+  .runic-tally-media {
+    display: flex;
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+  .runic-tally-media > :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .runic-tally-cell[data-empty] {
+    background: transparent;
+    color: var(--runic-secondary);
+  }
+  .runic-tally-cell[data-empty]::before {
+    display: none;
+  }
+  .runic-tally-cell[data-empty] > :first-child {
+    font-weight: 500;
+  }
+  .runic-tally-cell[data-empty] .runic-tally-media {
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     /* Pointer and keyboard activation share the same motion. Moving focus
        stays immediate because the focus ring never transitions. */
@@ -818,6 +1432,17 @@
       transition: transform var(--runic-indicator);
     }
 
+    .runic-slot[data-selectable],
+    a.runic-date-strip-day {
+      transition: background-color 120ms var(--runic-ease);
+    }
+    .runic-slot[data-selectable]::after {
+      transition: scale 100ms var(--runic-ease);
+    }
+    .runic-slot[data-selectable]:has(.runic-slot-input:checked)::after {
+      transition-duration: 160ms;
+    }
+
     /* While a stroke travels to its new item, the strokes skip their own
        grow and retract. */
     [data-runic-glide]
@@ -923,6 +1548,41 @@
     [data-slot="kbd-group"] > [data-slot="kbd"] + [data-slot="kbd"]::before {
       forced-color-adjust: none;
       background: CanvasText;
+    }
+    /* Data colours stay; each is paired with text. */
+    .runic-slot[data-accent]::before,
+    .runic-tally-cell::before,
+    .runic-meter-run {
+      forced-color-adjust: none;
+    }
+    [data-slot="segmented-meter"][data-disabled] .runic-meter-run {
+      box-shadow: inset 0 -2px 0 GrayText;
+    }
+    .runic-meter-track::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .runic-slot[data-selectable]::after,
+    .runic-date-strip-day[data-today]::after,
+    .runic-day-rail-today::before {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+    .runic-slot[data-selectable]:has(.runic-slot-input:checked) {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+  @media (forced-colors: active), (prefers-contrast: more) {
+    .runic-slot[data-selectable]:has(.runic-slot-input:focus-visible) {
+      outline: 2px solid var(--runic-ink);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .runic-slot[data-selectable]:has(.runic-slot-input:focus-visible) {
+      outline-color: Highlight;
     }
   }
 }

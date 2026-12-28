@@ -64,18 +64,25 @@ function CardExample() {
 function ExamplePreview({
   name,
   scene = false,
+  ground = false,
   children,
 }: {
   name: string;
   /** A full app scene: drops the centred demo stage for plain padding. */
   scene?: boolean;
+  /** Sets the stage on the page background, for parts drawn as surfaces on a page. */
+  ground?: boolean;
   children: React.ReactNode;
 }) {
   if (!/^[a-z-]+$/.test(name)) throw new Error("Invalid example name");
   const code = readFileSync(`examples/v0/${name}.tsx`, "utf8");
   return (
     <Preview code={code}>
-      <div className={scene ? "p-3 sm:p-6" : "primitive-demo"}>{children}</div>
+      <div
+        className={`${scene ? "p-3 sm:p-6" : "primitive-demo"}${ground ? " bg-runic-background" : ""}`}
+      >
+        {children}
+      </div>
     </Preview>
   );
 }
