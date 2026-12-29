@@ -5,6 +5,8 @@ group: Forms
 ---
 
 import Example from "@/examples/v0/switch";
+import Description from "@/examples/v0/switch-description";
+import Settings from "@/examples/v0/switch-settings";
 
 ## Preview
 
@@ -16,12 +18,45 @@ import Example from "@/examples/v0/switch";
 
 <Import module="switch" />
 
-Pair `checked` with `onCheckedChange` to update an existing preference. Use `defaultChecked` for an uncontrolled switch.
+Pair `checked` with `onCheckedChange` to apply a setting as soon as it changes, or use `defaultChecked` for an uncontrolled switch. With a `name`, a switch submits `on`, or its `value`, when it is on, and nothing when it is off unless you set `uncheckedValue`.
+
+## Examples
+
+### Description
+
+Put a description under the label and point the switch’s `aria-describedby` at it, so screen readers read it after the name.
+
+<ExamplePreview name="switch-description">
+  <Description />
+</ExamplePreview>
+
+### Settings list
+
+Separate a list of settings with dashed rules. A `disabled` switch keeps its description to say what has to happen first.
+
+<ExamplePreview name="switch-settings">
+  <Settings />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="switch" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Space / Enter", "Turns the focused switch on or off."],
+    ["Tab / Shift+Tab", "Moves focus to the next or previous control."],
+  ]}
+/>
+
 ## Accessibility
 
-Use a stable label that names the setting. Space toggles the focused switch.
+Name the setting, not its state: “Delay alerts”, not “On”. The switch announces on or off itself. A switch acts at once, so use a checkbox when the change waits for a submit button. The thumb’s position shows the state as well as the fill, and the switch offers a 44px target on touch screens.
+
+## Related
+
+- [Checkbox](/docs/v0/components/checkbox) for an option that only applies when the form is submitted.
+- [Toggle](/docs/v0/components/toggle) for an on or off button in a toolbar.
+- [Radio group](/docs/v0/components/radio-group) for a setting with more than two values.

@@ -55,7 +55,9 @@ function SheetContent({
   keepMounted,
   ...props
 }: SheetPrimitive.Popup.Props & {
+  /** The edge the sheet slides in from. */
   side?: "top" | "right" | "bottom" | "left";
+  /** Shows an icon button in the corner that closes the sheet. */
   showCloseButton?: boolean;
   /** Keeps the contents (and their state) mounted while closed. */
   keepMounted?: boolean;

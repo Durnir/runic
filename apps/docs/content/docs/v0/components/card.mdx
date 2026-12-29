@@ -5,6 +5,9 @@ group: Data display
 ---
 
 import Example from "@/examples/v0/card";
+import Actions from "@/examples/v0/card-actions";
+import Grid from "@/examples/v0/card-grid";
+import TableExample from "@/examples/v0/card-table";
 
 ## Preview
 
@@ -16,8 +19,46 @@ import Example from "@/examples/v0/card";
 
 <Import module="card" />
 
-The card sets its surface, border and corners, rounded with `--runic-radius`. Add padding and a gap to suit the content.
+`Card` draws a flat surface with a hairline border and corners from `--runic-radius`. It is a flex column with no padding of its own: add `p-4` for Runic’s 16px inset and a `gap` between its parts. Cards sit on the page, so they cast no shadow.
+
+## Examples
+
+### Heading, details and actions
+
+Start a card with a heading, then its content, then its actions. Divide sections with a hairline and rows with dashed rules. Put the main action last, and give each button a label that makes sense on its own.
+
+<ExamplePreview name="card-actions" ground>
+  <Actions />
+</ExamplePreview>
+
+### Holding a table
+
+Keep the heading inside the card’s inset and let the table span its width. Wrap the table in `px-2` so its 8px cell padding lines up with the 16px inset. Name the table with `aria-labelledby` pointing at the heading.
+
+<ExamplePreview name="card-table" ground>
+  <TableExample />
+</ExamplePreview>
+
+### In a grid
+
+Put a set of cards in a list so screen readers announce how many there are. A grid with `repeat(auto-fit, minmax(11rem, 1fr))` fits as many columns as the space allows, and `h-full` keeps each row of cards the same height.
+
+<ExamplePreview name="card-grid" ground>
+  <Grid />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="card" />
+
+## Accessibility
+
+A card is a plain `div` with no role. Start each card with a heading at the right level for the page, so people can jump between cards by heading. Use a list for a set of cards.
+
+Don’t make a whole card one link or button when it holds other controls: nested controls can’t be reached or announced properly. Link the heading instead, and keep each action a separate button.
+
+## Related
+
+- [Separator](/docs/v0/components/separator) to divide groups without a surface around them.
+- [Table](/docs/v0/components/table) to compare the same details across many items.
+- [Dialog](/docs/v0/components/dialog) for content that floats above the page and needs a response.

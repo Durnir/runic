@@ -87,6 +87,7 @@ type SlotGroupProps = Omit<ComponentProps<"div">, "children"> & {
   label: ReactNode;
   /** A count such as "5/5", shown opposite the label. */
   count?: ReactNode;
+  /** The group’s slots, filled or empty. */
   children?: ReactNode;
 };
 
@@ -128,10 +129,15 @@ type SlotProps = Omit<ComponentProps<"li">, "title"> & {
    * plain form. Pass `name` and `value`.
    */
   selectable?: boolean;
+  /** The checkbox’s form name, for a selectable slot. */
   name?: string;
+  /** The value the checkbox submits. */
   value?: string;
+  /** Whether a selectable slot is checked. Pair it with `onCheckedChange`. */
   checked?: boolean;
+  /** Whether a selectable slot starts checked, when you don’t control it. */
   defaultChecked?: boolean;
+  /** Turns off a selectable slot’s checkbox. */
   disabled?: boolean;
   /** Fires when a selectable slot's checkbox changes. */
   onCheckedChange?: (checked: boolean) => void;

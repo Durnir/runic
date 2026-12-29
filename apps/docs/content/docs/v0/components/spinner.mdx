@@ -5,6 +5,8 @@ group: Feedback
 ---
 
 import Example from "@/examples/v0/spinner";
+import InButton from "@/examples/v0/spinner-button";
+import Refresh from "@/examples/v0/spinner-refresh";
 
 ## Preview
 
@@ -16,7 +18,25 @@ import Example from "@/examples/v0/spinner";
 
 <Import module="spinner" />
 
-Use a standalone `Spinner` with an `aria-label`, or put it beside a visible status. The spinner inherits the surrounding text colour and stays still when reduced motion is enabled.
+On its own, `Spinner` has `role="status"` and the label "Loading": pass an `aria-label` that names the task, such as "Loading seat map". Beside visible text, set `aria-hidden="true"` and let the text speak. The spinner takes the surrounding text colour and size, and holds still with reduced motion.
+
+## Examples
+
+### In a pending button
+
+Put the spinner before the label and change the label to say what is happening. Set `disabled` with `focusableWhenDisabled` so a second press does nothing but focus stays on the button. Report the result in a status message below.
+
+<ExamplePreview name="spinner-button">
+  <InButton />
+</ExamplePreview>
+
+### While a section refreshes
+
+Leave the old content in place while new data loads, so nothing jumps, and mark it `aria-busy`. Show the spinner in a `role="status"` line that names the task, then replace it with the outcome.
+
+<ExamplePreview name="spinner-refresh">
+  <Refresh />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +44,12 @@ Use a standalone `Spinner` with an `aria-label`, or put it beside a visible stat
 
 ## Accessibility
 
-Announce the task once. When a surrounding status already describes the work, set `aria-hidden="true"` on the spinner.
+Announce a task once, not once per spinner. When a status line or button label already describes the work, hide the spinner with `aria-hidden="true"`. Keep the status element on the page before the task starts: screen readers announce changes to a status region, but may miss one that appears with its text already in place.
+
+Say when the task ends, too. Replace "Checking for changes…" with the result rather than removing the message.
+
+## Related
+
+- [Progress](/docs/v0/components/progress) when you know how much of the task is done.
+- [Skeleton](/docs/v0/components/skeleton) to hold the shape of content that is loading for the first time.
+- [Button](/docs/v0/components/button) for the full set of button variants and sizes.

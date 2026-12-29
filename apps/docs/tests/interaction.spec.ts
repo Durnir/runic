@@ -402,7 +402,7 @@ test("line tabs use a moving bar with no shadow around the label", async ({ page
   await page.goto("/docs/v0/components/tabs");
   const outbound = page.getByRole("tab", { name: "Outbound" });
   const back = page.getByRole("tab", { name: "Return" });
-  const indicator = page.locator('[data-slot="tabs-indicator"]');
+  const indicator = page.locator('[data-slot="tabs-indicator"]').first();
   await back.click();
   await expect(back).toHaveCSS("box-shadow", "none");
   await expect(back).toHaveCSS("outline-style", "none");
@@ -469,8 +469,10 @@ test("panels slide and fade on both pointer and keyboard input", async ({ page }
     ["progress", "Advance", "progress-indicator", "transform"],
   ] as const) {
     await page.goto(`/docs/v0/components/${slug}`);
-    const trigger = page.getByRole("button", { name });
-    const target = page.locator(`[data-slot="${slot}"]:visible`).last();
+    // The page's preview: later examples add more panels and bars.
+    const preview = page.locator(".example").first();
+    const trigger = preview.getByRole("button", { name });
+    const target = preview.locator(`[data-slot="${slot}"]:visible`).last();
     await trigger.click();
     await expect(target).toHaveCSS("transition-property", property);
     if (slug !== "progress") {

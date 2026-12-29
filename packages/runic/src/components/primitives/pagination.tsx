@@ -36,6 +36,7 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 }
 
 type PaginationLinkProps = {
+  /** Marks the current page: sets `aria-current="page"` and draws the state stroke. */
   isActive?: boolean;
 } & Pick<ButtonProps, "size"> &
   React.ComponentProps<"a">;
@@ -60,16 +61,18 @@ function PaginationPrevious({
   className,
   text = "Previous",
   ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+}: React.ComponentProps<typeof PaginationLink> & {
+  /** The link text: shown beside the chevron from the `sm` breakpoint up, and read by screen readers below it. */
+  text?: string;
+}) {
   return (
     <PaginationLink
-      aria-label={text}
       size="md"
       className={cn("max-sm:size-8 max-sm:p-0 pointer-coarse:max-sm:size-11", className)}
       {...props}
     >
       <IconChevronLeft aria-hidden="true" className="rtl:rotate-180" />
-      <span className="hidden sm:block">{text}</span>
+      <span className="max-sm:sr-only">{text}</span>
     </PaginationLink>
   );
 }
@@ -78,15 +81,17 @@ function PaginationNext({
   className,
   text = "Next",
   ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+}: React.ComponentProps<typeof PaginationLink> & {
+  /** The link text: shown beside the chevron from the `sm` breakpoint up, and read by screen readers below it. */
+  text?: string;
+}) {
   return (
     <PaginationLink
-      aria-label={text}
       size="md"
       className={cn("max-sm:size-8 max-sm:p-0 pointer-coarse:max-sm:size-11", className)}
       {...props}
     >
-      <span className="hidden sm:block">{text}</span>
+      <span className="max-sm:sr-only">{text}</span>
       <IconChevronRight aria-hidden="true" className="rtl:rotate-180" />
     </PaginationLink>
   );

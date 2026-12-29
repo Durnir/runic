@@ -5,6 +5,8 @@ group: Overlays
 ---
 
 import Example from "@/examples/v0/popover";
+import Form from "@/examples/v0/popover-form";
+import Info from "@/examples/v0/popover-info";
 
 ## Preview
 
@@ -16,12 +18,46 @@ import Example from "@/examples/v0/popover";
 
 <Import module="popover" />
 
-Set `side`, `align` and `sideOffset` on `PopoverContent` to position the panel. Keep its description short.
+Put a `PopoverTrigger` and a `PopoverContent` inside `Popover`. Start the content with a `PopoverHeader` holding the `PopoverTitle` and `PopoverDescription`, as in the preview. Place the panel with `side`, `align` and `sideOffset` on `PopoverContent`, and pair `open` with `onOpenChange` when your app needs to close it.
+
+## Examples
+
+### A small form
+
+Control `open` so saving can close the popover. Focus starts on the first control and goes back to the trigger on close. This example also resets the choice each time the popover opens, so Escape discards an unsaved change.
+
+<ExamplePreview name="popover-form">
+  <Form />
+</ExamplePreview>
+
+### Info button
+
+Put a small icon button beside a control to explain it, and give the button an `aria-label` that says what it opens. Keep the button outside the control’s label, so pressing it doesn’t flip the switch. Here `side="top"` and `align="start"` open the panel above, lined up with the button’s start.
+
+<ExamplePreview name="popover-info">
+  <Info />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="popover" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Enter / Space", "Opens or closes the popover from its trigger."],
+    ["Tab / Shift+Tab", "Moves through the popover’s controls. Moving focus out of the popover closes it."],
+    ["Escape", "Closes the popover and returns focus to the trigger."],
+  ]}
+/>
+
 ## Accessibility
 
-Provide a title and description. Use Enter or Space to open the panel and Escape to close it.
+The popover is a dialog named by `PopoverTitle` and described by `PopoverDescription`. It doesn’t trap focus or block the page, and a click outside closes it. Opening moves focus to the first control inside, or to the panel when it has none. Keep the content short: anything people must read before going on belongs on the page or in a dialog.
+
+## Related
+
+- [Tooltip](/docs/v0/components/tooltip) for a short hint on hover or focus, with nothing to press.
+- [Dialog](/docs/v0/components/dialog) for a task that needs people’s full attention.
+- [Dropdown menu](/docs/v0/components/dropdown-menu) for a list of actions.

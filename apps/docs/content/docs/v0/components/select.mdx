@@ -5,6 +5,9 @@ group: Forms
 ---
 
 import Example from "@/examples/v0/select";
+import Form from "@/examples/v0/select-form";
+import Groups from "@/examples/v0/select-groups";
+import Placeholder from "@/examples/v0/select-placeholder";
 
 ## Preview
 
@@ -16,12 +19,57 @@ import Example from "@/examples/v0/select";
 
 <Import module="select" />
 
-Pass the list to `items` so `SelectValue` can display the selected label. Use `onValueChange` to respond to a new selection.
+Pass the options to `items` so `SelectValue` shows the chosen label, not the raw value. Use `defaultValue` or pair `value` with `onValueChange`. Name the trigger with a `Label` whose `htmlFor` matches the trigger’s `id`.
+
+## Examples
+
+### Groups
+
+Wrap related options in a `SelectGroup` that starts with a `SelectLabel`, and put a `SelectSeparator` between groups. `items` takes the groups as they are.
+
+<ExamplePreview name="select-groups">
+  <Groups />
+</ExamplePreview>
+
+### Placeholder and disabled options
+
+Leave out `defaultValue` and set `placeholder` on `SelectValue` to ask for a choice. A `disabled` option stays in the list, so say in its text why it can’t be chosen.
+
+<ExamplePreview name="select-placeholder">
+  <Placeholder />
+</ExamplePreview>
+
+### In a form
+
+Give `Select` a `name` and the chosen value submits with the form, like a native field. `size="sm"` makes the trigger 28px tall with a fine pointer, to sit beside small buttons.
+
+<ExamplePreview name="select-form">
+  <Form />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="select" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Enter / Space / ArrowDown / ArrowUp", "Opens the list on the selected option."],
+    ["ArrowDown / ArrowUp", "Moves the highlight to the next or previous option."],
+    ["Home / End", "Highlights the first or last option."],
+    ["Enter / Space", "Chooses the highlighted option and closes the list."],
+    ["Escape", "Closes the list without changing the value."],
+    ["Letters", "Highlights the next option that starts with the typed letters. On a closed select, chooses it."],
+  ]}
+/>
+
 ## Accessibility
 
-Label the trigger. Press Space to open the list, use the arrow keys to move and Enter to choose an option.
+Label the trigger with a visible `Label`. Keep option text short and distinct, so typing its first letters finds it. Disabled options can still be highlighted, so their text should say why they can’t be chosen. Options grow to a 44px row on touch screens.
+
+## Related
+
+- [Combobox](/docs/v0/components/combobox) when the list is long enough that people need to type to find an option.
+- [Radio group](/docs/v0/components/radio-group) when there are only a few options and all of them should stay visible.
+- [Dropdown menu](/docs/v0/components/dropdown-menu) for a list of actions rather than a value.

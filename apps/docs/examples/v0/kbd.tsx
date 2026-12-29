@@ -9,7 +9,10 @@ export default function Example() {
         Search docs
         <div className="flex flex-wrap items-center gap-2">
           <KbdGroup>
-            <Kbd aria-label="Command">⌘</Kbd>
+            <Kbd>
+              <span aria-hidden="true">⌘</span>
+              <span className="sr-only">Command</span>
+            </Kbd>
             <Kbd>K</Kbd>
           </KbdGroup>
           <span className="text-runic-secondary">or</span>

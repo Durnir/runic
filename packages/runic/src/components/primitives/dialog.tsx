@@ -53,6 +53,7 @@ function DialogContent({
   showCloseButton = true,
   ...props
 }: DialogPrimitive.Popup.Props & {
+  /** Shows an icon button in the corner that closes the dialog. */
   showCloseButton?: boolean;
 }) {
   return (
@@ -93,6 +94,7 @@ function DialogFooter({
   children,
   ...props
 }: React.ComponentProps<"div"> & {
+  /** Adds an outline Close button after the footer’s actions. */
   showCloseButton?: boolean;
 }) {
   return (

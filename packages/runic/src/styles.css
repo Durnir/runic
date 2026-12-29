@@ -1399,7 +1399,8 @@
         border-color 120ms var(--runic-ease),
         color 120ms var(--runic-ease);
     }
-    .runic-button:enabled:active {
+    /* A button kept focusable while disabled carries data-disabled instead. */
+    .runic-button:enabled:not([data-disabled]):active {
       transition-duration: 90ms;
       transform: scale(0.975);
     }

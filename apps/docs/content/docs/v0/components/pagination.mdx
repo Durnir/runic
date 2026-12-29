@@ -5,6 +5,9 @@ group: Navigation
 ---
 
 import Example from "@/examples/v0/pagination";
+import Compact from "@/examples/v0/pagination-compact";
+import Ellipsis from "@/examples/v0/pagination-ellipsis";
+import Labels from "@/examples/v0/pagination-labels";
 
 ## Preview
 
@@ -16,12 +19,53 @@ import Example from "@/examples/v0/pagination";
 
 <Import module="pagination" />
 
-Give each `PaginationLink` a real destination and set `isActive` on the current page. This example stores the page in the URL fragment so your browser’s Back and Forward buttons work. The current page sinks into the surface and shows a short accent bar.
+Put a `PaginationContent` list inside `Pagination` and wrap each link in a `PaginationItem`. Give every `PaginationLink` a real destination and set `isActive` on the current page: it gets `aria-current="page"` and the accent stroke under its number. The preview keeps the page in the URL fragment, so your browser’s Back and Forward buttons work.
+
+## Examples
+
+### Many pages
+
+Show the first and last pages and the neighbours of the current one, and put a `PaginationEllipsis` in each gap. The ellipsis is hidden from screen readers, so the links alone must cover every page people need to reach.
+
+<ExamplePreview name="pagination-ellipsis">
+  <Ellipsis />
+</ExamplePreview>
+
+### Custom labels
+
+Set `text` on `PaginationPrevious` and `PaginationNext` when “Previous” and “Next” say too little, such as moving through a timetable. The text is the link’s accessible name, and it shows beside the chevron from the `sm` breakpoint up.
+
+<ExamplePreview name="pagination-labels">
+  <Labels />
+</ExamplePreview>
+
+### Compact
+
+In a narrow card, use two icon `PaginationLink`s with a plain count between them. Name each link with visually hidden text rather than `aria-label`, which isn’t allowed on a link that has lost its `href` at the first or last item. Mirror the chevrons with `rtl:rotate-180` so they point the right way in right-to-left languages.
+
+<ExamplePreview name="pagination-compact">
+  <Compact />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="pagination" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Tab / Shift+Tab", "Moves to the next or previous link. A link without a destination, such as Previous on the first page, is skipped."],
+    ["Enter", "Follows the focused link."],
+  ]}
+/>
+
 ## Accessibility
 
-Label the navigation by the results it controls. The active link exposes `aria-current="page"`. Omit the destination and set `aria-disabled` when no previous or next page exists.
+`Pagination` renders a `nav` named “pagination”. Give it an `aria-label` that names the results it controls, and a different one for each set of pages on the screen. Label number links “Page 5” rather than “5”. On the first or last page, leave out `href` and set `aria-disabled`, so the link drops out of the tab order and reads as unavailable. When a new page loads, tell people: announce the change in a live region or move focus to the new results.
+
+## Related
+
+- [Breadcrumb](/docs/v0/components/breadcrumb) to show where a page sits in a hierarchy.
+- [Table](/docs/v0/components/table) for the rows that the pages split up.
+- [Tabs](/docs/v0/components/tabs) to switch between a few views without loading a new page.

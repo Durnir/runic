@@ -6,6 +6,7 @@ group: Rosters and schedules
 
 import Example from "@/examples/v0/checklist";
 import Columns from "@/examples/v0/checklist-columns";
+import StateWords from "@/examples/v0/checklist-state-words";
 
 ## Preview
 
@@ -17,20 +18,30 @@ import Columns from "@/examples/v0/checklist-columns";
 
 <Import module="checklist" />
 
-Put `ChecklistItem` rows inside a `ChecklistGroup` with a `title` and an optional `summary`, such as "4/6". Set each item's `state` to `done`, `partial` or `missing`, and put a count or a note in `detail`.
+Put `ChecklistItem` rows inside a `ChecklistGroup` with a `title` and an optional `summary`, such as "4/6". Set each item’s `state` to `done`, `partial` or `missing`, and put a count or a note in `detail`.
 
-- **Done** draws Runic's angular check in ink, and its detail in mono figures.
+- **Done** draws Runic’s angular check in ink, and its detail in mono figures.
 - **Partial** draws a dashed box in grey.
 - **Missing** draws a cross in red, strikes through the label and colours the detail.
 
-Set `legend` on `Checklist` to explain the marks, and pass an object to describe each state in your own words. Style the legend list with `legendClassName`. Put a closing note in `footer`.
+Set `legend` on `Checklist` to show a key of the three marks, and put a closing note in `footer`. `ChecklistMark` draws one mark on its own, for a key elsewhere on the page.
 
-## Columns
+## Examples
 
-Set `columns` to 2 or 3 to set groups side by side. The checklist queries its own width, so it works in any column: groups share a row while each keeps about 15rem, and stack when they do not. Three columns step down through two. The legend and the footer span every column. Without `columns`, groups stack as before.
+### Columns
+
+Set `columns` to 2 or 3 when several groups should be compared side by side. The checklist queries its own width, so it works in any column: groups share a row while each keeps about 15rem, and stack when they do not. Three columns step down through two. The legend and the footer span every column. Here the footer says what is still needed.
 
 <ExamplePreview name="checklist-columns" scene ground>
   <Columns />
+</ExamplePreview>
+
+### Your own state words
+
+Pass an object to `legend` to describe each state in your own words, and give each item the matching `stateLabel` so screen readers hear the same word before it. Keeping the words in one map and building the items from data keeps the two in step. Name the key with `legendLabel`, and style it with `legendClassName`. This group sits under a level 3 heading, so its `level` is 4.
+
+<ExamplePreview name="checklist-state-words" ground>
+  <StateWords />
 </ExamplePreview>
 
 ## API reference
@@ -39,4 +50,10 @@ Set `columns` to 2 or 3 to set groups side by side. The checklist queries its ow
 
 ## Accessibility
 
-Each item starts with hidden text for its state, "Done:", "Partial:" or "Missing:", so the state never depends on the mark or its colour. Change it per item with `stateLabel`. Each group is a region named by its heading; set `level` to fit the page outline.
+Each item starts with hidden text for its state, "Done:", "Partial:" or "Missing:", so the state never depends on the mark or its colour. A missing item is also struck through. Change the words per item with `stateLabel`. Each group is a region named by its heading; set `level` to fit the page outline. The marks are decorative, and nothing in the checklist takes focus.
+
+## Related
+
+- [Checkbox](/docs/v0/components/checkbox) when people tick the items themselves.
+- [Tally strip](/docs/v0/components/tally-strip) to compare counts across categories instead of met or missing.
+- [Segmented meter](/docs/v0/components/segmented-meter) to show how full one total is.

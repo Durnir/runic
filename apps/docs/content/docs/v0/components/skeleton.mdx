@@ -5,6 +5,8 @@ group: Feedback
 ---
 
 import Example from "@/examples/v0/skeleton";
+import CardExample from "@/examples/v0/skeleton-card";
+import List from "@/examples/v0/skeleton-list";
 
 ## Preview
 
@@ -16,7 +18,25 @@ import Example from "@/examples/v0/skeleton";
 
 <Import module="skeleton" />
 
-Match the final layout with explicit dimensions to reduce movement when data arrives. While it waits, one faint stroke crosses each placeholder's lower edge instead of the block pulsing. With reduced motion the placeholders stay still.
+`Skeleton` is a flat block: give it a width, a height and, for round content such as an avatar, `rounded-full`. While it waits, one faint stroke crosses each placeholder’s lower edge instead of the block pulsing. With reduced motion the placeholders stay still.
+
+## Examples
+
+### Match the final layout
+
+Build the placeholder from the same container, padding and gaps as the loaded content, with one block per line of text and one for each control. When the data arrives, nothing on the page moves.
+
+<ExamplePreview name="skeleton-card">
+  <CardExample />
+</ExamplePreview>
+
+### Rows in a list
+
+Repeat one placeholder row for a list, inside the same row rules the loaded list uses. Three rows are usually enough to show the shape without suggesting how many items will come.
+
+<ExamplePreview name="skeleton-list">
+  <List />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +44,12 @@ Match the final layout with explicit dimensions to reduce movement when data arr
 
 ## Accessibility
 
-Announce loading once for the whole region. Hide the placeholder shapes from assistive technology and replace them with the loaded content.
+Announce loading once for the whole region: put `role="status"` on its container with visually hidden text such as "Loading departures…", and set `aria-hidden="true"` on the placeholders. When the content arrives, replace the placeholders rather than leaving them hidden in the page.
+
+If loading takes more than a few seconds, say so in text, and show an error with a way to retry if it fails.
+
+## Related
+
+- [Spinner](/docs/v0/components/spinner) for a short wait inside a button or while existing content refreshes.
+- [Progress](/docs/v0/components/progress) for a task whose progress you can measure.
+- [Notice](/docs/v0/components/notice) with `variant="empty"` when the content has loaded and there is nothing to show.

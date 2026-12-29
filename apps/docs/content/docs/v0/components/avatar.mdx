@@ -5,6 +5,9 @@ group: Data display
 ---
 
 import Example from "@/examples/v0/avatar";
+import WithImage from "@/examples/v0/avatar-image";
+import List from "@/examples/v0/avatar-list";
+import Sizes from "@/examples/v0/avatar-sizes";
 
 ## Preview
 
@@ -16,7 +19,33 @@ import Example from "@/examples/v0/avatar";
 
 <Import module="avatar" />
 
-Set `size` to `sm`, `default` or `lg`. Place `AvatarImage` before `AvatarFallback` to show initials until the image loads. Use `AvatarGroupCount` to indicate additional people.
+Put an `AvatarImage` and an `AvatarFallback` inside `Avatar`. The initials show until the image loads, and stay if it fails. Add `AvatarBadge` for a small status dot, and wrap several avatars in `AvatarGroup` with an `AvatarGroupCount` for the people not shown.
+
+## Examples
+
+### Image with initials
+
+Give every avatar a fallback, even when you expect an image. Set `delay` on `AvatarFallback`, in milliseconds, so the initials don’t flash before a fast image appears.
+
+<ExamplePreview name="avatar-image">
+  <WithImage />
+</ExamplePreview>
+
+### Sizes
+
+Set `size` to `sm` (24px), `default` (32px) or `lg` (40px). The initials, badge and group count scale with it. Use one size within a list or group.
+
+<ExamplePreview name="avatar-sizes">
+  <Sizes />
+</ExamplePreview>
+
+### Beside a name
+
+When the name is already in the text, hide the avatar from screen readers so the initials aren’t read before it. Say in words what the `AvatarBadge` means, here "checked in".
+
+<ExamplePreview name="avatar-list">
+  <List />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +53,12 @@ Set `size` to `sm`, `default` or `lg`. Place `AvatarImage` before `AvatarFallbac
 
 ## Accessibility
 
-Provide the full name alongside an avatar or label it as an image. When the name is already visible, hide decorative initials from assistive technology.
+An avatar on its own needs a name. Set `role="img"` and an `aria-label` with the full name on `Avatar`, and leave the image’s `alt` empty, so screen readers hear the same name whether the image or the initials are showing.
+
+Next to a visible name, set `aria-hidden="true"` on `Avatar` instead. The badge is a coloured dot, so put its meaning in the label or the text beside it, such as "Astrid Lind, online".
+
+## Related
+
+- [Badge](/docs/v0/components/badge) for a short text status or label.
+- [Tooltip](/docs/v0/components/tooltip) to name an avatar on hover and focus when space is tight.
+- [Table](/docs/v0/components/table) for a list of people with several details each.

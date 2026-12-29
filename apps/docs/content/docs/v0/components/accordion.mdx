@@ -5,6 +5,8 @@ group: Disclosure
 ---
 
 import Example from "@/examples/v0/accordion";
+import Disabled from "@/examples/v0/accordion-disabled";
+import Multiple from "@/examples/v0/accordion-multiple";
 
 ## Preview
 
@@ -16,12 +18,44 @@ import Example from "@/examples/v0/accordion";
 
 <Import module="accordion" />
 
-Give each `AccordionItem` a stable value. The root takes an array of open values, even when only one section can open. Add `multiple` to let people compare sections.
+Put an `AccordionItem` with a stable `value` around each `AccordionTrigger` and `AccordionContent`. The root takes an array of open values, even when only one section can open: `defaultValue` opens sections at first, as in the preview, and `value` with `onValueChange` controls them. Only one section opens at a time unless you add `multiple`.
+
+## Examples
+
+### Several open at once
+
+Add `multiple` so people can compare sections side by side. Control the open sections with `value` and `onValueChange` when you need a button to open or close them all.
+
+<ExamplePreview name="accordion-multiple">
+  <Multiple />
+</ExamplePreview>
+
+### Disabled section
+
+Set `disabled` on an `AccordionItem` that has nothing to show right now. Its header stays in the list but can’t open or take focus, so put the reason in the header text.
+
+<ExamplePreview name="accordion-disabled">
+  <Disabled />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="accordion" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Enter / Space", "Opens or closes the focused section."],
+    ["Tab / Shift+Tab", "Moves to the next or previous header, passing through links and controls in open sections. Disabled headers are skipped."],
+  ]}
+/>
+
 ## Accessibility
 
-Use a short heading for each trigger. Use Tab and Shift+Tab to move between triggers. Enter and Space expand or collapse the focused section.
+Each trigger is a button inside a heading, so keep its text short and say what the section holds. The button reports `aria-expanded`, and an open section is a region named by its header; the chevron is only a picture. Closed sections leave the page, so the browser’s find in page can’t reach them: set `hiddenUntilFound` on `Accordion` to keep them searchable and open the one that matches. With reduced motion, sections open instantly.
+
+## Related
+
+- [Collapsible](/docs/v0/components/collapsible) for a single section with its own trigger.
+- [Tabs](/docs/v0/components/tabs) when only one view shows at a time and the views are peers.

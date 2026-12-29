@@ -5,6 +5,9 @@ group: Forms
 ---
 
 import Example from "@/examples/v0/input";
+import WithButton from "@/examples/v0/input-button";
+import Disabled from "@/examples/v0/input-disabled";
+import Invalid from "@/examples/v0/input-invalid";
 
 ## Preview
 
@@ -16,12 +19,53 @@ import Example from "@/examples/v0/input";
 
 <Import module="input" />
 
-Pair every input with a visible `Label`, and set `type` and `autoComplete` so browsers offer the right keyboard and saved values. Put a hint under the field and point `aria-describedby` at it.
+Pair every input with a visible `Label`, and set `type` and `autoComplete` so browsers offer the right keyboard and saved values. `Input` renders a native `input`, so `name`, `required` and `defaultValue` work as usual. Put a hint under the field and point `aria-describedby` at it.
+
+## Examples
+
+### Error message
+
+Set `aria-invalid` to draw the border in the error colour, and say what to fix in text under the field. Point `aria-describedby` at the message so it is read with the field. The icon and the words carry the error, not the colour.
+
+<ExamplePreview name="input-invalid">
+  <Invalid />
+</ExamplePreview>
+
+### Disabled and read-only
+
+A `readOnly` field can still be focused, selected and copied, and its value submits with the form. A `disabled` field is skipped by Tab and left out of the form data, so say why it is off.
+
+<ExamplePreview name="input-disabled">
+  <Disabled />
+</ExamplePreview>
+
+### With a button
+
+Put the field and a submit button in a row inside a form. They share a height, so they line up, and pressing Enter in the field submits the form too.
+
+<ExamplePreview name="input-button">
+  <WithButton />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="input" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Enter", "Submits the field’s form when it has a submit button."],
+    ["Tab / Shift+Tab", "Moves focus to the next or previous field."],
+  ]}
+/>
+
 ## Accessibility
 
-Keep the label visible. Use `aria-invalid` and `aria-describedby` to connect a field to an error message.
+Keep the label visible: a placeholder disappears as soon as someone types, so it can’t stand in for one. Connect hints and errors with `aria-describedby`, and never show an error by colour alone. Use `type` or `inputMode` to bring up the right keyboard on phones. Fields grow to a 44px height on touch screens.
+
+## Related
+
+- [Textarea](/docs/v0/components/textarea) for answers longer than one line.
+- [Select](/docs/v0/components/select) when the answer comes from a fixed list.
+- [Combobox](/docs/v0/components/combobox) when typing should filter a list of suggestions.

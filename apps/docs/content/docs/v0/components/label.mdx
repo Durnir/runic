@@ -5,6 +5,9 @@ group: Forms
 ---
 
 import Example from "@/examples/v0/label";
+import Repeated from "@/examples/v0/label-repeated";
+import Required from "@/examples/v0/label-required";
+import Wrap from "@/examples/v0/label-wrap";
 
 ## Preview
 
@@ -16,7 +19,33 @@ import Example from "@/examples/v0/label";
 
 <Import module="label" />
 
-Match `htmlFor` to the field ID. When a form repeats, generate a unique ID for each instance with React’s `useId`.
+Match `htmlFor` to a field’s `id`, or wrap a checkbox, radio or switch and its text in the label. Either way the text becomes the control’s name and part of its click target.
+
+## Examples
+
+### Wrapping a control
+
+Put the control and its text inside the label. Clicking anywhere on the text changes the control, which makes a small control easier to hit.
+
+<ExamplePreview name="label-wrap">
+  <Wrap />
+</ExamplePreview>
+
+### Repeated fields
+
+When part of a form repeats, generate each `id` with React’s `useId` so every label points at its own field.
+
+<ExamplePreview name="label-repeated">
+  <Repeated />
+</ExamplePreview>
+
+### Required and optional fields
+
+Write “required” or “optional” in the label text, since an asterisk or a colour alone is easy to miss. Set `required` on the field too, so the browser checks it and screen readers announce it.
+
+<ExamplePreview name="label-required">
+  <Required />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +53,10 @@ Match `htmlFor` to the field ID. When a form repeats, generate a unique ID for e
 
 ## Accessibility
 
-Click the label to focus the input. Keep the label visible after the field has a value.
+Keep the label visible after the field has a value. Don’t put links or buttons inside a label, because pressing them also changes the control. Labels grow to a 44px row on touch screens.
+
+## Related
+
+- [Input](/docs/v0/components/input) and [Textarea](/docs/v0/components/textarea) for the text fields a label names with `htmlFor`.
+- [Checkbox](/docs/v0/components/checkbox) and [Switch](/docs/v0/components/switch) for controls you wrap in a label.
+- [Radio group](/docs/v0/components/radio-group) for a set of options named by one label.

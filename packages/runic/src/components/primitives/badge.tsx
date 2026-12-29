@@ -9,6 +9,12 @@ const badgeVariants = cva(
   "inline-flex w-fit shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-runic-button border border-transparent px-2 py-0.5 font-runic text-xs font-medium runic-control [&>svg]:size-3",
   {
     variants: {
+      /**
+       * `default` for a strong label, `secondary` and `outline` for neutral ones,
+       * `success`, `warning` and `destructive` for status, `ghost` for quiet text and
+       * `link` for a badge that navigates. A status badge still needs a word that
+       * names the status.
+       */
       variant: {
         default: "bg-runic-primary text-runic-foreground",
         success:

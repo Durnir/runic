@@ -5,6 +5,9 @@ group: Navigation
 ---
 
 import Example from "@/examples/v0/tabs";
+import Disabled from "@/examples/v0/tabs-disabled";
+import Segmented from "@/examples/v0/tabs-segmented";
+import Vertical from "@/examples/v0/tabs-vertical";
 
 ## Preview
 
@@ -16,12 +19,56 @@ import Example from "@/examples/v0/tabs";
 
 <Import module="tabs" />
 
-Match each `TabsTrigger` value with a `TabsContent` panel. Use `variant="line"` for an underline or omit it for a segmented list.
+Put a `TabsList` of `TabsTrigger`s and one `TabsContent` per trigger inside `Tabs`, and match each trigger’s `value` to its panel. Use `defaultValue` for the first view, or pair `value` with `onValueChange` to control it. Set `variant="line"` on `TabsList` for plain tabs over a hairline, as in the preview, or leave the default for a segmented tray.
+
+## Examples
+
+### Segmented
+
+The default variant sets the tabs on a tray. The selected tab sits on a flat plate with the accent stroke under its label, and the plate glides to the next tab. Add an icon before a label with `aria-hidden="true"`.
+
+<ExamplePreview name="tabs-segmented">
+  <Segmented />
+</ExamplePreview>
+
+### Vertical
+
+Set `orientation="vertical"` on `Tabs` to stack the list beside its panels. The stroke moves to the leading edge of the selected tab, and the up and down arrow keys move between tabs instead of left and right.
+
+<ExamplePreview name="tabs-vertical">
+  <Vertical />
+</ExamplePreview>
+
+### Disabled tab
+
+Set `disabled` on a `TabsTrigger` that can’t be chosen right now. It still takes focus, so screen reader users find it: say why it is off in text near the tabs and point the trigger’s `aria-describedby` at it.
+
+<ExamplePreview name="tabs-disabled">
+  <Disabled />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="tabs" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Left arrow / Right arrow", "Moves focus to the previous or next tab in a horizontal list, wrapping at either end. Disabled tabs take focus but can’t be selected."],
+    ["Up arrow / Down arrow", "Moves focus the same way in a vertical list."],
+    ["Home / End", "Moves focus to the first or last tab."],
+    ["Enter / Space", "Selects the focused tab and shows its panel."],
+    ["Tab", "Moves focus from the tab list into the open panel."],
+  ]}
+/>
+
 ## Accessibility
 
-Name the tab list and use the arrow keys to move between tabs. Press Enter or Space to activate the focused tab.
+Name every `TabsList` with `aria-label`, or with `aria-labelledby` pointing at a visible heading. The arrow keys only move focus, and Enter or Space selects, so people can look across the tabs without loading each panel. Set `activateOnFocus` on `TabsList` to select on focus when panels are quick to show. The selected tab is also set in a heavier weight, so its state never rests on colour alone.
+
+## Related
+
+- [Toggle group](/docs/v0/components/toggle-group) to choose a value rather than switch views.
+- [Accordion](/docs/v0/components/accordion) when people need to see several sections at once.
+- [Pagination](/docs/v0/components/pagination) to move through many pages of the same results.

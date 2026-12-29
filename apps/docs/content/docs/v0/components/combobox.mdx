@@ -5,6 +5,8 @@ group: Forms
 ---
 
 import Example from "@/examples/v0/combobox";
+import Controlled from "@/examples/v0/combobox-controlled";
+import Groups from "@/examples/v0/combobox-groups";
 
 ## Preview
 
@@ -16,12 +18,48 @@ import Example from "@/examples/v0/combobox";
 
 <Import module="combobox" />
 
-Supply `items` to the root and render each result with the function inside `ComboboxList`. Use `ComboboxEmpty` for searches without matches.
+Pass the options to `items` on `Combobox` and render each match with the function inside `ComboboxList`. Put a `ComboboxEmpty` in `ComboboxContent` to say when nothing matches. The button at the end of the field opens the full list: name it with `triggerLabel`, which defaults to “Show options”.
+
+## Examples
+
+### Groups
+
+Pass groups to `items`, each with its own `items` array. The list function then receives one group at a time: render a `ComboboxGroup` with a `ComboboxGroupLabel` and its options. Groups with no matches drop out as you type.
+
+<ExamplePreview name="combobox-groups">
+  <Groups />
+</ExamplePreview>
+
+### Controlled value
+
+Pair `value` with `onValueChange` to read or set the choice from your own state. The value is `null` until an option is chosen and after the field is cleared.
+
+<ExamplePreview name="combobox-controlled">
+  <Controlled />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="combobox" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["ArrowDown / ArrowUp", "Opens the list, then moves the highlight through the matching options."],
+    ["Enter", "Chooses the highlighted option and closes the list."],
+    ["Escape", "Closes the list. With the list closed, clears the text and the value."],
+    ["Home / End", "Moves the cursor to the start or end of the text."],
+    ["Tab / Shift+Tab", "Moves focus to the next or previous control."],
+  ]}
+/>
+
 ## Accessibility
 
-Label the text input. Use the arrow keys to move through suggestions, Enter to select and Escape to dismiss the list.
+Label the field with a visible `Label` whose `htmlFor` matches the input’s `id`. Give the list button a `triggerLabel` that says what it lists, such as “Show stations”. Write an empty message that helps the next search, and keep option labels short so matches are easy to scan.
+
+## Related
+
+- [Select](/docs/v0/components/select) when the list is short enough to scan without typing.
+- [Input](/docs/v0/components/input) for free text with no list of options.
+- [Radio group](/docs/v0/components/radio-group) when a few options should all stay visible.

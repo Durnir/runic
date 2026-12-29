@@ -5,6 +5,7 @@ group: Rosters and schedules
 ---
 
 import Example from "@/examples/v0/day-ledger";
+import Narrow from "@/examples/v0/day-ledger-narrow";
 
 ## Preview
 
@@ -18,7 +19,17 @@ import Example from "@/examples/v0/day-ledger";
 
 Put one `DayGroup` per day inside `DayLedger`, with any rows as children. Dashed rules separate the rows and a hairline separates the days. Pass the `date` as an ISO date or a `Date`, read in `timeZone`. The rail shows a large day number, the weekday and the month in the given `locale`, and marks today with a "Today" label and its leading accent stroke.
 
-The ledger measures its own width. From 40rem the date sits on a rail beside the rows; below that it becomes a heading line over them. Rows can follow the same container: query `runic-day-ledger`, for example with Tailwind's `@min-[44rem]/runic-day-ledger:grid-cols-3`. Give each group an `id` so a `DateStrip` can link to it.
+Give each group an `id` so a `DateStrip` can link to it. Pass `today` explicitly when the server and the browser may be in different time zones, or `null` to mark no day.
+
+## Examples
+
+### Narrow column
+
+The ledger measures its own width. From 40rem the date sits on a rail beside the rows; below that it becomes a heading line over them, as in this phone-width column. Rows can follow the same container: query `runic-day-ledger`, for example with Tailwind’s `@min-[44rem]/runic-day-ledger:grid-cols-3`, as the preview does. Keep a group for a day with nothing on it, with a quiet row that says so.
+
+<ExamplePreview name="day-ledger-narrow" ground>
+  <Narrow />
+</ExamplePreview>
 
 ## API reference
 
@@ -26,4 +37,9 @@ The ledger measures its own width. From 40rem the date sits on a rail beside the
 
 ## Accessibility
 
-Each date is a heading, level 3 by default; set `level` to fit the page outline. Today's heading carries `aria-current="date"`.
+Each date is a heading, level 3 by default; set `level` to fit the page outline. The narrow example sits under a level 3 heading, so its dates are level 4. Today’s heading carries `aria-current="date"` and reads "Today" after the date, so today is never marked by the stroke alone. The ledger itself takes no focus; links and buttons in the rows work as usual.
+
+## Related
+
+- [Date strip](/docs/v0/components/date-strip) for the days ahead at a glance, linking into the ledger.
+- [Table](/docs/v0/components/table) when the rows share columns that people compare.

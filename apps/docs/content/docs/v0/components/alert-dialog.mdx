@@ -5,6 +5,8 @@ group: Overlays
 ---
 
 import Example from "@/examples/v0/alert-dialog";
+import Destructive from "@/examples/v0/alert-dialog-destructive";
+import Small from "@/examples/v0/alert-dialog-small";
 
 ## Preview
 
@@ -16,12 +18,46 @@ import Example from "@/examples/v0/alert-dialog";
 
 <Import module="alert-dialog" />
 
-Explain what will change and name the action explicitly. The cancel and action buttons both dismiss the alert. This example only changes local state.
+Put an `AlertDialogTrigger` and an `AlertDialogContent` inside `AlertDialog`. In the content, an `AlertDialogHeader` holds the title and description, and an `AlertDialogFooter` holds `AlertDialogCancel` and `AlertDialogAction`. Both buttons close the dialog, so run your change in the action’s `onClick`. Pair `open` with `onOpenChange` only when your app opens the dialog itself.
+
+## Examples
+
+### Destructive confirmation
+
+Ask a question in the title, say what will happen and whether it can be undone, and name the action with the same verb. Set `variant="destructive"` on the action. When the action removes the trigger, pass `finalFocus` a ref to something that stays, so focus doesn’t fall back to the top of the page.
+
+<ExamplePreview name="alert-dialog-destructive">
+  <Destructive />
+</ExamplePreview>
+
+### Small
+
+Set `size="sm"` on `AlertDialogContent` for a short question with two short answers. The dialog stays narrow at every width, centres its text and sets the two buttons side by side. Add an `AlertDialogMedia` icon above the title when it helps people recognise the question.
+
+<ExamplePreview name="alert-dialog-small">
+  <Small />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="alert-dialog" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Tab / Shift+Tab", "Moves focus between the buttons. Focus stays in the alert dialog while it is open."],
+    ["Enter / Space", "Activates the focused button."],
+    ["Escape", "Closes the alert dialog without taking the action and returns focus to the trigger."],
+  ]}
+/>
+
 ## Accessibility
 
-Include a title and description. Keep Cancel easy to reach and use Escape to dismiss without confirming.
+An alert dialog has the `alertdialog` role, so screen readers read its title and description as soon as it opens. Focus starts on the first button, Cancel, so pressing Enter straight away never confirms. Unlike a dialog, a click on the backdrop doesn’t close it: people answer, or press Escape. A destructive action keeps its verb in the label, so it never relies on Falu red alone.
+
+## Related
+
+- [Dialog](/docs/v0/components/dialog) for a task or content that needs no yes or no answer.
+- [Dropdown menu](/docs/v0/components/dropdown-menu) to offer a destructive action among others, then confirm it here.
+- [Notice](/docs/v0/components/notice) to report the result once the action is done.

@@ -7,8 +7,22 @@ import { textField } from "../../field.js";
 
 export const Combobox = Primitive.Root;
 export const ComboboxList = Primitive.List;
-export const ComboboxGroup = Primitive.Group;
-export const ComboboxGroupLabel = Primitive.GroupLabel;
+export function ComboboxGroup(props: Primitive.Group.Props) {
+  return <Primitive.Group data-slot="combobox-group" {...props} />;
+}
+/** A group's name, set in small mono capitals like a Select group label. */
+export function ComboboxGroupLabel({ className, ...props }: Primitive.GroupLabel.Props) {
+  return (
+    <Primitive.GroupLabel
+      data-slot="combobox-group-label"
+      className={cn(
+        "px-2.5 pt-2 pb-1 font-runic-mono text-[0.6875rem] font-medium tracking-[0.08em] text-runic-secondary uppercase",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
 export const ComboboxValue = Primitive.Value;
 export function ComboboxClear({ className, ...props }: Primitive.Clear.Props) {
   return <Primitive.Clear className={cn("runic-control", className)} {...props} />;
@@ -18,7 +32,10 @@ export function ComboboxInput({
   className,
   triggerLabel = "Show options",
   ...props
-}: Primitive.Input.Props & { triggerLabel?: string }) {
+}: Primitive.Input.Props & {
+  /** The accessible name of the button that opens the list. */
+  triggerLabel?: string;
+}) {
   return (
     <Primitive.InputGroup className="relative flex w-full items-center">
       <Primitive.Input

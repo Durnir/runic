@@ -71,6 +71,7 @@ export function segmentedMeterLayout(
 type SegmentedMeterProps = Omit<ComponentProps<"div">, "children"> & {
   /** The capacity the segments fill against. */
   total: number;
+  /** The filled parts in order, each with a value, a colour and a spoken label. */
   segments: readonly MeterSegment[];
   /** Shows the filled count against the total, such as "10/20". */
   showCount?: boolean;

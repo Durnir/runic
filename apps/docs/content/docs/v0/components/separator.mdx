@@ -5,6 +5,8 @@ group: Data display
 ---
 
 import Example from "@/examples/v0/separator";
+import Sections from "@/examples/v0/separator-sections";
+import Vertical from "@/examples/v0/separator-vertical";
 
 ## Preview
 
@@ -16,7 +18,25 @@ import Example from "@/examples/v0/separator";
 
 <Import module="separator" />
 
-Use the default horizontal rule between rows. For a vertical divider, set `orientation="vertical"` inside a flex row.
+`Separator` draws a 1px hairline in the border colour and has `role="separator"`. It is horizontal by default and fills the width of its container. Set `orientation="vertical"` inside a flex row: the line stretches to the row’s height. Between rows of a list, use a dashed rule instead, as Runic’s tables and checklists do.
+
+## Examples
+
+### Vertical
+
+Separate short facts on one line, or groups of buttons in a row. Add vertical margin to shorten the line next to taller controls.
+
+<ExamplePreview name="separator-vertical">
+  <Vertical />
+</ExamplePreview>
+
+### Between sections
+
+Put a separator between sections that already have headings. The headings carry the structure, so the line is decorative: set `aria-hidden="true"`.
+
+<ExamplePreview name="separator-sections">
+  <Sections />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +44,12 @@ Use the default horizontal rule between rows. For a vertical divider, set `orien
 
 ## Accessibility
 
-Use `aria-hidden="true"` when the line is purely decorative.
+Screen readers announce a separator, so keep the role only when the line is the one thing that divides two parts, as in the preview. When headings, a list or labelled groups already mark the boundary, set `aria-hidden="true"` so people don’t hear an extra "separator" between them.
+
+A hairline has low contrast, so don’t rely on it alone to show where one part ends. Pair it with space or a heading.
+
+## Related
+
+- [Card](/docs/v0/components/card) to group content on a surface of its own.
+- [Table](/docs/v0/components/table) for rows of data, which come with their own rules.
+- [Breadcrumb](/docs/v0/components/breadcrumb) for a path of links, which has its own separators.

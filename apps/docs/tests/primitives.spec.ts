@@ -21,7 +21,7 @@ test("selects and toggles settings by keyboard", async ({ page }) => {
 
 test("selects a port and filters destinations", async ({ page }) => {
   await page.goto(`${root}select`);
-  const port = page.locator("article").getByRole("combobox");
+  const port = page.locator("article").getByRole("combobox", { name: "Departure port" });
   await port.press("Space");
   await expect(page.getByRole("option", { name: "Bergen" })).toBeVisible();
   await page.keyboard.press("End");
@@ -83,7 +83,7 @@ test("renders separators and navigates between tabs", async ({ page }) => {
   await page.goto(`${root}separator`);
   await expect(page.getByRole("separator")).toHaveCSS("height", "1px");
   await page.goto(`${root}tabs`);
-  await expect(page.locator('[data-slot="tabs"]')).toHaveCSS("flex-direction", "column");
+  await expect(page.locator('[data-slot="tabs"]').first()).toHaveCSS("flex-direction", "column");
   await page.getByRole("tab", { name: "Outbound" }).press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Return" })).toBeFocused();
   await page.keyboard.press("Enter");
@@ -94,8 +94,9 @@ test("compact navigation keeps example source on screen", async ({ page }) => {
   await page.goto(`${root}button`);
   await page.getByLabel("Browse components").selectOption({ label: "Combobox" });
   await expect(page).toHaveURL(`${root}combobox`);
-  await page.getByRole("button", { name: "Code", exact: true }).click();
-  await expect(page.locator(".example pre")).toContainText("ComboboxInput");
+  const preview = page.locator(".example").first();
+  await preview.getByRole("button", { name: "Code", exact: true }).click();
+  await expect(preview.locator("pre")).toContainText("ComboboxInput");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 

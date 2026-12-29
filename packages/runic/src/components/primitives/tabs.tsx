@@ -18,6 +18,11 @@ export const tabsListVariants = cva(
   "runic-tabs relative isolate font-medium inline-flex w-fit items-stretch text-runic-secondary data-[orientation=vertical]:flex-col",
   {
     variants: {
+      /**
+       * `default` sets segmented tabs on a tray, with the accent stroke under the
+       * selected tab. `line` sets plain tabs over a hairline, with a bar that moves
+       * to the selected tab.
+       */
       variant: {
         default: "runic-groove rounded-[calc(var(--runic-button-radius)_+_3px)] bg-runic-muted",
         line: "gap-5 border-runic-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-e",

@@ -4,9 +4,10 @@ description: Trigger an action with a native button, styled for your theme.
 group: Actions
 ---
 
-## Variants
+import Icons from "@/examples/v0/button-icons";
+import Pending from "@/examples/v0/button-pending";
 
-Choose primary for the main action, outline for a secondary action, and ghost for a quieter option. Try the [workspace preview](/docs/v0/theming) to compare focus and press states across controls.
+## Preview
 
 <Demo />
 
@@ -14,26 +15,57 @@ Choose primary for the main action, outline for a secondary action, and ghost fo
 
 <Import module="button" />
 
-## Sizes
+Choose `primary` for the main action, `outline` or `secondary` for other actions and `ghost` for a quiet one. `Button` renders a native `button` with `type="button"`, so set `type="submit"` on the button that sends a form.
 
-Use the size prop to adjust the height and padding.
+## Examples
+
+### Sizes
+
+Set `size` to match the button to what sits around it: `sm` in dense rows, `lg` for a main action on its own. Sizes run from `xs` to `lg`, plus `icon` and `icon-sm` for square buttons. On touch screens every size grows to a 44px target.
 
 <Demo sizes />
+
+### More variants
+
+Use `secondary` for a muted action, `link` for an action inside text and `destructive` for one that deletes or cancels something.
+
+<Demo additional />
+
+### With icons
+
+Put the icon before the text and hide it with `aria-hidden`, since the text already names the action. For an icon-only button, set `size="icon"` and name the action with `aria-label`.
+
+<ExamplePreview name="button-icons">
+  <Icons />
+</ExamplePreview>
+
+### Pending submission
+
+While a form is saving, set `disabled` on its submit button and change the text to say what is happening. `focusableWhenDisabled` keeps focus on the button instead of dropping it, and a `role="status"` region announces when the save is done.
+
+<ExamplePreview name="button-pending">
+  <Pending />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="button" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Enter / Space", "Activates the focused button."],
+    ["Tab / Shift+Tab", "Moves focus to the next or previous control."],
+  ]}
+/>
+
 ## Accessibility
 
-Give each button a clear action label. For an icon-only button, include an accessible name with `aria-label`. Use Tab to reach the button, then press Space or Enter to activate it.
+Name each button by what it does, such as “Save trip” rather than “OK”. Give an icon-only button an `aria-label` and keep its icon `aria-hidden`. Report the result of a pending action in text, not with a spinner alone. Use a link instead of a button when the action opens another page.
 
-## Form actions
+## Related
 
-Use `type="submit"` to submit a form. Pass `disabled` while a request is pending to prevent repeat submissions.
-
-## More variants
-
-Use secondary for a muted action, link for a text action and destructive for irreversible changes.
-
-<Demo additional />
+- [Toggle](/docs/v0/components/toggle) when the button stays on or off after you press it.
+- [Dropdown menu](/docs/v0/components/dropdown-menu) when one button opens a list of actions.
+- [Alert dialog](/docs/v0/components/alert-dialog) to confirm a destructive action before it runs.

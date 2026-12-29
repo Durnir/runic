@@ -5,6 +5,9 @@ group: Overlays
 ---
 
 import Example from "@/examples/v0/dialog";
+import FooterClose from "@/examples/v0/dialog-footer-close";
+import Form from "@/examples/v0/dialog-form";
+import Scroll from "@/examples/v0/dialog-scroll";
 
 ## Preview
 
@@ -16,12 +19,54 @@ import Example from "@/examples/v0/dialog";
 
 <Import module="dialog" />
 
-Compose a trigger and content inside `Dialog`. Pass a button through `render` to keep one interactive element. Use `open` and `onOpenChange` for controlled flows.
+Put a `DialogTrigger` and a `DialogContent` inside `Dialog`, and start the content with a `DialogHeader` holding the `DialogTitle` and `DialogDescription`. Pass a `Button` through `render` on the trigger and on `DialogClose`, so each stays one element. The dialog manages its own open state; pair `open` with `onOpenChange` when your app needs to close it, such as after a form is saved.
+
+## Examples
+
+### A short form
+
+Wrap the fields and the `DialogFooter` in one `form`, so Enter in a field submits it. Control `open` and close the dialog in the submit handler. Focus starts in the first field and goes back to the trigger when the dialog closes.
+
+<ExamplePreview name="dialog-form">
+  <Form />
+</ExamplePreview>
+
+### Long content
+
+`DialogContent` stops short of the screen edges and scrolls when its content is taller. By default focus moves to the first control, which here is the Done button at the end. Pass a ref to the content as `initialFocus` so reading starts at the top.
+
+<ExamplePreview name="dialog-scroll">
+  <Scroll />
+</ExamplePreview>
+
+### Close button in the footer
+
+Set `showCloseButton={false}` on `DialogContent` to drop the corner button, and `showCloseButton` on `DialogFooter` to add a Close button after the footer’s actions. Use it for read-only dialogs, where one large button is easier to reach on a phone.
+
+<ExamplePreview name="dialog-footer-close">
+  <FooterClose />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="dialog" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Tab / Shift+Tab", "Moves focus between the dialog’s controls. Focus stays in the dialog while it is open."],
+    ["Enter", "Activates the focused button, or submits a form from one of its fields."],
+    ["Escape", "Closes the dialog and returns focus to the control that opened it."],
+  ]}
+/>
+
 ## Accessibility
 
-Give the dialog a title and a clear way to close it. Tab stays in the dialog and Escape returns focus to the trigger.
+Always include a `DialogTitle`: it names the dialog for screen readers, and `DialogDescription` adds a sentence of context. While the dialog is open the rest of the page is inert and doesn’t scroll. Keep a visible way to close it: the corner button, which is named “Close”, a footer button, or both. Escape and a click on the backdrop close it too. On a touch screen the dialog takes focus itself instead of its first field, so the keyboard doesn’t cover it.
+
+## Related
+
+- [Alert dialog](/docs/v0/components/alert-dialog) when people must confirm or cancel before going on.
+- [Sheet](/docs/v0/components/sheet) for a longer task or a set of filters that slides in from an edge.
+- [Popover](/docs/v0/components/popover) for a small task that doesn’t block the page.

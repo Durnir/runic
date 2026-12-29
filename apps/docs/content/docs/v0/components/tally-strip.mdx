@@ -5,6 +5,7 @@ group: Rosters and schedules
 ---
 
 import Example from "@/examples/v0/tally-strip";
+import Roles from "@/examples/v0/tally-strip-roles";
 
 ## Preview
 
@@ -16,9 +17,19 @@ import Example from "@/examples/v0/tally-strip";
 
 <Import module="tally-strip" />
 
-Put one `TallyCell` per category inside `TallyStrip`. Each cell takes an `accent` colour for its cap, `media`, a `title` and stacked `counts`, each a `value` and a `label`. Counts of zero are left out. A cell with no counts above zero is drawn empty: no surface, no cap and greyed media. Set `empty` on a cell to choose yourself, and `emptyLabel` to say why it is empty, such as "Nobody signed up". Children still render after the counts in any cell.
+Put one `TallyCell` per category inside `TallyStrip`. Each cell takes a `title`, an `accent` colour for its cap, `media` and stacked `counts`, each a `value` and a `label`. Counts of zero are left out. The cells share one row while each keeps `minCellWidth`, 6.5rem by default, and wrap onto more rows on a narrower strip.
 
-The cells share one row while each keeps `minCellWidth`, 6.5rem by default, and wrap onto more rows on a narrower strip. A strip with no cells shows its `empty` message instead.
+A cell with no counts above zero is drawn empty, like Warlock in the preview: no surface, no cap and greyed media. Set `emptyLabel` to say why it is empty, such as "Nobody signed up", and `empty` to choose the state yourself. A strip with no cells at all shows its `empty` message instead.
+
+## Examples
+
+### Targets and wider cells
+
+Set `minCellWidth` when there are only a few categories and each needs more room. Children render after the counts in any cell. Here each role adds a line under a dashed rule for how many places it still needs.
+
+<ExamplePreview name="tally-strip-roles" ground>
+  <Roles />
+</ExamplePreview>
 
 ## API reference
 
@@ -26,4 +37,10 @@ The cells share one row while each keeps `minCellWidth`, 6.5rem by default, and 
 
 ## Accessibility
 
-Name the strip with `aria-label`. Never rely on the cap colour alone: the title always names the category.
+Name the strip with `aria-label`. It is a list, and each cell reads its title, then its counts. Never rely on the cap colour alone: the title always names the category. An empty cell reads its `emptyLabel`, so say why it is empty in words. Nothing in the strip takes focus.
+
+## Related
+
+- [Segmented meter](/docs/v0/components/segmented-meter) to show one total split by category on a single line.
+- [Slot grid](/docs/v0/components/slot-grid) when people need to see who fills each place, not how many.
+- [Checklist](/docs/v0/components/checklist) to show whether each requirement is met.

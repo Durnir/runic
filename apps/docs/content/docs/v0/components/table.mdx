@@ -5,6 +5,8 @@ group: Data display
 ---
 
 import Example from "@/examples/v0/table";
+import Actions from "@/examples/v0/table-actions";
+import Totals from "@/examples/v0/table-totals";
 
 ## Preview
 
@@ -16,7 +18,25 @@ import Example from "@/examples/v0/table";
 
 <Import module="table" />
 
-Compose a header and body inside `Table`. The wrapper scrolls horizontally when the columns need more room. Set `data-state="selected"` on a selected `TableRow`: it keeps a flat tint and draws the leading stroke on its first cell, like the selected option in Select.
+Compose a `TableHeader` and `TableBody` inside `Table`, and add a `TableCaption` and `TableFooter` where you need them. The wrapper scrolls sideways when the columns need more room. Set `data-state="selected"` on a selected `TableRow`: it keeps a flat tint and draws the leading stroke on its first cell, like the selected option in Select.
+
+## Examples
+
+### Caption and totals
+
+Describe the table in a `TableCaption`, which sits below it. Put totals in a `TableFooter` so they stay apart from the data rows. Right-align numbers and set them in tabular figures so the digits line up.
+
+<ExamplePreview name="table-totals">
+  <Totals />
+</ExamplePreview>
+
+### Row actions
+
+Put actions in the last column as ghost icon buttons with `size="icon-sm"`. Give each an `aria-label` that names the row, such as "Cancel booking for Mikael Berg", and give the column header visually hidden text.
+
+<ExamplePreview name="table-actions">
+  <Actions />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +44,12 @@ Compose a header and body inside `Table`. The wrapper scrolls horizontally when 
 
 ## Accessibility
 
-Describe the data with `TableCaption`. Mark column headers with `scope="col"` and align numbers consistently.
+Name every table with a `TableCaption`, or with `aria-labelledby` pointing at a visible heading. Mark column headers with `scope="col"`, and give a header with no visible text, such as a checkbox or actions column, a visually hidden label.
+
+Mark a selected row in the control that selects it, such as a checkbox with an `aria-label` that names the row, as well as with `data-state`. The tint and stroke don’t reach screen readers on their own. Use a table only for data with rows and columns, not for layout.
+
+## Related
+
+- [Card](/docs/v0/components/card) to give a table a heading and surface of its own.
+- [Checkbox](/docs/v0/components/checkbox) to select rows, as in the preview.
+- [Pagination](/docs/v0/components/pagination) to split a long table into pages.

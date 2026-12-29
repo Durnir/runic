@@ -5,6 +5,8 @@ group: Disclosure
 ---
 
 import Example from "@/examples/v0/collapsible";
+import Controlled from "@/examples/v0/collapsible-controlled";
+import ShowMore from "@/examples/v0/collapsible-show-more";
 
 ## Preview
 
@@ -16,12 +18,44 @@ import Example from "@/examples/v0/collapsible";
 
 <Import module="collapsible" />
 
-Use `defaultOpen` to start expanded. Pair `open` with `onOpenChange` to control the section from your app. Put spacing on the content inside the panel so it can close fully.
+Put a `CollapsibleTrigger` and a `CollapsibleContent` inside `Collapsible`. Use `defaultOpen` to start open, or pair `open` with `onOpenChange` to control it from your app. Put spacing on the content inside the panel, not on the panel itself, so it can close fully.
+
+## Examples
+
+### Close from inside
+
+Control `open` when something in the panel should close it, such as a Done button after a choice. Closing removes the button that had focus, so move focus back to the trigger yourself.
+
+<ExamplePreview name="collapsible-controlled">
+  <Controlled />
+</ExamplePreview>
+
+### Show more
+
+Show the first few rows of a list and keep the rest in `CollapsibleContent`, with the trigger after it. New rows appear above the trigger, so focus stays where it was. Change the trigger’s text with `open` so it always says what pressing it does.
+
+<ExamplePreview name="collapsible-show-more">
+  <ShowMore />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="collapsible" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Enter / Space", "Opens or closes the panel from the focused trigger."],
+    ["Tab / Shift+Tab", "Moves to the next or previous control, including controls in the open panel."],
+  ]}
+/>
+
 ## Accessibility
 
-Keep the trigger visible in both states. Enter and Space toggle the details. Base UI connects the trigger to its panel and reports whether it is expanded.
+Keep the trigger visible in both states. Base UI connects the trigger to its panel with `aria-controls` and reports `aria-expanded`, so the chevron can stay a picture. When the trigger’s visible text is short, such as “Change”, give it an `aria-label` that starts with the same word and names the thing it changes. A closed panel leaves the page, so find in page can’t reach it: set `hiddenUntilFound` on `CollapsibleContent` to keep it searchable.
+
+## Related
+
+- [Accordion](/docs/v0/components/accordion) for a list of sections that open and close together.
+- [Popover](/docs/v0/components/popover) for details that float over the page instead of pushing content down.

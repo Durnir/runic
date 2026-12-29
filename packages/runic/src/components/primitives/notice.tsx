@@ -7,6 +7,11 @@ const noticeVariants = cva(
   "flex items-start gap-3 runic-panel rounded-runic px-4 py-3 font-runic text-sm [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
+      /**
+       * `tip` for guidance, `warning` for a risk, `error` for a problem to fix and
+       * `empty` for a section with nothing in it yet. Tips, warnings and errors draw
+       * an icon, so their meaning never rests on colour.
+       */
       variant: {
         tip: "border border-dashed border-runic-secondary/40 text-runic-ink [&>svg]:text-runic-secondary",
         warning:

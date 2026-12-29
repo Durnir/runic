@@ -139,7 +139,7 @@ function variants(source) {
 
 /** Reads defaults a part sets while destructuring its props, such as `delay = 0`. */
 function destructured(source, part) {
-  const params = new RegExp(`function ${part}\\(\\{([^}]*)\\}`).exec(source)?.[1] ?? "";
+  const params = new RegExp(`function ${part}(?:<[^>]*>)?\\(\\{([^}]*)\\}`).exec(source)?.[1] ?? "";
   const defaults = {};
   for (const [, key, value] of params.matchAll(/(\w+)\s*=\s*("[^"]*"|true|false|-?\d+)/g)) {
     defaults[key] = value;

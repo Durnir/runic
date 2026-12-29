@@ -5,6 +5,9 @@ group: Overlays
 ---
 
 import Example from "@/examples/v0/dropdown-menu";
+import Actions from "@/examples/v0/dropdown-menu-actions";
+import Segments from "@/examples/v0/dropdown-menu-segments";
+import Submenu from "@/examples/v0/dropdown-menu-submenu";
 
 ## Preview
 
@@ -16,12 +19,60 @@ import Example from "@/examples/v0/dropdown-menu";
 
 <Import module="dropdown-menu" />
 
-Use `DropdownMenuItem` for actions, `DropdownMenuCheckboxItem` for independent settings and `DropdownMenuRadioItem` inside a `DropdownMenuRadioGroup` for one choice. Wrap a labelled group in `DropdownMenuGroup`. Checked items carry the leading accent stroke; a group label that names the setting, such as Map style, tells people whether one or several can be on.
+Put a `DropdownMenuTrigger` and a `DropdownMenuContent` inside `DropdownMenu`. Use `DropdownMenuItem` for actions, `DropdownMenuCheckboxItem` for settings that are on or off, and `DropdownMenuRadioItem` inside a `DropdownMenuRadioGroup` for one choice. Wrap related items in a `DropdownMenuGroup` that starts with a `DropdownMenuLabel`, as the preview does. Checked items carry the leading accent stroke, never a check or a dot, so a label such as Map style tells people whether one or several can be on.
+
+## Examples
+
+### Icons, shortcuts and a destructive item
+
+Put an icon before an item’s text with `aria-hidden="true"`, and set `inset` on items and labels without one so their text lines up. `DropdownMenuShortcut` shows a key hint at the end of the row; it doesn’t bind the key, so handle that in your app. Set `variant="destructive"` on an item that deletes or cancels, and keep it last, after a separator.
+
+<ExamplePreview name="dropdown-menu-actions">
+  <Actions />
+</ExamplePreview>
+
+### Submenus
+
+Nest a `DropdownMenuSub` with a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent` to move a set of related items out of the main list. The submenu opens on hover or with the right arrow key. Keep to one level: deeper menus are hard to steer with a pointer.
+
+<ExamplePreview name="dropdown-menu-submenu">
+  <Submenu />
+</ExamplePreview>
+
+### Segmented choices
+
+For a short choice of two or three, set `DropdownMenuSegmentItem`s side by side in a `DropdownMenuRadioGroup` and give the group the tray’s classes. The checked segment sits on a flat plate with the accent stroke under its label, and the stroke travels when the choice changes.
+
+<ExamplePreview name="dropdown-menu-segments">
+  <Segments />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="dropdown-menu" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Enter / Space", "Opens the menu from its trigger. On an item, runs it or changes its checked state."],
+    ["Down arrow / Up arrow", "Opens the menu from its trigger on the first or last item. In the menu, moves to the next or previous item, wrapping at either end."],
+    ["Home / End", "Moves to the first or last item."],
+    ["Right arrow", "Opens the highlighted submenu and moves to its first item."],
+    ["Left arrow", "Closes the submenu and returns to the item that opened it."],
+    ["Escape", "Closes the menu and returns focus to the trigger. In a submenu, closes only the submenu."],
+    ["Tab", "Closes the menu and moves focus to the next control on the page."],
+  ]}
+/>
+
+Typing the first letters of an item’s text moves the highlight to it.
+
 ## Accessibility
 
-Use the arrow keys to move between items. Enter activates the focused item and Escape closes the menu.
+The trigger reports whether the menu is open, and focus returns to it when the menu closes. Give an icon-only trigger an `aria-label`, such as “Booking actions”. Checkbox and radio items announce their checked state, and a `DropdownMenuLabel` names its group. A destructive item keeps its verb in the label, so it never relies on Falu red alone; when it can’t be undone, confirm it in an alert dialog. Use a menu for actions and settings, and plain links for moving between pages.
+
+## Related
+
+- [Select](/docs/v0/components/select) to choose one value in a form field.
+- [Popover](/docs/v0/components/popover) for content or controls that aren’t a list of actions.
+- [Alert dialog](/docs/v0/components/alert-dialog) to confirm a destructive item before it runs.

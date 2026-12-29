@@ -34,6 +34,7 @@ function SelectTrigger({
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
+  /** `sm` is 28px tall with a fine pointer, to sit beside small buttons. Touch keeps the full height. */
   size?: "sm" | "default";
 }) {
   return (

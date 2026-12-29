@@ -8,7 +8,9 @@ export const toggleVariants = cva(
   "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-runic-button border border-transparent font-runic text-sm font-medium whitespace-nowrap text-runic-ink not-aria-pressed:hover:bg-runic-hover aria-pressed:bg-runic-inlay aria-pressed:text-runic-ink runic-control runic-button disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-11 pointer-coarse:min-w-11 [&_svg]:pointer-events-none [&_svg]:size-4",
   {
     variants: {
+      /** `default` is borderless. `outline` adds a border and a surface fill. */
       variant: { default: "", outline: "border-runic-input bg-runic-surface" },
+      /** The height and padding. Coarse pointers always get a 44px target. */
       size: {
         sm: "min-h-7 min-w-7 px-2 text-xs",
         default: "min-h-8 min-w-8 px-3",

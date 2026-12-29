@@ -9,6 +9,7 @@ function Avatar({
   size = "default",
   ...props
 }: AvatarPrimitive.Root.Props & {
+  /** 24px (`sm`), 32px (`default`) or 40px (`lg`). */
   size?: "default" | "sm" | "lg";
 }) {
   return (

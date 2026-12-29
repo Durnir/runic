@@ -7,6 +7,10 @@ import { useMergedRef, useStrokeGlide } from "./glide.js";
 import { Toggle, type ToggleProps } from "./toggle.js";
 
 type Options = Pick<ToggleProps, "size" | "variant"> & {
+  /**
+   * The gap between items in quarters of a rem, as in Tailwind’s spacing scale.
+   * `0` joins the items into one bordered group.
+   */
   spacing?: number;
   orientation?: "horizontal" | "vertical";
 };

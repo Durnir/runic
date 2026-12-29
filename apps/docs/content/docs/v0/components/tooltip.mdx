@@ -5,6 +5,8 @@ group: Overlays
 ---
 
 import Example from "@/examples/v0/tooltip";
+import IconButtons from "@/examples/v0/tooltip-icon-buttons";
+import Sides from "@/examples/v0/tooltip-sides";
 
 ## Preview
 
@@ -16,12 +18,44 @@ import Example from "@/examples/v0/tooltip";
 
 <Import module="tooltip" />
 
-Wrap related hints in `TooltipProvider` and set the delay in milliseconds. Put the hint in `TooltipContent`.
+Put a `TooltipTrigger` and a `TooltipContent` inside each `Tooltip`, and pass a `Button` through `render` on the trigger. Wrap a group of tooltips in one `TooltipProvider` and set its `delay` in milliseconds. Runic’s provider opens tooltips at once unless you set a delay; a tooltip outside any provider waits 600 milliseconds. Pair `open` with `onOpenChange` on `Tooltip` only when your app must show it.
+
+## Examples
+
+### Icon buttons
+
+An icon button keeps its own `aria-label`; the tooltip shows the same words to people using a pointer. Put the group in one `TooltipProvider`: once a tooltip has opened, moving to the next button opens its tooltip at once.
+
+<ExamplePreview name="tooltip-icon-buttons">
+  <IconButtons />
+</ExamplePreview>
+
+### Sides
+
+Set `side` on `TooltipContent` to `top`, `right`, `bottom` or `left`, or to `inline-start` or `inline-end` to follow the reading direction. Controls along the right edge of a map show their tooltips on the left, away from the edge. The tooltip moves to the opposite side when there isn’t room.
+
+<ExamplePreview name="tooltip-sides">
+  <Sides />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="tooltip" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Tab / Shift+Tab", "Moving focus to a trigger shows its tooltip straight away, without the hover delay."],
+    ["Escape", "Hides the tooltip. Focus stays on the trigger."],
+  ]}
+/>
+
 ## Accessibility
 
-Keep essential information visible on touch screens. The trigger needs an accessible name even when the tooltip is closed. Escape dismisses the hint.
+Tooltips show on hover and keyboard focus but never on touch, so don’t put anything people need only in a tooltip. Give every trigger its own accessible name; the tooltip doesn’t name it. Runic links an open tooltip to its trigger with `aria-describedby`, so screen readers read it after the trigger’s name. Use tooltips on buttons and links, not on plain text or disabled buttons, which can’t take focus. Keep the text to a few words with nothing to press: use a popover for anything more.
+
+## Related
+
+- [Popover](/docs/v0/components/popover) for longer content, links or controls that stay open.
+- [Button](/docs/v0/components/button) for the icon buttons that tooltips usually explain.

@@ -5,6 +5,8 @@ group: Data display
 ---
 
 import Example from "@/examples/v0/kbd";
+import Menu from "@/examples/v0/kbd-menu";
+import Text from "@/examples/v0/kbd-text";
 
 ## Preview
 
@@ -16,7 +18,25 @@ import Example from "@/examples/v0/kbd";
 
 <Import module="kbd" />
 
-Use one `Kbd` per key and wrap simultaneous keys in `KbdGroup`. Your application handles the keyboard events. Try the search shortcut on this page.
+Use one `Kbd` per key and wrap keys pressed together in `KbdGroup`, which joins them with a small dot. `Kbd` only shows the keys: your application handles the keyboard events. Try the search shortcut on this page.
+
+## Examples
+
+### Keys in a sentence
+
+Put `Kbd` inline where you explain what a key does. It keeps to the line height of the text around it. Draw arrow keys with an icon and add the key’s name in visually hidden text.
+
+<ExamplePreview name="kbd-text">
+  <Text />
+</ExamplePreview>
+
+### In a menu
+
+Put the keys in a `DropdownMenuShortcut` at the end of each item. Hide them from screen readers and describe the shortcut with `aria-keyshortcuts` on the item, so the item’s name stays short.
+
+<ExamplePreview name="kbd-menu">
+  <Menu />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +44,12 @@ Use one `Kbd` per key and wrap simultaneous keys in `KbdGroup`. Your application
 
 ## Accessibility
 
-Include the action next to the shortcut. Give unfamiliar symbols a spoken label and keep a clickable way to perform the action.
+Write the action next to the shortcut, and keep a way to do the same thing with a pointer. Shortcuts are hard to discover and to remember.
+
+Screen readers read a key such as "Esc" as written, but not every symbol. Hide symbols such as ⌘ or an arrow icon with `aria-hidden="true"` and put the key’s name, such as "Command", in visually hidden text beside it. An `aria-label` on `Kbd` is not read by every screen reader.
+
+## Related
+
+- [Dropdown menu](/docs/v0/components/dropdown-menu) for the menu that holds shortcut items.
+- [Badge](/docs/v0/components/badge) for a short label or count that isn’t a key.
+- [Tooltip](/docs/v0/components/tooltip) to show a control’s shortcut on hover and focus.

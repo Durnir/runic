@@ -5,6 +5,9 @@ group: Actions
 ---
 
 import Example from "@/examples/v0/toggle";
+import Disabled from "@/examples/v0/toggle-disabled";
+import Icon from "@/examples/v0/toggle-icon";
+import Sizes from "@/examples/v0/toggle-sizes";
 
 ## Preview
 
@@ -16,12 +19,53 @@ import Example from "@/examples/v0/toggle";
 
 <Import module="toggle" />
 
-Use `defaultPressed` for an initial state or pair `pressed` with `onPressedChange`. Choose `variant="outline"` when the button needs a visible boundary. When pressed, the toggle sinks into the surface and shows a short accent bar under its label.
+Use `defaultPressed` for an initial state or pair `pressed` with `onPressedChange`. A pressed toggle sits on a flat tint and draws one accent stroke under its label. Choose `variant="outline"` when the toggle needs a visible edge.
+
+## Examples
+
+### Icon only
+
+Icon toggles keep a toolbar compact. Name each one with `aria-label`, and keep the name the same whether it is on or off: `aria-pressed` tells screen readers the state.
+
+<ExamplePreview name="toggle-icon">
+  <Icon />
+</ExamplePreview>
+
+### Sizes
+
+Set `size` to `sm`, `default` or `lg`. On touch screens every size grows to a 44px target.
+
+<ExamplePreview name="toggle-sizes">
+  <Sizes />
+</ExamplePreview>
+
+### Disabled
+
+Say why a toggle can’t be used in text beside it, and point the toggle’s `aria-describedby` at that text.
+
+<ExamplePreview name="toggle-disabled">
+  <Disabled />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="toggle" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Enter / Space", "Turns the focused toggle on or off."],
+    ["Tab / Shift+Tab", "Moves focus to the next or previous control."],
+  ]}
+/>
+
 ## Accessibility
 
-Keep the name stable as the pressed state changes. Enter and Space activate the toggle. Give icon-only controls an accessible name.
+Keep the label the same in both states. If the text would change, such as “Show map” and “Hide map”, use a button instead. Give an icon-only toggle an `aria-label` and hide its icon with `aria-hidden`. The pressed state shows as a stroke on a tint, so it never rests on colour alone.
+
+## Related
+
+- [Toggle group](/docs/v0/components/toggle-group) when several toggles belong together and the arrow keys should move between them.
+- [Switch](/docs/v0/components/switch) for a setting in a list or form.
+- [Button](/docs/v0/components/button) for an action that doesn’t stay on.

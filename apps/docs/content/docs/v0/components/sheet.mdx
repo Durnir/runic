@@ -5,6 +5,8 @@ group: Overlays
 ---
 
 import Example from "@/examples/v0/sheet";
+import Filters from "@/examples/v0/sheet-filters";
+import Sides from "@/examples/v0/sheet-sides";
 
 ## Preview
 
@@ -16,12 +18,44 @@ import Example from "@/examples/v0/sheet";
 
 <Import module="sheet" />
 
-Choose `left`, `right`, `top` or `bottom` with the `side` prop. Pass `keepMounted` to preserve local state between visits.
+Put a `SheetTrigger` and a `SheetContent` inside `Sheet`, and start the content with a `SheetHeader` holding the `SheetTitle` and `SheetDescription`. Choose the edge with `side` on `SheetContent`; it opens from the right by default. The contents unmount when the sheet closes, so keep their state in your component, or pass `keepMounted` as the preview does.
+
+## Examples
+
+### Sides
+
+Set `side` to `top`, `right`, `bottom` or `left`. Side sheets take three quarters of a small screen and stop at 24rem on larger ones. Top and bottom sheets span the width and grow with their content.
+
+<ExamplePreview name="sheet-sides">
+  <Sides />
+</ExamplePreview>
+
+### Filters
+
+Keep the filter values in the component that shows the results, so they survive the sheet closing. Here the results update as each control changes, so the main button only closes the sheet, and Reset sets every filter back. The trigger counts the active filters.
+
+<ExamplePreview name="sheet-filters">
+  <Filters />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="sheet" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Tab / Shift+Tab", "Moves focus between the sheet’s controls. Focus stays in the sheet while it is open."],
+    ["Escape", "Closes the sheet and returns focus to the control that opened it."],
+  ]}
+/>
+
 ## Accessibility
 
-Use a descriptive title. Provide a visible close action and let Escape return focus to the trigger.
+A sheet is a modal dialog: `SheetTitle` names it and `SheetDescription` adds context. Focus moves to the first control when it opens, and the rest of the page is inert until it closes. The corner button is named “Close”; keep it, or set `showCloseButton={false}` only when the footer has its own close button. Escape and a click on the backdrop close the sheet too.
+
+## Related
+
+- [Dialog](/docs/v0/components/dialog) for a short task centred on the screen.
+- [Popover](/docs/v0/components/popover) for a few controls that stay beside their trigger and leave the page usable.

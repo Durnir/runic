@@ -65,6 +65,7 @@ type TallyCellProps = Omit<ComponentProps<"li">, "title"> & {
   accent?: string;
   /** An image or icon before the title. */
   media?: ReactNode;
+  /** The cell’s name. Long names truncate. */
   title: ReactNode;
   /** Stacked counts. Counts of zero are left out. */
   counts?: readonly TallyCount[];

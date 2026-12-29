@@ -64,6 +64,7 @@ function DropdownMenuLabel({
   inset,
   ...props
 }: MenuPrimitive.GroupLabel.Props & {
+  /** Indents the text to line up with items that have a leading icon. */
   inset?: boolean;
 }) {
   return (
@@ -85,7 +86,9 @@ function DropdownMenuItem({
   variant = "default",
   ...props
 }: MenuPrimitive.Item.Props & {
+  /** Indents the text to line up with items that have a leading icon. */
   inset?: boolean;
+  /** `destructive` sets the item in the destructive colour, for an action that deletes or cancels. */
   variant?: "default" | "destructive";
 }) {
   return (
@@ -112,6 +115,7 @@ function DropdownMenuSubTrigger({
   children,
   ...props
 }: MenuPrimitive.SubmenuTrigger.Props & {
+  /** Indents the text to line up with items that have a leading icon. */
   inset?: boolean;
 }) {
   return (
@@ -162,6 +166,7 @@ function DropdownMenuCheckboxItem({
   inset,
   ...props
 }: MenuPrimitive.CheckboxItem.Props & {
+  /** Indents the text to line up with items that have a leading icon. */
   inset?: boolean;
 }) {
   return (
@@ -185,7 +190,7 @@ function DropdownMenuRadioGroup({ ref, ...props }: MenuPrimitive.RadioGroup.Prop
   return <MenuPrimitive.RadioGroup ref={glide} data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
-/** One part of a segmented tray of radio items (put them in a `DropdownMenuRadioGroup` with the tray's classes); no check mark. The checked segment shows a light bar. */
+/** One part of a segmented tray of radio items (put them in a `DropdownMenuRadioGroup` with the tray's classes); no check mark. The checked segment shows the accent stroke under its label. */
 function DropdownMenuSegmentItem({ className, ...props }: MenuPrimitive.RadioItem.Props) {
   return (
     <MenuPrimitive.RadioItem
@@ -206,6 +211,7 @@ function DropdownMenuRadioItem({
   inset,
   ...props
 }: MenuPrimitive.RadioItem.Props & {
+  /** Indents the text to line up with items that have a leading icon. */
   inset?: boolean;
 }) {
   return (

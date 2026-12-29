@@ -5,6 +5,8 @@ group: Actions
 ---
 
 import Example from "@/examples/v0/toggle-group";
+import Single from "@/examples/v0/toggle-group-single";
+import Vertical from "@/examples/v0/toggle-group-vertical";
 
 ## Preview
 
@@ -16,12 +18,48 @@ import Example from "@/examples/v0/toggle-group";
 
 <Import module="toggle-group" />
 
-Each item needs a unique string `value`. Use an array for the group value. Set `multiple` to allow several selections or omit it for single selection. Use `spacing={0}` to join the buttons.
+Give each item a unique string `value`. The group’s value is always an array, even for a single choice. Leave out `multiple` so that pressing one item releases the others, or set it to let several stay on. Set `variant` and `size` on the group to style every item, and `spacing={0}` to join them.
+
+## Examples
+
+### Keep one item on
+
+Without `multiple`, pressing the item that is on turns it off and leaves the group empty. To keep one item on, control `value` and ignore a change to an empty array.
+
+<ExamplePreview name="toggle-group-single">
+  <Single />
+</ExamplePreview>
+
+### Vertical
+
+Set `orientation="vertical"` for a list. The stroke moves to the leading edge, and the up and down arrow keys move focus. Add `justify-start` to the items to line their labels up at the start.
+
+<ExamplePreview name="toggle-group-vertical">
+  <Vertical />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="toggle-group" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Tab / Shift+Tab", "Moves focus into the group and out again. The group is one tab stop."],
+    ["ArrowRight / ArrowLeft", "Moves focus to the next or previous item in a horizontal group, wrapping at the ends."],
+    ["ArrowDown / ArrowUp", "Moves focus to the next or previous item in a vertical group, wrapping at the ends."],
+    ["Home / End", "Moves focus to the first or last item."],
+    ["Enter / Space", "Turns the focused item on or off."],
+  ]}
+/>
+
 ## Accessibility
 
-Name the group and keep each label visible. Arrow keys move focus, then Enter or Space toggles the focused item. Use a radio group if one choice must always stay selected.
+Name the group with `aria-label` or `aria-labelledby`, and keep each item’s label visible. Each item reports its own state with `aria-pressed`. The arrow keys only move focus: nothing changes until Enter or Space.
+
+## Related
+
+- [Toggle](/docs/v0/components/toggle) for a single option that turns on or off.
+- [Radio group](/docs/v0/components/radio-group) when the choice belongs to a form and must always have a value.
+- [Tabs](/docs/v0/components/tabs) when each choice shows a different panel of content.

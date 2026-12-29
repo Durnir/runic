@@ -42,6 +42,7 @@ function AlertDialogContent({
   size = "default",
   ...props
 }: AlertDialogPrimitive.Popup.Props & {
+  /** `sm` keeps the dialog narrow at every width, for a short question with two actions. */
   size?: "default" | "sm";
 }) {
   return (

@@ -5,6 +5,8 @@ group: Forms
 ---
 
 import Example from "@/examples/v0/radio-group";
+import Description from "@/examples/v0/radio-group-description";
+import Horizontal from "@/examples/v0/radio-group-horizontal";
 
 ## Preview
 
@@ -16,12 +18,47 @@ import Example from "@/examples/v0/radio-group";
 
 <Import module="radio-group" />
 
-Give each `RadioGroupItem` a unique `value`. Put the form field name and initial value on `RadioGroup`.
+Put the form field `name` and `defaultValue` on `RadioGroup`, or pair `value` with `onValueChange`. Give each `RadioGroupItem` a unique `value` and wrap it with its text in a `Label`.
+
+## Examples
+
+### Descriptions and disabled options
+
+Put a description under each label and point the radio’s `aria-describedby` at it. A `disabled` radio keeps its description to say why it can’t be chosen, and the arrow keys skip it.
+
+<ExamplePreview name="radio-group-description">
+  <Description />
+</ExamplePreview>
+
+### Horizontal in a fieldset
+
+For a few short options, set the radios in a row. `render={<fieldset />}` renders the group as a fieldset, and `aria-labelledby` names it after its `legend`.
+
+<ExamplePreview name="radio-group-horizontal">
+  <Horizontal />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="radio-group" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Tab / Shift+Tab", "Moves focus into the group, onto the checked radio, and out again."],
+    ["ArrowDown / ArrowRight", "Checks the next radio, skipping disabled ones and wrapping at the end."],
+    ["ArrowUp / ArrowLeft", "Checks the previous radio, skipping disabled ones and wrapping at the start."],
+    ["Space", "Checks the focused radio."],
+  ]}
+/>
+
 ## Accessibility
 
-Give the group an accessible name and label each option. Tab enters the group and the arrow keys change the selection.
+Name the group with `aria-labelledby` pointing at visible text, and label every radio. The whole label is a click target, and on touch screens the radio’s own hit area grows to 44px. Never use colour alone to show an error: put the message in text and connect it with `aria-describedby`.
+
+## Related
+
+- [Checkbox](/docs/v0/components/checkbox) when several options can be chosen.
+- [Select](/docs/v0/components/select) when the list is too long to show every option.
+- [Toggle group](/docs/v0/components/toggle-group) for a compact row of choices that applies at once, such as a view.

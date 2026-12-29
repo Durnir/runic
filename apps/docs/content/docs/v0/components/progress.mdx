@@ -5,6 +5,9 @@ group: Feedback
 ---
 
 import Example from "@/examples/v0/progress";
+import Indeterminate from "@/examples/v0/progress-indeterminate";
+import List from "@/examples/v0/progress-list";
+import Steps from "@/examples/v0/progress-steps";
 
 ## Preview
 
@@ -16,7 +19,33 @@ import Example from "@/examples/v0/progress";
 
 <Import module="progress" />
 
-Pass a numeric `value` between `min` and `max`. The default range is 0 to 100. Use `value={null}` for an indeterminate task. The root includes its own track and indicator.
+Pass a numeric `value` between `min` and `max`; the range is 0 to 100 by default. `Progress` draws its own track and indicator, so add only a `ProgressLabel` and, if you want the number on screen, a `ProgressValue`. The indicator is one accent stroke drawn along a hairline.
+
+## Examples
+
+### Steps instead of a percentage
+
+Set `max` to the number of steps when people think in steps. Pass a function to `ProgressValue` to show "2 of 4", and `getAriaValueText` so screen readers hear the same words.
+
+<ExamplePreview name="progress-steps">
+  <Steps />
+</ExamplePreview>
+
+### Unknown duration
+
+Pass `value={null}` when you can’t tell how long a task will take. The stroke moves back and forth along the track, and holds still with reduced motion. Switch to a numeric value as soon as you know one.
+
+<ExamplePreview name="progress-indeterminate">
+  <Indeterminate />
+</ExamplePreview>
+
+### Several tasks
+
+Give each task its own `Progress` and label, and put them in a list. Replace the percentage with a word where a number says less, such as "Saved" or "Waiting".
+
+<ExamplePreview name="progress-list">
+  <List />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +53,12 @@ Pass a numeric `value` between `min` and `max`. The default range is 0 to 100. U
 
 ## Accessibility
 
-Provide a `ProgressLabel` or an accessible name. Use `ProgressValue` for a visible percentage. Keep the label stable while the value changes.
+Every progress bar needs a name: add a `ProgressLabel`, or `aria-label` when no label is visible. Keep the label the same while the value changes, so screen readers repeat only the new value.
+
+`ProgressValue` is hidden from screen readers because the bar already reports its value. When you change the visible text with a function, pass `getAriaValueText` with the same wording. Screen readers don’t announce every change as it happens, so tell people in a status message when a long task finishes.
+
+## Related
+
+- [Spinner](/docs/v0/components/spinner) for a short wait inside a button or line of text.
+- [Skeleton](/docs/v0/components/skeleton) to hold the layout while content loads.
+- [Segmented meter](/docs/v0/components/segmented-meter) to show how full something is, such as the seats taken on a sailing.

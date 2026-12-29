@@ -5,6 +5,8 @@ group: Navigation
 ---
 
 import Example from "@/examples/v0/breadcrumb";
+import Collapsed from "@/examples/v0/breadcrumb-collapsed";
+import Long from "@/examples/v0/breadcrumb-long";
 
 ## Preview
 
@@ -16,12 +18,44 @@ import Example from "@/examples/v0/breadcrumb";
 
 <Import module="breadcrumb" />
 
-Wrap each page in a `BreadcrumbItem`. Use `BreadcrumbLink` for ancestors and `BreadcrumbPage` for the current location. Pass your router’s link component through `render` when needed.
+Put a `BreadcrumbList` inside `Breadcrumb`, then one `BreadcrumbItem` per level with a `BreadcrumbSeparator` between them. Use `BreadcrumbLink` for each ancestor and `BreadcrumbPage` for the page you are on. Pass your router’s link component through `render` on `BreadcrumbLink`.
+
+## Examples
+
+### Collapsed levels
+
+When a trail has many levels, show the first and the last two and replace the middle with `BreadcrumbEllipsis`. The ellipsis is only a picture, so put it in a button with an `aria-label` that reveals the hidden levels. This example moves focus to the first revealed link, because the button is gone once it has been pressed.
+
+<ExamplePreview name="breadcrumb-collapsed">
+  <Collapsed />
+</ExamplePreview>
+
+### Long trails
+
+The list wraps onto more lines when it runs out of room and breaks long names, so a trail never pushes the page sideways on a narrow screen. Keep each name short anyway: the last level is the one people read. On a touch screen each link grows to a 44px target.
+
+<ExamplePreview name="breadcrumb-long">
+  <Long />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="breadcrumb" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Tab / Shift+Tab", "Moves to the next or previous link in the trail. The current page isn’t a link, so focus skips it."],
+    ["Enter", "Follows the focused link."],
+  ]}
+/>
+
 ## Accessibility
 
-Give the navigation a distinct label. Separators are decorative and the current page is marked with `aria-current="page"`.
+`Breadcrumb` renders a `nav` named “breadcrumb”. When a page has more than one trail, give each an `aria-label` that tells them apart. `BreadcrumbPage` sets `aria-current="page"` so screen readers announce where you are. Separators and the ellipsis are hidden from assistive technology, so never let them carry meaning: keep every hidden level reachable from a button or link.
+
+## Related
+
+- [Pagination](/docs/v0/components/pagination) to move between pages of the same list.
+- [Tabs](/docs/v0/components/tabs) to switch between views without leaving the page.

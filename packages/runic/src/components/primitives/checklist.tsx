@@ -18,7 +18,10 @@ export function ChecklistMark({
   state,
   className,
   ...props
-}: ComponentProps<"svg"> & { state: ChecklistState }) {
+}: ComponentProps<"svg"> & {
+  /** Which mark to draw: a check for `done`, a dashed box for `partial` or a cross for `missing`. */
+  state: ChecklistState;
+}) {
   if (state === "done") {
     return (
       <RuneCheck
@@ -150,6 +153,7 @@ export function Checklist({
 }
 
 type ChecklistGroupProps = Omit<ComponentProps<"section">, "title"> & {
+  /** The group’s heading, rendered at `level`. */
   title: ReactNode;
   /** A summary such as "6/8", shown opposite the title. */
   summary?: ReactNode;
@@ -194,6 +198,7 @@ export function ChecklistGroup({
 }
 
 type ChecklistItemProps = ComponentProps<"li"> & {
+  /** Sets the mark, the words read before the item and, for `missing`, the strike-through. */
   state: ChecklistState;
   /** Trailing detail, such as a count or who can cover a missing item. */
   detail?: ReactNode;

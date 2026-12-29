@@ -5,6 +5,9 @@ group: Data display
 ---
 
 import Example from "@/examples/v0/badge";
+import Count from "@/examples/v0/badge-count";
+import Labels from "@/examples/v0/badge-labels";
+import Status from "@/examples/v0/badge-status";
 
 ## Preview
 
@@ -16,7 +19,33 @@ import Example from "@/examples/v0/badge";
 
 <Import module="badge" />
 
-Use `default`, `secondary`, `outline` or `ghost` for labels. Use `success`, `warning` and `destructive` for statuses. For a linked badge, pass an anchor through `render` with `variant="link"`.
+Choose a `variant` by meaning: `success`, `warning` and `destructive` for status, `default`, `secondary`, `outline` and `ghost` for labels, and `link` for a badge that navigates. Pass an anchor through `render` to make a badge a link.
+
+## Examples
+
+### Status with an icon
+
+Put an icon before the word in a status badge. The badge sizes it to 12px; set `aria-hidden="true"` on it, because the word already says the status.
+
+<ExamplePreview name="badge-status">
+  <Status />
+</ExamplePreview>
+
+### Labels and links
+
+Use `default` for the one label that matters most, `secondary` or `outline` for neutral facts and `ghost` for minor ones. For a tag that opens a filtered list, set `variant="link"` and pass `render={<a href="…" />}`.
+
+<ExamplePreview name="badge-labels">
+  <Labels />
+</ExamplePreview>
+
+### Counts
+
+Badges set figures in tabular widths, so counts of different lengths line up. Give count badges a minimum width and align them to the end so the digits sit in columns.
+
+<ExamplePreview name="badge-count">
+  <Count />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +53,12 @@ Use `default`, `secondary`, `outline` or `ghost` for labels. Use `success`, `war
 
 ## Accessibility
 
-Describe each state in text so colour is supplemental. Keep labels brief enough to fit on one line.
+Name the status in words, such as "Delayed" or "Cancelled", so the colour only supports them. A badge is plain text to screen readers, so make sure the text around it gives a count its meaning, such as "Free spaces on the 08:15 to Vaxholm".
+
+Keep badge text to one or two words. Badges are small, so a linked badge is a small target: in a dense list, also link the row or its title.
+
+## Related
+
+- [Notice](/docs/v0/components/notice) for a message that needs a sentence or an action.
+- [Kbd](/docs/v0/components/kbd) to show a key or shortcut.
+- [Toggle group](/docs/v0/components/toggle-group) for filters that people switch on and off in place.

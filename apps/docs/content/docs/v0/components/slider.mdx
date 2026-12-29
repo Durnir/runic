@@ -5,6 +5,8 @@ group: Forms
 ---
 
 import Example from "@/examples/v0/slider";
+import Disabled from "@/examples/v0/slider-disabled";
+import Steps from "@/examples/v0/slider-steps";
 
 ## Preview
 
@@ -16,12 +18,49 @@ import Example from "@/examples/v0/slider";
 
 <Import module="slider" />
 
-Use a number for one thumb and an array for a range. Set `min`, `max` and `step` to constrain values. Use `onValueChange` for live feedback and `onValueCommitted` to save a finished change.
+Use a number for one thumb and an array for a range, as in the preview. Set `min`, `max` and `step` to constrain values, `largeStep` for the Page Up and Page Down keys, and `minStepsBetweenValues` to keep a range’s thumbs apart. Use `onValueChange` for live feedback and `onValueCommitted` to save a finished change.
+
+## Examples
+
+### Steps and a visible value
+
+Set `step` so the thumb snaps to useful values, and show the current value in text beside the label. `getAriaValueText` gives screen readers the same value with its unit.
+
+<ExamplePreview name="slider-steps">
+  <Steps />
+</ExamplePreview>
+
+### Disabled
+
+A `disabled` slider still shows its value. Say in text what would let people change it, and point `aria-describedby` at that text.
+
+<ExamplePreview name="slider-disabled">
+  <Disabled />
+</ExamplePreview>
 
 ## API reference
 
 <ApiReference module="slider" />
 
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["ArrowRight / ArrowUp", "Increases the value by one step."],
+    ["ArrowLeft / ArrowDown", "Decreases the value by one step."],
+    ["PageUp / Shift+ArrowRight / Shift+ArrowUp", "Increases the value by a large step, 10 by default."],
+    ["PageDown / Shift+ArrowLeft / Shift+ArrowDown", "Decreases the value by a large step."],
+    ["Home / End", "Moves the thumb to the minimum or maximum. In a range, a thumb stops at its neighbour."],
+    ["Tab / Shift+Tab", "Moves focus to the next or previous thumb or control."],
+  ]}
+/>
+
 ## Accessibility
 
-Give each thumb a distinct name with `getAriaLabel` and describe units with `getAriaValueText`. Arrow keys adjust the value by one step. Home and End move to the allowed limits.
+Name the slider with `aria-labelledby` pointing at its visible label, or with `aria-label`. In a range, give each thumb its own name with `getAriaLabel`. Describe units with `getAriaValueText`, and show the value in text too, since the thumb’s position alone is hard to read. The slider offers a 44px target on touch screens.
+
+## Related
+
+- [Input](/docs/v0/components/input) with `type="number"` when people need an exact value.
+- [Radio group](/docs/v0/components/radio-group) or [Select](/docs/v0/components/select) for a few named values.
+- [Progress](/docs/v0/components/progress) to show a value people can’t change.

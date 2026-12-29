@@ -5,6 +5,9 @@ group: Feedback
 ---
 
 import Example from "@/examples/v0/notice";
+import Action from "@/examples/v0/notice-action";
+import Alert from "@/examples/v0/notice-alert";
+import Empty from "@/examples/v0/notice-empty";
 
 ## Preview
 
@@ -16,7 +19,33 @@ import Example from "@/examples/v0/notice";
 
 <Import module="notice" />
 
-Choose `tip`, `warning`, `error` or `empty`. Pass an optional `action` to help someone resolve the issue.
+Set `variant` to `tip` for guidance, `warning` for a risk, `error` for a problem to fix or `empty` for a section with nothing in it yet. Tips, warnings and errors draw their own icon. Pass `action` to put a button or link on the right that resolves the notice.
+
+## Examples
+
+### With an action
+
+Give the notice an `action` when there is one clear next step. Name the step in the button, such as "Change departure", rather than "OK" or "Learn more".
+
+<ExamplePreview name="notice-action">
+  <Action />
+</ExamplePreview>
+
+### Empty state
+
+Use `variant="empty"` where a list or section has nothing to show yet. It centres its text, drops the icon and puts the action underneath. Say what will appear here and how to add it.
+
+<ExamplePreview name="notice-empty">
+  <Empty />
+</ExamplePreview>
+
+### Errors after an action
+
+When a notice appears because something failed, set `role="alert"` so screen readers read it at once. Confirm routine results in a `role="status"` region that is already on the page. If the notice closes while it holds focus, move focus back to the control that started the task.
+
+<ExamplePreview name="notice-alert">
+  <Alert />
+</ExamplePreview>
 
 ## API reference
 
@@ -24,4 +53,12 @@ Choose `tip`, `warning`, `error` or `empty`. Pass an optional `action` to help s
 
 ## Accessibility
 
-Explain the issue in text. For updates that appear after an action, use `role="status"` for routine changes and reserve `role="alert"` for urgent errors.
+Say what happened and what to do next in the text. The icon is hidden from screen readers and the colour only supports the words, so the message has to stand on its own.
+
+Notices that are part of the page when it loads need no role. Add `role="alert"` only to an urgent error that appears after an action, and `role="status"` to a tip or confirmation that appears after one. A status region announces changes to its content, so render it empty first and fill it in later.
+
+## Related
+
+- [Alert dialog](/docs/v0/components/alert-dialog) when someone must respond before they can go on.
+- [Badge](/docs/v0/components/badge) for a short status on a single item, such as a delayed departure.
+- [Progress](/docs/v0/components/progress) to show a task that is still running.

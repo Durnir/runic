@@ -6,6 +6,7 @@ group: Rosters and schedules
 
 import Example from "@/examples/v0/date-strip";
 import Narrow from "@/examples/v0/date-strip-narrow";
+import Week from "@/examples/v0/date-strip-week";
 
 ## Preview
 
@@ -17,26 +18,52 @@ import Narrow from "@/examples/v0/date-strip-narrow";
 
 <Import module="date-strip" />
 
-Pass a `start` date and the number of `days`, 14 by default. Pass an ISO date such as `"2027-01-04"`, or a `Date`, which is read in `timeZone`. Days are calendar dates, so month and year boundaries and daylight-saving changes never skip a day. `getDateStripDays` returns the same days if you need them elsewhere.
+Pass a `start` date and the number of `days`, 14 by default, and return each day’s content from `renderDay`. A day with no content is drawn quietly, without a surface. `hrefFor` makes a day a link, and `linkComponent` swaps in a router’s link. Keep other links out of a linked day’s content.
 
-`renderDay` returns the content of each day. A day with no content is drawn quietly, without a surface. `hrefFor` makes a day a link, and `linkComponent` swaps in a router's link. Keep links out of the day content when the day itself is a link.
+Pass an ISO date such as `"2027-01-04"`, or a `Date`, which is read in `timeZone`. Days are calendar dates, so month and year boundaries and daylight-saving changes never skip a day. Weekday and month names come from `Intl` in the given `locale`. `getDateStripDays` returns the same days if you need them elsewhere.
 
-Put a note under the strip with `caption`, such as the time zone the days follow, and a second note at the end of the same line with `captionEnd`, such as a count. Both are set in small muted text, and the end note wraps under the first on a narrow strip.
+Today is marked with `aria-current="date"`, the accent stroke on its top edge and a "Today" label. Pass `today` to choose the day; by default it is the current day in `timeZone`. Put a note under the strip with `caption`, such as the time zone the days follow, and a second note at the end of the same line with `captionEnd`, such as a count. The end note wraps under the first on a narrow strip.
 
-Weekday and month names come from `Intl` in the given `locale`. Today is marked with `aria-current="date"`, the accent stroke on its top edge and a "Today" label. Pass `today` to choose the day, or `null` to mark none; by default it is the current day in `timeZone`.
+## Examples
 
-## Narrow containers
+### Narrow containers
 
-The strip puts every day on one row, up to 14, while each day keeps 3.75rem. Below that, it shows `compactPerRow` days per row, seven by default. Change the row count with `perRow` and the threshold with `minDayWidth`. Content can adapt too: query the strip's `runic-date-strip` container, for example with Tailwind's `@max-[40rem]/runic-date-strip:hidden`.
+The strip puts every day on one row, up to 14, while each day keeps 3.75rem. Below that, it shows `compactPerRow` days per row, seven by default. Change the row count with `perRow` and the threshold with `minDayWidth`. Content can adapt too: query the strip’s `runic-date-strip` container, for example with Tailwind’s `@max-[40rem]/runic-date-strip:hidden`. Here a phone-width column shows counts instead of names.
 
 <ExamplePreview name="date-strip-narrow" ground>
   <Narrow />
+</ExamplePreview>
+
+### A past week
+
+Set `today={null}` when the range doesn’t include today, such as last week’s sign-ups, so no day carries the stroke. Leave out `hrefFor` when the days only report: nothing in the strip takes focus. Here `days={7}` crosses the new year, and the month name appears on the first day and on the 1st.
+
+<ExamplePreview name="date-strip-week" ground>
+  <Week />
 </ExamplePreview>
 
 ## API reference
 
 <ApiReference module="date-strip" />
 
+## Keyboard
+
+Only linked days take focus. Days without a link are skipped.
+
+<Keyboard
+  keys={[
+    ["Enter", "Follows the focused day’s link."],
+    ["Tab / Shift+Tab", "Moves focus to the next or previous linked day."],
+  ]}
+/>
+
 ## Accessibility
 
-The strip is a list named by its date range and described by its caption. Each day reads its full date, "Today" when it applies, then its content. Name a linked day yourself with `labelFor`. Pass `today` explicitly when the server and the browser may be in different time zones.
+The strip is a list named by its date range and described by its caption. Each day reads its full date, "Today" when it applies, then its content; the short weekday, number and month are hidden from screen readers. A linked day takes that text as its name, or name it yourself with `labelFor`. Keyboard focus draws the 2px ink ring inside a linked day.
+
+Write day content that reads well after the date, and mark a cancelled event in words as well as with a strike, as the preview does. Pass `today` explicitly when the server and the browser may be in different time zones.
+
+## Related
+
+- [Day ledger](/docs/v0/components/day-ledger) for the full rows of each day, which the strip’s days can link to.
+- [Toggle group](/docs/v0/components/toggle-group) when choosing a day should filter the page in place instead of following a link.

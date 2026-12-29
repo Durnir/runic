@@ -32,6 +32,7 @@ type DayGroupProps = Omit<ComponentProps<"section">, "children"> & {
   todayLabel?: string;
   /** The heading level of the date. */
   level?: 2 | 3 | 4 | 5 | 6;
+  /** The day’s rows. */
   children?: ReactNode;
 };
 
