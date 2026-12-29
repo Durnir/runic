@@ -56,6 +56,7 @@ export default function Example() {
             { value: roster, label: "on the roster" },
             { value: waiting, label: "waiting" },
           ]}
+          emptyLabel="Nobody signed up"
         />
       ))}
     </TallyStrip>

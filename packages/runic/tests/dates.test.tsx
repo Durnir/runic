@@ -128,6 +128,44 @@ describe("DateStrip", () => {
   });
 });
 
+describe("DateStrip caption", () => {
+  it("sets a caption and its end under the strip and describes the days", () => {
+    const view = render(
+      <DateStrip
+        start="2027-01-04"
+        days={7}
+        today={null}
+        locale="en-GB"
+        caption="Days follow the server's timezone (Europe/Oslo)."
+        captionEnd="10 in the next two weeks, 1 cancelled."
+      />,
+    );
+    const caption = view.container.querySelector('[data-slot="date-strip-caption"]') as HTMLElement;
+    expect(caption.classList.contains("runic-date-strip-caption")).toBe(true);
+    expect(caption.previousElementSibling?.tagName).toBe("OL");
+    expect(caption.querySelector('[data-slot="date-strip-caption-start"]')?.textContent).toBe(
+      "Days follow the server's timezone (Europe/Oslo).",
+    );
+    expect(caption.querySelector('[data-slot="date-strip-caption-end"]')?.textContent).toBe(
+      "10 in the next two weeks, 1 cancelled.",
+    );
+    const list = view.getByRole("list", { name: "4 Jan – 10 Jan" });
+    expect(list.getAttribute("aria-describedby")).toBe(caption.id);
+  });
+
+  it("pushes a lone end note to the end, and draws no caption by default", () => {
+    const lone = render(
+      <DateStrip start="2027-01-04" days={7} today={null} captionEnd="3 raids" />,
+    );
+    const end = lone.container.querySelector('[data-slot="date-strip-caption-end"]');
+    expect(end?.classList.contains("ms-auto")).toBe(true);
+    lone.unmount();
+    const plain = render(<DateStrip start="2027-01-04" days={7} today={null} />);
+    expect(plain.container.querySelector('[data-slot="date-strip-caption"]')).toBeNull();
+    expect(plain.getByRole("list").hasAttribute("aria-describedby")).toBe(false);
+  });
+});
+
 describe("DayLedger", () => {
   it("sets each date on a heading and marks today", () => {
     const view = render(

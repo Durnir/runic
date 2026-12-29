@@ -236,3 +236,89 @@ test("sets the current page on a tint", async ({ page }) => {
     .getByRole("link", { name: "Page 1" });
   await expect(current).toHaveCSS("background-color", "rgb(217, 221, 213)", { timeout: 2000 });
 });
+
+test("reads a slot's title and subtitle apart and colours its title", async ({ page }) => {
+  await page.goto(`${root}slot-grid`);
+  const ilsa = page.getByRole("checkbox", { name: /^Ilsa Marrow, Striker\b/ });
+  await expect(ilsa).toBeChecked();
+  const title = page.locator('[data-slot="slot-title"][class*="text-(--member)"]', {
+    hasText: "Bram Holt",
+  });
+  await expect(title).toHaveClass(/text-\(--member\)/);
+  const color = await title.evaluate((el) => getComputedStyle(el).color);
+  const edge = await title.evaluate(
+    (el) =>
+      getComputedStyle(el.closest('[data-slot="slot"]') as Element, "::before").backgroundColor,
+  );
+  expect(color).toBe(edge);
+});
+
+test("sets checklist groups side by side when there is room", async ({ page }) => {
+  const tops = () =>
+    page
+      .locator('[data-slot="checklist"][data-columns="3"] [data-slot="checklist-group"]')
+      .evaluateAll((groups) =>
+        groups.map((group) => Math.round(group.getBoundingClientRect().top)),
+      );
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${root}checklist`);
+  const columns = page.locator('[data-slot="checklist-columns"]');
+  const legend = columns.locator('[data-slot="checklist-legend"]');
+  const footer = columns.locator('[data-slot="checklist-footer"]');
+  const width = async (locator: typeof columns) =>
+    Math.round((await locator.boundingBox())?.width ?? 0);
+  const groups = await tops();
+  expect(new Set(groups).size).toBe(1);
+  expect(await width(legend)).toBe(await width(columns));
+  expect(await width(footer)).toBe(await width(columns));
+  await page.setViewportSize({ width: 390, height: 900 });
+  const stacked = await tops();
+  expect(new Set(stacked).size).toBe(3);
+  expect(await width(footer)).toBe(await width(columns));
+});
+
+test("captions the date strip on one line, stacking when narrow", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${root}date-strip`);
+  const strip = page.locator('[data-slot="date-strip"]').first();
+  const caption = strip.locator('[data-slot="date-strip-caption"]');
+  const start = caption.locator('[data-slot="date-strip-caption-start"]');
+  const end = caption.locator('[data-slot="date-strip-caption-end"]');
+  await expect(start).toHaveText("Days follow the guild's time zone (Europe/Oslo).");
+  await expect(end).toHaveText("11 in the next two weeks, 1 cancelled.");
+  await expect(caption).toHaveCSS("font-size", "12px");
+  // The hairlines moved onto the list: every row is still full and fits.
+  const rows = await strip.locator("ol").evaluate((list) => {
+    const tops = [...list.children].map((cell) => Math.round(cell.getBoundingClientRect().top));
+    const last = list.lastElementChild?.getBoundingClientRect().right ?? 0;
+    return {
+      counts: [...new Set(tops)].map((top) => tops.filter((t) => t === top).length),
+      overflow: list.scrollWidth - list.clientWidth,
+      gap: Math.round(list.getBoundingClientRect().right - last),
+    };
+  });
+  expect([[14], [7, 7]]).toContainEqual(rows.counts);
+  expect(rows.overflow).toBe(0);
+  expect(rows.gap).toBe(0);
+  const box = async (locator: typeof caption) =>
+    (await locator.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 };
+  let [s, e, c] = [await box(start), await box(end), await box(caption)];
+  expect(Math.round(s.y)).toBe(Math.round(e.y));
+  expect(Math.round(s.x)).toBe(Math.round(c.x));
+  expect(Math.round(e.x + e.width)).toBe(Math.round(c.x + c.width));
+  const list = await box(strip.locator("ol"));
+  expect(c.y).toBeGreaterThanOrEqual(list.y + list.height);
+  await page.setViewportSize({ width: 390, height: 900 });
+  [s, e, c] = [await box(start), await box(end), await box(caption)];
+  expect(e.y).toBeGreaterThan(s.y);
+  expect(Math.round(e.x)).toBe(Math.round(c.x));
+});
+
+test("says why an empty tally cell is empty", async ({ page }) => {
+  await page.goto(`${root}tally-strip`);
+  const warlock = page.getByRole("listitem").filter({ hasText: "Warlock" });
+  await expect(warlock).toHaveAttribute("data-empty", "");
+  await expect(warlock.locator('[data-slot="tally-cell-empty"]')).toHaveText("Nobody signed up");
+  const druid = page.getByRole("listitem").filter({ hasText: "Druid" });
+  await expect(druid.locator('[data-slot="tally-cell-empty"]')).toHaveCount(0);
+});

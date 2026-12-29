@@ -1,5 +1,16 @@
 # @durnir/runic
 
+## 0.3.0
+
+### Minor Changes
+
+- Fill gaps found while adopting the roster and schedule components. Every change is additive, and the components still render as server components.
+
+  - `Slot` takes `titleClassName` and `subtitleClassName`, merged onto its `slot-title` and `slot-subtitle` parts, so a title can take a class colour without a descendant selector. An unseen comma now separates the title and subtitle, so a slot reads "Bram Holt, Protection Warrior" in its text and accessible name, and a selectable slot's checkbox takes that name. The comma sits at the end of the `slot-title` part, so browsers read no space before it, and stays transparent in forced colours.
+  - `Checklist` takes `columns` (1, 2 or 3). It queries its own width, sets groups side by side while each keeps about 15rem and stacks them when it cannot, with three columns stepping down through two. The legend and a new `footer` span every column. `legendClassName` styles the legend. Without `columns` the layout is unchanged.
+  - `TallyCell` takes `emptyLabel`, shown in place of the counts while the cell is empty, such as "Nobody signed up". Children still render as before.
+  - `DateStrip` takes `caption` and `captionEnd`: a note under the strip in small muted text, with a second note at the end of the same line that wraps under the first on a narrow strip. The caption describes the list of days. The strip's top and leading hairlines now sit on the list of days rather than its root, so the caption sits outside them.
+
 ## 0.2.0
 
 ### Minor Changes

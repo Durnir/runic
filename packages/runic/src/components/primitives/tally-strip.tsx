@@ -70,6 +70,8 @@ type TallyCellProps = Omit<ComponentProps<"li">, "title"> & {
   counts?: readonly TallyCount[];
   /** Draws the empty state: no surface, no cap and a greyed media. Defaults to no counts above zero. */
   empty?: boolean;
+  /** Shown in place of the counts while the cell is empty, such as "Nobody signed up". */
+  emptyLabel?: ReactNode;
 };
 
 const isZero = (value: ReactNode) => value === 0 || value === "0";
@@ -82,6 +84,7 @@ export function TallyCell({
   title,
   counts = [],
   empty,
+  emptyLabel,
   style,
   children,
   ...props
@@ -115,6 +118,11 @@ export function TallyCell({
               {count.label}
             </span>
           ))}
+        </span>
+      )}
+      {none && emptyLabel != null && (
+        <span data-slot="tally-cell-empty" className="text-xs leading-[1.45]">
+          {emptyLabel}
         </span>
       )}
       {children}

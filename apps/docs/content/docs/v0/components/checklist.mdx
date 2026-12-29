@@ -4,6 +4,7 @@ description: Show which requirements are met, partly met or missing.
 ---
 
 import Example from "@/examples/v0/checklist";
+import Columns from "@/examples/v0/checklist-columns";
 
 ## Preview
 
@@ -19,7 +20,15 @@ Put `ChecklistItem` rows inside a `ChecklistGroup` with a `title` and an optiona
 - **Partial** draws a dashed box in grey.
 - **Missing** draws a cross in red, strikes through the label and colours the detail.
 
-Set `legend` on `Checklist` to explain the marks, and pass an object to describe each state in your own words. Lay groups out in columns with a grid class on `Checklist`.
+Set `legend` on `Checklist` to explain the marks, and pass an object to describe each state in your own words. Style the legend list with `legendClassName`. Put a closing note in `footer`.
+
+## Columns
+
+Set `columns` to 2 or 3 to set groups side by side. The checklist queries its own width, so it works in any column: groups share a row while each keeps about 15rem, and stack when they do not. Three columns step down through two. The legend and the footer span every column. Without `columns`, groups stack as before.
+
+<ExamplePreview name="checklist-columns" scene ground>
+  <Columns />
+</ExamplePreview>
 
 ## Accessibility
 

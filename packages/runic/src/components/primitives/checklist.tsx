@@ -60,6 +60,8 @@ export function ChecklistMark({
   );
 }
 
+export type ChecklistColumns = 1 | 2 | 3;
+
 type ChecklistProps = ComponentProps<"div"> & {
   /**
    * Shows a legend of the three marks above the groups. Pass labels to
@@ -68,6 +70,16 @@ type ChecklistProps = ComponentProps<"div"> & {
   legend?: boolean | Partial<Record<ChecklistState, ReactNode>>;
   /** A name for the legend list. */
   legendLabel?: string;
+  /** Classes for the legend list. Merged with its own. */
+  legendClassName?: string;
+  /**
+   * The most groups to set side by side. The checklist queries its own width,
+   * so groups share a row when there is room and stack when there is not.
+   * The legend and the footer span every column. Defaults to 1, a single stack.
+   */
+  columns?: ChecklistColumns;
+  /** A note after the groups, such as what is still needed. Spans every column. */
+  footer?: ReactNode;
 };
 
 /** Groups of tri-state items: done, partial and missing. */
@@ -75,21 +87,23 @@ export function Checklist({
   className,
   legend = false,
   legendLabel = "Legend",
+  legendClassName,
+  columns = 1,
+  footer,
   children,
   ...props
 }: ChecklistProps) {
   const words = typeof legend === "object" ? legend : {};
-  return (
-    <div
-      data-slot="checklist"
-      className={cn("flex flex-col gap-5 font-runic text-sm text-runic-ink", className)}
-      {...props}
-    >
+  const parts = (
+    <>
       {legend && (
         <ul
           aria-label={legendLabel}
           data-slot="checklist-legend"
-          className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-runic-secondary"
+          className={cn(
+            "flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-runic-secondary",
+            legendClassName,
+          )}
         >
           {order.map((state) => (
             <li key={state} data-state={state} className="inline-flex items-center gap-1.5">
@@ -100,6 +114,37 @@ export function Checklist({
         </ul>
       )}
       {children}
+      {footer != null && (
+        <div data-slot="checklist-footer" className="min-w-0">
+          {footer}
+        </div>
+      )}
+    </>
+  );
+  const cols = Math.min(3, Math.max(1, Math.floor(columns))) as ChecklistColumns;
+  if (cols === 1) {
+    return (
+      <div
+        data-slot="checklist"
+        className={cn("flex flex-col gap-5 font-runic text-sm text-runic-ink", className)}
+        {...props}
+      >
+        {parts}
+      </div>
+    );
+  }
+  // A grid can only follow a container's width from inside it, so the
+  // columns sit in an inner grid under the queried root.
+  return (
+    <div
+      data-slot="checklist"
+      data-columns={cols}
+      className={cn("runic-checklist min-w-0 font-runic text-sm text-runic-ink", className)}
+      {...props}
+    >
+      <div data-slot="checklist-columns" className="runic-checklist-columns">
+        {parts}
+      </div>
     </div>
   );
 }

@@ -14,6 +14,9 @@ const events: Record<string, { name: string; cancelled?: boolean }[]> = {
   "2027-01-16": [{ name: "Hyjal" }],
 };
 
+const total = Object.values(events).flat();
+const cancelled = total.filter((event) => event.cancelled).length;
+
 export default function Example() {
   return (
     <DateStrip
@@ -21,6 +24,9 @@ export default function Example() {
       start="2027-01-04"
       today="2027-01-04"
       locale="en-GB"
+      timeZone="Europe/Oslo"
+      caption="Days follow the guild's time zone (Europe/Oslo)."
+      captionEnd={`${total.length} in the next two weeks, ${cancelled} cancelled.`}
       hrefFor={(day) => (events[day.iso] ? `#day-${day.iso}` : undefined)}
       renderDay={(day) => {
         const list = events[day.iso];

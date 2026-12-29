@@ -121,6 +121,67 @@ describe("slots", () => {
     fireEvent.click(view.getByText("Corra Vane"));
     expect(new FormData(form).getAll("player")).toEqual(["bram", "corra"]);
   });
+
+  it("names a selectable slot's checkbox with its title and subtitle apart", () => {
+    const view = render(
+      <SlotGrid>
+        <SlotGroup label="Group 1">
+          <Slot
+            selectable
+            name="player"
+            value="bram"
+            title="Bram Holt"
+            subtitle="Protection Warrior"
+          />
+          <Slot title="Corra Vane" subtitle="Holy Paladin" />
+          <Slot title="Edric Fane" />
+        </SlotGroup>
+      </SlotGrid>,
+    );
+    const box = view.getByRole("checkbox", { name: "Bram Holt, Protection Warrior" });
+    expect(box.closest("label")?.textContent).toBe("Bram Holt, Protection Warrior");
+    const [, corra, edric] = view.getAllByRole("listitem");
+    expect(corra.textContent).toBe("Corra Vane, Holy Paladin");
+    expect(edric.textContent).toBe("Edric Fane");
+    expect(edric.querySelector(".runic-slot-separator")).toBeNull();
+    // The comma sits inside the title, so browsers read no space before it.
+    const separator = corra.querySelector(".runic-slot-separator");
+    expect(separator?.parentElement?.dataset.slot).toBe("slot-title");
+    expect(styles).toMatch(
+      /\.runic-slot-separator \{\s*color: transparent;\s*forced-color-adjust: none;/,
+    );
+  });
+
+  it("merges title and subtitle classes onto their parts", () => {
+    const view = render(
+      <SlotGrid>
+        <SlotGroup label="Group 1">
+          <Slot
+            title="Bram Holt"
+            subtitle="Protection Warrior"
+            titleClassName="text-warrior"
+            subtitleClassName="italic"
+          />
+          <Slot
+            selectable
+            name="player"
+            value="corra"
+            title="Corra Vane"
+            titleClassName="underline"
+          />
+        </SlotGroup>
+      </SlotGrid>,
+    );
+    const titles = view.container.querySelectorAll('[data-slot="slot-title"]');
+    expect([...titles[0].classList]).toEqual(
+      expect.arrayContaining(["runic-slot-title", "truncate", "font-semibold", "text-warrior"]),
+    );
+    expect(titles[1].classList.contains("underline")).toBe(true);
+    const subtitle = view.container.querySelector('[data-slot="slot-subtitle"]');
+    expect([...(subtitle?.classList ?? [])]).toEqual(
+      expect.arrayContaining(["runic-slot-subtitle", "text-runic-secondary", "italic"]),
+    );
+  });
 });
 
 describe("segmented meter", () => {
@@ -218,6 +279,74 @@ describe("checklist", () => {
       /\.runic-checklist-item\[data-state="missing"\] \[data-slot="checklist-label"\] \{\s*text-decoration: line-through;/,
     );
   });
+
+  it("keeps a single stack by default", () => {
+    const view = render(
+      <Checklist legend legendClassName="mb-2" footer="Two to go.">
+        <ChecklistGroup title="Supplies">
+          <ChecklistItem state="done">Water</ChecklistItem>
+        </ChecklistGroup>
+      </Checklist>,
+    );
+    const root = view.container.firstElementChild as HTMLElement;
+    expect(root.dataset.slot).toBe("checklist");
+    expect(root.hasAttribute("data-columns")).toBe(false);
+    expect(root.classList.contains("flex-col")).toBe(true);
+    expect([...root.children].map((child) => (child as HTMLElement).dataset.slot)).toEqual([
+      "checklist-legend",
+      "checklist-group",
+      "checklist-footer",
+    ]);
+    expect(view.getByRole("list", { name: "Legend" }).classList.contains("mb-2")).toBe(true);
+  });
+
+  it("sets groups in columns that the legend and footer span", () => {
+    const view = render(
+      <Checklist legend columns={3} footer="Two to go." className="w-full">
+        <ChecklistGroup title="Buffs">
+          <ChecklistItem state="done">Fortitude</ChecklistItem>
+        </ChecklistGroup>
+        <ChecklistGroup title="Utility">
+          <ChecklistItem state="missing">Curse removal</ChecklistItem>
+        </ChecklistGroup>
+      </Checklist>,
+    );
+    const root = view.container.firstElementChild as HTMLElement;
+    expect(root.dataset.columns).toBe("3");
+    expect(root.classList.contains("runic-checklist")).toBe(true);
+    expect(root.classList.contains("w-full")).toBe(true);
+    const grid = root.firstElementChild as HTMLElement;
+    expect(grid.dataset.slot).toBe("checklist-columns");
+    expect([...grid.children].map((child) => (child as HTMLElement).dataset.slot)).toEqual([
+      "checklist-legend",
+      "checklist-group",
+      "checklist-group",
+      "checklist-footer",
+    ]);
+    expect(styles).toMatch(/\.runic-checklist \{\s*container: runic-checklist \/ inline-size;/);
+    expect(styles).toMatch(
+      /> :is\(\[data-slot="checklist-legend"\], \[data-slot="checklist-footer"\]\) \{\s*grid-column: 1 \/ -1;/,
+    );
+    expect(styles).toMatch(
+      /@container runic-checklist \(width >= 32rem\) \{\s*\.runic-checklist\[data-columns\] > \.runic-checklist-columns \{\s*--runic-checklist-columns: 2;/,
+    );
+    expect(styles).toMatch(
+      /@container runic-checklist \(width >= 49rem\) \{\s*\.runic-checklist\[data-columns="3"\] > \.runic-checklist-columns \{\s*--runic-checklist-columns: 3;/,
+    );
+  });
+
+  it("treats one column as the default stack", () => {
+    const view = render(
+      <Checklist columns={1}>
+        <ChecklistGroup title="Supplies">
+          <ChecklistItem state="done">Water</ChecklistItem>
+        </ChecklistGroup>
+      </Checklist>,
+    );
+    const root = view.container.firstElementChild as HTMLElement;
+    expect(root.hasAttribute("data-columns")).toBe(false);
+    expect(root.querySelector('[data-slot="checklist-columns"]')).toBeNull();
+  });
 });
 
 describe("tally strip", () => {
@@ -242,6 +371,37 @@ describe("tally strip", () => {
     expect(
       view.getByRole("list", { name: "Crew" }).style.getPropertyValue("--runic-tally-count"),
     ).toBe("2");
+  });
+
+  it("says why an empty cell is empty, and still renders children", () => {
+    const view = render(
+      <TallyStrip aria-label="Crew">
+        <TallyCell
+          title="Navigators"
+          counts={[{ value: 2, label: "aboard" }]}
+          emptyLabel="Nobody signed up"
+        />
+        <TallyCell
+          title="Cooks"
+          counts={[{ value: 0, label: "aboard" }]}
+          emptyLabel="Nobody signed up"
+        />
+        <TallyCell title="Pilots" empty emptyLabel={<em>Not needed</em>} />
+        <TallyCell title="Gunners" counts={[]}>
+          <span>Nobody yet</span>
+        </TallyCell>
+      </TallyStrip>,
+    );
+    const [navigators, cooks, pilots, gunners] = view.getAllByRole("listitem");
+    expect(navigators.querySelector('[data-slot="tally-cell-empty"]')).toBeNull();
+    expect(navigators.textContent).toBe("Navigators2aboard");
+    expect(cooks.querySelector('[data-slot="tally-cell-empty"]')?.textContent).toBe(
+      "Nobody signed up",
+    );
+    expect(pilots.querySelector("em")?.textContent).toBe("Not needed");
+    expect(gunners.hasAttribute("data-empty")).toBe(true);
+    expect(gunners.querySelector('[data-slot="tally-cell-empty"]')).toBeNull();
+    expect(gunners.textContent).toBe("GunnersNobody yet");
   });
 
   it("shows a message when there are no cells", () => {

@@ -821,6 +821,12 @@
   .runic-slot-title {
     grid-area: title;
   }
+  /* Read, never seen: the comma between a slot's title and subtitle. */
+  .runic-slot-separator {
+    color: transparent;
+    forced-color-adjust: none;
+    user-select: none;
+  }
   .runic-slot-subtitle {
     grid-area: subtitle;
   }
@@ -1005,26 +1011,57 @@
     text-decoration-thickness: 1px;
   }
 
+  /* Checklist columns: groups share a row while each keeps 15rem, and the
+     legend and footer span the row. Three columns step down through two. */
+  .runic-checklist {
+    container: runic-checklist / inline-size;
+  }
+  .runic-checklist-columns {
+    display: grid;
+    grid-template-columns: repeat(var(--runic-checklist-columns, 1), minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem 2rem;
+  }
+  .runic-checklist-columns > :is([data-slot="checklist-legend"], [data-slot="checklist-footer"]) {
+    grid-column: 1 / -1;
+  }
+  @container runic-checklist (width >= 32rem) {
+    .runic-checklist[data-columns] > .runic-checklist-columns {
+      --runic-checklist-columns: 2;
+    }
+  }
+  @container runic-checklist (width >= 49rem) {
+    .runic-checklist[data-columns="3"] > .runic-checklist-columns {
+      --runic-checklist-columns: 3;
+    }
+  }
+
   /* Date strip: every day on one row while each keeps --runic-day-min,
      otherwise the compact row count. */
   .runic-date-strip {
     container: runic-date-strip / inline-size;
+  }
+  /* The days carry the hairlines, so a caption can sit under them. Their
+     inner width is the strip's less the 1px leading hairline. */
+  .runic-date-strip-days {
+    --runic-strip-inner: calc(100cqi - 1px);
+    display: grid;
+    margin: 0;
+    padding: 0;
     border-block-start: 1px solid var(--runic-border);
     border-inline-start: 1px solid var(--runic-border);
-  }
-  .runic-date-strip-days {
-    display: grid;
+    list-style: none;
     grid-template-columns: repeat(
         auto-fill,
         minmax(
           calc(
             max(
-              100cqi /
+              var(--runic-strip-inner) /
               var(--runic-strip-wide),
               min(
-                100cqi /
+                var(--runic-strip-inner) /
                 var(--runic-strip-narrow),
-                (var(--runic-strip-wide) * var(--runic-day-min) - 100cqi) *
+                (var(--runic-strip-wide) * var(--runic-day-min) - var(--runic-strip-inner)) *
                 1000
               )
             ) -
@@ -1033,6 +1070,21 @@
           1fr
         )
       );
+  }
+  /* A caption under the strip: small muted text, its trailing part on the
+     same line and pushed to the end, wrapping under the start when narrow. */
+  .runic-date-strip-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-block-start: 8px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--runic-secondary);
+  }
+  .runic-date-strip-caption > * {
+    min-width: 0;
   }
   .runic-date-strip-cell {
     container: runic-day / inline-size;

@@ -18,6 +18,8 @@ Pass a `start` date and the number of `days`, 14 by default. Pass an ISO date su
 
 `renderDay` returns the content of each day. A day with no content is drawn quietly, without a surface. `hrefFor` makes a day a link, and `linkComponent` swaps in a router's link. Keep links out of the day content when the day itself is a link.
 
+Put a note under the strip with `caption`, such as the time zone the days follow, and a second note at the end of the same line with `captionEnd`, such as a count. Both are set in small muted text, and the end note wraps under the first on a narrow strip.
+
 Weekday and month names come from `Intl` in the given `locale`. Today is marked with `aria-current="date"`, the accent stroke on its top edge and a "Today" label. Pass `today` to choose the day, or `null` to mark none; by default it is the current day in `timeZone`.
 
 ## Narrow containers
@@ -30,4 +32,4 @@ The strip puts every day on one row, up to 14, while each day keeps 3.75rem. Bel
 
 ## Accessibility
 
-The strip is a list named by its date range. Each day reads its full date, "Today" when it applies, then its content. Name a linked day yourself with `labelFor`. Pass `today` explicitly when the server and the browser may be in different time zones.
+The strip is a list named by its date range and described by its caption. Each day reads its full date, "Today" when it applies, then its content. Name a linked day yourself with `labelFor`. Pass `today` explicitly when the server and the browser may be in different time zones.

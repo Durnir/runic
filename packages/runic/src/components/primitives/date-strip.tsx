@@ -1,4 +1,10 @@
-import type { ComponentProps, CSSProperties, ElementType, ReactNode } from "react";
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ElementType,
+  type ReactNode,
+  useId,
+} from "react";
 import {
   addCalendarDays,
   type CalendarDate,
@@ -78,6 +84,16 @@ type DateStripProps = Omit<ComponentProps<"div">, "children"> & {
   labelFor?: (day: DateStripDay, date: string) => string | undefined;
   /** Shown beside the weekday on today's cell. */
   todayLabel?: string;
+  /**
+   * A note under the strip in small muted text, such as the time zone the
+   * days follow. It also describes the list of days.
+   */
+  caption?: ReactNode;
+  /**
+   * A second note on the caption line, set at its end, such as a count. It
+   * wraps under `caption` on a narrow strip.
+   */
+  captionEnd?: ReactNode;
 };
 
 const isEmpty = (content: ReactNode) =>
@@ -102,6 +118,8 @@ export function DateStrip({
   linkComponent: Link = "a",
   labelFor,
   todayLabel = "Today",
+  caption,
+  captionEnd,
   className,
   style,
   "aria-label": ariaLabel,
@@ -116,6 +134,8 @@ export function DateStrip({
     first && last
       ? `${formatCalendarDate(first, locale, { day: "numeric", month: "short" })} – ${formatCalendarDate(last, locale, { day: "numeric", month: "short" })}`
       : undefined;
+  const captionId = useId();
+  const hasCaption = caption != null || captionEnd != null;
   return (
     <div
       data-slot="date-strip"
@@ -130,7 +150,11 @@ export function DateStrip({
       }
       {...props}
     >
-      <ol aria-label={ariaLabel ?? range} className="runic-date-strip-days">
+      <ol
+        aria-label={ariaLabel ?? range}
+        aria-describedby={hasCaption ? captionId : undefined}
+        className="runic-date-strip-days"
+      >
         {list.map((day) => {
           const content = renderDay?.(day);
           const empty = isEmpty(content);
@@ -177,6 +201,19 @@ export function DateStrip({
           );
         })}
       </ol>
+      {hasCaption && (
+        <div id={captionId} data-slot="date-strip-caption" className="runic-date-strip-caption">
+          {caption != null && <span data-slot="date-strip-caption-start">{caption}</span>}
+          {captionEnd != null && (
+            <span
+              data-slot="date-strip-caption-end"
+              className={caption == null ? "ms-auto" : undefined}
+            >
+              {captionEnd}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

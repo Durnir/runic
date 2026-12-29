@@ -115,6 +115,10 @@ type SlotProps = Omit<ComponentProps<"li">, "title"> & {
   title: ReactNode;
   /** A second line, such as a role or a detail. */
   subtitle?: ReactNode;
+  /** Classes for the title, such as a text colour. Merged with the slot's own. */
+  titleClassName?: string;
+  /** Classes for the subtitle. Merged with the slot's own. */
+  subtitleClassName?: string;
   /** A trailing icon. Give it an accessible name when it carries meaning. */
   glyph?: ReactNode;
   /** The native tooltip. Defaults to the title and subtitle when they are text. */
@@ -145,6 +149,8 @@ export function Slot({
   media,
   title,
   subtitle,
+  titleClassName,
+  subtitleClassName,
   glyph,
   tooltip,
   selectable = false,
@@ -171,16 +177,30 @@ export function Slot({
           {media}
         </span>
       )}
-      <span data-slot="slot-title" className="runic-slot-title truncate font-semibold">
+      <span
+        data-slot="slot-title"
+        className={cn("runic-slot-title truncate font-semibold", titleClassName)}
+      >
         {title}
+        {/* An unseen comma inside the title, and a space after it, keep the
+            title and subtitle apart in the accessible name and textContent:
+            "Bram Holt, Protection Warrior". A visually hidden span would be
+            read as its own block, as "Bram Holt , Protection Warrior". */}
+        {subtitle != null && <span className="runic-slot-separator">,</span>}
       </span>
       {subtitle != null && (
-        <span
-          data-slot="slot-subtitle"
-          className="runic-slot-subtitle truncate text-xs text-runic-secondary"
-        >
-          {subtitle}
-        </span>
+        <>
+          {/* The grid leaves this space out of the layout. */}{" "}
+          <span
+            data-slot="slot-subtitle"
+            className={cn(
+              "runic-slot-subtitle truncate text-xs text-runic-secondary",
+              subtitleClassName,
+            )}
+          >
+            {subtitle}
+          </span>
+        </>
       )}
       {glyph != null && (
         <span data-slot="slot-glyph" className="runic-slot-glyph text-runic-secondary">

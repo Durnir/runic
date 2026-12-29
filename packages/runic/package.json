@@ -1,6 +1,6 @@
 {
   "name": "@durnir/runic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "MIT",
   "description": "React components for Tailwind CSS v4 by Durnir",
