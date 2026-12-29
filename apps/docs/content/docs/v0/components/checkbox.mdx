@@ -1,9 +1,12 @@
 ---
 title: Checkbox
 description: Choose one or more independent options.
+group: Forms
 ---
 
 import Example from "@/examples/v0/checkbox";
+import Description from "@/examples/v0/checkbox-description";
+import SelectAll from "@/examples/v0/checkbox-select-all";
 
 ## Preview
 
@@ -13,8 +16,47 @@ import Example from "@/examples/v0/checkbox";
 
 ## Usage
 
-Use `defaultChecked` for an initial value or pair `checked` with `onCheckedChange`. Set `indeterminate` when only some items in a group are selected.
+<Import module="checkbox" />
+
+Wrap each checkbox and its text in a `Label`. Use `defaultChecked` for an initial value or pair `checked` with `onCheckedChange`. Give a checkbox a `name` and `value` and it submits with a plain form.
+
+## Examples
+
+### Select all
+
+Set `indeterminate` on a parent checkbox while only some of its options are checked. It draws a dash instead of the check. Checking it selects every option, and unchecking it clears them.
+
+<ExamplePreview name="checkbox-select-all">
+  <SelectAll />
+</ExamplePreview>
+
+### Descriptions and disabled options
+
+Put a description under the label and point the checkbox's `aria-describedby` at it, so screen readers read it after the name. A `disabled` checkbox keeps its description to say why it is off.
+
+<ExamplePreview name="checkbox-description">
+  <Description />
+</ExamplePreview>
+
+## API reference
+
+<ApiReference module="checkbox" />
+
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["Space", "Checks or unchecks the focused checkbox."],
+    ["Tab / Shift+Tab", "Moves focus to the next or previous control."],
+  ]}
+/>
 
 ## Accessibility
 
-Wrap each checkbox in a visible label. Press Space to toggle the focused option.
+Keep every label visible: the whole label is the click target. Group related checkboxes in a `fieldset` with a `legend` that names the group. Never use colour alone to show an error: put the message in text and connect it with `aria-describedby`.
+
+## Related
+
+- [Radio group](/docs/v0/components/radio-group) when only one option can be chosen.
+- [Switch](/docs/v0/components/switch) for a setting that applies as soon as it changes.
+- [Dropdown menu](/docs/v0/components/dropdown-menu) checkbox items for options inside a menu.

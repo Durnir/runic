@@ -1,6 +1,7 @@
 ---
 title: Tally strip
 description: Compare counts across a fixed set of categories.
+group: Rosters and schedules
 ---
 
 import Example from "@/examples/v0/tally-strip";
@@ -13,9 +14,15 @@ import Example from "@/examples/v0/tally-strip";
 
 ## Usage
 
+<Import module="tally-strip" />
+
 Put one `TallyCell` per category inside `TallyStrip`. Each cell takes an `accent` colour for its cap, `media`, a `title` and stacked `counts`, each a `value` and a `label`. Counts of zero are left out. A cell with no counts above zero is drawn empty: no surface, no cap and greyed media. Set `empty` on a cell to choose yourself, and `emptyLabel` to say why it is empty, such as "Nobody signed up". Children still render after the counts in any cell.
 
 The cells share one row while each keeps `minCellWidth`, 6.5rem by default, and wrap onto more rows on a narrower strip. A strip with no cells shows its `empty` message instead.
+
+## API reference
+
+<ApiReference module="tally-strip" />
 
 ## Accessibility
 

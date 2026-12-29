@@ -1,20 +1,26 @@
 ---
 title: Input
 description: Collect a single line of text with a labelled field.
+group: Forms
 ---
+
+import Example from "@/examples/v0/input";
 
 ## Preview
 
-<InputExample />
+<ExamplePreview name="input">
+  <Example />
+</ExamplePreview>
 
 ## Usage
 
-```tsx
-import { Input } from "@durnir/runic";
+<Import module="input" />
 
-<label htmlFor="name">Name</label>
-<Input id="name" name="name" autoComplete="name" />
-```
+Pair every input with a visible `Label`, and set `type` and `autoComplete` so browsers offer the right keyboard and saved values. Put a hint under the field and point `aria-describedby` at it.
+
+## API reference
+
+<ApiReference module="input" />
 
 ## Accessibility
 

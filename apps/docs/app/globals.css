@@ -498,13 +498,15 @@ article {
 .toc a:hover,
 .quick a,
 article p a,
+article > ul a,
 main > p a {
   color: var(--runic-signal);
   text-underline-offset: 4px;
 }
 .toc a:hover,
 .quick a:hover,
-article p a {
+article p a,
+article > ul a {
   text-decoration: underline;
 }
 article > h2 {
@@ -544,6 +546,124 @@ article pre {
 }
 article pre + * {
   margin-top: 16px;
+}
+article > h3 {
+  margin: 24px 0 8px;
+}
+article > .command {
+  margin-bottom: 16px;
+}
+/* The generated API reference: one table of props per part. */
+.reference > p {
+  color: var(--runic-secondary);
+  max-width: 76ch;
+  margin-bottom: 16px;
+}
+/* Each part is a disclosure on a hairline, with its element and prop count beside the name. */
+.reference details {
+  border-top: 1px solid var(--runic-border);
+}
+.reference details:last-of-type {
+  border-bottom: 1px solid var(--runic-border);
+}
+.reference summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.reference summary::-webkit-details-marker {
+  display: none;
+}
+.reference summary:hover {
+  background: var(--runic-muted);
+}
+.reference summary:focus-visible {
+  outline: 2px solid var(--runic-ink);
+  outline-offset: -2px;
+}
+.reference summary > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--runic-secondary);
+  transition: rotate 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.reference details[open] > summary > svg {
+  rotate: 90deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference summary > svg {
+    transition: none;
+  }
+}
+.reference summary > small {
+  margin-inline-start: auto;
+  font-family: var(--runic-mono);
+  font-size: 0.75rem;
+  color: var(--runic-secondary);
+}
+.reference details > [data-slot="table-container"],
+.reference details > p {
+  margin-bottom: 16px;
+}
+.reference details > p {
+  color: var(--runic-secondary);
+}
+.reference h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+.reference h3 small {
+  font-family: var(--runic-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--runic-secondary);
+}
+.reference td:first-child {
+  min-width: 13rem;
+}
+.reference td p {
+  margin-top: 4px;
+  max-width: 52ch;
+  color: var(--runic-secondary);
+}
+.reference td:nth-child(2) code {
+  overflow-wrap: anywhere;
+}
+.reference .inline-type {
+  display: none;
+}
+@media (max-width: 640px) {
+  .reference th:nth-child(2),
+  .reference td:nth-child(2) {
+    display: none;
+  }
+  .reference td:first-child {
+    min-width: 0;
+  }
+  .reference .inline-type {
+    display: block;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+  }
+}
+.reference .required {
+  margin-inline-start: 8px;
+  font-family: var(--runic-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--runic-secondary);
+}
+.reference,
+.keyboard {
+  margin-bottom: 16px;
 }
 .dark .shiki span {
   color: var(--shiki-dark);

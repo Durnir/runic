@@ -128,6 +128,50 @@ test("header controls float over a gradient blur instead of a bar", async ({ pag
   await expect(header).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
 
+test("component pages group the sidebar from frontmatter and generate their API reference", async ({
+  page,
+}) => {
+  await page.goto("/docs/v0/components/checkbox");
+  const sidebar = page.getByRole("navigation", { name: "Components" });
+  await expect(sidebar.locator("h2")).toHaveText([
+    "Actions",
+    "Forms",
+    "Navigation",
+    "Disclosure",
+    "Overlays",
+    "Feedback",
+    "Data display",
+    "Rosters and schedules",
+  ]);
+  await expect(
+    page
+      .getByRole("navigation", { name: "Documentation" })
+      .getByRole("link", { name: "Components" }),
+  ).toHaveAttribute("href", "/docs/v0/components/button");
+  await expect(page.locator(".import code")).toHaveText(
+    'import { Checkbox } from "@durnir/runic";',
+  );
+  const part = page.locator("details", { has: page.locator("#api-Checkbox") });
+  await expect(part).toHaveAttribute("open", "");
+  await expect(part.locator("h3")).toHaveText("Checkbox<span>");
+  const indeterminate = part.getByRole("row", { name: /^indeterminate/ });
+  await expect(indeterminate.getByRole("cell").nth(1)).toHaveText("boolean");
+  await expect(indeterminate.getByRole("cell").nth(2)).toHaveText("false");
+  await expect(
+    page.locator(".reference > p").getByRole("link", { name: "Checkbox" }),
+  ).toHaveAttribute("href", "https://base-ui.com/react/components/checkbox");
+  await expect(page.locator(".keyboard kbd kbd")).toHaveText(["Space", "Tab", "Shift", "Tab"]);
+
+  // A compound component lists every part, closed until a reader opens one.
+  await page.goto("/docs/v0/components/dropdown-menu");
+  const item = page.locator("details", { has: page.locator("#api-DropdownMenuItem") });
+  await expect(page.locator(".reference details")).toHaveCount(16);
+  await expect(page.locator(".reference details[open]")).toHaveCount(0);
+  await item.locator("summary").press("Enter");
+  await expect(item.getByRole("row", { name: /^inset/ })).toBeVisible();
+  await expect(item.getByRole("row", { name: /^className/ })).toHaveCount(0);
+});
+
 test("the light canvas matches the page all the way to the end", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/docs/v0");

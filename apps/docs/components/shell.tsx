@@ -13,7 +13,18 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
-type Entry = { url: string; title: string; description?: string; group: string; slug: string };
+type Entry = {
+  url: string;
+  title: string;
+  description?: string;
+  /** The page's top-level section, such as Components. */
+  section: string;
+  /** The section folder, or null for a page at the root of the version. */
+  folder: string | null;
+  /** The sidebar group inside a section folder. */
+  group: string | null;
+  slug: string;
+};
 export function Shell({
   pages,
   url,
@@ -65,12 +76,14 @@ export function Shell({
   }, []);
   const glide = useStrokeGlide("a");
   const base = `/docs/${version}`;
-  const tabs = pages.filter((p) => p.group !== "Components" || p.slug === "components/button");
+  // One tab per root page, and one per section folder linking to its first page.
+  const tabs = pages.filter(
+    (p, i) => !p.folder || pages.findIndex((q) => q.folder === p.folder) === i,
+  );
   const nav = (
     <nav ref={glide} aria-label="Documentation">
       {tabs.map((p) => {
-        const component = p.group === "Components";
-        const active = component ? url.startsWith(`${base}/components/`) : url === p.url;
+        const active = p.folder ? url.startsWith(`${base}/${p.folder}/`) : url === p.url;
         return (
           <Link
             className="runic-control"
@@ -79,14 +92,17 @@ export function Shell({
             aria-current={active ? "page" : undefined}
             onClick={() => drawer.current?.close()}
           >
-            {component ? "Components" : p.title}
+            {p.folder ? p.section : p.title}
           </Link>
         );
       })}
     </nav>
   );
   const results = pages.filter((p) =>
-    [p.title, p.description, p.group].join(" ").toLowerCase().includes(query.toLowerCase().trim()),
+    [p.title, p.description, p.section, p.group]
+      .join(" ")
+      .toLowerCase()
+      .includes(query.toLowerCase().trim()),
   );
   return (
     <>
@@ -222,7 +238,7 @@ export function Shell({
             onClick={() => dialog.current?.close()}
           >
             {p.title}
-            <small>{p.group}</small>
+            <small>{p.group ?? p.section}</small>
           </Link>
         ))}
         {!results.length && <p role="status">No pages found. Try “Button” or “Theming”.</p>}

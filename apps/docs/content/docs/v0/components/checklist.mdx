@@ -1,6 +1,7 @@
 ---
 title: Checklist
 description: Show which requirements are met, partly met or missing.
+group: Rosters and schedules
 ---
 
 import Example from "@/examples/v0/checklist";
@@ -13,6 +14,8 @@ import Columns from "@/examples/v0/checklist-columns";
 </ExamplePreview>
 
 ## Usage
+
+<Import module="checklist" />
 
 Put `ChecklistItem` rows inside a `ChecklistGroup` with a `title` and an optional `summary`, such as "4/6". Set each item's `state` to `done`, `partial` or `missing`, and put a count or a note in `detail`.
 
@@ -29,6 +32,10 @@ Set `columns` to 2 or 3 to set groups side by side. The checklist queries its ow
 <ExamplePreview name="checklist-columns" scene ground>
   <Columns />
 </ExamplePreview>
+
+## API reference
+
+<ApiReference module="checklist" />
 
 ## Accessibility
 

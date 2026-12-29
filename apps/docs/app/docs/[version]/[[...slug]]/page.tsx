@@ -5,7 +5,8 @@ import { ComponentNav } from "@/components/component-nav";
 import { Shell } from "@/components/shell";
 import { Toc } from "@/components/toc";
 import { v0Components } from "@/components/v0/mdx";
-import { current, isVersion, versions } from "@/lib/docs";
+import { current, groups, isVersion, versions } from "@/lib/docs";
+import { sections } from "@/lib/sections";
 
 type Props = { params: Promise<{ version: string; slug?: string[] }> };
 export const dynamicParams = false;
@@ -29,10 +30,9 @@ export async function generateMetadata(props: Props) {
 }
 
 const components = { v0: v0Components };
-const order = ["", "installation", "theming", "components", "changelog"];
-function rank(slug: string) {
-  return order.indexOf(slug.split("/")[0]);
-}
+const sectionRank = (slug: string) => sections.findIndex((s) => s.slug === slug);
+const groupRank = (group: string | null) =>
+  group ? (groups as readonly string[]).indexOf(group) : -1;
 export default async function Page(props: Props) {
   const { version, source, page } = await resolve(props);
 
@@ -40,16 +40,38 @@ export default async function Page(props: Props) {
     .getPages()
     .map((p) => {
       const slug = p.slugs.join("/");
-      const group = slug.startsWith("components/")
-        ? "Components"
-        : slug === "changelog"
-          ? "Releases"
-          : "Getting started";
-      return { group, slug, title: p.data.title, url: p.url, description: p.data.description };
+      const folder = p.slugs.length > 1 ? p.slugs[0] : null;
+      const section = sections.find((s) => s.slug === (folder ?? slug));
+      if (!section) throw new Error(`Add "${folder ?? slug}" to lib/sections.ts`);
+      return {
+        section: section.label ?? section.title,
+        folder,
+        group: p.data.group ?? null,
+        slug,
+        title: p.data.title ?? slug,
+        url: p.url,
+        description: p.data.description,
+      };
     })
-    .sort((a, b) => rank(a.slug) - rank(b.slug) || a.title.localeCompare(b.title));
+    .sort(
+      (a, b) =>
+        sectionRank(a.folder ?? a.slug) - sectionRank(b.folder ?? b.slug) ||
+        groupRank(a.group) - groupRank(b.group) ||
+        a.title.localeCompare(b.title),
+    );
   const selected = pages.find((p) => p.url === page.url);
-  const isComponent = selected?.group === "Components";
+  const folder = selected?.folder ?? null;
+  const sidebar = folder
+    ? Object.entries(
+        Object.groupBy(
+          pages.filter((p) => p.folder === folder),
+          (p) => p.group ?? "",
+        ),
+      ).map(([title, links = []]) => ({
+        title,
+        links: links.map((p) => ({ title: p.title, url: p.url })),
+      }))
+    : [];
   const { toc } = await page.data.load();
   const Body = page.data.body;
 
@@ -62,10 +84,8 @@ export default async function Page(props: Props) {
         current={current}
         version={version}
       />
-      <main id="content" className={isComponent ? "component-layout" : undefined}>
-        {isComponent && (
-          <ComponentNav pages={pages.filter((p) => p.group === "Components")} url={page.url} />
-        )}
+      <main id="content" className={folder ? "component-layout" : undefined}>
+        {folder && <ComponentNav title={selected?.section ?? ""} groups={sidebar} url={page.url} />}
         <div className="document">
           {version !== current && (
             <p>

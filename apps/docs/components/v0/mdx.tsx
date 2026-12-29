@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
-import { Card, Input } from "@durnir/runic";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import { release } from "@/lib/docs";
 import { CopyCode, Demo, Preview } from "./demo";
+import { ApiReference, Import, Keyboard } from "./reference";
 import { AccentPicker, ThemeStudio } from "./theme-studio";
 
 const version = "v0";
@@ -45,22 +45,6 @@ function NextSteps() {
     </div>
   );
 }
-function InputExample() {
-  return (
-    <Card className="quick">
-      <label htmlFor="name">Name</label>
-      <Input id="name" name="name" autoComplete="name" />
-    </Card>
-  );
-}
-function CardExample() {
-  return (
-    <Card className="gap-1 p-4">
-      <h3>Workspace</h3>
-      <p>Manage your team preferences.</p>
-    </Card>
-  );
-}
 function ExamplePreview({
   name,
   scene = false,
@@ -94,6 +78,7 @@ export const v0Components = {
   NextSteps,
   ThemeStudio,
   AccentPicker,
-  InputExample,
-  CardExample,
+  ApiReference,
+  Import,
+  Keyboard,
 };

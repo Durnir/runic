@@ -1,6 +1,7 @@
 ---
 title: Date strip
 description: Show the days ahead at a glance, with a link to each day.
+group: Rosters and schedules
 ---
 
 import Example from "@/examples/v0/date-strip";
@@ -13,6 +14,8 @@ import Narrow from "@/examples/v0/date-strip-narrow";
 </ExamplePreview>
 
 ## Usage
+
+<Import module="date-strip" />
 
 Pass a `start` date and the number of `days`, 14 by default. Pass an ISO date such as `"2027-01-04"`, or a `Date`, which is read in `timeZone`. Days are calendar dates, so month and year boundaries and daylight-saving changes never skip a day. `getDateStripDays` returns the same days if you need them elsewhere.
 
@@ -29,6 +32,10 @@ The strip puts every day on one row, up to 14, while each day keeps 3.75rem. Bel
 <ExamplePreview name="date-strip-narrow" ground>
   <Narrow />
 </ExamplePreview>
+
+## API reference
+
+<ApiReference module="date-strip" />
 
 ## Accessibility
 

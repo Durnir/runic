@@ -1,23 +1,23 @@
 ---
 title: Card
 description: Group related content on a flat surface with a fine border.
+group: Data display
 ---
+
+import Example from "@/examples/v0/card";
 
 ## Preview
 
-<CardExample />
+<ExamplePreview name="card" ground>
+  <Example />
+</ExamplePreview>
 
 ## Usage
 
-```tsx
-import { Card } from "@durnir/runic";
-
-<Card className="gap-1 p-4">
-  <h2>Workspace</h2>
-  <p>Manage your team preferences.</p>
-</Card>
-```
-
-## Spacing
+<Import module="card" />
 
 The card sets its surface, border and corners, rounded with `--runic-radius`. Add padding and a gap to suit the content.
+
+## API reference
+
+<ApiReference module="card" />

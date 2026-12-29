@@ -1,0 +1,200 @@
+import { readFileSync } from "node:fs";
+import {
+  Kbd,
+  KbdGroup,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@durnir/runic";
+import { IconChevronRight } from "@tabler/icons-react";
+import { Fragment } from "react";
+import Markdown from "react-markdown";
+import { CopyCode } from "./demo";
+
+type Prop = {
+  name: string;
+  type: string;
+  default: string | null;
+  description: string;
+  required: boolean;
+  origin: "runic" | "base-ui";
+};
+type Part = { name: string; element: string | null; baseUi: string | null; props: Prop[] };
+
+let reference: Record<string, Part[]> | undefined;
+/** The parts of one module, read from .api/v0.json, which scripts/api.mjs writes. */
+function parts(module: string) {
+  reference ??= JSON.parse(readFileSync(".api/v0.json", "utf8")) as Record<string, Part[]>;
+  const found = reference[module];
+  if (!found) throw new Error(`No API reference for "${module}". Run node scripts/api.mjs.`);
+  return found;
+}
+
+const title = (folder: string) =>
+  folder.replace(
+    /(^|-)([a-z])/g,
+    (_, dash: string, letter: string) => `${dash && " "}${letter.toUpperCase()}`,
+  );
+
+/** The import line for a module's parts, or for `names` when a page needs fewer. */
+export function Import({ module, names }: { module: string; names?: string[] }) {
+  const list = names ?? parts(module).map((part) => part.name);
+  const line = `import { ${list.join(", ")} } from "@durnir/runic";`;
+  // Long lists wrap at 80 columns rather than one name per line, to keep the block short.
+  const lines = [""];
+  for (const name of list) {
+    const last = lines.length - 1;
+    if (lines[last] && `  ${lines[last]} ${name},`.length > 80) lines.push(`${name},`);
+    else lines[last] = lines[last] ? `${lines[last]} ${name},` : `${name},`;
+  }
+  const code =
+    line.length <= 80
+      ? line
+      : `import {\n${lines.map((names) => `  ${names}`).join("\n")}\n} from "@durnir/runic";`;
+  return (
+    <pre className="command import">
+      <code>{code}</code>
+      <CopyCode code={code} />
+    </pre>
+  );
+}
+
+/** Props every part takes. The intro names them once instead of every table. */
+const shared = new Set(["className", "style", "render"]);
+
+/**
+ * One table of props per part, generated from the library's types. Each part
+ * is a disclosure, open when the module has a single part.
+ */
+export function ApiReference({ module }: { module: string }) {
+  const list = parts(module);
+  const bases = [...new Set(list.flatMap((part) => (part.baseUi ? [part.baseUi] : [])))];
+  return (
+    <div className="reference">
+      {bases.length > 0 ? (
+        <p>
+          Built on Base UI{" "}
+          {bases.map((base, i) => (
+            <Fragment key={base}>
+              {i > 0 && (i === bases.length - 1 ? " and " : ", ")}
+              <a href={`https://base-ui.com/react/components/${base}`}>{title(base)}</a>
+            </Fragment>
+          ))}
+          . Every part also takes <code>className</code>, <code>style</code> and the{" "}
+          <a href="https://base-ui.com/react/handbook/composition">
+            <code>render</code> prop
+          </a>
+          , plus the native attributes of the element it renders.
+        </p>
+      ) : (
+        <p>
+          Every part also takes <code>className</code> and the native attributes of the element it
+          renders.
+        </p>
+      )}
+      {list.map((part) => {
+        const props = part.props.filter((prop) => !shared.has(prop.name));
+        return (
+          <details key={part.name} open={list.length === 1}>
+            <summary>
+              <IconChevronRight aria-hidden="true" />
+              <h3 id={`api-${part.name}`}>
+                <code>{part.name}</code>
+                {part.element && <small>{`<${part.element}>`}</small>}
+              </h3>
+              <small>{props.length === 1 ? "1 prop" : `${props.length || "No"} props`}</small>
+            </summary>
+            {props.length ? (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Default</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {props.map((prop) => (
+                    <TableRow key={prop.name}>
+                      <TableCell className="align-top whitespace-normal">
+                        <code>{prop.name}</code>
+                        {prop.required && <span className="required">Required</span>}
+                        {/* Narrow screens hide the Type column and show the type here. */}
+                        <code className="inline-type">{prop.type}</code>
+                        {prop.description && (
+                          <Markdown
+                            allowedElements={["p", "code", "a", "em", "strong"]}
+                            unwrapDisallowed
+                            urlTransform={(url) =>
+                              url.startsWith("/") ? `https://base-ui.com${url}` : url
+                            }
+                          >
+                            {prop.description}
+                          </Markdown>
+                        )}
+                      </TableCell>
+                      <TableCell className="align-top whitespace-normal">
+                        <code>{prop.type}</code>
+                      </TableCell>
+                      <TableCell className="align-top">
+                        {prop.default ? (
+                          <code>{prop.default}</code>
+                        ) : (
+                          <>
+                            <span aria-hidden="true">–</span>
+                            <span className="sr-only">None</span>
+                          </>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            ) : (
+              <p>No props beyond the shared ones above.</p>
+            )}
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * A table of keys and what they do. Join a combination with `+`, as in
+ * "Shift+Tab", and separate alternatives with " / ".
+ */
+export function Keyboard({ keys }: { keys: [string, string][] }) {
+  return (
+    <Table className="keyboard">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Key</TableHead>
+          <TableHead>Action</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {keys.map(([combination, action]) => (
+          <TableRow key={combination}>
+            <TableCell className="align-top">
+              {combination.split(" / ").map((alternative, i) => (
+                <Fragment key={alternative}>
+                  {i > 0 && " or "}
+                  <KbdGroup>
+                    {alternative.split("+").map((key) => (
+                      <Kbd key={key}>{key}</Kbd>
+                    ))}
+                  </KbdGroup>
+                </Fragment>
+              ))}
+            </TableCell>
+            <TableCell className="align-top whitespace-normal">{action}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}

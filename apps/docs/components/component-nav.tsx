@@ -4,32 +4,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-type Entry = { title: string; url: string; slug: string };
-const forms = new Set([
-  "button",
-  "checkbox",
-  "combobox",
-  "input",
-  "label",
-  "radio-group",
-  "select",
-  "slider",
-  "switch",
-  "textarea",
-  "toggle",
-  "toggle-group",
-]);
-const overlays = new Set([
-  "alert-dialog",
-  "dialog",
-  "dropdown-menu",
-  "popover",
-  "sheet",
-  "tooltip",
-]);
+type Entry = { title: string; url: string };
+type Group = { title: string; links: Entry[] };
 
-const navigation = new Set(["accordion", "breadcrumb", "collapsible", "pagination", "tabs"]);
-export function ComponentNav({ pages, url }: { pages: Entry[]; url: string }) {
+/** The sidebar of a section folder, such as Components, in its frontmatter groups. */
+export function ComponentNav({
+  title,
+  groups,
+  url,
+}: {
+  title: string;
+  groups: Group[];
+  url: string;
+}) {
   const router = useRouter();
   const glide = useStrokeGlide("a");
   const active = useRef<HTMLAnchorElement>(null);
@@ -39,40 +26,32 @@ export function ComponentNav({ pages, url }: { pages: Entry[]; url: string }) {
       link.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
   }, [url]);
-  const groups: Record<string, Entry[]> = { Forms: [], Navigation: [], Overlays: [], Display: [] };
-  for (const page of pages) {
-    const name = page.slug.slice("components/".length);
-    groups[
-      forms.has(name)
-        ? "Forms"
-        : navigation.has(name)
-          ? "Navigation"
-          : overlays.has(name)
-            ? "Overlays"
-            : "Display"
-    ].push(page);
-  }
   return (
-    <nav ref={glide} className="component-nav" aria-label="Components">
+    <nav ref={glide} className="component-nav" aria-label={title}>
       <select
         className="runic-control runic-input"
-        aria-label="Browse components"
+        aria-label={`Browse ${title.toLowerCase()}`}
         value={url}
         onChange={(event) => router.push(event.target.value)}
       >
-        {Object.entries(groups).map(([title, links]) => (
-          <optgroup key={title} label={title}>
-            {links.map((link) => (
-              <option key={link.url} value={link.url}>
-                {link.title}
-              </option>
-            ))}
-          </optgroup>
-        ))}
+        {groups.map((group) => {
+          const options = group.links.map((link) => (
+            <option key={link.url} value={link.url}>
+              {link.title}
+            </option>
+          ));
+          return group.title ? (
+            <optgroup key={group.title} label={group.title}>
+              {options}
+            </optgroup>
+          ) : (
+            options
+          );
+        })}
       </select>
-      {Object.entries(groups).map(([title, links]) => (
+      {groups.map(({ title, links }) => (
         <div key={title}>
-          <h2 className="micro">{title}</h2>
+          {title && <h2 className="micro">{title}</h2>}
           {links.map((link) => (
             <Link
               className="runic-row"

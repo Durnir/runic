@@ -1,6 +1,7 @@
 ---
 title: Slot grid
 description: Show a fixed roster as columns of filled and open slots.
+group: Rosters and schedules
 ---
 
 import Example from "@/examples/v0/slot-grid";
@@ -15,6 +16,8 @@ import Title from "@/examples/v0/slot-grid-title";
 </ExamplePreview>
 
 ## Usage
+
+<Import module="slot-grid" />
 
 Put one `SlotGroup` per column inside `SlotGrid`, and fill each group with `Slot` and `OpenSlot` items. A group has a `label`, set in small mono capitals, and an optional `count` such as "5/5". Groups usually hold five slots, but any number works.
 
@@ -45,6 +48,10 @@ Set `selectable` with a `name` and `value`. The whole slot becomes the label of 
 <ExamplePreview name="slot-grid-selectable" ground>
   <Selectable />
 </ExamplePreview>
+
+## API reference
+
+<ApiReference module="slot-grid" />
 
 ## Accessibility
 

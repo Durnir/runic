@@ -95,7 +95,7 @@ test("compact navigation keeps example source on screen", async ({ page }) => {
   await page.getByLabel("Browse components").selectOption({ label: "Combobox" });
   await expect(page).toHaveURL(`${root}combobox`);
   await page.getByRole("button", { name: "Code", exact: true }).click();
-  await expect(page.locator("article pre")).toContainText("ComboboxInput");
+  await expect(page.locator(".example pre")).toContainText("ComboboxInput");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
