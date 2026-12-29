@@ -1,0 +1,101 @@
+---
+title: Design language
+description: The rules behind every Runic component. One stroke marks state, focus is ink, surfaces are flat and motion draws.
+---
+
+import CustomNav from "@/examples/v0/custom-nav";
+import MotionDraws from "@/examples/v0/motion-draws";
+import StrokeTravel from "@/examples/v0/stroke-travel";
+
+## One stroke marks state
+
+Every on, selected, current or checked state is marked with one 2px stroke in the accent colour. Nothing else draws that stroke, so wherever you see it, something is on.
+
+<StateSpecimen />
+
+- In a row of controls, the stroke sits under the label: a pressed toggle or toggle group item, the current page in Pagination, the selected segmented tab and the checked menu segment.
+- In a vertical list, it moves to the leading edge: vertical toggle groups and tabs, the selected Select or Combobox option, checked menu checkbox and radio items, and a selected table row.
+- Off states carry no mark. A disabled stroke turns grey.
+
+When one choice replaces another, the stroke travels from the old item to the new one. Choose a view or a pier with the pointer or the keyboard.
+
+<ExamplePreview name="stroke-travel">
+  <StrokeTravel />
+</ExamplePreview>
+
+A few controls draw their state as a stroke of their own shape. A checked radio etches its ring with one accent stroke and grows a dot from the centre. A checked checkbox fills with the accent and draws an angular check. Progress is one stroke drawn along a hairline.
+
+Menus use the same leading stroke for single and multiple choice, so a chosen menu item looks like every other selected item in Runic.
+
+<MenuPair />
+
+## Focus is ink
+
+Keyboard focus draws a 2px ink ring inside the control’s edge. Filled controls, such as a primary button or a checked checkbox, draw the ring in the background colour instead. On a checked radio, the etched ring turns ink while it has focus, and the accent dot still shows the choice.
+
+Focus never uses the accent, so a focused item never looks selected. Text fields are the one exception: while a field has focus, its border takes the accent to show where your typing goes, and keyboard focus adds one inner edge.
+
+Focus moves instantly. With increased contrast or forced colours, the ring becomes a solid outline.
+
+<FocusPair />
+
+## Flat surfaces
+
+Surfaces are flat and separated by 1px hairlines. Rows in tables, accordions and checklists are divided by dashed rules. A pressed or selected control sits on a flat tint and carries its stroke.
+
+Cast shadows are kept for things that float above the page, such as menus, popovers, dialogs and sheets, and for the two parts you drag or flip: the slider grip and the switch thumb.
+
+Corners come from two tokens: `--runic-radius` for surfaces and fields, and `--runic-button-radius` for buttons and controls. They default to sharp, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill.
+
+<SelectedPair />
+
+## Motion draws
+
+Motion follows the stroke. Checks draw along their path, strokes grow from their centre, and indicators glide to their new place. Overlays grow out of the control that opened them.
+
+- Pointer and keyboard play the same animations.
+- Only a person’s action moves a stroke. A value set in code, such as a restored setting, appears in place.
+- Moving focus is instant.
+- With reduced motion, every change is instant.
+
+<ExamplePreview name="motion-draws">
+  <MotionDraws />
+</ExamplePreview>
+
+<MotionTimings />
+
+Strokes, checks and overlays ease with `--runic-ease`. A travelling stroke stretches a little in flight and settles at full length on its new item.
+
+## Type
+
+Familjen Grotesk sets prose and interface text. Commit Mono sets code and data, with tabular figures so numbers line up. Group and section labels use small, spaced Commit Mono capitals.
+
+<TypeSpecimen />
+
+## Never
+
+- No glow, gradients, or carved, recessed or raised edges.
+- No bevelled or clipped corners.
+- No accent on focus or hover. The accent always means state.
+- No check or dot beside a chosen menu item or option.
+- No bar inside a checked radio. It reads as the power symbol.
+- No mark on an off state.
+- No error shown by colour alone. Pair Falu red with an icon and a message.
+- No cast shadow on a surface that sits on the page.
+- No animation when focus moves, and none at all with reduced motion.
+
+## Build your own
+
+When Runic doesn’t have the component you need, follow the same rules so it sits with the rest:
+
+- Put the on state in `aria-pressed="true"` or `aria-current`, so assistive technology announces it too.
+- Draw the stroke with `::after` in `--runic-signal`: 2px tall under the label, or 2px wide on the leading edge of a vertical list. Leave off states unmarked.
+- Grow the stroke from its centre with `scale`, and make it instant with reduced motion.
+- Show keyboard focus as a 2px inner ring in `--runic-ink`, and keep an outline for forced colours.
+- Pass the group to `useStrokeGlide` so the stroke travels when a person changes the one on item.
+
+<ExamplePreview name="custom-nav">
+  <CustomNav />
+</ExamplePreview>
+
+`useStrokeGlide(items, options)` returns a callback ref for the group. `items` is a CSS selector for the marked items, whose `::after` draws the stroke. Pass `mark` to move an element inside each item instead, such as a dot, or `follow: "scroll"` for a list that tracks the section being read. While a stroke travels, the group carries `data-runic-glide`: turn off the strokes’ own transitions there. Groups that allow several on items, changes made in code and reduced motion keep the strokes in place.

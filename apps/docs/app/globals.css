@@ -1254,3 +1254,171 @@ html:has(dialog[open]) {
     display: none;
   }
 }
+
+/* Design language: real components frozen in one state each, and do and
+   don't pairs. */
+article > .example,
+article > [data-slot="table-container"] {
+  margin-bottom: 16px;
+}
+article > [data-slot="table-container"]:has(.timings) {
+  max-width: 560px;
+}
+.specimen,
+.pair {
+  margin: 16px 0 24px;
+}
+.specimen-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 24px 8px;
+  padding: 28px 16px 20px;
+}
+.specimen-states > div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+}
+.specimen-states [data-slot="toggle-group"] {
+  width: 96px;
+}
+.specimen figcaption,
+.pair figcaption {
+  margin-top: 10px;
+  max-width: 76ch;
+  font-size: 0.8125rem;
+  color: var(--runic-secondary);
+}
+/* Hover and keyboard focus, drawn as the library draws them. */
+.specimen .is-hover:not([aria-pressed="true"]) {
+  background-color: var(--runic-hover);
+}
+.specimen .is-focus,
+.pair .is-focus {
+  box-shadow:
+    inset 0 0 0 2px var(--runic-key),
+    var(--runic-depth);
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.pair-stage {
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 24px 16px;
+}
+.pair figcaption strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-weight: 600;
+  color: var(--runic-ink);
+}
+.pair [data-kind="dont"] figcaption strong {
+  color: var(--runic-destructive);
+}
+.pair figcaption svg {
+  width: 16px;
+  height: 16px;
+}
+/* What Runic avoids, drawn only as counterexamples. */
+.pair .is-glow {
+  border-color: var(--runic-signal);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--runic-signal) 40%, transparent);
+}
+.pair .is-raised [aria-pressed="true"] {
+  border-color: color-mix(in oklab, var(--runic-signal) 55%, transparent);
+  background: linear-gradient(
+    color-mix(in oklab, var(--runic-signal) 12%, var(--runic-surface)),
+    color-mix(in oklab, var(--runic-signal) 32%, var(--runic-surface))
+  );
+  box-shadow:
+    0 0 14px color-mix(in oklab, var(--runic-signal) 45%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    0 2px 3px var(--runic-shade);
+}
+.pair .is-raised [aria-pressed="true"]::after {
+  display: none;
+}
+.specimen-menu {
+  display: grid;
+  width: 184px;
+  padding: 4px;
+  border-radius: calc(var(--runic-radius) * 4 / 3);
+  background: var(--runic-popover);
+  box-shadow:
+    0 0 0 1px var(--runic-border),
+    var(--runic-shadow);
+}
+.specimen-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 8px 4px 10px;
+  border-radius: calc(var(--runic-radius) * 0.8);
+  font-size: 0.875rem;
+}
+.specimen-menu-check {
+  display: inline-flex;
+  width: 16px;
+}
+.specimen-menu-check svg {
+  width: 16px;
+  height: 16px;
+}
+.type-specimen {
+  margin: 16px 0 24px;
+}
+.type-specimen > div {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+}
+.type-specimen > div + div {
+  border-top: 1px dashed var(--runic-border);
+}
+.type-specimen > div > p:first-child {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.type-specimen small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--runic-secondary);
+}
+.type-display {
+  margin-bottom: 4px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.type-data {
+  display: grid;
+  gap: 2px;
+  font-family: var(--runic-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.type-data div {
+  display: grid;
+  grid-template-columns: 6ch 10ch auto;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .pair,
+  .type-specimen > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .type-specimen > div {
+    gap: 8px;
+  }
+}

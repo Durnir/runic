@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { AxeBuilder } from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 
 test("opens the current major and keeps search and links within it", async ({ page }) => {
   await page.goto("/docs");
@@ -35,11 +35,14 @@ test("mobile navigation and theme", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
+const folder = (name: string) =>
+  readdirSync(`content/docs/v0/${name}`)
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => `/${name}/${file.slice(0, -4)}`);
 for (const path of [
   "",
-  ...readdirSync("content/docs/v0/components")
-    .filter((file) => file.endsWith(".mdx"))
-    .map((file) => `/components/${file.slice(0, -4)}`),
+  ...folder("foundations"),
+  ...folder("components"),
   "/installation",
   "/theming",
   "/changelog",
@@ -224,4 +227,78 @@ test("header nav links use the button radius and the current page is a tint with
   const other = links.filter({ hasText: "Installation" });
   await expect(other).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   expect(await other.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
+});
+
+/** Whether an item's `::after` stroke is drawn at full size. */
+const stroked = (item: Locator) =>
+  item.evaluate((element) => {
+    const size = (value: string) =>
+      value.endsWith("%") ? Number.parseFloat(value) / 100 : Number.parseFloat(value);
+    const [x = "", y = x] = getComputedStyle(element, "::after").scale.split(" ");
+    return size(x) > 0.5 && size(y) > 0.5;
+  });
+
+test("the design language page shows each rule with live components", async ({ page }) => {
+  await page.goto("/docs/v0/foundations/design-language");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design language");
+  await expect(page.getByRole("link", { name: "Foundations", exact: true })).toHaveAttribute(
+    "href",
+    "/docs/v0/foundations/design-language",
+  );
+  // A section with one page has no sidebar yet.
+  await expect(page.locator(".component-nav")).toHaveCount(0);
+
+  // Specimens are frozen and hidden from assistive technology; their
+  // captions carry the meaning. Only the on states draw a stroke.
+  const specimen = page.locator(".specimen-states");
+  await expect(specimen).toHaveAttribute("aria-hidden", "true");
+  for (const [label, on] of [
+    ["Rest", false],
+    ["Hover", false],
+    ["Keyboard focus", false],
+    ["On", true],
+    ["On and focused", true],
+  ] as const) {
+    const cell = specimen.locator(`[data-state-label="${label}"]`);
+    expect(await stroked(cell.locator('[data-slot="toggle"]'))).toBe(on);
+    expect(await stroked(cell.locator('[data-slot="toggle-group-item"]'))).toBe(on);
+  }
+  await expect(
+    specimen.locator('[data-state-label="Keyboard focus"] [data-slot="toggle"]'),
+  ).toHaveCSS("box-shadow", /inset/);
+
+  const view = page.getByRole("group", { name: "Timetable view" });
+  await view.getByRole("button", { name: "Day" }).click();
+  await expect(view.getByRole("button", { name: "Day" })).toHaveAttribute("aria-pressed", "true");
+  await expect(view.getByRole("button", { name: "Week" })).toHaveAttribute("aria-pressed", "false");
+
+  // The build-your-own navigation follows the same rules.
+  const nav = page.getByRole("navigation", { name: "Timetable" });
+  const arrivals = nav.getByRole("link", { name: "Arrivals" });
+  await arrivals.click();
+  await expect(arrivals).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Departures" })).not.toHaveAttribute("aria-current");
+  await expect.poll(() => stroked(arrivals)).toBe(true);
+  expect(await stroked(nav.getByRole("link", { name: "Departures" }))).toBe(false);
+  await page.keyboard.press("Tab");
+  const disruptions = nav.getByRole("link", { name: "Disruptions" });
+  await expect(disruptions).toBeFocused();
+  await expect(disruptions).toHaveCSS("box-shadow", /inset/);
+  await page.keyboard.press("Enter");
+  await expect(disruptions).toHaveAttribute("aria-current", "page");
+  await expect.poll(() => stroked(disruptions)).toBe(true);
+
+  // Strokes grow and retract on their own, except while one travels.
+  await expect(nav).not.toHaveAttribute("data-runic-glide");
+  const transition = () =>
+    disruptions.evaluate((element) => {
+      const style = getComputedStyle(element, "::after");
+      return `${style.transitionProperty} ${style.transitionDuration}`;
+    });
+  expect(await transition()).toBe("scale 0.16s");
+  await nav.evaluate((element) => element.setAttribute("data-runic-glide", ""));
+  expect((await transition()).startsWith("none")).toBe(true);
+  await nav.evaluate((element) => element.removeAttribute("data-runic-glide"));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect((await transition()).endsWith(" 0s")).toBe(true);
 });

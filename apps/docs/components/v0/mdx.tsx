@@ -3,6 +3,14 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import { release } from "@/lib/docs";
 import { CopyCode, Demo, Preview } from "./demo";
+import {
+  FocusPair,
+  MenuPair,
+  MotionTimings,
+  SelectedPair,
+  StateSpecimen,
+  TypeSpecimen,
+} from "./language";
 import { ApiReference, Import, Keyboard } from "./reference";
 import { AccentPicker, ThemeStudio } from "./theme-studio";
 
@@ -81,4 +89,10 @@ export const v0Components = {
   ApiReference,
   Import,
   Keyboard,
+  StateSpecimen,
+  FocusPair,
+  SelectedPair,
+  MenuPair,
+  MotionTimings,
+  TypeSpecimen,
 };

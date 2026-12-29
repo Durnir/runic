@@ -61,17 +61,17 @@ export default async function Page(props: Props) {
     );
   const selected = pages.find((p) => p.url === page.url);
   const folder = selected?.folder ?? null;
-  const sidebar = folder
-    ? Object.entries(
-        Object.groupBy(
-          pages.filter((p) => p.folder === folder),
-          (p) => p.group ?? "",
-        ),
-      ).map(([title, links = []]) => ({
-        title,
-        links: links.map((p) => ({ title: p.title, url: p.url })),
-      }))
-    : [];
+  const siblings = pages.filter((p) => p.folder === folder);
+  // A folder with a single page, such as a new section, needs no sidebar yet.
+  const sidebar =
+    folder && siblings.length > 1
+      ? Object.entries(Object.groupBy(siblings, (p) => p.group ?? "")).map(
+          ([title, links = []]) => ({
+            title,
+            links: links.map((p) => ({ title: p.title, url: p.url })),
+          }),
+        )
+      : [];
   const { toc } = await page.data.load();
   const Body = page.data.body;
 
@@ -84,8 +84,10 @@ export default async function Page(props: Props) {
         current={current}
         version={version}
       />
-      <main id="content" className={folder ? "component-layout" : undefined}>
-        {folder && <ComponentNav title={selected?.section ?? ""} groups={sidebar} url={page.url} />}
+      <main id="content" className={sidebar.length ? "component-layout" : undefined}>
+        {sidebar.length > 0 && (
+          <ComponentNav title={selected?.section ?? ""} groups={sidebar} url={page.url} />
+        )}
         <div className="document">
           {version !== current && (
             <p>
