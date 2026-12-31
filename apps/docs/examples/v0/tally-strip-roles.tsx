@@ -1,6 +1,6 @@
 "use client";
 
-import { TallyCell, TallyStrip } from "@durnir/runic";
+import { TallyCell, TallyStrip } from "@durnir/rushui";
 import { IconMedicalCross, IconShield, IconSword } from "@tabler/icons-react";
 
 // Data colours, with a lighter shade on dark surfaces. Each sits beside a role name.
@@ -48,10 +48,10 @@ export default function Example() {
               { value: waiting, label: "waiting" },
             ]}
           >
-            <span className="border-t border-dashed border-runic-border pt-1.5 text-xs text-runic-secondary">
+            <span className="border-t border-dashed border-rush-border pt-1.5 text-xs text-rush-secondary">
               {short > 0 ? (
                 <>
-                  <span className="font-runic-mono font-medium text-runic-ink tabular-nums">
+                  <span className="font-rush-mono font-medium text-rush-ink tabular-nums">
                     {short}
                   </span>{" "}
                   more needed

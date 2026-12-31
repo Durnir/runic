@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/runic";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -12,15 +12,15 @@ export default function Example() {
       </TabsList>
       <TabsContent value="itinerary" className="grid content-start gap-1">
         <strong>Bergen to Oslo</strong>
-        <span className="text-runic-secondary">Saturday, 07:15 to 14:05. Direct train.</span>
+        <span className="text-rush-secondary">Saturday, 07:15 to 14:05. Direct train.</span>
       </TabsContent>
       <TabsContent value="travellers" className="grid content-start gap-1">
         <strong>Two adults, one child</strong>
-        <span className="text-runic-secondary">Seats 14A to 14C in carriage 4.</span>
+        <span className="text-rush-secondary">Seats 14A to 14C in carriage 4.</span>
       </TabsContent>
       <TabsContent value="luggage" className="grid content-start gap-1">
         <strong>Three bags and a pair of skis</strong>
-        <span className="text-runic-secondary">Skis travel in the luggage rack by the doors.</span>
+        <span className="text-rush-secondary">Skis travel in the luggage rack by the doors.</span>
       </TabsContent>
     </Tabs>
   );

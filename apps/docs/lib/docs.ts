@@ -2,7 +2,7 @@ import { loader } from "fumadocs-core/source";
 import { pageSchema } from "fumadocs-core/source/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { z } from "zod";
-import { version } from "../../../packages/runic/package.json";
+import { version } from "../../../packages/rushui/package.json";
 
 /**
  * Sidebar groups, in order. Pages in a section folder, such as components/,

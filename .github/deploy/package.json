@@ -1,5 +1,5 @@
 {
-  "name": "runic-deploy",
+  "name": "rushui-deploy",
   "private": true,
   "description": "Pins the Vercel CLI for the production deploy job, with its own lockfile outside the workspace.",
   "devDependencies": {

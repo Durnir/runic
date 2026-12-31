@@ -8,7 +8,7 @@ import {
   Label,
   RadioGroup,
   RadioGroupItem,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 
@@ -36,7 +36,7 @@ export default function Example() {
         <CollapsibleTrigger
           ref={trigger}
           aria-label="Change bicycles"
-          className="group text-runic-signal"
+          className="group text-rush-signal"
         >
           Change
           <IconChevronDown aria-hidden="true" className="size-4 group-aria-expanded:rotate-180" />

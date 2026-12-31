@@ -20,9 +20,9 @@ importers:
 
   apps/docs:
     dependencies:
-      '@durnir/runic':
+      '@durnir/rushui':
         specifier: workspace:*
-        version: link:../../packages/runic
+        version: link:../../packages/rushui
       '@tabler/icons-react':
         specifier: 3.58.0
         version: 3.58.0(react@19.3.1)
@@ -85,7 +85,7 @@ importers:
         specifier: ^7.1.2
         version: 7.1.2
 
-  packages/runic:
+  packages/rushui:
     dependencies:
       '@base-ui/react':
         specifier: ^1.10.0

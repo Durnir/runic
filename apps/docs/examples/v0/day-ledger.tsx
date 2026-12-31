@@ -1,4 +1,4 @@
-import { Badge, DayGroup, DayLedger, SegmentedMeter } from "@durnir/runic";
+import { Badge, DayGroup, DayLedger, SegmentedMeter } from "@durnir/rushui";
 import { IconLock } from "@tabler/icons-react";
 
 const tank = "light-dark(#845c2f, #c69b6d)";
@@ -64,13 +64,13 @@ export default function Example() {
           {entries.map((entry) => (
             <div
               key={entry.title}
-              className="grid gap-x-6 gap-y-1.5 py-3.5 @min-[44rem]/runic-day-ledger:grid-cols-[minmax(0,1.4fr)_6.5rem_minmax(10rem,1fr)] @min-[44rem]/runic-day-ledger:items-center"
+              className="grid gap-x-6 gap-y-1.5 py-3.5 @min-[44rem]/rush-day-ledger:grid-cols-[minmax(0,1.4fr)_6.5rem_minmax(10rem,1fr)] @min-[44rem]/rush-day-ledger:items-center"
             >
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2">
                   <a
                     href={`#${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                    className="font-semibold text-runic-signal"
+                    className="font-semibold text-rush-signal"
                   >
                     {entry.title}
                   </a>
@@ -80,7 +80,7 @@ export default function Example() {
                     </Badge>
                   )}
                 </span>
-                <span className="text-xs text-runic-secondary">{entry.detail}</span>
+                <span className="text-xs text-rush-secondary">{entry.detail}</span>
               </div>
               <span className="font-medium tabular-nums">{entry.time}</span>
               <div className="flex min-w-0 flex-col gap-1">
@@ -93,7 +93,7 @@ export default function Example() {
                     { value: entry.filled[2], color: damage, label: "damage" },
                   ]}
                 />
-                <span className="text-xs text-runic-secondary">
+                <span className="text-xs text-rush-secondary">
                   {entry.host}, {entry.note}
                 </span>
               </div>

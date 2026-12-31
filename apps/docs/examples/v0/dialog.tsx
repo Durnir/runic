@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
   Separator,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 export default function Example() {
   return (

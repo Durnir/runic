@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, Switch } from "@durnir/runic";
+import { Label, Switch } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -9,7 +9,7 @@ export default function Example() {
         Boarding reminders
         <Switch name="reminders" defaultChecked aria-describedby="reminders-hint" />
       </Label>
-      <p id="reminders-hint" className="text-sm text-runic-secondary">
+      <p id="reminders-hint" className="text-sm text-rush-secondary">
         A message 30 minutes before your boat leaves.
       </p>
     </div>

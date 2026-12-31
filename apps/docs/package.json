@@ -11,7 +11,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@durnir/runic": "workspace:*",
+    "@durnir/rushui": "workspace:*",
     "@tabler/icons-react": "3.58.0",
     "fumadocs-core": "17.0.7",
     "fumadocs-mdx": "16.1.7",

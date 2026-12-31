@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, OpenSlot, Slot, SlotGrid, SlotGroup } from "@durnir/runic";
+import { Button, OpenSlot, Slot, SlotGrid, SlotGroup } from "@durnir/rushui";
 import { IconMedicalCross, IconShield, IconSword } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -53,7 +53,7 @@ export default function Example() {
         <Button type="submit" variant="outline" size="sm">
           Move selected to waiting
         </Button>
-        <span role="status" className="text-xs text-runic-secondary">
+        <span role="status" className="text-xs text-rush-secondary">
           {sent}
         </span>
       </div>

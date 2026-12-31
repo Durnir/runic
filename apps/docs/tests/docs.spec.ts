@@ -19,7 +19,7 @@ test("opens the current major and keeps search and links within it", async ({ pa
   await demo.getByRole("button", { name: "Primary" }).press("Enter");
   await expect(demo.getByRole("status")).toHaveText("Primary pressed");
   await demo.getByText("Code", { exact: true }).click();
-  await expect(demo.locator("pre")).toContainText('from "@durnir/runic"');
+  await expect(demo.locator("pre")).toContainText('from "@durnir/rushui"');
   expect((await page.goto("/docs/v999"))?.status()).toBe(404);
 });
 
@@ -88,7 +88,7 @@ test("accents stay independent of ink actions and persist across pages", async (
   const choose = async (name: string) => page.getByRole("button", { name, exact: true }).click();
   await expect(action).toHaveCSS("background-color", "rgb(34, 39, 42)");
   await expect(link).toHaveCSS("color", "rgb(36, 95, 134)");
-  await choose("Ice");
+  await choose("Teal");
   await expect(link).toHaveCSS("color", "rgb(22, 100, 110)");
   await expect(action).toHaveCSS("background-color", "rgb(34, 39, 42)");
   await choose("Accent");
@@ -96,7 +96,7 @@ test("accents stay independent of ink actions and persist across pages", async (
   await choose("Dark");
   await expect(action).toHaveCSS("background-color", "rgb(159, 216, 222)");
   await choose("Code");
-  await expect(page.locator(".snippet pre")).toContainText('data-runic-accent="ice"');
+  await expect(page.locator(".snippet pre")).toContainText('data-rush-accent="teal"');
   await page.goto("/docs/v0/components/button");
   await expect(page.getByRole("button", { name: "Primary" })).toHaveCSS(
     "background-color",
@@ -152,7 +152,7 @@ test("component pages group the sidebar from frontmatter and generate their API 
       .getByRole("link", { name: "Components" }),
   ).toHaveAttribute("href", "/docs/v0/components/button");
   await expect(page.locator(".import code")).toHaveText(
-    'import { Checkbox } from "@durnir/runic";',
+    'import { Checkbox } from "@durnir/rushui";',
   );
   const part = page.locator("details", { has: page.locator("#api-Checkbox") });
   await expect(part).toHaveAttribute("open", "");
@@ -289,16 +289,16 @@ test("the design language page shows each rule with live components", async ({ p
   await expect.poll(() => stroked(disruptions)).toBe(true);
 
   // Strokes grow and retract on their own, except while one travels.
-  await expect(nav).not.toHaveAttribute("data-runic-glide");
+  await expect(nav).not.toHaveAttribute("data-rush-glide");
   const transition = () =>
     disruptions.evaluate((element) => {
       const style = getComputedStyle(element, "::after");
       return `${style.transitionProperty} ${style.transitionDuration}`;
     });
   expect(await transition()).toBe("scale 0.16s");
-  await nav.evaluate((element) => element.setAttribute("data-runic-glide", ""));
+  await nav.evaluate((element) => element.setAttribute("data-rush-glide", ""));
   expect((await transition()).startsWith("none")).toBe(true);
-  await nav.evaluate((element) => element.removeAttribute("data-runic-glide"));
+  await nav.evaluate((element) => element.removeAttribute("data-rush-glide"));
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect((await transition()).endsWith(" 0s")).toBe(true);
 });

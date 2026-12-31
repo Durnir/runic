@@ -15,9 +15,9 @@ import { ApiReference, Import, Keyboard } from "./reference";
 import { AccentPicker, ThemeStudio } from "./theme-studio";
 
 const version = "v0";
-const install = "pnpm add @durnir/runic@0";
+const install = "pnpm add @durnir/rushui@0";
 function Changelog() {
-  const text = readFileSync("../../packages/runic/CHANGELOG.md", "utf8");
+  const text = readFileSync("../../packages/rushui/CHANGELOG.md", "utf8");
   const notes = text
     .split(/^## /m)
     .slice(1)
@@ -33,7 +33,7 @@ const Install = () =>
   release === "0.0.0" ? (
     <p>
       This is a workspace preview. From the repository root, run <code>pnpm install</code> and{" "}
-      <code>pnpm dev</code> to try Runic before its first npm release.
+      <code>pnpm dev</code> to try RushUI before its first npm release.
     </p>
   ) : (
     <pre className="command">
@@ -44,10 +44,10 @@ const Install = () =>
 function NextSteps() {
   return (
     <div className="steps">
-      <Link className="runic-control" href="/docs/v0/installation">
+      <Link className="rush-control" href="/docs/v0/installation">
         Get started
       </Link>
-      <Link className="runic-control" href="/docs/v0/components/button">
+      <Link className="rush-control" href="/docs/v0/components/button">
         Browse components
       </Link>
     </div>
@@ -71,7 +71,7 @@ function ExamplePreview({
   return (
     <Preview code={code}>
       <div
-        className={`${scene ? "p-3 sm:p-6" : "primitive-demo"}${ground ? " bg-runic-background" : ""}`}
+        className={`${scene ? "p-3 sm:p-6" : "primitive-demo"}${ground ? " bg-rush-background" : ""}`}
       >
         {children}
       </div>

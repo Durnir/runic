@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { IconChevronRight } from "@tabler/icons-react";
 import { Fragment } from "react";
 import Markdown from "react-markdown";
@@ -20,7 +20,7 @@ type Prop = {
   default: string | null;
   description: string;
   required: boolean;
-  origin: "runic" | "base-ui";
+  origin: "rushui" | "base-ui";
 };
 type Part = { name: string; element: string | null; baseUi: string | null; props: Prop[] };
 
@@ -42,7 +42,7 @@ const title = (folder: string) =>
 /** The import line for a module's parts, or for `names` when a page needs fewer. */
 export function Import({ module, names }: { module: string; names?: string[] }) {
   const list = names ?? parts(module).map((part) => part.name);
-  const line = `import { ${list.join(", ")} } from "@durnir/runic";`;
+  const line = `import { ${list.join(", ")} } from "@durnir/rushui";`;
   // Long lists wrap at 80 columns rather than one name per line, to keep the block short.
   const lines = [""];
   for (const name of list) {
@@ -53,7 +53,7 @@ export function Import({ module, names }: { module: string; names?: string[] }) 
   const code =
     line.length <= 80
       ? line
-      : `import {\n${lines.map((names) => `  ${names}`).join("\n")}\n} from "@durnir/runic";`;
+      : `import {\n${lines.map((names) => `  ${names}`).join("\n")}\n} from "@durnir/rushui";`;
   return (
     <pre className="command import">
       <code>{code}</code>

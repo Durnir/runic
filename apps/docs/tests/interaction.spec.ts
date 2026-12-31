@@ -1,6 +1,6 @@
 import { expect, type Locator, test } from "@playwright/test";
 
-// Runic marks states with a single stroke on flat surfaces. Only overlays and the slider grip
+// RushUI marks states with a single stroke on flat surfaces. Only overlays and the slider grip
 // cast a shadow, so any visible layer that is not inset counts as an outer one.
 const outerShadow = (locator: Locator) =>
   locator.evaluate((el) =>
@@ -44,15 +44,15 @@ async function expectRounded(locator: Locator, radius: string) {
   expect(["", "round", "superellipse(1)"]).toContain(corner.shape);
 }
 
-const lichen = "rgb(73, 103, 42)";
-const fjord = "rgb(36, 95, 134)";
+const moss = "rgb(73, 103, 42)";
+const blue = "rgb(36, 95, 134)";
 
 test("keyboard focus draws a slate inner ring, and on states show only their fill or stroke", async ({
   page,
 }) => {
   await page.goto("/docs/v0/theming");
   await page.getByRole("button", { name: "Light", exact: true }).click();
-  await page.getByRole("button", { name: "Lichen", exact: true }).click();
+  await page.getByRole("button", { name: "Moss", exact: true }).click();
   const preview = page.locator(".studio-preview");
   const controls = [
     [preview.getByRole("tab", { name: "Workspace", exact: true }), false],
@@ -67,26 +67,26 @@ test("keyboard focus draws a slate inner ring, and on states show only their fil
   // The selected tab sits on a flat plate whose stroke carries the accent.
   await expect
     .poll(() => bar(preview.locator('[data-slot="tabs-indicator"]')))
-    .toMatchObject({ content: '""', background: lichen });
+    .toMatchObject({ content: '""', background: moss });
   await page.keyboard.press("Tab");
   for (const [control, filled] of controls) {
     await control.focus();
     const surface = control.locator(
-      'xpath=ancestor-or-self::*[contains(@class,"runic-control")][1]',
+      'xpath=ancestor-or-self::*[contains(@class,"rush-control")][1]',
     );
     await expect(surface).toHaveCSS("outline-style", "none");
     const className = (await surface.getAttribute("class")) ?? "";
-    const field = className.includes("runic-input");
+    const field = className.includes("rush-input");
     await expect(surface).toHaveCSS(
       "box-shadow",
       field ? /0px -1px 0px 0px inset/ : /0px 0px 0px 2px inset/,
     );
     // The slider grip is the one control that keeps a small cast shadow.
-    expect(await outerShadow(surface)).toBe(className.includes("runic-grip"));
-    if (filled) await expect(surface).toHaveCSS("background-color", lichen);
-    else await expect(surface).not.toHaveCSS("background-color", lichen);
+    expect(await outerShadow(surface)).toBe(className.includes("rush-grip"));
+    if (filled) await expect(surface).toHaveCSS("background-color", moss);
+    else await expect(surface).not.toHaveCSS("background-color", moss);
     const [accent, key] = await surface.evaluate((el) =>
-      ["--runic-light", "--runic-key"].map((name) =>
+      ["--rush-light", "--rush-key"].map((name) =>
         getComputedStyle(el).getPropertyValue(name).trim(),
       ),
     );
@@ -99,7 +99,7 @@ test("keyboard focus draws a slate inner ring, and on states show only their fil
   for (const [control] of controls) {
     await control.focus();
     await expect(
-      control.locator('xpath=ancestor-or-self::*[contains(@class,"runic-control")][1]'),
+      control.locator('xpath=ancestor-or-self::*[contains(@class,"rush-control")][1]'),
     ).toHaveCSS("outline-style", "solid");
   }
 });
@@ -130,7 +130,7 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(thumb).toHaveCSS("transition-duration", "0.22s");
   // The check is etched along its path: drawn on, then erased faster.
   const checkbox = preview.getByRole("checkbox", { name: "Download on Wi-Fi only" });
-  const stroke = checkbox.locator(".runic-stroke");
+  const stroke = checkbox.locator(".rush-stroke");
   await expect(stroke).toHaveCSS("transition-property", "stroke-dashoffset");
   await checkbox.press("Space");
   await expect(checkbox).not.toBeChecked();
@@ -195,9 +195,9 @@ test("switching a control off clears its state mark without moving focus", async
       if (bars) {
         await expect.poll(() => bar(toggle)).toMatchObject({ scale: on ? "1" : "0 1" });
       } else if (on) {
-        await expect(toggle).toHaveCSS("background-color", fjord);
+        await expect(toggle).toHaveCSS("background-color", blue);
       } else {
-        await expect(toggle).not.toHaveCSS("background-color", fjord);
+        await expect(toggle).not.toHaveCSS("background-color", blue);
       }
       expect(await outerShadow(toggle)).toBe(false);
     };
@@ -240,8 +240,8 @@ test("a round radio keeps its keyboard cue and grows its dot once selected", asy
   await daily.press("Space");
   await expect(daily).toBeChecked();
   await expect(mark).toHaveCSS("scale", "1");
-  await expect(mark).toHaveCSS("background-color", fjord);
-  await expect(daily).toHaveCSS("border-color", fjord);
+  await expect(mark).toHaveCSS("background-color", blue);
+  await expect(daily).toHaveCSS("border-color", blue);
   expect(await outerShadow(daily)).toBe(false);
 });
 
@@ -342,7 +342,7 @@ test("hovered options and menu rows use only the neutral background", async ({ p
       .locator("article")
       .getByRole(slug === "select" ? "combobox" : "button", { name: trigger })
       .click();
-    const item = page.locator(".runic-row").filter({ hasText: label });
+    const item = page.locator(".rush-row").filter({ hasText: label });
     await item.hover();
     await expect(item).toHaveAttribute("data-highlighted", "");
     for (const colorScheme of ["light", "dark"] as const) {
@@ -371,7 +371,7 @@ function contrast(first: string, second: string) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test("the off track stays neutral and distinct from Fjord and Ice", async ({ page }) => {
+test("the off track stays neutral and distinct from Blue and Teal", async ({ page }) => {
   await page.goto("/docs/v0/theming");
   const control = page.getByRole("switch", { name: "Available offline" });
   const colours = () =>
@@ -383,7 +383,7 @@ test("the off track stays neutral and distinct from Fjord and Ice", async ({ pag
   for (const theme of ["Light", "Dark"]) {
     await page.getByRole("button", { name: theme, exact: true }).click();
     const offTracks = new Set<string>();
-    for (const accent of ["Fjord", "Ice"]) {
+    for (const accent of ["Blue", "Teal"]) {
       await page.getByRole("button", { name: accent, exact: true }).click();
       await control.uncheck();
       const [off, offThumb] = await colours();
@@ -532,8 +532,8 @@ test("current-page strokes draw in, tooltips grow and the spinner etches", async
     "draw-y",
   );
   const spinner = page.locator('[data-slot="spinner"]').first();
-  await expect(spinner).toHaveCSS("animation-name", "runic-spin");
-  await expect(spinner.locator(".runic-spinner-arc")).toHaveCSS("animation-name", "runic-etch");
+  await expect(spinner).toHaveCSS("animation-name", "rush-spin");
+  await expect(spinner.locator(".rush-spinner-arc")).toHaveCSS("animation-name", "rush-etch");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(spinner).toHaveCSS("animation-name", "none");
   expect(await current.evaluate((link) => getComputedStyle(link, "::after").animationName)).toBe(
@@ -600,7 +600,7 @@ test("a skeleton waits with one faint stroke instead of pulsing", async ({ page 
   const skeleton = page.locator('[data-slot="skeleton"]').first();
   await expect(skeleton).toHaveCSS("animation-name", "none");
   expect(await skeleton.evaluate((node) => getComputedStyle(node, "::after").animationName)).toBe(
-    "runic-scan",
+    "rush-scan",
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await skeleton.evaluate((node) => getComputedStyle(node, "::after").animationName)).toBe(
@@ -669,10 +669,7 @@ test("progress draws one stroke along a hairline", async ({ page }) => {
     "background-color",
     "rgba(0, 0, 0, 0)",
   );
-  await expect(bar.locator('[data-slot="progress-indicator"]')).toHaveCSS(
-    "background-color",
-    fjord,
-  );
+  await expect(bar.locator('[data-slot="progress-indicator"]')).toHaveCSS("background-color", blue);
 });
 
 test("checked menu items and selected options carry the leading stroke, not a check", async ({
@@ -718,10 +715,10 @@ test("a checked radio etches its ring, and the ring takes the ink on keyboard fo
   const weekly = group.getByRole("radio", { name: "Weekly" });
   const monthly = group.getByRole("radio", { name: "Monthly" });
   const ring = (radio: import("@playwright/test").Locator) =>
-    radio.locator(".runic-radio-ring circle");
+    radio.locator(".rush-radio-ring circle");
   await expect(weekly).toBeChecked();
   await expect(ring(weekly)).toHaveCSS("stroke-dashoffset", "0px");
-  await expect(ring(weekly)).toHaveCSS("stroke", fjord);
+  await expect(ring(weekly)).toHaveCSS("stroke", blue);
   await expect(ring(weekly)).toHaveCSS("stroke-width", "2px");
   await expect(ring(monthly)).toHaveCSS("stroke-dashoffset", "1px");
   await expect(weekly.locator("svg")).toHaveCSS("transition-property", "stroke-dashoffset");
@@ -732,10 +729,10 @@ test("a checked radio etches its ring, and the ring takes the ink on keyboard fo
   await page.keyboard.press("ArrowUp");
   await expect(weekly).toBeChecked();
   await expect(weekly).toBeFocused();
-  await expect(ring(weekly)).not.toHaveCSS("stroke", fjord);
+  await expect(ring(weekly)).not.toHaveCSS("stroke", blue);
   await expect(weekly.locator('[data-slot="radio-group-indicator"]')).toHaveCSS(
     "background-color",
-    fjord,
+    blue,
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(weekly.locator("svg")).toHaveCSS("transition-duration", "0s");
@@ -746,7 +743,7 @@ test("in forced colours the radio ring and dot share the highlight colour", asyn
   await page.goto("/docs/v0/components/radio-group");
   const weekly = page.getByRole("radio", { name: "Weekly" });
   const stroke = await weekly
-    .locator(".runic-radio-ring circle")
+    .locator(".rush-radio-ring circle")
     .evaluate((circle) => getComputedStyle(circle).stroke);
   await expect(weekly.locator('[data-slot="radio-group-indicator"]')).toHaveCSS(
     "background-color",

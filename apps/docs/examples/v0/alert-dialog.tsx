@@ -11,7 +11,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useState } from "react";
 
 export default function Example() {

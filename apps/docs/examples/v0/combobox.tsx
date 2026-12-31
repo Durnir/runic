@@ -8,7 +8,7 @@ import {
   ComboboxItem,
   ComboboxList,
   Label,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 export default function Example() {
   const cities = ["Bergen", "Helsinki", "Oslo", "Reykjavík", "Stockholm", "Tromsø"];

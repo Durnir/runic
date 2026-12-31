@@ -1,6 +1,6 @@
 "use client";
 
-import { DateStrip } from "@durnir/runic";
+import { DateStrip } from "@durnir/rushui";
 
 // Sign-ups for each evening last week, out of 20 places.
 const signups: Record<string, number> = {

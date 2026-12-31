@@ -14,7 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
   Switch,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useId, useState } from "react";
 
 const times = [
@@ -88,7 +88,7 @@ export default function Example() {
           </SheetFooter>
         </SheetContent>
       </Sheet>
-      <p role="status" className="text-sm text-runic-secondary">
+      <p role="status" className="text-sm text-rush-secondary">
         Showing {shown.join(" ")}.
       </p>
     </div>

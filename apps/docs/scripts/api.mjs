@@ -1,4 +1,4 @@
-// Reads the props of every exported component from Runic's own types with the
+// Reads the props of every exported component from RushUI's own types with the
 // TypeScript API and writes .api/v0.json, which the API reference tables render.
 // Runs before `next dev` and `next build`, so the tables always match the source.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { API, SignatureKind, SymbolFlags } from "typescript/sync";
 
 const docs = join(dirname(fileURLToPath(import.meta.url)), "..");
-const library = join(docs, "../../packages/runic");
+const library = join(docs, "../../packages/rushui");
 const primitives = join(library, "src/components/primitives");
 const output = join(docs, ".api/v0.json");
 
@@ -81,8 +81,8 @@ try {
     let baseUi = null;
     for (const prop of checker.getPropertiesOfType(checker.getParameterType(signature, 0))) {
       const path = prop.declarations?.[0]?.path ?? "";
-      const origin = path.includes("/packages/runic/src/")
-        ? "runic"
+      const origin = path.includes("/packages/rushui/src/")
+        ? "rushui"
         : path.includes("/@base-ui/react/")
           ? "base-ui"
           : null;
@@ -105,7 +105,7 @@ try {
         origin,
       });
     }
-    const rank = (p) => (shared.includes(p.name) ? 2 : p.origin === "runic" ? 0 : 1);
+    const rank = (p) => (shared.includes(p.name) ? 2 : p.origin === "rushui" ? 0 : 1);
     props.sort((a, b) => rank(a) - rank(b));
     return { element, baseUi, props };
   }

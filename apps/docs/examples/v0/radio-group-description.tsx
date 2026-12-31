@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, RadioGroup, RadioGroupItem } from "@durnir/runic";
+import { Label, RadioGroup, RadioGroupItem } from "@durnir/rushui";
 
 const fares = [
   { value: "standard", label: "Standard", description: "No changes or refunds." },
@@ -30,7 +30,7 @@ export default function Example() {
               />
               {fare.label}
             </Label>
-            <p id={`fare-${fare.value}-hint`} className="ps-6 text-sm text-runic-secondary">
+            <p id={`fare-${fare.value}-hint`} className="ps-6 text-sm text-rush-secondary">
               {fare.description}
             </p>
           </div>

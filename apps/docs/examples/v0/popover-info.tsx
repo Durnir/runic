@@ -10,7 +10,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
   Switch,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { IconInfoCircle } from "@tabler/icons-react";
 
 export default function Example() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@durnir/runic";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@durnir/rushui";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { type MouseEvent, useState } from "react";
 
@@ -36,7 +36,7 @@ export default function Example() {
               <span className="sr-only">Previous cabin</span>
             </PaginationLink>
           </PaginationItem>
-          <PaginationItem className="px-2 font-runic-mono text-xs tabular-nums">
+          <PaginationItem className="px-2 font-rush-mono text-xs tabular-nums">
             {index + 1} of {cabins.length}
           </PaginationItem>
           <PaginationItem>

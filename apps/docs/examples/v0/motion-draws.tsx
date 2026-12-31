@@ -1,6 +1,6 @@
 "use client";
 
-import { Checkbox, Label, RadioGroup, RadioGroupItem } from "@durnir/runic";
+import { Checkbox, Label, RadioGroup, RadioGroupItem } from "@durnir/rushui";
 
 export default function Example() {
   return (

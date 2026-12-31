@@ -1,6 +1,6 @@
 "use client";
 
-import { Kbd, KbdGroup } from "@durnir/runic";
+import { Kbd, KbdGroup } from "@durnir/rushui";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 
 export default function Example() {

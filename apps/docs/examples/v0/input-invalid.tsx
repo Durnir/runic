@@ -1,6 +1,6 @@
 "use client";
 
-import { Input, Label } from "@durnir/runic";
+import { Input, Label } from "@durnir/rushui";
 import { IconAlertCircle } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -21,7 +21,7 @@ export default function Example() {
         aria-describedby={invalid ? "postcode-error" : undefined}
       />
       {invalid && (
-        <p id="postcode-error" className="flex gap-1.5 text-sm text-runic-destructive">
+        <p id="postcode-error" className="flex gap-1.5 text-sm text-rush-destructive">
           <IconAlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           Enter a 5-digit postcode, such as 185 31.
         </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/runic";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/rushui";
 
 export default function Example() {
   return (

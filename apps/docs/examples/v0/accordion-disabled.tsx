@@ -1,6 +1,6 @@
 "use client";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@durnir/runic";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@durnir/rushui";
 
 export default function Example() {
   return (

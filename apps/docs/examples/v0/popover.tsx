@@ -8,7 +8,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 export default function Example() {
   return (

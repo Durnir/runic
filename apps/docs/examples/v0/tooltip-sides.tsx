@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@durnir/runic";
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@durnir/rushui";
 import { IconMinus, IconPlus } from "@tabler/icons-react";
 import { useState } from "react";
 

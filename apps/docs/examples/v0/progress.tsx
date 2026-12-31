@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Progress, ProgressLabel, ProgressValue } from "@durnir/runic";
+import { Button, Progress, ProgressLabel, ProgressValue } from "@durnir/rushui";
 
 import { useState } from "react";
 

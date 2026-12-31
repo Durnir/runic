@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@durnir/runic";
+import { Button } from "@durnir/rushui";
 import { IconArrowsExchange, IconDownload, IconShare } from "@tabler/icons-react";
 
 export default function Example() {

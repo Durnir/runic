@@ -10,7 +10,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { Fragment } from "react";
 
 const harbours = [

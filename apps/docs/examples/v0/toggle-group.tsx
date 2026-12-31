@@ -1,6 +1,6 @@
 "use client";
 
-import { ToggleGroup, ToggleGroupItem } from "@durnir/runic";
+import { ToggleGroup, ToggleGroupItem } from "@durnir/rushui";
 
 export default function Example() {
   return (

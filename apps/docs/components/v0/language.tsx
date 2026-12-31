@@ -10,11 +10,11 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { IconCheck, IconX } from "@tabler/icons-react";
 
 /*
- * Specimens for the Design language page. They render real Runic components
+ * Specimens for the Design language page. They render real RushUI components
  * frozen in one state each, so hover and keyboard focus can sit beside the on
  * state. They are inert and hidden from assistive technology: each caption
  * says in words what the specimen shows.
@@ -148,7 +148,7 @@ const seats = [
 export function MenuPair() {
   return (
     <div className="pair">
-      <Side kind="dont" text="A check beside each chosen item, a mark used nowhere else in Runic.">
+      <Side kind="dont" text="A check beside each chosen item, a mark used nowhere else in RushUI.">
         <div className="specimen-menu">
           {seats.map(({ label, on }) => (
             <div key={label} className="specimen-menu-item">
@@ -168,7 +168,7 @@ export function MenuPair() {
               key={label}
               data-slot="dropdown-menu-checkbox-item"
               data-checked={on ? "" : undefined}
-              className="specimen-menu-item runic-row"
+              className="specimen-menu-item rush-row"
             >
               {label}
             </div>
@@ -204,7 +204,7 @@ export function MotionTimings() {
         {timings.map(([change, duration]) => (
           <TableRow key={change}>
             <TableCell>{change}</TableCell>
-            <TableCell className="font-runic-mono tabular-nums">{duration}</TableCell>
+            <TableCell className="font-rush-mono tabular-nums">{duration}</TableCell>
           </TableRow>
         ))}
       </TableBody>

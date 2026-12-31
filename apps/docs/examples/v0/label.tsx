@@ -1,6 +1,6 @@
 "use client";
 
-import { Input, Label } from "@durnir/runic";
+import { Input, Label } from "@durnir/rushui";
 
 export default function Example() {
   return (

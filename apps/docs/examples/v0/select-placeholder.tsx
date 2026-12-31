@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 const departures = [
   { value: "07:30", label: "07:30" },

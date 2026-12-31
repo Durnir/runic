@@ -1,4 +1,4 @@
-import { Badge, Button, Card } from "@durnir/runic";
+import { Badge, Button, Card } from "@durnir/rushui";
 
 const details = [
   ["Departs", "08:25, platform 3"],
@@ -14,20 +14,20 @@ export default function Example() {
           <h3 className="font-medium">Bergen to Oslo</h3>
           <Badge variant="success">On time</Badge>
         </div>
-        <p className="text-sm text-runic-secondary">Thursday, 1 adult with a bicycle</p>
+        <p className="text-sm text-rush-secondary">Thursday, 1 adult with a bicycle</p>
       </div>
       <dl className="grid px-4 text-sm">
         {details.map(([term, value]) => (
           <div
             key={term}
-            className="flex justify-between gap-3 border-b border-dashed border-runic-border py-2 last:border-0"
+            className="flex justify-between gap-3 border-b border-dashed border-rush-border py-2 last:border-0"
           >
-            <dt className="text-runic-secondary">{term}</dt>
+            <dt className="text-rush-secondary">{term}</dt>
             <dd className="tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>
-      <div className="flex justify-end gap-2 border-t border-runic-border p-4">
+      <div className="flex justify-end gap-2 border-t border-rush-border p-4">
         <Button size="sm" variant="outline">
           Change seat
         </Button>

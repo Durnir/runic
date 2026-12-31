@@ -18,6 +18,6 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-      - run: pnpm --filter @durnir/runic exec npm pack --dry-run
+      - run: pnpm --filter @durnir/rushui exec npm pack --dry-run
       - run: pnpm --filter @durnir/docs exec playwright install --with-deps --only-shell chromium
       - run: pnpm test:e2e

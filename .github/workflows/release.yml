@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: runic-release
+  group: rushui-release
   cancel-in-progress: false
 
 # Third-party actions are pinned to reviewed commits. Jobs that hold write or
@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          filter: runic-workspace
+          filter: rushui-workspace
           ignore-scripts: "true"
       - id: select
         uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
@@ -47,11 +47,11 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          filter: runic-workspace
+          filter: rushui-workspace
           ignore-scripts: "true"
       - uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          pr-title: Release Runic
+          pr-title: Release RushUI
 
   # Builds with the full install, but holds no write or publish rights.
   pack:
@@ -89,7 +89,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          filter: runic-workspace
+          filter: rushui-workspace
           ignore-scripts: "true"
       - id: publish
         uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0

@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, RadioGroup, RadioGroupItem } from "@durnir/runic";
+import { Label, RadioGroup, RadioGroupItem } from "@durnir/rushui";
 
 export default function Example() {
   return (

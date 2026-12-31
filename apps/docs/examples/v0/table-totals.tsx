@@ -9,7 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 const fares = [
   { ticket: "Adult", count: 2, price: 155 },

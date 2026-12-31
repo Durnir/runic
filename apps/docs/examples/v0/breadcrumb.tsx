@@ -7,14 +7,14 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 export default function Example() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/docs/v0">Runic</BreadcrumbLink>
+          <BreadcrumbLink href="/docs/v0">RushUI</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

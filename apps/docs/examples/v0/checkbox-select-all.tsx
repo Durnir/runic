@@ -1,6 +1,6 @@
 "use client";
 
-import { Checkbox, Label } from "@durnir/runic";
+import { Checkbox, Label } from "@durnir/rushui";
 import { useState } from "react";
 
 const harbours = ["Vaxholm", "Sandhamn", "Utö"];

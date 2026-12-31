@@ -1,6 +1,6 @@
 "use client";
 
-import { Progress, ProgressLabel, ProgressValue } from "@durnir/runic";
+import { Progress, ProgressLabel, ProgressValue } from "@durnir/rushui";
 
 const steps = ["Passengers", "Seats", "Bicycles", "Payment"];
 const done = 2;
@@ -16,7 +16,7 @@ export default function Example() {
         <ProgressLabel>Check-in</ProgressLabel>
         <ProgressValue>{(_, value) => `${value} of ${steps.length}`}</ProgressValue>
       </Progress>
-      <p className="text-sm text-runic-secondary">Next: {steps[done]}</p>
+      <p className="text-sm text-rush-secondary">Next: {steps[done]}</p>
     </div>
   );
 }

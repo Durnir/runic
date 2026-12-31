@@ -1,6 +1,6 @@
 "use client";
 
-import { Kbd, KbdGroup, Separator } from "@durnir/runic";
+import { Kbd, KbdGroup, Separator } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -15,7 +15,7 @@ export default function Example() {
             </Kbd>
             <Kbd>K</Kbd>
           </KbdGroup>
-          <span className="text-runic-secondary">or</span>
+          <span className="text-rush-secondary">or</span>
           <KbdGroup>
             <Kbd>Ctrl</Kbd>
             <Kbd>K</Kbd>

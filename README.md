@@ -1,6 +1,6 @@
-# Runic
+# RushUI
 
-Runic is a React component library for Tailwind CSS v4. The workspace contains one public package, [@durnir/runic](packages/runic), and a private [Next.js documentation site](apps/docs) built with Fumadocs Core and MDX.
+RushUI is a React component library for Tailwind CSS v4. The workspace contains one public package, [@durnir/rushui](packages/rushui), and a private [Next.js documentation site](apps/docs) built with Fumadocs Core and MDX.
 
 ## Develop
 
@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [Runic v0](http://localhost:3000/docs/v0). The development command builds the library before starting the TypeScript, CSS and Next.js watchers.
+Open [RushUI v0](http://localhost:3000/docs/v0). The development command builds the library before starting the TypeScript, CSS and Next.js watchers.
 
 ## Verify
 
@@ -28,7 +28,7 @@ The Playwright suite starts the production build on port 3472. It exercises keyb
 
 ## Versioned documentation
 
-The major version in packages/runic/package.json determines the destination of / and /docs. The current line is /docs/v0. Minor and patch releases update that line. Each release tag preserves the exact source of its documentation. The site reads release notes from packages/runic/CHANGELOG.md at build time.
+The major version in packages/rushui/package.json determines the destination of / and /docs. The current line is /docs/v0. Minor and patch releases update that line. Each release tag preserves the exact source of its documentation. The site reads release notes from packages/rushui/CHANGELOG.md at build time.
 
 - Write pages in apps/docs/content/docs/v0. Keep copyable examples in apps/docs/examples/v0 and shared documentation components in apps/docs/components/v0. Reference the public package API in examples.
 - A page at the root of a version gets its own header tab. A folder, such as components/, becomes a section with one tab, and a sidebar once it holds more than one page. List new folders in apps/docs/lib/sections.ts. Give each page in a folder a `group` in its frontmatter; apps/docs/lib/docs.ts holds the groups in sidebar order and rejects unknown ones. Search uses titles, descriptions, sections and groups from the selected collection.

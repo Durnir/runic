@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@durnir/runic";
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@durnir/rushui";
 import { useState } from "react";
 
 export default function Example() {

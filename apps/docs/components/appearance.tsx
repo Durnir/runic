@@ -2,22 +2,22 @@
 
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 
-export const accents = ["fjord", "falu", "lichen", "ice", "plum", "latte", "graphite"] as const;
+export const accents = ["blue", "brick", "moss", "teal", "plum", "latte", "graphite"] as const;
 type Accent = (typeof accents)[number];
 export const corners = ["sharp", "rounded", "pill"] as const;
 type Corners = (typeof corners)[number];
 type Appearance = { accent: Accent; buttons: "ink" | "accent"; corners: Corners };
-export const defaults: Appearance = { accent: "fjord", buttons: "ink", corners: "sharp" };
-const key = "runic-appearance";
+export const defaults: Appearance = { accent: "blue", buttons: "ink", corners: "sharp" };
+const key = "rushui-appearance";
 const Preferences = createContext({ settings: defaults, update: (_next: Appearance) => {} });
 export function useAppearance() {
   return useContext(Preferences);
 }
 
 function apply(value: Appearance) {
-  document.documentElement.dataset.runicAccent = value.accent;
-  document.documentElement.dataset.runicButtons = value.buttons;
-  document.documentElement.dataset.runicCorners = value.corners;
+  document.documentElement.dataset.rushAccent = value.accent;
+  document.documentElement.dataset.rushButtons = value.buttons;
+  document.documentElement.dataset.rushCorners = value.corners;
 }
 export function AppearanceProvider({ children }: { children: ReactNode }) {
   const [settings, set] = useState(defaults);

@@ -1,4 +1,4 @@
-import { DateStrip } from "@durnir/runic";
+import { DateStrip } from "@durnir/rushui";
 
 const counts: Record<string, number> = {
   "2027-01-04": 1,
@@ -24,7 +24,7 @@ export default function Example() {
         hrefFor={(day) => (counts[day.iso] ? `#day-${day.iso}` : undefined)}
         renderDay={(day) =>
           counts[day.iso] ? (
-            <span className="text-runic-secondary">
+            <span className="text-rush-secondary">
               {counts[day.iso]} {counts[day.iso] === 1 ? "raid" : "raids"}
             </span>
           ) : null

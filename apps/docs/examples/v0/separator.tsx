@@ -1,6 +1,6 @@
 "use client";
 
-import { Separator } from "@durnir/runic";
+import { Separator } from "@durnir/rushui";
 
 export default function Example() {
   return (

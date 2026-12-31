@@ -1,6 +1,6 @@
 "use client";
 
-import { DayGroup, DayLedger } from "@durnir/runic";
+import { DayGroup, DayLedger } from "@durnir/rushui";
 
 const days: { date: string; rows: { time: string; title: string }[] }[] = [
   { date: "2027-01-04", rows: [{ time: "21:00", title: "Monday Hyjal pug" }] },
@@ -23,14 +23,14 @@ export default function Example() {
           {rows.length ? (
             rows.map((row) => (
               <div key={row.title} className="flex items-baseline gap-3 py-2.5 text-sm">
-                <span className="font-runic-mono text-xs text-runic-secondary tabular-nums">
+                <span className="font-rush-mono text-xs text-rush-secondary tabular-nums">
                   {row.time}
                 </span>
                 <span className="min-w-0">{row.title}</span>
               </div>
             ))
           ) : (
-            <p className="py-2.5 text-sm text-runic-secondary">Nothing planned</p>
+            <p className="py-2.5 text-sm text-rush-secondary">Nothing planned</p>
           )}
         </DayGroup>
       ))}

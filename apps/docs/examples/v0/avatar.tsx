@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@durnir/runic";
+import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -11,13 +11,13 @@ export default function Example() {
       </Avatar>
       <AvatarGroup>
         <Avatar role="img" aria-label="Erik Lund">
-          <AvatarFallback className="bg-runic-primary text-runic-foreground">EL</AvatarFallback>
+          <AvatarFallback className="bg-rush-primary text-rush-foreground">EL</AvatarFallback>
         </Avatar>
         <Avatar role="img" aria-label="Liv Holm">
-          <AvatarFallback className="bg-runic-hover">LH</AvatarFallback>
+          <AvatarFallback className="bg-rush-hover">LH</AvatarFallback>
         </Avatar>
         <Avatar role="img" aria-label="Sofia Berg">
-          <AvatarFallback className="bg-runic-signal text-runic-background">SB</AvatarFallback>
+          <AvatarFallback className="bg-rush-signal text-rush-background">SB</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>

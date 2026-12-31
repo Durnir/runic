@@ -1,4 +1,4 @@
-import { TallyCell, TallyStrip } from "@durnir/runic";
+import { TallyCell, TallyStrip } from "@durnir/rushui";
 import {
   IconFlame,
   IconHammer,

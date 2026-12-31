@@ -190,7 +190,7 @@ test("uses page links and browser history and preserves a versioned breadcrumb",
   await expect(separators).toHaveCount(2);
   for (const separator of await separators.all()) {
     await expect(separator).toHaveAttribute("aria-hidden", "true");
-    await expect(separator.locator("svg[data-rune] circle")).toHaveCount(1);
+    await expect(separator.locator("svg[data-dot] circle")).toHaveCount(1);
   }
   await trail.getByRole("link", { name: "Components" }).click();
   await expect(page).toHaveURL(`${root}button`);

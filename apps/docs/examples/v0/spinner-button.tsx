@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Spinner } from "@durnir/runic";
+import { Button, Spinner } from "@durnir/rushui";
 import { useEffect, useState } from "react";
 
 export default function Example() {
@@ -28,7 +28,7 @@ export default function Example() {
         {pending && <Spinner aria-hidden="true" />}
         {pending ? "Booking…" : "Book 2 seats"}
       </Button>
-      <p role="status" className="min-h-5 text-sm text-runic-secondary">
+      <p role="status" className="min-h-5 text-sm text-rush-secondary">
         {booked ? "2 seats booked on the 08:15 to Vaxholm." : ""}
       </p>
     </div>

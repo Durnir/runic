@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Notice } from "@durnir/runic";
+import { Button, Notice } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -13,7 +13,7 @@ export default function Example() {
         </Button>
       }
     >
-      <p className="font-medium text-runic-ink">No saved routes yet</p>
+      <p className="font-medium text-rush-ink">No saved routes yet</p>
       <p>Save a route from any timetable to find it here.</p>
     </Notice>
   );

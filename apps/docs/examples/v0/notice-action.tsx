@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Notice } from "@durnir/runic";
+import { Button, Notice } from "@durnir/rushui";
 
 export default function Example() {
   return (

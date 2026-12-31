@@ -10,7 +10,7 @@ import {
   ComboboxItem,
   ComboboxList,
   Label,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 type Group = { value: string; items: string[] };
 

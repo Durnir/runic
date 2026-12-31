@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/runic";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/rushui";
 import { useId } from "react";
 
 export default function Example() {
@@ -19,7 +19,7 @@ export default function Example() {
         <TabsContent value="cabins">Sleeper cabins for one or two, with bedding.</TabsContent>
         <TabsContent value="meals">Order breakfast to your seat before 22:00.</TabsContent>
       </Tabs>
-      <p id={reason} className="text-sm text-runic-secondary">
+      <p id={reason} className="text-sm text-rush-secondary">
         Cabins are sold out on this departure.
       </p>
     </div>

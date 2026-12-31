@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Spinner } from "@durnir/runic";
+import { Button, Spinner } from "@durnir/rushui";
 import { useEffect, useState } from "react";
 
 const departures = [
@@ -39,14 +39,14 @@ export default function Example() {
         {departures.map(([time, island]) => (
           <li
             key={time}
-            className="flex justify-between border-b border-dashed border-runic-border py-2"
+            className="flex justify-between border-b border-dashed border-rush-border py-2"
           >
             {island}
-            <span className="font-runic-mono text-xs tabular-nums">{time}</span>
+            <span className="font-rush-mono text-xs tabular-nums">{time}</span>
           </li>
         ))}
       </ul>
-      <p role="status" className="flex min-h-5 items-center gap-2 text-runic-secondary">
+      <p role="status" className="flex min-h-5 items-center gap-2 text-rush-secondary">
         {loading && <Spinner aria-hidden="true" />}
         {loading ? "Checking for changes…" : checked ? "No changes since your last check." : ""}
       </p>

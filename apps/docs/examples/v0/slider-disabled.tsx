@@ -1,13 +1,13 @@
 "use client";
 
-import { Slider } from "@durnir/runic";
+import { Slider } from "@durnir/rushui";
 
 export default function Example() {
   return (
     <div className="grid w-full max-w-xs gap-1">
       <div className="flex items-center justify-between gap-4 text-sm">
         <span id="search-radius">Search radius</span>
-        <span className="font-runic-mono text-xs tabular-nums">5 km</span>
+        <span className="font-rush-mono text-xs tabular-nums">5 km</span>
       </div>
       <Slider
         disabled
@@ -18,7 +18,7 @@ export default function Example() {
         aria-describedby="search-radius-hint"
         getAriaValueText={(_, value) => `${value} kilometres`}
       />
-      <p id="search-radius-hint" className="text-sm text-runic-secondary">
+      <p id="search-radius-hint" className="text-sm text-rush-secondary">
         Turn on location to find piers near you.
       </p>
     </div>

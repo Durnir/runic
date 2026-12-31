@@ -1,6 +1,6 @@
 "use client";
 
-import { Progress, ProgressLabel, ProgressValue } from "@durnir/runic";
+import { Progress, ProgressLabel, ProgressValue } from "@durnir/rushui";
 
 const maps = [
   { island: "Vaxholm", value: 100 },

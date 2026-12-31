@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Set up Runic in a React 19 project with Tailwind CSS v4.
+description: Set up RushUI in a React 19 project with Tailwind CSS v4.
 ---
 
 ## Add the package
@@ -9,11 +9,11 @@ description: Set up Runic in a React 19 project with Tailwind CSS v4.
 
 ## Import the styles
 
-Add both imports to the global stylesheet that your app loads. Runic registers its compiled components as Tailwind sources.
+Add both imports to the global stylesheet that your app loads. RushUI registers its compiled components as Tailwind sources.
 
 ```css
 @import "tailwindcss";
-@import "@durnir/runic/styles.css";
+@import "@durnir/rushui/styles.css";
 ```
 
 ## Render a button
@@ -21,7 +21,7 @@ Add both imports to the global stylesheet that your app loads. Runic registers i
 Import the component from the package root.
 
 ```tsx
-import { Button } from "@durnir/runic";
+import { Button } from "@durnir/rushui";
 
 export function Save() {
   return <Button type="submit">Save changes</Button>;
@@ -32,16 +32,16 @@ With Next.js, put event handlers in a Client Component. A simple submit button c
 
 ## Typography
 
-Runic sets text in Familjen Grotesk and code and numeric data in Commit Mono. `@durnir/runic/styles.css` includes both typefaces, so they work with no extra setup. Browsers download a font file only when text on the page uses it.
+RushUI sets text in Familjen Grotesk and code and numeric data in Commit Mono. `@durnir/rushui/styles.css` includes both typefaces, so they work with no extra setup. Browsers download a font file only when text on the page uses it.
 
-To use your own fonts, set `--runic-font` and `--runic-mono` after the Runic import. Runic's font files are then never downloaded.
+To use your own fonts, set `--rush-font` and `--rush-mono` after the RushUI import. RushUI's font files are then never downloaded.
 
 ```css
 @import "tailwindcss";
-@import "@durnir/runic/styles.css";
+@import "@durnir/rushui/styles.css";
 
 :root {
-  --runic-font: "Inter Variable", system-ui, sans-serif;
-  --runic-mono: ui-monospace, monospace;
+  --rush-font: "Inter Variable", system-ui, sans-serif;
+  --rush-mono: ui-monospace, monospace;
 }
 ```

@@ -3,7 +3,7 @@ import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 
-export const metadata = { icons: { icon: "/runic.svg" } };
+export const metadata = { icons: { icon: "/rushui.svg" } };
 
 export const viewport = {
   themeColor: [

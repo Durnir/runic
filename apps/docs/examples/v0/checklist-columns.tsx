@@ -1,4 +1,4 @@
-import { Checklist, ChecklistGroup, ChecklistItem } from "@durnir/runic";
+import { Checklist, ChecklistGroup, ChecklistItem } from "@durnir/rushui";
 
 /** Three groups side by side when the checklist has room, two or one when it does not. */
 export default function Example() {
@@ -9,7 +9,7 @@ export default function Example() {
       legend={{ done: "On the roster", partial: "Only from waiting", missing: "Missing" }}
       legendLabel="What the marks mean"
       footer={
-        <p className="text-xs text-runic-secondary">
+        <p className="text-xs text-rush-secondary">
           Still needed: a Hunter for Trueshot Aura, a Mage for curse removal.
         </p>
       }

@@ -35,7 +35,7 @@ import {
   TabsTrigger,
   ToggleGroup,
   ToggleGroupItem,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useState } from "react";
 
 type Departure = { time: string; arrives: string; fare: number; seats?: number };
@@ -118,7 +118,7 @@ export default function Example() {
               Bergen <span aria-hidden="true">→</span>
               <span className="sr-only">to</span> Stavanger
             </h3>
-            <p className="text-sm text-runic-secondary">Return crossing, about 5 h each way</p>
+            <p className="text-sm text-rush-secondary">Return crossing, about 5 h each way</p>
           </div>
         </div>
 
@@ -134,7 +134,7 @@ export default function Example() {
             </TabsList>
             {(Object.keys(legs) as Leg[]).map((leg) => (
               <TabsContent key={leg} value={leg} className="grid content-start gap-1">
-                <p id={`${leg}-departures`} className="text-runic-secondary">
+                <p id={`${leg}-departures`} className="text-rush-secondary">
                   {legs[leg].label}
                 </p>
                 <RadioGroup
@@ -142,7 +142,7 @@ export default function Example() {
                   aria-labelledby={`${leg}-departures`}
                   value={times[leg]}
                   onValueChange={(time) => setTimes((current) => ({ ...current, [leg]: time }))}
-                  className="gap-0 divide-y divide-dashed divide-runic-border"
+                  className="gap-0 divide-y divide-dashed divide-rush-border"
                 >
                   {legs[leg].departures.map((departure: Departure) => (
                     <Label
@@ -151,17 +151,17 @@ export default function Example() {
                     >
                       <RadioGroupItem value={departure.time} />
                       <span className="grid min-w-0 flex-1">
-                        <span className="font-runic-mono font-semibold tabular-nums">
+                        <span className="font-rush-mono font-semibold tabular-nums">
                           {departure.time}
                         </span>
-                        <span className="text-xs font-normal text-runic-secondary">
+                        <span className="text-xs font-normal text-rush-secondary">
                           Arrives {departure.arrives}
                         </span>
                       </span>
                       {departure.seats ? (
                         <Badge variant="warning">{departure.seats} seats left</Badge>
                       ) : null}
-                      <span className="font-runic-mono tabular-nums">{nok(departure.fare)}</span>
+                      <span className="font-rush-mono tabular-nums">{nok(departure.fare)}</span>
                     </Label>
                   ))}
                 </RadioGroup>
@@ -194,7 +194,7 @@ export default function Example() {
                   Pet
                 </ToggleGroupItem>
               </ToggleGroup>
-              <p id="extra-fares" className="text-xs text-runic-secondary">
+              <p id="extra-fares" className="text-xs text-rush-secondary">
                 Each way: bicycle {nok(150)}, car {nok(790)}, pet {nok(200)}
               </p>
             </div>
@@ -221,13 +221,13 @@ export default function Example() {
             </div>
 
             <div className="grid gap-3">
-              <div className="grid divide-y divide-dashed divide-runic-border border-y border-dashed border-runic-border">
+              <div className="grid divide-y divide-dashed divide-rush-border border-y border-dashed border-rush-border">
                 <div className="flex min-h-11 items-center justify-between gap-3 py-2">
                   <Label>
                     <Checkbox name="breakfast" checked={breakfast} onCheckedChange={setBreakfast} />
                     Breakfast
                   </Label>
-                  <span className="font-runic-mono text-xs text-runic-secondary tabular-nums">
+                  <span className="font-rush-mono text-xs text-rush-secondary tabular-nums">
                     {nok(165)} each
                   </span>
                 </div>
@@ -250,11 +250,11 @@ export default function Example() {
           </div>
         </div>
 
-        <div className="grid gap-4 border-t border-dashed border-runic-border pt-4 @min-[40rem]:flex @min-[40rem]:items-end @min-[40rem]:justify-between">
+        <div className="grid gap-4 border-t border-dashed border-rush-border pt-4 @min-[40rem]:flex @min-[40rem]:items-end @min-[40rem]:justify-between">
           <div className="grid gap-1">
-            <p className="text-sm text-runic-secondary">Total for {travellers}</p>
-            <p className="font-runic-mono text-2xl font-semibold tabular-nums">{nok(total)}</p>
-            <p className="font-runic-mono text-xs text-runic-secondary tabular-nums">
+            <p className="text-sm text-rush-secondary">Total for {travellers}</p>
+            <p className="font-rush-mono text-2xl font-semibold tabular-nums">{nok(total)}</p>
+            <p className="font-rush-mono text-xs text-rush-secondary tabular-nums">
               Fares {nok(fares)} · Extras {nok(addOns)}
             </p>
           </div>
@@ -278,15 +278,15 @@ export default function Example() {
                 <dl className="grid gap-2 text-sm">
                   <div className="flex justify-between gap-4">
                     <dt>Outbound, Sat 9 Jan</dt>
-                    <dd className="font-runic-mono tabular-nums">{times.outbound}</dd>
+                    <dd className="font-rush-mono tabular-nums">{times.outbound}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt>Return, Sun 17 Jan</dt>
-                    <dd className="font-runic-mono tabular-nums">{times.return}</dd>
+                    <dd className="font-rush-mono tabular-nums">{times.return}</dd>
                   </div>
-                  <div className="flex justify-between gap-4 border-t border-dashed border-runic-border pt-2 font-semibold">
+                  <div className="flex justify-between gap-4 border-t border-dashed border-rush-border pt-2 font-semibold">
                     <dt>Total</dt>
-                    <dd className="font-runic-mono tabular-nums">{nok(total)}</dd>
+                    <dd className="font-rush-mono tabular-nums">{nok(total)}</dd>
                   </div>
                 </dl>
                 <DialogFooter>
@@ -297,7 +297,7 @@ export default function Example() {
             </Dialog>
           </div>
         </div>
-        <p role="status" className="-mt-2 text-sm text-runic-secondary">
+        <p role="status" className="-mt-2 text-sm text-rush-secondary">
           {message}
         </p>
       </Card>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, Textarea } from "@durnir/runic";
+import { Label, Textarea } from "@durnir/rushui";
 import { IconAlertCircle } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -19,11 +19,11 @@ export default function Example() {
         aria-invalid={invalid}
         aria-describedby={invalid ? "lost-item-hint lost-item-error" : "lost-item-hint"}
       />
-      <p id="lost-item-hint" className="text-sm text-runic-secondary">
+      <p id="lost-item-hint" className="text-sm text-rush-secondary">
         The colour, the brand and where you sat help the crew find it.
       </p>
       {invalid && (
-        <p id="lost-item-error" className="flex gap-1.5 text-sm text-runic-destructive">
+        <p id="lost-item-error" className="flex gap-1.5 text-sm text-rush-destructive">
           <IconAlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           Describe the item in a few more words.
         </p>

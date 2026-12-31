@@ -1,6 +1,6 @@
 "use client";
 
-import { Input, Label } from "@durnir/runic";
+import { Input, Label } from "@durnir/rushui";
 import { useId } from "react";
 
 function Passenger({ number }: { number: number }) {
@@ -8,7 +8,7 @@ function Passenger({ number }: { number: number }) {
   const id = useId();
   return (
     <fieldset className="grid gap-2">
-      <legend className="mb-2 font-runic-mono text-[0.6875rem] font-medium tracking-[0.08em] text-runic-secondary uppercase">
+      <legend className="mb-2 font-rush-mono text-[0.6875rem] font-medium tracking-[0.08em] text-rush-secondary uppercase">
         Passenger {number}
       </legend>
       <Label htmlFor={id}>Full name</Label>

@@ -1,16 +1,16 @@
 @import "tailwindcss";
-@import "@durnir/runic/styles.css";
+@import "@durnir/rushui/styles.css";
 
 /* The canvas matches the page so overscroll and short pages never show white. */
 html {
   scroll-padding-top: 4.75rem;
-  background: var(--runic-background);
+  background: var(--rush-background);
 }
 body {
   container: docs / inline-size;
-  background: var(--runic-background);
-  color: var(--runic-ink);
-  font: 1rem / 1.5 var(--runic-font);
+  background: var(--rush-background);
+  color: var(--rush-ink);
+  font: 1rem / 1.5 var(--rush-font);
 }
 .dark {
   color-scheme: dark;
@@ -30,7 +30,7 @@ button:disabled {
    slate ink, so the accent only ever means state. */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--runic-ink);
+    outline: 2px solid var(--rush-ink);
     outline-offset: 2px;
   }
 }
@@ -63,7 +63,7 @@ pre,
 .search kbd,
 dd,
 .micro {
-  font-family: var(--runic-mono);
+  font-family: var(--rush-mono);
   font-variant-numeric: tabular-nums;
 }
 .micro,
@@ -72,14 +72,14 @@ dd,
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 .skip {
   position: fixed;
   top: -10rem;
   left: 12px;
   padding: 8px;
-  background: var(--runic-background);
+  background: var(--rush-background);
   z-index: 6;
 }
 .skip:focus {
@@ -109,7 +109,7 @@ header::after {
 header::before {
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--runic-background) 78%, transparent),
+    color-mix(in srgb, var(--rush-background) 78%, transparent),
     transparent
   );
   -webkit-backdrop-filter: blur(4px);
@@ -137,8 +137,8 @@ header[data-scrolled="true"]::after {
 .picker button,
 .utilities .icon,
 .utilities .search {
-  background: color-mix(in srgb, var(--runic-surface) 72%, transparent);
-  border: 1px solid var(--runic-border);
+  background: color-mix(in srgb, var(--rush-surface) 72%, transparent);
+  border: 1px solid var(--rush-border);
 }
 .bar {
   height: 64px;
@@ -185,8 +185,8 @@ header[data-scrolled="true"]::after {
 .brand-mark {
   width: 32px;
   height: 32px;
-  background: var(--runic-ink);
-  mask: url("/runic.svg") center / contain no-repeat;
+  background: var(--rush-ink);
+  mask: url("/rushui.svg") center / contain no-repeat;
 }
 .picker {
   position: relative;
@@ -198,19 +198,19 @@ header[data-scrolled="true"]::after {
   gap: 6px;
   min-height: 32px;
   padding: 0 8px;
-  border-radius: var(--runic-button-radius);
+  border-radius: var(--rush-button-radius);
 }
 .picker button {
-  font: 0.75rem var(--runic-mono);
-  color: var(--runic-secondary);
+  font: 0.75rem var(--rush-mono);
+  color: var(--rush-secondary);
 }
 .versions,
 .find {
-  border-radius: calc(var(--runic-radius) * 4 / 3);
+  border-radius: calc(var(--rush-radius) * 4 / 3);
   padding: 8px;
-  background: var(--runic-popover);
-  border: 1px solid var(--runic-border);
-  box-shadow: var(--runic-shadow);
+  background: var(--rush-popover);
+  border: 1px solid var(--rush-border);
+  box-shadow: var(--rush-shadow);
 }
 .versions {
   position: absolute;
@@ -222,7 +222,7 @@ header[data-scrolled="true"]::after {
   display: block;
   font-size: 0.875rem;
   padding: 8px;
-  border-radius: calc(var(--runic-radius) * 0.8);
+  border-radius: calc(var(--rush-radius) * 0.8);
 }
 .utilities {
   justify-content: flex-end;
@@ -240,7 +240,7 @@ header[data-scrolled="true"]::after {
 }
 .theme,
 .search {
-  border: 1px solid var(--runic-border);
+  border: 1px solid var(--rush-border);
 }
 .theme svg:first-child,
 .dark .theme svg:last-child,
@@ -252,7 +252,7 @@ header[data-scrolled="true"]::after {
 }
 .search {
   font-size: 0.875rem;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   gap: 8px;
   padding: 0 12px;
 }
@@ -267,17 +267,17 @@ header[data-scrolled="true"]::after {
 .segments {
   padding: 4px;
   gap: 2px;
-  background: var(--runic-muted);
-  border-radius: calc(var(--runic-button-radius) + 4px);
+  background: var(--rush-muted);
+  border-radius: calc(var(--rush-button-radius) + 4px);
 }
 .bar nav {
-  background: color-mix(in srgb, var(--runic-muted) 78%, transparent);
-  box-shadow: inset 0 0 0 1px var(--runic-border);
+  background: color-mix(in srgb, var(--rush-muted) 78%, transparent);
+  box-shadow: inset 0 0 0 1px var(--rush-border);
 }
 /* Only the nav casts a shadow: header buttons keep the library's focus ring. */
 header[data-scrolled="true"] .bar nav {
   box-shadow:
-    inset 0 0 0 1px var(--runic-border),
+    inset 0 0 0 1px var(--rush-border),
     0 4px 14px rgb(20 28 24 / 9%);
 }
 .bar nav a,
@@ -287,19 +287,19 @@ header[data-scrolled="true"] .bar nav {
   align-items: center;
   min-height: 32px;
   padding: 0 16px;
-  border-radius: var(--runic-button-radius);
-  color: var(--runic-secondary);
+  border-radius: var(--rush-button-radius);
+  color: var(--rush-secondary);
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
 }
 .steps a:first-child {
-  --runic-key: var(--runic-background);
+  --rush-key: var(--rush-background);
 }
 .bar nav a:hover,
 .drawer nav a:hover,
 .segments button:hover {
-  color: var(--runic-ink);
+  color: var(--rush-ink);
 }
 /* Docs chrome follows the library's state language: a flat tint plus one
    short stroke, never a solid fill. */
@@ -311,8 +311,8 @@ header[data-scrolled="true"] .bar nav {
 .bar nav a[aria-current],
 .drawer nav a[aria-current],
 .segments button[aria-pressed="true"] {
-  background: var(--runic-inlay);
-  color: var(--runic-ink);
+  background: var(--rush-inlay);
+  color: var(--rush-ink);
 }
 .bar nav a[aria-current]::after,
 .drawer nav a[aria-current]::after,
@@ -325,7 +325,7 @@ header[data-scrolled="true"] .bar nav {
   width: min(1rem, 45%);
   height: 2px;
   border-radius: 1px;
-  background: var(--runic-signal);
+  background: var(--rush-signal);
   pointer-events: none;
 }
 @media (forced-colors: active) {
@@ -342,8 +342,8 @@ header[data-scrolled="true"] .bar nav {
 .versions a:hover,
 .find a:hover,
 .steps a:hover {
-  background: var(--runic-muted);
-  color: var(--runic-ink);
+  background: var(--rush-muted);
+  color: var(--rush-ink);
 }
 main {
   padding: 24px;
@@ -377,22 +377,22 @@ main {
   padding-inline: 10px;
   min-height: 30px;
   font-size: 0.875rem;
-  border-radius: var(--runic-radius);
-  color: var(--runic-secondary);
+  border-radius: var(--rush-radius);
+  color: var(--rush-secondary);
 }
 .component-nav a:focus-visible {
   outline-offset: -2px;
 }
 .component-nav a:hover {
-  color: var(--runic-ink);
+  color: var(--rush-ink);
 }
 /* Vertical lists carry the stroke on their leading edge. */
 .component-nav a {
   position: relative;
 }
 .component-nav a[aria-current] {
-  background: var(--runic-muted);
-  color: var(--runic-ink);
+  background: var(--rush-muted);
+  color: var(--rush-ink);
   font-weight: 600;
 }
 .component-nav a[aria-current]::after,
@@ -405,7 +405,7 @@ main {
   width: 2px;
   height: min(1rem, 55%);
   border-radius: 1px;
-  background: var(--runic-signal);
+  background: var(--rush-signal);
   pointer-events: none;
 }
 @media (forced-colors: active) {
@@ -435,9 +435,9 @@ main {
     width: 100%;
     min-height: 44px;
     padding-inline: 12px;
-    background-color: var(--runic-surface);
+    background-color: var(--rush-surface);
     border-width: 1px;
-    border-radius: var(--runic-radius);
+    border-radius: var(--rush-radius);
   }
 }
 .page-heading {
@@ -449,7 +449,7 @@ main {
 .page-heading p,
 .studio-preview p,
 .quick label {
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   font-size: 0.875rem;
 }
 .columns {
@@ -468,16 +468,16 @@ article {
   display: grid;
   gap: 10px;
   padding-left: 16px;
-  border-left: 1px solid var(--runic-border);
+  border-left: 1px solid var(--rush-border);
 }
 .toc a {
   position: relative;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   font-size: 0.875rem;
 }
 /* The section being read carries a stroke on the list's rail. */
 .toc a[aria-current] {
-  color: var(--runic-ink);
+  color: var(--rush-ink);
 }
 .toc a[aria-current]::after {
   content: "";
@@ -486,7 +486,7 @@ article {
   inset-block: 0;
   width: 2px;
   border-radius: 1px;
-  background: var(--runic-signal);
+  background: var(--rush-signal);
   pointer-events: none;
 }
 @media (forced-colors: active) {
@@ -500,7 +500,7 @@ article {
 article p a,
 article > ul a,
 main > p a {
-  color: var(--runic-signal);
+  color: var(--rush-signal);
   text-underline-offset: 4px;
 }
 .toc a:hover,
@@ -518,7 +518,7 @@ article > h2:first-child {
 article > p,
 article > li,
 article > ul {
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   max-width: 76ch;
   margin-bottom: 16px;
 }
@@ -528,9 +528,9 @@ article > ul {
 }
 article p code {
   padding: 1px 4px;
-  background: var(--runic-muted);
-  color: var(--runic-ink);
-  border-radius: calc(var(--runic-radius) / 2);
+  background: var(--rush-muted);
+  color: var(--rush-ink);
+  border-radius: calc(var(--rush-radius) / 2);
   overflow-wrap: anywhere;
 }
 article code {
@@ -539,8 +539,8 @@ article code {
 article pre {
   max-width: 100%;
   padding: 16px;
-  background: var(--runic-muted);
-  border-radius: var(--runic-radius);
+  background: var(--rush-muted);
+  border-radius: var(--rush-radius);
   overflow: auto;
   line-height: 1.7;
 }
@@ -555,16 +555,16 @@ article > .command {
 }
 /* The generated API reference: one table of props per part. */
 .reference > p {
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   max-width: 76ch;
   margin-bottom: 16px;
 }
 /* Each part is a disclosure on a hairline, with its element and prop count beside the name. */
 .reference details {
-  border-top: 1px solid var(--runic-border);
+  border-top: 1px solid var(--rush-border);
 }
 .reference details:last-of-type {
-  border-bottom: 1px solid var(--runic-border);
+  border-bottom: 1px solid var(--rush-border);
 }
 .reference summary {
   display: flex;
@@ -579,17 +579,17 @@ article > .command {
   display: none;
 }
 .reference summary:hover {
-  background: var(--runic-muted);
+  background: var(--rush-muted);
 }
 .reference summary:focus-visible {
-  outline: 2px solid var(--runic-ink);
+  outline: 2px solid var(--rush-ink);
   outline-offset: -2px;
 }
 .reference summary > svg {
   flex: none;
   width: 16px;
   height: 16px;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   transition: rotate 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 .reference details[open] > summary > svg {
@@ -602,16 +602,16 @@ article > .command {
 }
 .reference summary > small {
   margin-inline-start: auto;
-  font-family: var(--runic-mono);
+  font-family: var(--rush-mono);
   font-size: 0.75rem;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 .reference details > [data-slot="table-container"],
 .reference details > p {
   margin-bottom: 16px;
 }
 .reference details > p {
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 .reference h3 {
   display: flex;
@@ -620,10 +620,10 @@ article > .command {
   margin: 0;
 }
 .reference h3 small {
-  font-family: var(--runic-mono);
+  font-family: var(--rush-mono);
   font-size: 0.75rem;
   font-weight: 400;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 .reference td:first-child {
   min-width: 13rem;
@@ -631,7 +631,7 @@ article > .command {
 .reference td p {
   margin-top: 4px;
   max-width: 52ch;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 .reference td:nth-child(2) code {
   overflow-wrap: anywhere;
@@ -655,11 +655,11 @@ article > .command {
 }
 .reference .required {
   margin-inline-start: 8px;
-  font-family: var(--runic-mono);
+  font-family: var(--rush-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 .reference,
 .keyboard {
@@ -679,16 +679,16 @@ article > .command {
   gap: 8px;
 }
 .steps a {
-  border: 1px solid var(--runic-border);
-  border-radius: var(--runic-button-radius);
+  border: 1px solid var(--rush-border);
+  border-radius: var(--rush-button-radius);
   min-height: 32px;
   padding: 0 14px;
   font-size: 0.875rem;
   font-weight: 600;
 }
 .steps a:first-child {
-  background: var(--runic-primary);
-  color: var(--runic-foreground);
+  background: var(--rush-primary);
+  color: var(--rush-foreground);
   border-color: transparent;
 }
 .steps a:first-child:hover {
@@ -698,12 +698,12 @@ article > .command {
   container: toolbar / inline-size;
   flex-wrap: wrap;
   gap: 0 min(20px, 3vw);
-  border-bottom: 1px solid var(--runic-border);
+  border-bottom: 1px solid var(--rush-border);
   margin: 0 16px;
   min-height: 48px;
 }
 .toolbar button {
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   font-size: 0.875rem;
   font-weight: 500;
   gap: 6px;
@@ -715,11 +715,11 @@ article > .command {
   display: flex;
   align-items: center;
   min-height: 46px;
-  border-radius: calc(var(--runic-radius) / 2);
+  border-radius: calc(var(--rush-radius) / 2);
 }
 .toolbar button:hover,
 .toolbar button[aria-pressed="true"] {
-  color: var(--runic-ink);
+  color: var(--rush-ink);
 }
 .toolbar button[aria-pressed="true"]:not(:focus-visible)::after {
   content: "";
@@ -728,7 +728,7 @@ article > .command {
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--runic-signal);
+  background: var(--rush-signal);
 }
 .toolbar svg {
   width: 16px;
@@ -751,7 +751,7 @@ article > .command {
 .sample span,
 .studio-preview [role="status"] {
   font-size: 0.8125rem;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 .sample span {
   position: absolute;
@@ -801,12 +801,12 @@ article > .command {
 /* Section labels are small spaced capitals in the mono face. */
 .controls legend,
 .component-nav h2 {
-  font-family: var(--runic-mono);
+  font-family: var(--rush-mono);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   margin-bottom: 8px;
 }
 /* Icons follow the library: square ends and sharp joins. */
@@ -815,7 +815,7 @@ svg.tabler-icon {
   stroke-linejoin: miter;
 }
 .controls fieldset {
-  border-top: 1px dashed var(--runic-border);
+  border-top: 1px dashed var(--rush-border);
   padding-top: 14px;
   min-width: 0;
 }
@@ -845,31 +845,31 @@ svg.tabler-icon {
   gap: 12px 0;
 }
 .swatches button {
-  border-radius: calc(var(--runic-radius) * 2 / 3);
+  border-radius: calc(var(--rush-radius) * 2 / 3);
   padding-top: 6px;
   flex-direction: column;
   justify-content: center;
   gap: 6px;
   font-size: 0.75rem;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   min-width: 0;
 }
 .swatches button[aria-pressed="true"],
 .swatches button:hover {
-  color: var(--runic-ink);
+  color: var(--rush-ink);
 }
 .swatches span {
   display: grid;
   place-items: center;
-  background: var(--runic-signal);
+  background: var(--rush-signal);
   border-radius: 50%;
   width: 28px;
   height: 28px;
   margin-block: 3px;
-  color: var(--runic-background);
+  color: var(--rush-background);
 }
 .swatches [aria-pressed="true"] span {
-  outline: 1px solid var(--runic-signal);
+  outline: 1px solid var(--rush-signal);
   outline-offset: 3px;
 }
 .studio-preview form,
@@ -886,7 +886,7 @@ svg.tabler-icon {
 }
 .setting-row {
   justify-content: space-between;
-  border-block: 1px dashed var(--runic-border);
+  border-block: 1px dashed var(--rush-border);
   padding-block: 12px;
 }
 .studio-preview p {
@@ -920,22 +920,22 @@ svg.tabler-icon {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px dashed var(--runic-border);
+  border-top: 1px dashed var(--rush-border);
   min-height: 44px;
 }
 .token-table dt span {
   height: 20px;
   width: 20px;
-  border-radius: calc(var(--runic-radius) / 3);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--runic-ink) 14%, transparent);
+  border-radius: calc(var(--rush-radius) / 3);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rush-ink) 14%, transparent);
 }
 .token-table dd {
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
   font-size: 0.75rem;
 }
 dialog {
-  background: var(--runic-popover);
-  color: var(--runic-ink);
+  background: var(--rush-popover);
+  color: var(--rush-ink);
   overscroll-behavior: contain;
 }
 dialog::backdrop {
@@ -963,7 +963,7 @@ html:has(dialog[open]) {
   display: block;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--runic-border);
+  border-top: 1px solid var(--rush-border);
 }
 .find {
   margin: 12vh auto 0;
@@ -975,15 +975,15 @@ html:has(dialog[open]) {
 .find p {
   padding: 12px;
   gap: 10px;
-  border-radius: var(--runic-radius);
+  border-radius: var(--rush-radius);
 }
 .find > div {
-  border-radius: calc(var(--runic-radius) * 0.8);
+  border-radius: calc(var(--rush-radius) * 0.8);
 }
 /* Like a field, focus lights the search row's lower edge in the accent. */
 .find > div:has(input:focus) {
-  background-color: var(--runic-hover);
-  box-shadow: inset 0 -1px 0 var(--runic-signal);
+  background-color: var(--rush-hover);
+  box-shadow: inset 0 -1px 0 var(--rush-signal);
 }
 @media (forced-colors: active), (prefers-contrast: more) {
   .find > div:has(input:focus) {
@@ -999,7 +999,7 @@ html:has(dialog[open]) {
 }
 .find small {
   margin-left: auto;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 /* The current page's stroke draws from its centre when it changes, like the
    library's state strokes. */
@@ -1022,15 +1022,15 @@ html:has(dialog[open]) {
 @media (prefers-reduced-motion: no-preference) {
   .bar nav a[aria-current]::after,
   .segments button[aria-pressed="true"]::after {
-    animation: draw-x 160ms var(--runic-ease);
+    animation: draw-x 160ms var(--rush-ease);
   }
   .component-nav a[aria-current]::after,
   .drawer nav a[aria-current]::after,
   .toc a[aria-current]::after {
-    animation: draw-y 160ms var(--runic-ease);
+    animation: draw-y 160ms var(--rush-ease);
   }
   /* A stroke travelling to the new page or segment skips its draw-in. */
-  [data-runic-glide] :is(a, button)::after {
+  [data-rush-glide] :is(a, button)::after {
     animation: none;
   }
   .etched path {
@@ -1041,11 +1041,11 @@ html:has(dialog[open]) {
   header::after,
   .bar nav {
     transition:
-      opacity 200ms var(--runic-ease),
-      box-shadow 200ms var(--runic-ease);
+      opacity 200ms var(--rush-ease),
+      box-shadow 200ms var(--rush-ease);
   }
   :where(.steps a, .icon, .segments button, .swatches span, .picker button) {
-    transition: transform 150ms var(--runic-ease);
+    transition: transform 150ms var(--rush-ease);
   }
   :where(.steps a, .icon, .segments button, .picker button):active,
   .swatches button:active span {
@@ -1058,7 +1058,7 @@ html:has(dialog[open]) {
 /* Without translucency, the header falls back to a solid surface when scrolled. */
 @supports not (backdrop-filter: blur(1px)) {
   header::before {
-    background: linear-gradient(to bottom, var(--runic-background) 55%, transparent);
+    background: linear-gradient(to bottom, var(--rush-background) 55%, transparent);
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -1067,8 +1067,8 @@ html:has(dialog[open]) {
     display: none;
   }
   header[data-scrolled="true"] {
-    background: var(--runic-background);
-    border-bottom: 1px solid var(--runic-border);
+    background: var(--rush-background);
+    border-bottom: 1px solid var(--rush-border);
   }
   .bar nav,
   .picker button,
@@ -1078,12 +1078,12 @@ html:has(dialog[open]) {
     backdrop-filter: none;
   }
   .bar nav {
-    background: var(--runic-muted);
+    background: var(--rush-muted);
   }
   .picker button,
   .utilities .icon,
   .utilities .search {
-    background: var(--runic-surface);
+    background: var(--rush-surface);
   }
 }
 @media (forced-colors: active) {
@@ -1097,9 +1097,9 @@ html:has(dialog[open]) {
 }
 @media (prefers-contrast: more) {
   body {
-    --runic-secondary: var(--runic-ink);
-    --runic-border: var(--runic-ink);
-    --runic-input: var(--runic-ink);
+    --rush-secondary: var(--rush-ink);
+    --rush-border: var(--rush-ink);
+    --rush-input: var(--rush-ink);
   }
 }
 @container docs (width <= 65.625rem) {
@@ -1124,7 +1124,7 @@ html:has(dialog[open]) {
   }
   .mobile {
     display: flex;
-    border: 1px solid var(--runic-border);
+    border: 1px solid var(--rush-border);
   }
   .bar {
     display: flex;
@@ -1236,7 +1236,7 @@ html:has(dialog[open]) {
   }
 }
 @container workspace (width < 14rem) {
-  .runic-tab svg {
+  .rush-tab svg {
     display: none;
   }
   .setting-row {
@@ -1288,17 +1288,17 @@ article > [data-slot="table-container"]:has(.timings) {
   margin-top: 10px;
   max-width: 76ch;
   font-size: 0.8125rem;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 /* Hover and keyboard focus, drawn as the library draws them. */
 .specimen .is-hover:not([aria-pressed="true"]) {
-  background-color: var(--runic-hover);
+  background-color: var(--rush-hover);
 }
 .specimen .is-focus,
 .pair .is-focus {
   box-shadow:
-    inset 0 0 0 2px var(--runic-key),
-    var(--runic-depth);
+    inset 0 0 0 2px var(--rush-key),
+    var(--rush-depth);
 }
 .pair {
   display: grid;
@@ -1317,30 +1317,30 @@ article > [data-slot="table-container"]:has(.timings) {
   gap: 6px;
   margin-bottom: 2px;
   font-weight: 600;
-  color: var(--runic-ink);
+  color: var(--rush-ink);
 }
 .pair [data-kind="dont"] figcaption strong {
-  color: var(--runic-destructive);
+  color: var(--rush-destructive);
 }
 .pair figcaption svg {
   width: 16px;
   height: 16px;
 }
-/* What Runic avoids, drawn only as counterexamples. */
+/* What RushUI avoids, drawn only as counterexamples. */
 .pair .is-glow {
-  border-color: var(--runic-signal);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--runic-signal) 40%, transparent);
+  border-color: var(--rush-signal);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--rush-signal) 40%, transparent);
 }
 .pair .is-raised [aria-pressed="true"] {
-  border-color: color-mix(in oklab, var(--runic-signal) 55%, transparent);
+  border-color: color-mix(in oklab, var(--rush-signal) 55%, transparent);
   background: linear-gradient(
-    color-mix(in oklab, var(--runic-signal) 12%, var(--runic-surface)),
-    color-mix(in oklab, var(--runic-signal) 32%, var(--runic-surface))
+    color-mix(in oklab, var(--rush-signal) 12%, var(--rush-surface)),
+    color-mix(in oklab, var(--rush-signal) 32%, var(--rush-surface))
   );
   box-shadow:
-    0 0 14px color-mix(in oklab, var(--runic-signal) 45%, transparent),
+    0 0 14px color-mix(in oklab, var(--rush-signal) 45%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 35%),
-    0 2px 3px var(--runic-shade);
+    0 2px 3px var(--rush-shade);
 }
 .pair .is-raised [aria-pressed="true"]::after {
   display: none;
@@ -1349,11 +1349,11 @@ article > [data-slot="table-container"]:has(.timings) {
   display: grid;
   width: 184px;
   padding: 4px;
-  border-radius: calc(var(--runic-radius) * 4 / 3);
-  background: var(--runic-popover);
+  border-radius: calc(var(--rush-radius) * 4 / 3);
+  background: var(--rush-popover);
   box-shadow:
-    0 0 0 1px var(--runic-border),
-    var(--runic-shadow);
+    0 0 0 1px var(--rush-border),
+    var(--rush-shadow);
 }
 .specimen-menu-item {
   display: flex;
@@ -1361,7 +1361,7 @@ article > [data-slot="table-container"]:has(.timings) {
   gap: 6px;
   min-height: 30px;
   padding: 4px 8px 4px 10px;
-  border-radius: calc(var(--runic-radius) * 0.8);
+  border-radius: calc(var(--rush-radius) * 0.8);
   font-size: 0.875rem;
 }
 .specimen-menu-check {
@@ -1382,7 +1382,7 @@ article > [data-slot="table-container"]:has(.timings) {
   padding: 16px;
 }
 .type-specimen > div + div {
-  border-top: 1px dashed var(--runic-border);
+  border-top: 1px dashed var(--rush-border);
 }
 .type-specimen > div > p:first-child {
   font-size: 0.875rem;
@@ -1392,7 +1392,7 @@ article > [data-slot="table-container"]:has(.timings) {
   display: block;
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--runic-secondary);
+  color: var(--rush-secondary);
 }
 .type-display {
   margin-bottom: 4px;
@@ -1404,7 +1404,7 @@ article > [data-slot="table-container"]:has(.timings) {
 .type-data {
   display: grid;
   gap: 2px;
-  font-family: var(--runic-mono);
+  font-family: var(--rush-mono);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }

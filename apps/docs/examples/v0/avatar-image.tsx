@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@durnir/runic";
+import { Avatar, AvatarFallback, AvatarImage } from "@durnir/rushui";
 
 // A small inline drawing keeps the example offline. In your app, pass the image’s URL.
 const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">

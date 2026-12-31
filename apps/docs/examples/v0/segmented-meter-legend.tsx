@@ -1,6 +1,6 @@
 "use client";
 
-import { SegmentedMeter } from "@durnir/runic";
+import { SegmentedMeter } from "@durnir/rushui";
 
 const total = 20;
 const segments = [
@@ -24,20 +24,20 @@ export default function Example() {
       />
       <ul
         aria-label="Places by role"
-        className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-runic-secondary"
+        className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-rush-secondary"
       >
         {segments.map((segment) => (
           <li key={segment.label} className="inline-flex items-center gap-1.5">
             <span aria-hidden="true" className="size-2.5" style={{ background: segment.color }} />
-            <span className="font-runic-mono font-medium text-runic-ink tabular-nums">
+            <span className="font-rush-mono font-medium text-rush-ink tabular-nums">
               {segment.value}
             </span>
             {segment.label}
           </li>
         ))}
         <li className="inline-flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-px w-2.5 bg-runic-border" />
-          <span className="font-runic-mono font-medium text-runic-ink tabular-nums">
+          <span aria-hidden="true" className="h-px w-2.5 bg-rush-border" />
+          <span className="font-rush-mono font-medium text-rush-ink tabular-nums">
             {total - filled}
           </span>
           open

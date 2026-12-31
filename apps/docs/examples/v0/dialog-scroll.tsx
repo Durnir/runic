@@ -10,7 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useRef } from "react";
 
 const terms = [
@@ -70,7 +70,7 @@ export default function Example() {
         {terms.map(([title, text]) => (
           <section key={title} className="grid gap-1">
             <h3 className="font-semibold">{title}</h3>
-            <p className="text-runic-secondary">{text}</p>
+            <p className="text-rush-secondary">{text}</p>
           </section>
         ))}
         <DialogFooter>

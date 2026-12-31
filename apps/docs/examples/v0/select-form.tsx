@@ -8,7 +8,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useState } from "react";
 
 const bicycles = [
@@ -47,7 +47,7 @@ export default function Example() {
           Update booking
         </Button>
       </div>
-      <p role="status" className="min-h-5 font-runic-mono text-xs text-runic-secondary">
+      <p role="status" className="min-h-5 font-rush-mono text-xs text-rush-secondary">
         {submitted}
       </p>
     </form>

@@ -8,7 +8,7 @@ import {
   ComboboxItem,
   ComboboxList,
   Label,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useState } from "react";
 
 const stations = [
@@ -41,7 +41,7 @@ export default function Example() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <p className="text-sm text-runic-secondary">
+      <p className="text-sm text-rush-secondary">
         {station ? `Bergen to ${station}` : "Choose where you get off."}
       </p>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, Switch } from "@durnir/runic";
+import { Label, Switch } from "@durnir/rushui";
 
 const settings = [
   {
@@ -29,13 +29,13 @@ export default function Example() {
     <div className="grid w-full max-w-sm gap-2">
       <p
         id="alert-settings"
-        className="font-runic-mono text-[0.6875rem] font-medium tracking-[0.08em] text-runic-secondary uppercase"
+        className="font-rush-mono text-[0.6875rem] font-medium tracking-[0.08em] text-rush-secondary uppercase"
       >
         Trip alerts
       </p>
       <ul
         aria-labelledby="alert-settings"
-        className="divide-y divide-dashed divide-runic-border border-y border-dashed border-runic-border"
+        className="divide-y divide-dashed divide-rush-border border-y border-dashed border-rush-border"
       >
         {settings.map((setting) => (
           <li key={setting.name} className="grid gap-1 py-3">
@@ -48,7 +48,7 @@ export default function Example() {
                 aria-describedby={`alert-${setting.name}-hint`}
               />
             </Label>
-            <p id={`alert-${setting.name}-hint`} className="text-sm text-runic-secondary">
+            <p id={`alert-${setting.name}-hint`} className="text-sm text-rush-secondary">
               {setting.hint}
             </p>
           </li>

@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 export default function Example() {
   const ports = [

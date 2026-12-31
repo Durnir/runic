@@ -11,7 +11,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useState } from "react";
 
 export default function Example() {
@@ -45,7 +45,7 @@ export default function Example() {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-      <span role="status" className="text-sm text-runic-secondary">
+      <span role="status" className="text-sm text-rush-secondary">
         {Number(rail) + Number(ferry)} of 2 layers visible on the {style.toLowerCase()} map
       </span>
     </div>

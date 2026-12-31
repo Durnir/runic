@@ -9,7 +9,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
   Button,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { Fragment, useEffect, useRef, useState } from "react";
 
 const middle = [

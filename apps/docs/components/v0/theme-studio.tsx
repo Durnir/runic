@@ -12,7 +12,7 @@ import {
   TabsList,
   TabsTrigger,
   useStrokeGlide,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import {
   IconCheck,
   IconCode,
@@ -59,13 +59,13 @@ export function TokenTable() {
     const root = document.documentElement;
     function read() {
       const styles = getComputedStyle(root);
-      set(tokens.map((name) => styles.getPropertyValue(`--runic-${name}`).trim()));
+      set(tokens.map((name) => styles.getPropertyValue(`--rush-${name}`).trim()));
     }
     read();
     const observer = new MutationObserver(read);
     observer.observe(root, {
       attributes: true,
-      attributeFilter: ["class", "data-runic-accent", "data-runic-buttons", "data-runic-corners"],
+      attributeFilter: ["class", "data-rush-accent", "data-rush-buttons", "data-rush-corners"],
     });
     return () => observer.disconnect();
   }, []);
@@ -81,8 +81,8 @@ export function TokenTable() {
         {tokens.map((name, i) => (
           <div key={name}>
             <dt>
-              <span style={{ backgroundColor: `var(--runic-${name})` }} />
-              <code>--runic-{name}</code>
+              <span style={{ backgroundColor: `var(--rush-${name})` }} />
+              <code>--rush-{name}</code>
             </dt>
             <dd>{values[i]}</dd>
           </div>
@@ -98,7 +98,7 @@ const modes = [
   ["system", IconDeviceDesktop],
 ] as const;
 const initialWorkspace = {
-  name: "Runic",
+  name: "RushUI",
   offline: true,
   wifi: true,
   storage: 32,
@@ -132,7 +132,7 @@ export function ThemeStudio() {
     tell("");
   }
   const [note, tell] = useState("");
-  const snippet = `<html${ready && theme === "dark" ? '\n  class="dark"' : ""}\n  data-runic-accent="${settings.accent}"\n  data-runic-buttons="${settings.buttons}"\n  data-runic-corners="${settings.corners}"\n>`;
+  const snippet = `<html${ready && theme === "dark" ? '\n  class="dark"' : ""}\n  data-rush-accent="${settings.accent}"\n  data-rush-buttons="${settings.buttons}"\n  data-rush-corners="${settings.corners}"\n>`;
   return (
     <>
       <div className="studio">
@@ -156,7 +156,7 @@ export function ThemeStudio() {
             <div ref={glide} className="segments">
               {modes.map(([mode, Icon]) => (
                 <button
-                  className="runic-control"
+                  className="rush-control"
                   key={mode}
                   type="button"
                   aria-pressed={(ready ? theme : "system") === mode}
@@ -174,7 +174,7 @@ export function ThemeStudio() {
             <div ref={glide} className="segments">
               {(["ink", "accent"] as const).map((style) => (
                 <button
-                  className="runic-control"
+                  className="rush-control"
                   type="button"
                   key={style}
                   aria-pressed={settings.buttons === style}
@@ -190,7 +190,7 @@ export function ThemeStudio() {
             <div ref={glide} className="segments">
               {corners.map((shape) => (
                 <button
-                  className="runic-control"
+                  className="rush-control"
                   type="button"
                   key={shape}
                   aria-pressed={settings.corners === shape}
@@ -205,7 +205,7 @@ export function ThemeStudio() {
         <Card className="studio-preview">
           <div className="toolbar">
             <button
-              className="runic-control"
+              className="rush-control"
               type="button"
               aria-pressed={!code}
               onClick={() => show(false)}
@@ -214,7 +214,7 @@ export function ThemeStudio() {
               Preview
             </button>
             <button
-              className="runic-control"
+              className="rush-control"
               type="button"
               aria-pressed={code}
               onClick={() => show(true)}
@@ -285,7 +285,7 @@ export function ThemeStudio() {
                   <div className="grid gap-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span id="storage-label">Local storage limit</span>
-                      <span className="font-runic-mono text-xs tabular-nums whitespace-nowrap">
+                      <span className="font-rush-mono text-xs tabular-nums whitespace-nowrap">
                         {draft.storage} GB
                       </span>
                     </div>
@@ -360,10 +360,10 @@ function AccentChoices() {
       <div className="swatches">
         {accents.map((accent) => (
           <button
-            className="runic-control"
+            className="rush-control"
             type="button"
             key={accent}
-            data-runic-accent={accent}
+            data-rush-accent={accent}
             aria-pressed={settings.accent === accent}
             onClick={() => update({ ...settings, accent })}
           >

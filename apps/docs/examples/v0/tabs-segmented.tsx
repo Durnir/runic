@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/runic";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/rushui";
 import { IconClock, IconMap, IconTicket } from "@tabler/icons-react";
 
 export default function Example() {

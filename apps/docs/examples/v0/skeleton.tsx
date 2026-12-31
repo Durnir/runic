@@ -1,6 +1,6 @@
 "use client";
 
-import { Skeleton } from "@durnir/runic";
+import { Skeleton } from "@durnir/rushui";
 
 export default function Example() {
   return (

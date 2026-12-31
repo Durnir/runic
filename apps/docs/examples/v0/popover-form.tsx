@@ -11,7 +11,7 @@ import {
   PopoverTrigger,
   RadioGroup,
   RadioGroupItem,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { IconBell } from "@tabler/icons-react";
 import { type FormEvent, useState } from "react";
 

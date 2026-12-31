@@ -7,7 +7,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { Fragment } from "react";
 
 const levels = [

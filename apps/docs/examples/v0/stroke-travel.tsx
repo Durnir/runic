@@ -1,6 +1,6 @@
 "use client";
 
-import { ToggleGroup, ToggleGroupItem } from "@durnir/runic";
+import { ToggleGroup, ToggleGroupItem } from "@durnir/rushui";
 import { useState } from "react";
 
 export default function Example() {

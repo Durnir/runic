@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Notice } from "@durnir/runic";
+import { Button, Notice } from "@durnir/rushui";
 import { useRef, useState } from "react";
 
 export default function Example() {
@@ -31,7 +31,7 @@ export default function Example() {
           There isn’t enough space on this device for the map. Free up some space, then try again.
         </Notice>
       )}
-      <p role="status" className="text-sm text-runic-secondary">
+      <p role="status" className="text-sm text-rush-secondary">
         {state === "saved" ? "Utö map saved for offline use." : ""}
       </p>
     </div>

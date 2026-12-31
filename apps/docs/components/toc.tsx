@@ -1,5 +1,5 @@
 "use client";
-import { useStrokeGlide } from "@durnir/runic";
+import { useStrokeGlide } from "@durnir/rushui";
 import { type ReactNode, useEffect, useState } from "react";
 
 type Item = { url: string; title: ReactNode };

@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 const allowance = [
   ["Suitcases", "Two"],
@@ -31,10 +31,10 @@ export default function Example() {
           {allowance.map(([item, amount]) => (
             <div
               key={item}
-              className="flex justify-between gap-4 border-t border-dashed border-runic-border pt-2"
+              className="flex justify-between gap-4 border-t border-dashed border-rush-border pt-2"
             >
               <dt>{item}</dt>
-              <dd className="text-runic-secondary">{amount}</dd>
+              <dd className="text-rush-secondary">{amount}</dd>
             </div>
           ))}
         </dl>

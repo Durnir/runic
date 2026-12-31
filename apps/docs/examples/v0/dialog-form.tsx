@@ -12,7 +12,7 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { type FormEvent, useState } from "react";
 
 export default function Example() {
@@ -48,7 +48,7 @@ export default function Example() {
           </form>
         </DialogContent>
       </Dialog>
-      <p role="status" className="text-sm text-runic-secondary">
+      <p role="status" className="text-sm text-rush-secondary">
         {added && `${added} is on the booking.`}
       </p>
     </div>

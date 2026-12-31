@@ -1,6 +1,14 @@
 "use client";
 
-import { Card, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@durnir/runic";
+import {
+  Card,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@durnir/rushui";
 import { useId } from "react";
 
 const departures = [
@@ -17,7 +25,7 @@ export default function Example() {
         <h3 id={title} className="font-medium">
           Today from Vaxholm
         </h3>
-        <p className="text-sm text-runic-secondary">Bicycles travel free on every departure.</p>
+        <p className="text-sm text-rush-secondary">Bicycles travel free on every departure.</p>
       </div>
       {/* Cells pad 8px, so 8px here lines the text up with the card’s 16px inset. */}
       <div className="px-2 pb-2">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@durnir/runic";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@durnir/rushui";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -16,9 +16,9 @@ const sailings = [
 
 function Sailing({ leaves, arrives }: { leaves: string; arrives: string }) {
   return (
-    <li className="flex justify-between border-t border-dashed border-runic-border py-2">
-      <span className="font-runic-mono text-xs">{leaves}</span>
-      <span className="text-runic-secondary">arrives {arrives}</span>
+    <li className="flex justify-between border-t border-dashed border-rush-border py-2">
+      <span className="font-rush-mono text-xs">{leaves}</span>
+      <span className="text-rush-secondary">arrives {arrives}</span>
     </li>
   );
 }
@@ -42,7 +42,7 @@ export default function Example() {
           ))}
         </ul>
       </CollapsibleContent>
-      <CollapsibleTrigger className="group mt-1 text-runic-signal">
+      <CollapsibleTrigger className="group mt-1 text-rush-signal">
         {open ? "Show fewer sailings" : `Show ${more.length} more sailings`}
         <IconChevronDown aria-hidden="true" className="size-4 group-aria-expanded:rotate-180" />
       </CollapsibleTrigger>

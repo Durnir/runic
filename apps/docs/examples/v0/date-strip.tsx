@@ -1,4 +1,4 @@
-import { DateStrip } from "@durnir/runic";
+import { DateStrip } from "@durnir/rushui";
 
 // Events keyed by ISO date. A cancelled one stays, struck through.
 const events: Record<string, { name: string; cancelled?: boolean }[]> = {
@@ -36,9 +36,9 @@ export default function Example() {
           <>
             {/* Names where there is room… */}
             {list.map((event) => (
-              <span key={event.name} className="truncate @max-[40rem]/runic-date-strip:hidden">
+              <span key={event.name} className="truncate @max-[40rem]/rush-date-strip:hidden">
                 {event.cancelled ? (
-                  <s className="text-runic-secondary">
+                  <s className="text-rush-secondary">
                     {event.name}
                     <span className="sr-only"> (cancelled)</span>
                   </s>
@@ -48,7 +48,7 @@ export default function Example() {
               </span>
             ))}
             {/* …and a count on a narrow strip. */}
-            <span className="text-runic-secondary @min-[40rem]/runic-date-strip:hidden">
+            <span className="text-rush-secondary @min-[40rem]/rush-date-strip:hidden">
               {live ? (
                 `${live} ${live === 1 ? "raid" : "raids"}`
               ) : (

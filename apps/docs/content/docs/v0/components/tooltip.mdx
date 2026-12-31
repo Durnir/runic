@@ -18,7 +18,7 @@ import Sides from "@/examples/v0/tooltip-sides";
 
 <Import module="tooltip" />
 
-Put a `TooltipTrigger` and a `TooltipContent` inside each `Tooltip`, and pass a `Button` through `render` on the trigger. Wrap a group of tooltips in one `TooltipProvider` and set its `delay` in milliseconds. Runic’s provider opens tooltips at once unless you set a delay; a tooltip outside any provider waits 600 milliseconds. Pair `open` with `onOpenChange` on `Tooltip` only when your app must show it.
+Put a `TooltipTrigger` and a `TooltipContent` inside each `Tooltip`, and pass a `Button` through `render` on the trigger. Wrap a group of tooltips in one `TooltipProvider` and set its `delay` in milliseconds. RushUI’s provider opens tooltips at once unless you set a delay; a tooltip outside any provider waits 600 milliseconds. Pair `open` with `onOpenChange` on `Tooltip` only when your app must show it.
 
 ## Examples
 
@@ -53,7 +53,7 @@ Set `side` on `TooltipContent` to `top`, `right`, `bottom` or `left`, or to `inl
 
 ## Accessibility
 
-Tooltips show on hover and keyboard focus but never on touch, so don’t put anything people need only in a tooltip. Give every trigger its own accessible name; the tooltip doesn’t name it. Runic links an open tooltip to its trigger with `aria-describedby`, so screen readers read it after the trigger’s name. Use tooltips on buttons and links, not on plain text or disabled buttons, which can’t take focus. Keep the text to a few words with nothing to press: use a popover for anything more.
+Tooltips show on hover and keyboard focus but never on touch, so don’t put anything people need only in a tooltip. Give every trigger its own accessible name; the tooltip doesn’t name it. RushUI links an open tooltip to its trigger with `aria-describedby`, so screen readers read it after the trigger’s name. Use tooltips on buttons and links, not on plain text or disabled buttons, which can’t take focus. Keep the text to a few words with nothing to press: use a popover for anything more.
 
 ## Related
 

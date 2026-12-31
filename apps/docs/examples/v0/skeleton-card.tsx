@@ -1,8 +1,8 @@
 "use client";
 
-import { Button, Card, Skeleton } from "@durnir/runic";
+import { Button, Card, Skeleton } from "@durnir/rushui";
 
-const caption = "font-runic-mono text-[11px] tracking-wider text-runic-secondary uppercase";
+const caption = "font-rush-mono text-[11px] tracking-wider text-rush-secondary uppercase";
 
 export default function Example() {
   return (
@@ -23,7 +23,7 @@ export default function Example() {
         <figcaption className={caption}>Loaded</figcaption>
         <Card className="gap-3 p-4">
           <h3 className="font-medium">Morning crossing</h3>
-          <p className="text-sm text-runic-secondary">
+          <p className="text-sm text-rush-secondary">
             Stockholm to Vaxholm at 08:15. Bicycles travel free.
           </p>
           <Button className="self-start" size="sm">

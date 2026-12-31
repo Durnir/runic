@@ -6,7 +6,7 @@ import {
   PaginationItem,
   PaginationNext,
   PaginationPrevious,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { type MouseEvent, useState } from "react";
 
 const windows = ["06:00 to 09:00", "09:00 to 12:00", "12:00 to 15:00", "15:00 to 18:00"];

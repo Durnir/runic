@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@durnir/runic";
+import { Badge } from "@durnir/rushui";
 
 const tags = ["Bicycles", "Pets", "Step-free"];
 

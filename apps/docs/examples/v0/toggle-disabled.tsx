@@ -1,6 +1,6 @@
 "use client";
 
-import { Toggle } from "@durnir/runic";
+import { Toggle } from "@durnir/rushui";
 import { IconBike } from "@tabler/icons-react";
 
 export default function Example() {
@@ -10,7 +10,7 @@ export default function Example() {
         <IconBike aria-hidden="true" />
         Bicycle space
       </Toggle>
-      <p id="bicycle-space-hint" className="text-sm text-runic-secondary">
+      <p id="bicycle-space-hint" className="text-sm text-rush-secondary">
         Fully booked on the 07:30 to Vaxholm.
       </p>
     </div>

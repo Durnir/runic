@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarBadge, AvatarFallback } from "@durnir/runic";
+import { Avatar, AvatarBadge, AvatarFallback } from "@durnir/rushui";
 
 const passengers = [
   { name: "Ingrid Dahl", initials: "ID", seat: "12A", checkedIn: true },
@@ -14,7 +14,7 @@ export default function Example() {
       {passengers.map(({ name, initials, seat, checkedIn }) => (
         <li
           key={name}
-          className="flex items-center gap-3 border-b border-dashed border-runic-border py-2 last:border-0"
+          className="flex items-center gap-3 border-b border-dashed border-rush-border py-2 last:border-0"
         >
           {/* The name is in the text beside it, so the avatar is hidden from screen readers. */}
           <Avatar aria-hidden="true">
@@ -23,7 +23,7 @@ export default function Example() {
           </Avatar>
           <div className="grid">
             <span className="text-sm font-medium">{name}</span>
-            <span className="text-xs text-runic-secondary">
+            <span className="text-xs text-rush-secondary">
               Seat {seat}, {checkedIn ? "checked in" : "not checked in"}
             </span>
           </div>

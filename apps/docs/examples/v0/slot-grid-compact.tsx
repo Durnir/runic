@@ -1,4 +1,4 @@
-import { OpenSlot, Slot, SlotGrid, SlotGroup } from "@durnir/runic";
+import { OpenSlot, Slot, SlotGrid, SlotGroup } from "@durnir/rushui";
 import { IconMedicalCross, IconShield, IconSword } from "@tabler/icons-react";
 
 const colors = [

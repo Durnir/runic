@@ -1,9 +1,9 @@
-name: Set up Runic
+name: Set up RushUI
 description: Install the workspace with the pinned version of pnpm
 inputs:
   filter:
     description: >
-      Optional pnpm filter. Use runic-workspace to install only the root tools,
+      Optional pnpm filter. Use rushui-workspace to install only the root tools,
       such as @changesets/cli, without the library and docs dependencies.
     required: false
     default: ""

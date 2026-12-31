@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarFallback } from "@durnir/runic";
+import { Avatar, AvatarFallback } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -10,7 +10,7 @@ export default function Example() {
           <Avatar size={size} role="img" aria-label="Ingrid Dahl">
             <AvatarFallback>ID</AvatarFallback>
           </Avatar>
-          <span className="font-runic-mono text-xs text-runic-secondary">{size}</span>
+          <span className="font-rush-mono text-xs text-rush-secondary">{size}</span>
         </div>
       ))}
     </div>

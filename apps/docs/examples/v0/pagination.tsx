@@ -7,7 +7,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useSyncExternalStore } from "react";
 
 const href = (page: number) => `#departure-${page}`;

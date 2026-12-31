@@ -1,9 +1,9 @@
 "use client";
-import { Button, Card } from "@durnir/runic";
+import { Button, Card } from "@durnir/rushui";
 import { IconCode, IconCopy, IconEye } from "@tabler/icons-react";
 import { useState } from "react";
 
-/** Runic's angular check, etched along its path when the copy succeeds. */
+/** RushUI's angular check, etched along its path when the copy succeeds. */
 function EtchedCheck() {
   return (
     <svg
@@ -37,7 +37,7 @@ export function CopyCode({ code }: { code: string }) {
   return (
     <button
       type="button"
-      className="icon runic-control"
+      className="icon rush-control"
       title={status}
       aria-label={status}
       onClick={copy}
@@ -68,7 +68,7 @@ export function Demo({
   const labels = sizes
     ? ["Small", "Medium", "Large"]
     : variants.map((v) => v[0].toUpperCase() + v.slice(1));
-  const code = `import { Button } from "@durnir/runic";\n\nexport function Example() {\n  return (\n    <>\n${labels.map((label, i) => `      <Button ${sizes ? "size" : "variant"}="${sizes ? heights[i] : variants[i]}">${label}</Button>`).join("\n")}\n    </>\n  );\n}`;
+  const code = `import { Button } from "@durnir/rushui";\n\nexport function Example() {\n  return (\n    <>\n${labels.map((label, i) => `      <Button ${sizes ? "size" : "variant"}="${sizes ? heights[i] : variants[i]}">${label}</Button>`).join("\n")}\n    </>\n  );\n}`;
   return (
     <Preview code={code}>
       <div className="sample">
@@ -94,7 +94,7 @@ export function Preview({ code, children }: { code: string; children: React.Reac
     <Card className="example">
       <div className="toolbar">
         <button
-          className="runic-control"
+          className="rush-control"
           type="button"
           aria-pressed={!source}
           onClick={() => show(false)}
@@ -102,7 +102,7 @@ export function Preview({ code, children }: { code: string; children: React.Reac
           <IconEye aria-hidden="true" /> Preview
         </button>
         <button
-          className="runic-control"
+          className="rush-control"
           type="button"
           aria-pressed={source}
           onClick={() => show(true)}

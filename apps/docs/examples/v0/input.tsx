@@ -1,6 +1,6 @@
 "use client";
 
-import { Input, Label } from "@durnir/runic";
+import { Input, Label } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -14,7 +14,7 @@ export default function Example() {
         placeholder="astrid@example.com"
         aria-describedby="booking-email-hint"
       />
-      <p id="booking-email-hint" className="text-sm text-runic-secondary">
+      <p id="booking-email-hint" className="text-sm text-rush-secondary">
         We send the booking confirmation here.
       </p>
     </div>

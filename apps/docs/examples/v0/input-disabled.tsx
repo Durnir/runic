@@ -1,6 +1,6 @@
 "use client";
 
-import { Input, Label } from "@durnir/runic";
+import { Input, Label } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -14,7 +14,7 @@ export default function Example() {
           readOnly
           aria-describedby="season-pier-hint"
         />
-        <p id="season-pier-hint" className="text-sm text-runic-secondary">
+        <p id="season-pier-hint" className="text-sm text-rush-secondary">
           Set by your season ticket.
         </p>
       </div>
@@ -26,7 +26,7 @@ export default function Example() {
           disabled
           aria-describedby="car-registration-hint"
         />
-        <p id="car-registration-hint" className="text-sm text-runic-secondary">
+        <p id="car-registration-hint" className="text-sm text-rush-secondary">
           Add a car to your booking first.
         </p>
       </div>

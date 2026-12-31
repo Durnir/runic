@@ -10,7 +10,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useState } from "react";
 
 const destinations = [
@@ -45,7 +45,7 @@ export default function Example() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <p role="status" className="text-sm text-runic-secondary">
+      <p role="status" className="text-sm text-rush-secondary">
         {last}
       </p>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@durnir/runic";
+import { Badge } from "@durnir/rushui";
 
 export default function Example() {
   return (

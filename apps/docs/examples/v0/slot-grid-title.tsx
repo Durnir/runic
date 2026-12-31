@@ -1,4 +1,4 @@
-import { Slot, SlotGrid, SlotGroup } from "@durnir/runic";
+import { Slot, SlotGrid, SlotGroup } from "@durnir/rushui";
 import { IconMedicalCross, IconShield, IconSword } from "@tabler/icons-react";
 import type { CSSProperties } from "react";
 

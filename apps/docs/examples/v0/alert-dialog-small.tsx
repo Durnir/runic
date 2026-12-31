@@ -12,7 +12,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { IconClock } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -45,7 +45,7 @@ export default function Example() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <p role="status" className="text-sm text-runic-secondary">
+      <p role="status" className="text-sm text-rush-secondary">
         Booked on the {sailing} ferry to Sandhamn.
       </p>
     </div>

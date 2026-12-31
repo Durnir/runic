@@ -1,6 +1,6 @@
 "use client";
 
-import { Toggle } from "@durnir/runic";
+import { Toggle } from "@durnir/rushui";
 
 export default function Example() {
   return (

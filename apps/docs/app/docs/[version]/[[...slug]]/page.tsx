@@ -26,7 +26,7 @@ async function resolve({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const { version, page } = await resolve(props);
-  return { title: `${page.data.title} · Runic ${version}`, description: page.data.description };
+  return { title: `${page.data.title} · RushUI ${version}`, description: page.data.description };
 }
 
 const components = { v0: v0Components };

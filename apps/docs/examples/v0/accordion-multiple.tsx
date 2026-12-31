@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
   Button,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useState } from "react";
 
 const berths = [

@@ -1,6 +1,6 @@
 "use client";
 
-import { Slider } from "@durnir/runic";
+import { Slider } from "@durnir/rushui";
 
 import { useState } from "react";
 
@@ -10,7 +10,7 @@ export default function Example() {
     <div className="grid w-full max-w-xs gap-1">
       <div className="flex items-center justify-between text-sm">
         <span>Journey time</span>
-        <span className="font-runic-mono text-xs">
+        <span className="font-rush-mono text-xs">
           {range[0]}–{range[1]} h
         </span>
       </div>

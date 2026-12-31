@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, Switch } from "@durnir/runic";
+import { Label, Switch } from "@durnir/rushui";
 
 export default function Example() {
   return (

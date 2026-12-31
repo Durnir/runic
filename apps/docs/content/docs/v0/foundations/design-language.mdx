@@ -1,6 +1,6 @@
 ---
 title: Design language
-description: The rules behind every Runic component. One stroke marks state, focus is ink, surfaces are flat and motion draws.
+description: The rules behind every RushUI component. One stroke marks state, focus is ink, surfaces are flat and motion draws.
 ---
 
 import CustomNav from "@/examples/v0/custom-nav";
@@ -25,7 +25,7 @@ When one choice replaces another, the stroke travels from the old item to the ne
 
 A few controls draw their state as a stroke of their own shape. A checked radio etches its ring with one accent stroke and grows a dot from the centre. A checked checkbox fills with the accent and draws an angular check. Progress is one stroke drawn along a hairline.
 
-Menus use the same leading stroke for single and multiple choice, so a chosen menu item looks like every other selected item in Runic.
+Menus use the same leading stroke for single and multiple choice, so a chosen menu item looks like every other selected item in RushUI.
 
 <MenuPair />
 
@@ -45,7 +45,7 @@ Surfaces are flat and separated by 1px hairlines. Rows in tables, accordions and
 
 Cast shadows are kept for things that float above the page, such as menus, popovers, dialogs and sheets, and for the two parts you drag or flip: the slider grip and the switch thumb.
 
-Corners come from two tokens: `--runic-radius` for surfaces and fields, and `--runic-button-radius` for buttons and controls. They default to sharp, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill.
+Corners come from two tokens: `--rush-radius` for surfaces and fields, and `--rush-button-radius` for buttons and controls. They default to sharp, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill.
 
 <SelectedPair />
 
@@ -64,7 +64,7 @@ Motion follows the stroke. Checks draw along their path, strokes grow from their
 
 <MotionTimings />
 
-Strokes, checks and overlays ease with `--runic-ease`. A travelling stroke stretches a little in flight and settles at full length on its new item.
+Strokes, checks and overlays ease with `--rush-ease`. A travelling stroke stretches a little in flight and settles at full length on its new item.
 
 ## Type
 
@@ -80,22 +80,22 @@ Familjen Grotesk sets prose and interface text. Commit Mono sets code and data, 
 - No check or dot beside a chosen menu item or option.
 - No bar inside a checked radio. It reads as the power symbol.
 - No mark on an off state.
-- No error shown by colour alone. Pair Falu red with an icon and a message.
+- No error shown by colour alone. Pair red with an icon and a message.
 - No cast shadow on a surface that sits on the page.
 - No animation when focus moves, and none at all with reduced motion.
 
 ## Build your own
 
-When Runic doesn’t have the component you need, follow the same rules so it sits with the rest:
+When RushUI doesn’t have the component you need, follow the same rules so it sits with the rest:
 
 - Put the on state in `aria-pressed="true"` or `aria-current`, so assistive technology announces it too.
-- Draw the stroke with `::after` in `--runic-signal`: 2px tall under the label, or 2px wide on the leading edge of a vertical list. Leave off states unmarked.
+- Draw the stroke with `::after` in `--rush-signal`: 2px tall under the label, or 2px wide on the leading edge of a vertical list. Leave off states unmarked.
 - Grow the stroke from its centre with `scale`, and make it instant with reduced motion.
-- Show keyboard focus as a 2px inner ring in `--runic-ink`, and keep an outline for forced colours.
+- Show keyboard focus as a 2px inner ring in `--rush-ink`, and keep an outline for forced colours.
 - Pass the group to `useStrokeGlide` so the stroke travels when a person changes the one on item.
 
 <ExamplePreview name="custom-nav">
   <CustomNav />
 </ExamplePreview>
 
-`useStrokeGlide(items, options)` returns a callback ref for the group. `items` is a CSS selector for the marked items, whose `::after` draws the stroke. Pass `mark` to move an element inside each item instead, such as a dot, or `follow: "scroll"` for a list that tracks the section being read. While a stroke travels, the group carries `data-runic-glide`: turn off the strokes’ own transitions there. Groups that allow several on items, changes made in code and reduced motion keep the strokes in place.
+`useStrokeGlide(items, options)` returns a callback ref for the group. `items` is a CSS selector for the marked items, whose `::after` draws the stroke. Pass `mark` to move an element inside each item instead, such as a dot, or `follow: "scroll"` for a list that tracks the section being read. While a stroke travels, the group carries `data-rush-glide`: turn off the strokes’ own transitions there. Groups that allow several on items, changes made in code and reduced motion keep the strokes in place.

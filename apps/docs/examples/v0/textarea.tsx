@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, Textarea } from "@durnir/runic";
+import { Label, Textarea } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -13,7 +13,7 @@ export default function Example() {
         aria-describedby="hint"
         placeholder="Add a stop along the way…"
       />
-      <span id="hint" className="text-sm text-runic-secondary">
+      <span id="hint" className="text-sm text-rush-secondary">
         Only you can see these notes.
       </span>
     </div>

@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { IconBike, IconCalendarEvent, IconDots, IconTrash } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -51,7 +51,7 @@ export default function Example() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <p role="status" className="text-sm text-runic-secondary">
+      <p role="status" className="text-sm text-rush-secondary">
         {last && `Last action: ${last}`}
       </p>
     </div>

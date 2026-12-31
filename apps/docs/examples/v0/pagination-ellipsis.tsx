@@ -8,7 +8,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { Fragment, type MouseEvent, useState } from "react";
 
 const total = 12;

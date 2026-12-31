@@ -8,7 +8,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 const sides = ["top", "right", "bottom", "left"] as const;
 
@@ -26,11 +26,11 @@ export default function Example() {
             <dl className="grid gap-2 px-4 pb-4">
               <div className="flex justify-between gap-4">
                 <dt>Leaves Bergen</dt>
-                <dd className="font-runic-mono text-xs">07:15</dd>
+                <dd className="font-rush-mono text-xs">07:15</dd>
               </div>
-              <div className="flex justify-between gap-4 border-t border-dashed border-runic-border pt-2">
+              <div className="flex justify-between gap-4 border-t border-dashed border-rush-border pt-2">
                 <dt>Arrives Oslo Central</dt>
-                <dd className="font-runic-mono text-xs">14:05</dd>
+                <dd className="font-rush-mono text-xs">14:05</dd>
               </div>
             </dl>
           </SheetContent>

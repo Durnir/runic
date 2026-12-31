@@ -7,39 +7,39 @@ description: Choose an accent, button style and corners. Your preferences follow
 
 ## Using a preset
 
-After importing Runic’s styles, choose **Code** in the preview and copy the attributes to your root element. Runic defaults to Fjord, with ink buttons on birch surfaces in light mode and polar-night surfaces in dark mode. The presets are Fjord, Falu, Lichen, Ice, Plum, Latte and Graphite. The accent colours links, light bars, checked controls, field focus borders, slider fills and the active line tab. Select **Accent** under primary buttons to use the same colour for actions.
+After importing RushUI’s styles, choose **Code** in the preview and copy the attributes to your root element. RushUI defaults to Blue, with ink buttons on pale grey-green surfaces in light mode and blue-black surfaces in dark mode. The presets are Blue, Brick, Moss, Teal, Plum, Latte and Graphite. The accent colours links, light bars, checked controls, field focus borders, slider fills and the active line tab. Select **Accent** under primary buttons to use the same colour for actions.
 
-Falu is the iron-oxide red of Scandinavian cabins. Destructive actions and errors use the same red, so with the Falu preset the accent and errors share a hue. Errors never rely on colour alone: error notices carry an icon, and invalid fields need a visible message linked with `aria-describedby`.
+Brick is a deep iron-oxide red. Destructive actions and errors use the same red, so with the Brick preset the accent and errors share a hue. Errors never rely on colour alone: error notices carry an icon, and invalid fields need a visible message linked with `aria-describedby`.
 
 ## Custom colours
 
-Set your own light and dark values after the imports. Aim for at least 4.5:1 contrast for links, light bars and button labels against their backgrounds, including the tint behind pressed controls. Keep the 1px field border (`--runic-input`) at 3:1 or higher against adjacent surfaces.
+Set your own light and dark values after the imports. Aim for at least 4.5:1 contrast for links, light bars and button labels against their backgrounds, including the tint behind pressed controls. Keep the 1px field border (`--rush-input`) at 3:1 or higher against adjacent surfaces.
 
 ```css
 :root {
-  --runic-signal-light: #3f4a8c;
-  --runic-signal-dark: #b4bdec;
-  --runic-radius: 0.75rem;
-  --runic-button-radius: 0.5rem;
+  --rush-signal-light: #3f4a8c;
+  --rush-signal-dark: #b4bdec;
+  --rush-radius: 0.75rem;
+  --rush-button-radius: 0.5rem;
 }
 ```
 
 ## Shape
 
-Choose **Corners** above, or set `data-runic-corners` on the root element. It accepts `sharp`, `rounded` or `pill`, and defaults to `sharp`.
+Choose **Corners** above, or set `data-rush-corners` on the root element. It accepts `sharp`, `rounded` or `pill`, and defaults to `sharp`.
 
 - `sharp`: 2px surfaces and fields, square buttons and controls.
 - `rounded`: 8px surfaces and fields, 6px buttons and controls.
 - `pill`: 12px surfaces and fields, fully rounded buttons and controls.
 
-For other values, set the two tokens directly. `--runic-radius` rounds cards, notices, fields, popovers, menus, dialogs and sheets. `--runic-button-radius` rounds buttons, toggles, segmented tabs, switches, badges and the slider thumb. Checkboxes and keys use a third of `--runic-radius`.
+For other values, set the two tokens directly. `--rush-radius` rounds cards, notices, fields, popovers, menus, dialogs and sheets. `--rush-button-radius` rounds buttons, toggles, segmented tabs, switches, badges and the slider thumb. Checkboxes and keys use a third of `--rush-radius`.
 
 Radios are round, and their accent dot grows from the centre when selected. Checkboxes draw an angular check.
 
 ## State, focus and motion
 
-Runic marks state with one accent stroke, shows keyboard focus as a 2px ink ring inside each control’s edge and animates by drawing. Move through the workspace preview with Tab to see it, and read [Design language](/docs/v0/foundations/design-language) for each rule with examples. When the workspace tabs stack, use the up and down arrow keys to navigate.
+RushUI marks state with one accent stroke, shows keyboard focus as a 2px ink ring inside each control’s edge and animates by drawing. Move through the workspace preview with Tab to see it, and read [Design language](/docs/v0/foundations/design-language) for each rule with examples. When the workspace tabs stack, use the up and down arrow keys to navigate.
 
 ## Dark mode
 
-Apply the `dark` class to the root element. Dark mode uses polar-night surfaces, and each preset has a light and a dark colour. Mode and accent can change independently.
+Apply the `dark` class to the root element. Dark mode uses blue-black surfaces, and each preset has a light and a dark colour. Mode and accent can change independently.

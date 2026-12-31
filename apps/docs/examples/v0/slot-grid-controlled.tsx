@@ -1,6 +1,6 @@
 "use client";
 
-import { Slot, SlotGrid, SlotGroup } from "@durnir/runic";
+import { Slot, SlotGrid, SlotGroup } from "@durnir/rushui";
 import { IconMedicalCross, IconShield, IconSword } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 
@@ -55,7 +55,7 @@ export default function Example() {
           })}
         </SlotGroup>
       </SlotGrid>
-      <p role="status" className="text-xs text-runic-secondary">
+      <p role="status" className="text-xs text-rush-secondary">
         {chosen.length} of {places} open places chosen.
         {full && " Clear one to choose someone else."}
       </p>

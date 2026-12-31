@@ -9,7 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { IconPencil, IconTrash } from "@tabler/icons-react";
 
 const bookings = [

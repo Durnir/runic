@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@durnir/runic";
+import { Badge } from "@durnir/rushui";
 import { IconAlertTriangle, IconCircleCheck, IconCircleX } from "@tabler/icons-react";
 
 // One place decides how each status looks, so every badge for it matches.
@@ -24,9 +24,9 @@ export default function Example() {
         return (
           <li
             key={time}
-            className="flex items-center gap-3 border-b border-dashed border-runic-border py-2 last:border-0"
+            className="flex items-center gap-3 border-b border-dashed border-rush-border py-2 last:border-0"
           >
-            <span className="font-runic-mono text-xs tabular-nums">{time}</span>
+            <span className="font-rush-mono text-xs tabular-nums">{time}</span>
             {island}
             <Badge variant={variant} className="ms-auto">
               <Icon aria-hidden="true" />

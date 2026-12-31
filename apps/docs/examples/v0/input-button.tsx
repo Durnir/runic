@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input, Label } from "@durnir/runic";
+import { Button, Input, Label } from "@durnir/rushui";
 import { useState } from "react";
 
 export default function Example() {
@@ -30,7 +30,7 @@ export default function Example() {
           Find booking
         </Button>
       </div>
-      <p role="status" className="min-h-5 text-sm text-runic-secondary">
+      <p role="status" className="min-h-5 text-sm text-rush-secondary">
         {result}
       </p>
     </form>

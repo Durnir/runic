@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@durnir/runic";
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@durnir/rushui";
 import { IconArrowsExchange, IconCalendarPlus, IconPrinter } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -42,7 +42,7 @@ export default function Example() {
           </div>
         </TooltipProvider>
       </div>
-      <p role="status" className="text-sm text-runic-secondary">
+      <p role="status" className="text-sm text-rush-secondary">
         {status}
       </p>
     </div>

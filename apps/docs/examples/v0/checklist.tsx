@@ -1,4 +1,4 @@
-import { Checklist, ChecklistGroup, ChecklistItem } from "@durnir/runic";
+import { Checklist, ChecklistGroup, ChecklistItem } from "@durnir/rushui";
 
 export default function Example() {
   return (

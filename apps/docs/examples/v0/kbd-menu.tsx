@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
   Kbd,
   KbdGroup,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 
 // Your app listens for these keys. aria-keyshortcuts tells screen readers about them,
 // so the keys drawn on screen are hidden from them.

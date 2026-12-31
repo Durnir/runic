@@ -1,6 +1,6 @@
 "use client";
 
-import { Toggle } from "@durnir/runic";
+import { Toggle } from "@durnir/rushui";
 import { IconBookmark } from "@tabler/icons-react";
 import { useState } from "react";
 

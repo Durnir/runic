@@ -54,7 +54,7 @@ test("nothing is drawn as a diamond", async ({ page }) => {
 
 test("corners are sharp by default: square buttons, barely rounded surfaces", async ({ page }) => {
   await page.goto(`${root}button`);
-  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "sharp");
+  await expect(page.locator("html")).toHaveAttribute("data-rush-corners", "sharp");
   expect(await geometry(page.getByRole("button", { name: "Primary" }))).toEqual(all("0px"));
   await page.goto(`${root}card`);
   expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("2px"));
@@ -118,7 +118,7 @@ test("the corners preset sets surface and button radii", async ({ page }) => {
     ["sharp", "2px", "0px"],
     ["rounded", "8px", "6px"],
   ] as const) {
-    await html.evaluate((el, value) => el.setAttribute("data-runic-corners", value), preset);
+    await html.evaluate((el, value) => el.setAttribute("data-rush-corners", value), preset);
     expect(await geometry(card)).toEqual(all(surface));
     expect(await geometry(button)).toEqual(all(control));
   }
@@ -133,15 +133,15 @@ test("the corners choice on the theming page is saved", async ({ page }) => {
     "true",
   );
   await choices.getByRole("button", { name: "Rounded" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "rounded");
+  await expect(page.locator("html")).toHaveAttribute("data-rush-corners", "rounded");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "rounded");
+  await expect(page.locator("html")).toHaveAttribute("data-rush-corners", "rounded");
   await expect(choices.getByRole("button", { name: "Rounded" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
   await choices.getByRole("button", { name: "Pill" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-runic-corners", "pill");
+  await expect(page.locator("html")).toHaveAttribute("data-rush-corners", "pill");
 });
 
 test("checkbox and switch follow the radii and radio is round", async ({ page }) => {
@@ -229,7 +229,7 @@ test("controls cast no outer shadow, except the slider grip", async ({ page }) =
         );
         return !/rgba\([^)]*,\s*0\)/.test(colour) && lengths.some((n) => n !== 0);
       };
-      return [...document.querySelectorAll<HTMLElement>(".runic-control:not(.runic-grip)")]
+      return [...document.querySelectorAll<HTMLElement>(".rush-control:not(.rush-grip)")]
         .map((el) => ({
           el: el.outerHTML.slice(0, 100),
           outer: layers(getComputedStyle(el).boxShadow).filter(
@@ -241,7 +241,7 @@ test("controls cast no outer shadow, except the slider grip", async ({ page }) =
     expect(shadows).toEqual([]);
   }
   // The grip keeps a small cast shadow so it reads as something to hold.
-  await expect(page.locator(".runic-grip").first()).toHaveCSS(
+  await expect(page.locator(".rush-grip").first()).toHaveCSS(
     "box-shadow",
     /\d+px \d+px \d+px 0px(?!.*inset)/,
   );
@@ -293,7 +293,7 @@ test("every accent preset keeps 4.5:1 signal contrast in both themes", async ({ 
   await page.goto("/docs/v0/theming");
   const presets = await page
     .locator(".swatches button")
-    .evaluateAll((buttons) => buttons.map((b) => b.getAttribute("data-runic-accent") ?? ""));
+    .evaluateAll((buttons) => buttons.map((b) => b.getAttribute("data-rush-accent") ?? ""));
   expect(presets).toHaveLength(7);
   const surfaces = ["background", "surface", "popover", "inlay"] as const;
   // Each probe carries the theme class and preset itself, as the root element does.
@@ -303,7 +303,7 @@ test("every accent preset keeps 4.5:1 signal contrast in both themes", async ({ 
       const probe = document.createElement("div");
       document.body.append(probe);
       const read = (token: string) => {
-        probe.style.color = `var(--runic-${token})`;
+        probe.style.color = `var(--rush-${token})`;
         return (
           getComputedStyle(probe)
             .color.match(/[\d.]+/g)
@@ -315,7 +315,7 @@ test("every accent preset keeps 4.5:1 signal contrast in both themes", async ({ 
       for (const theme of ["light", "dark"]) {
         for (const preset of presets) {
           probe.className = theme === "dark" ? "dark" : "";
-          probe.dataset.runicAccent = preset;
+          probe.dataset.rushAccent = preset;
           out.push({ preset, theme, ...Object.fromEntries(tokens.map((t) => [t, read(t)])) });
         }
       }

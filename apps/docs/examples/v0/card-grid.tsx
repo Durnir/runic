@@ -1,4 +1,4 @@
-import { Badge, Card } from "@durnir/runic";
+import { Badge, Card } from "@durnir/rushui";
 
 const islands = [
   { name: "Vaxholm", journey: "1 h", next: "09:40", status: "On time" },
@@ -18,11 +18,11 @@ export default function Example() {
             </div>
             <dl className="grid gap-1 text-sm">
               <div className="flex justify-between gap-2">
-                <dt className="text-runic-secondary">Journey</dt>
+                <dt className="text-rush-secondary">Journey</dt>
                 <dd className="tabular-nums">{journey}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-runic-secondary">Next</dt>
+                <dt className="text-rush-secondary">Next</dt>
                 <dd className="tabular-nums">{next}</dd>
               </div>
             </dl>

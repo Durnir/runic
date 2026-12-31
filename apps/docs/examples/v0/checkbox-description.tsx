@@ -1,6 +1,6 @@
 "use client";
 
-import { Checkbox, Label } from "@durnir/runic";
+import { Checkbox, Label } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -10,7 +10,7 @@ export default function Example() {
           <Checkbox name="sms" defaultChecked aria-describedby="sms-hint" />
           Text me boarding updates
         </Label>
-        <p id="sms-hint" className="ps-6 text-sm text-runic-secondary">
+        <p id="sms-hint" className="ps-6 text-sm text-rush-secondary">
           Gate changes and delays, sent to the number on your booking.
         </p>
       </div>
@@ -19,7 +19,7 @@ export default function Example() {
           <Checkbox name="print" disabled aria-describedby="print-hint" />
           Printed tickets
         </Label>
-        <p id="print-hint" className="ps-6 text-sm text-runic-secondary">
+        <p id="print-hint" className="ps-6 text-sm text-rush-secondary">
           Not offered on this route.
         </p>
       </div>

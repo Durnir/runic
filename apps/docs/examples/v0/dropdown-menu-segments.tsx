@@ -10,10 +10,10 @@ import {
   DropdownMenuSegmentItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@durnir/runic";
+} from "@durnir/rushui";
 import { useState } from "react";
 
-const tray = "mx-1 mb-1 flex gap-0.5 rounded-runic-button bg-runic-muted p-0.5";
+const tray = "mx-1 mb-1 flex gap-0.5 rounded-rush-button bg-rush-muted p-0.5";
 
 export default function Example() {
   const [clock, setClock] = useState("24");
@@ -42,7 +42,7 @@ export default function Example() {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-      <p role="status" className="text-sm text-runic-secondary">
+      <p role="status" className="text-sm text-rush-secondary">
         Arrives in Oslo at {clock === "24" ? "14:05" : "2:05 pm"}, in {rows} rows.
       </p>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@durnir/runic";
+import { Badge } from "@durnir/rushui";
 
 const spaces = [
   ["Seats", 124],
@@ -16,7 +16,7 @@ export default function Example() {
         {spaces.map(([kind, count]) => (
           <div
             key={kind}
-            className="flex items-center justify-between border-b border-dashed border-runic-border py-2 last:border-0"
+            className="flex items-center justify-between border-b border-dashed border-rush-border py-2 last:border-0"
           >
             <dt>{kind}</dt>
             <dd>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Checklist, ChecklistGroup, ChecklistItem, type ChecklistState } from "@durnir/runic";
+import { Checklist, ChecklistGroup, ChecklistItem, type ChecklistState } from "@durnir/rushui";
 
 // One set of words for the legend and for what screen readers hear before each item.
 const words: Record<ChecklistState, string> = {

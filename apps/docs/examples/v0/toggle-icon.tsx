@@ -1,12 +1,12 @@
 "use client";
 
-import { Toggle } from "@durnir/runic";
+import { Toggle } from "@durnir/rushui";
 import { IconBike, IconChargingPile, IconShip } from "@tabler/icons-react";
 
 export default function Example() {
   return (
     <fieldset>
-      <legend className="mb-2 font-runic-mono text-[0.6875rem] font-medium tracking-[0.08em] text-runic-secondary uppercase">
+      <legend className="mb-2 font-rush-mono text-[0.6875rem] font-medium tracking-[0.08em] text-rush-secondary uppercase">
         Map layers
       </legend>
       <div className="flex gap-1">

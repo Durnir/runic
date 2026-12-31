@@ -1,5 +1,5 @@
 {
-  "name": "runic-workspace",
+  "name": "rushui-workspace",
   "private": true,
   "packageManager": "pnpm@9.7.0",
   "engines": {
@@ -8,12 +8,12 @@
   "scripts": {
     "dev": "pnpm build:lib && pnpm -r --parallel dev",
     "build": "pnpm -r run build",
-    "build:lib": "pnpm --filter @durnir/runic build",
+    "build:lib": "pnpm --filter @durnir/rushui build",
     "typecheck": "pnpm build:lib && pnpm -r typecheck",
     "check": "biome check .",
     "format": "biome format --write .",
     "lint": "biome lint .",
-    "test": "pnpm --filter @durnir/runic test",
+    "test": "pnpm --filter @durnir/rushui test",
     "test:e2e": "pnpm --filter @durnir/docs test:e2e",
     "changeset": "changeset"
   },

@@ -1,4 +1,4 @@
-import { SegmentedMeter } from "@durnir/runic";
+import { SegmentedMeter } from "@durnir/rushui";
 
 const tank = "light-dark(#845c2f, #c69b6d)";
 const healer = "light-dark(#a14170, #f48cba)";
@@ -62,7 +62,7 @@ export default function Example() {
       </div>
       <div className="grid gap-1.5">
         <span>
-          Cancelled <span className="text-runic-secondary">(disabled)</span>
+          Cancelled <span className="text-rush-secondary">(disabled)</span>
         </span>
         <SegmentedMeter
           total={10}

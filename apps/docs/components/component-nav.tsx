@@ -1,5 +1,5 @@
 "use client";
-import { useStrokeGlide } from "@durnir/runic";
+import { useStrokeGlide } from "@durnir/rushui";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -29,7 +29,7 @@ export function ComponentNav({
   return (
     <nav ref={glide} className="component-nav" aria-label={title}>
       <select
-        className="runic-control runic-input"
+        className="rush-control rush-input"
         aria-label={`Browse ${title.toLowerCase()}`}
         value={url}
         onChange={(event) => router.push(event.target.value)}
@@ -54,7 +54,7 @@ export function ComponentNav({
           {title && <h2 className="micro">{title}</h2>}
           {links.map((link) => (
             <Link
-              className="runic-row"
+              className="rush-row"
               key={link.url}
               href={link.url}
               ref={url === link.url ? active : undefined}
