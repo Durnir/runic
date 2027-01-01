@@ -125,7 +125,7 @@ test("the docs start in Pine, and a chosen theme follows the reader", async ({ p
   await expect(save.lead).toHaveCSS("background-color", "rgb(159, 220, 242)");
   await controls.getByRole("button", { name: "Clear shade" }).click();
   await expect(save.lead).toHaveCSS("background-color", "rgb(120, 205, 236)");
-  await page.getByRole("button", { name: "Code", exact: true }).click();
+  await page.locator(".studio").getByRole("button", { name: "Code", exact: true }).click();
   await expect(page.locator(".snippet pre")).toContainText('data-rush-theme="ice-clear"');
 
   await page.goto("/docs/v0/components/button");
@@ -179,7 +179,7 @@ test("a pair of your own starts from the colours on screen and themes every page
   await ink.fill("#1c1c1f");
   await lead.fill("#ff7a1a");
   await expect(controls.getByText(/^Text reads at 17\.\d to 1 on white\.$/)).toBeVisible();
-  await page.getByRole("button", { name: "Code", exact: true }).click();
+  await page.locator(".studio").getByRole("button", { name: "Code", exact: true }).click();
   await expect(page.locator(".snippet pre")).toContainText("--rush-theme-lead: #ff7a1a;");
   await page.goto("/docs/v0/components/button");
   const primary = tiles(page, "Primary");
@@ -199,20 +199,27 @@ test("a saved theme is set before the page's scripts run", async ({ page }) => {
   const save = (value: string) =>
     page.evaluate((saved) => localStorage.setItem("rushui-appearance", saved), value);
   await page.goto("/docs/v0");
-  await save(JSON.stringify({ theme: "own", ink: "#1c1c1f", lead: "#ff7a1a", corners: "rounded" }));
+  const own = { theme: "own", ink: "#1c1c1f", lead: "#ff7a1a" };
+  await save(JSON.stringify({ ...own, corners: "rounded", density: "compact" }));
   await page.route("**/_next/static/**/*.js*", (route) => route.abort());
   await page.goto("/docs/v0");
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-rush-theme", "own");
   await expect(html).toHaveAttribute("data-rush-corners", "rounded");
+  await expect(html).toHaveAttribute("data-rush-density", "compact");
   expect(await token(page, "lead")).toBe("rgb(255, 122, 26)");
   await page.unrouteAll();
   // Storage can hold anything. A retired or broken value falls back to Pine.
-  for (const value of ["{", "null", '{"theme":"moss","ink":"red","corners":"cut"}']) {
+  for (const value of [
+    "{",
+    "null",
+    '{"theme":"moss","ink":"red","corners":"cut","density":"tiny"}',
+  ]) {
     await save(value);
     await page.goto("/docs/v0");
     await expect(html).toHaveAttribute("data-rush-theme", "pine");
     await expect(html).toHaveAttribute("data-rush-corners", "sharp");
+    await expect(html).toHaveAttribute("data-rush-density", "comfortable");
     expect(await token(page, "lead")).toBe("rgb(27, 106, 78)");
   }
 });

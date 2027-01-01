@@ -25,7 +25,7 @@ Compose a `TableHeader` and `TableBody` inside `Table`, and add a `TableCaption`
 
 ### Compact, with a toolbar
 
-Set `density="compact"` for 36px rows in place of 48px. Inside the rows, use `size="sm"` checkboxes, radios and switches, and `icon-xs` buttons, which are all 28px tall. In the toolbar, `size="sm"` on buttons, inputs, selects, toggle groups and tabs sets them all to 36px. On touch screens the rows grow and every target is at least 44px.
+Set `density="compact"` for 36px rows in place of 44px. Checkboxes, radios and switches in the rows shrink to 28px to match, and `icon-xs` buttons are the same height. To include the toolbar, as here, set [`data-rush-density="compact"`](/docs/v0/theming#density) on the element around both. On touch screens the rows grow and every target is at least 44px.
 
 <ExamplePreview name="table-toolbar">
   <Toolbar />

@@ -6,6 +6,7 @@ group: Overlays
 
 import Example from "@/examples/v0/dropdown-menu";
 import Actions from "@/examples/v0/dropdown-menu-actions";
+import Columns from "@/examples/v0/dropdown-menu-columns";
 import Segments from "@/examples/v0/dropdown-menu-segments";
 import Submenu from "@/examples/v0/dropdown-menu-submenu";
 
@@ -19,7 +20,7 @@ import Submenu from "@/examples/v0/dropdown-menu-submenu";
 
 <Import module="dropdown-menu" />
 
-Put a `DropdownMenuTrigger` and a `DropdownMenuContent` inside `DropdownMenu`. Use `DropdownMenuItem` for actions, `DropdownMenuCheckboxItem` for settings that are on or off, and `DropdownMenuRadioItem` inside a `DropdownMenuRadioGroup` for one choice. Wrap related items in a `DropdownMenuGroup` that starts with a `DropdownMenuLabel`, as the preview does. Checked items carry the leading accent stroke, never a check or a dot, so a label such as Map style tells people whether one or several can be on.
+Put a `DropdownMenuTrigger` and a `DropdownMenuContent` inside `DropdownMenu`. Use `DropdownMenuItem` for actions, `DropdownMenuCheckboxItem` for settings that are on or off, and `DropdownMenuRadioItem` inside a `DropdownMenuRadioGroup` for one choice. Wrap related items in a `DropdownMenuGroup` that starts with a `DropdownMenuLabel`, as the preview does. Each item is a tile, and an item that holds a setting has a lead tile beside it: a check shows that an option is on, and a dot shows the one chosen from a group. The menu is at least as wide as its trigger and grows to fit its longest item.
 
 ## Examples
 
@@ -33,7 +34,7 @@ Put an icon before an item’s text with `aria-hidden="true"`, and set `inset` o
 
 ### Submenus
 
-Nest a `DropdownMenuSub` with a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent` to move a set of related items out of the main list. The submenu opens on hover or with the right arrow key. Keep to one level: deeper menus are hard to steer with a pointer.
+Nest a `DropdownMenuSub` with a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent` to move a set of related items out of the main list. Its arrow sits in a lead tile, which fills while the submenu is open. The submenu opens on hover or with the right arrow key. Keep to one level: deeper menus are hard to steer with a pointer. In a right-to-left app, wrap the page in [Base UI’s DirectionProvider](https://base-ui.com/react/utils/direction-provider) so submenus open to the left and the arrow keys swap.
 
 <ExamplePreview name="dropdown-menu-submenu">
   <Submenu />
@@ -41,10 +42,18 @@ Nest a `DropdownMenuSub` with a `DropdownMenuSubTrigger` and a `DropdownMenuSubC
 
 ### Segmented choices
 
-For a short choice of two or three, set `DropdownMenuSegmentItem`s side by side in a `DropdownMenuRadioGroup` and give the group the tray’s classes. The checked segment sits on a flat plate with the accent stroke under its label, and the stroke travels when the choice changes.
+For a short choice of two or three, put `DropdownMenuSegmentItem`s in a `DropdownMenuRadioGroup`. They sit side by side, and the lead fill slides to the new tile when the choice changes.
 
 <ExamplePreview name="dropdown-menu-segments">
   <Segments />
+</ExamplePreview>
+
+### Compact
+
+Set `density="compact"` on `DropdownMenuContent` for 32px items in place of 40px. A submenu takes the density of the menu it opens from. Without it, a menu follows the [density of the page](/docs/v0/theming#density). On touch screens items stay 44px tall. Checkbox items keep the menu open, so people can change several at once.
+
+<ExamplePreview name="dropdown-menu-columns">
+  <Columns />
 </ExamplePreview>
 
 ## API reference

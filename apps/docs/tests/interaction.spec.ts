@@ -103,33 +103,32 @@ test("a pointer click leaves no focus ring on a tile", async ({ page }) => {
 test("pointer and keyboard activation share the same brief motion", async ({ page }) => {
   await page.goto("/docs/v0/theming");
   const preview = page.locator(".studio-preview");
-  // A two-tile button moves the cut between its tiles: the lead reaches out on hover and
-  // the gap closes on press. The button itself keeps its size.
+  // Every button shrinks by the same amount while pressed, whether it has a lead or not.
+  // The lead reaches out on hover, and pressing leaves the gap alone.
   const save = preview.getByRole("button", { name: "Save changes" });
   const label = save.locator('[data-slot="button-label"]');
   const lead = save.locator('[data-slot="button-lead"]');
   const cut = async (tile: Locator) => {
     const value = await tile.evaluate((el) => getComputedStyle(el).clipPath);
-    return value.replace(/ round.*/, ")");
+    return value.replace(/ round.*/, ")").replace("0% 0px", "0px");
   };
-  const size = await save.boundingBox();
   await expect.poll(() => cut(label)).toBe("inset(0px 3px 0px 0px)");
   await expect(label).toHaveCSS("transition-duration", "0.22s, 0.12s");
   await save.hover();
   await expect.poll(() => cut(label)).toBe("inset(0px 11px 0px 0px)");
   await expect.poll(() => cut(lead)).toBe("inset(0px)");
   await page.mouse.down();
-  await expect.poll(() => cut(label)).toBe("inset(0px)");
-  await expect(label).toHaveCSS("transition-duration", "0.09s");
-  expect(await save.boundingBox()).toEqual(size);
+  await expect(save).toHaveCSS("transform", "matrix(0.975, 0, 0, 0.975, 0, 0)");
+  await expect(save).toHaveCSS("transition-duration", "0.09s");
+  expect(await cut(label)).toBe("inset(0px 11px 0px 0px)");
   await page.mouse.up();
   await page.mouse.move(0, 0);
   await expect.poll(() => cut(label)).toBe("inset(0px 3px 0px 0px)");
   await save.focus();
   await page.keyboard.down("Space");
-  await expect.poll(() => cut(label)).toBe("inset(0px)");
+  await expect(save).toHaveCSS("transform", "matrix(0.975, 0, 0, 0.975, 0, 0)");
   await page.keyboard.up("Space");
-  await expect.poll(() => cut(label)).toBe("inset(0px 3px 0px 0px)");
+  await expect(save).toHaveCSS("transform", "none");
   const button = preview.getByRole("button", { name: "Cancel" });
   await button.hover();
   await page.mouse.down();
@@ -377,9 +376,8 @@ test("hovered options and menu rows darken without using the lead", async ({ pag
       .getByRole(slug === "select" ? "combobox" : "button", { name: trigger })
       .first()
       .click();
-    const menu = slug === "dropdown-menu";
-    const item = page.locator(menu ? ".rush-row" : ".rush-option").filter({ hasText: label });
-    const tile = menu ? item : item.locator(".rush-option-body");
+    const item = page.locator(".rush-option").filter({ hasText: label });
+    const tile = item.locator(".rush-option-body");
     const rest = await background(tile);
     await item.hover();
     await expect(item).toHaveAttribute("data-highlighted", "");
@@ -388,8 +386,7 @@ test("hovered options and menu rows darken without using the lead", async ({ pag
       await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
       expect(await background(tile)).not.toBe(rest);
       expect(await background(tile)).not.toBe(await token(page, "lead"));
-      if (menu) await expect(tile).toHaveCSS("background-color", await token(page, "hover"));
-      await expect(tile).toHaveCSS("box-shadow", "none");
+      await expect(item).toHaveCSS("box-shadow", "none");
       await expect(item).toHaveCSS("outline-style", "none");
     }
   }
@@ -420,7 +417,7 @@ test("a switch reads as on or off without its colour in every theme", async ({ p
       // the block and the outline still stand out from the track and the page.
       await control.uncheck();
       await page.mouse.move(0, 0);
-      await expect.poll(at).toBe(-14);
+      await expect.poll(at).toBe(-12);
       await expect(control).toHaveCSS("box-shadow", /0px 0px 0px 2px inset/);
       await expect(control).toHaveCSS("background-color", await token(page, "muted"));
       await expect(thumb).not.toHaveCSS("background-color", await token(page, "input"));
@@ -435,7 +432,7 @@ test("a switch reads as on or off without its colour in every theme", async ({ p
       expect(contrast(block, ink)).toBeGreaterThanOrEqual(2);
       // On, the lead fills the track and the block moves to the far end.
       await control.check();
-      await expect.poll(at).toBe(14);
+      await expect.poll(at).toBe(12);
       await expect(control).toHaveCSS("background-color", await token(page, "lead"));
       const [on, lead] = await paint(page, [await background(thumb), await background(control)]);
       expect(contrast(on, lead)).toBeGreaterThanOrEqual(4.5);
@@ -600,7 +597,8 @@ async function recordGlides(page: import("@playwright/test").Page) {
       } else if (this.matches('[data-slot="radio-group-indicator"]')) {
         log.push(`radio ${this.closest("label")?.textContent?.trim() ?? ""}`);
       } else if (this.matches('[data-slot="tile-mark"]')) {
-        log.push(this.parentElement?.textContent?.trim() ?? "");
+        const item = this.closest(".rush-option") ?? this.parentElement;
+        log.push(item?.textContent?.trim() ?? "");
       }
       return animate.call(this, keyframes, options);
     };
@@ -723,29 +721,94 @@ test("progress draws one stroke along a hairline", async ({ page }) => {
   );
 });
 
-test("checked menu items carry the leading stroke, not a check", async ({ page }) => {
+test("menu choices fill their square and show a check or a dot", async ({ page }) => {
   await recordGlides(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  const stroke = (item: import("@playwright/test").Locator) =>
-    item.evaluate((el) => getComputedStyle(el, "::after").scale);
+  const fill = (item: import("@playwright/test").Locator) =>
+    item.locator('[data-slot="tile-mark"]').evaluate((el) => getComputedStyle(el).scale);
+  const drawn = (item: import("@playwright/test").Locator) =>
+    item.locator(".rush-stroke").evaluate((el) => getComputedStyle(el).strokeDashoffset);
   await page.goto("/docs/v0/components/dropdown-menu");
   await page.getByRole("button", { name: "Map layers" }).click();
   const rail = page.getByRole("menuitemcheckbox", { name: "Rail lines" });
   const ferry = page.getByRole("menuitemcheckbox", { name: "Ferry routes" });
   await expect(rail).toHaveAttribute("aria-checked", "true");
-  await expect.poll(() => stroke(rail)).toBe("1");
-  await expect.poll(() => stroke(ferry)).toBe("1 0");
-  await expect(rail.locator("svg")).toHaveCount(0);
+  await expect.poll(() => fill(rail)).toBe("1");
+  await expect.poll(() => drawn(rail)).toBe("0px");
+  await expect.poll(() => fill(ferry)).toBe("0");
+  await expect.poll(() => drawn(ferry)).toBe("1px");
   await ferry.press("Space");
   await expect(ferry).toHaveAttribute("aria-checked", "true");
-  await expect.poll(() => stroke(ferry)).toBe("1");
-  // A single choice moves its stroke to the new item.
+  await expect.poll(() => fill(ferry)).toBe("1");
+  await expect.poll(() => drawn(ferry)).toBe("0px");
+
+  // A single choice shows a dot, and its fill moves to the new item.
+  const terrain = page.getByRole("menuitemradio", { name: "Terrain" });
   const satellite = page.getByRole("menuitemradio", { name: "Satellite" });
-  await expect.poll(() => stroke(page.getByRole("menuitemradio", { name: "Terrain" }))).toBe("1");
+  await expect(terrain.locator(".rush-radio-dot")).toBeVisible();
+  await expect(terrain.locator("svg")).toHaveCount(0);
+  await expect.poll(() => fill(terrain)).toBe("1");
   await satellite.click();
   await expect(satellite).toHaveAttribute("aria-checked", "true");
-  await expect.poll(() => stroke(satellite)).toBe("1");
+  await expect.poll(() => fill(satellite)).toBe("1");
+  await expect.poll(() => fill(terrain)).toBe("0");
   await expect.poll(() => glides(page)).toContain("Satellite");
+});
+
+test("menus keep their items in line and fit their longest one", async ({ page }) => {
+  await page.goto("/docs/v0/components/dropdown-menu");
+  await page.getByRole("button", { name: "Booking actions" }).click();
+  const items = page.getByRole("menuitem");
+  await expect(items).toHaveCount(4);
+  for (const item of await items.all()) {
+    await expect.poll(async () => (await item.boundingBox())?.height).toBe(40);
+  }
+  // An item without an icon lines its text up with the ones that have one.
+  const start = (name: string) =>
+    page.getByRole("menuitem", { name }).evaluate((item) => {
+      const body = item.querySelector(".rush-option-body");
+      const text = [...(body?.childNodes ?? [])].find((node) => node.nodeType === Node.TEXT_NODE);
+      const range = document.createRange();
+      range.selectNodeContents(text as Node);
+      return range.getBoundingClientRect().left;
+    });
+  expect(Math.abs((await start("Show receipt")) - (await start("Add a bicycle")))).toBeLessThan(1);
+  await page.keyboard.press("Escape");
+
+  // A submenu opens beside its item, whose lead stays filled while it is open.
+  await page.getByRole("button", { name: "Tickets" }).click();
+  const send = page.getByRole("menuitem", { name: "Send to" });
+  await send.press("ArrowRight");
+  await expect(page.getByRole("menuitem", { name: "Email" })).toBeFocused();
+  await expect(send.locator(".rush-option-lead")).toHaveCSS(
+    "background-color",
+    await token(page, "lead"),
+  );
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+
+  // A compact menu has shorter items, and checkbox items leave it open.
+  await page.getByRole("button", { name: "Columns" }).click();
+  const pier = page.getByRole("menuitemcheckbox", { name: "Pier" });
+  await expect.poll(async () => (await pier.boundingBox())?.height).toBe(32);
+  await pier.click();
+  await expect(page.getByRole("menu")).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Pier", includeHidden: true })).toHaveCount(
+    1,
+  );
+});
+
+test("menu items keep a 44px target on touch screens", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto("/docs/v0/components/dropdown-menu");
+  await page.getByRole("button", { name: "Timetable view" }).tap();
+  const items = page.getByRole("menuitemradio");
+  await expect(items).toHaveCount(4);
+  for (const item of await items.all()) {
+    await expect.poll(async () => (await item.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+  await context.close();
 });
 
 test("in forced colours a checked radio's dot stands out from its fill", async ({ page }) => {

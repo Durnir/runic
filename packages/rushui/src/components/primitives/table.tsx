@@ -3,20 +3,21 @@ import { cn } from "../../classes.js";
 
 function Table({
   className,
-  density = "default",
+  density,
   ...props
 }: React.ComponentProps<"table"> & {
   /**
-   * `compact` sets rows 36px tall instead of 48px. Use `size="sm"` checkboxes,
-   * radios and switches and `xs` buttons inside it. Rows grow on touch screens.
+   * `comfortable` sets rows 44px tall and `compact` sets them 36px tall, with the
+   * controls inside them to match. Left out, the table follows the page’s
+   * `data-rush-density`. Rows grow on touch screens.
    */
-  density?: "default" | "compact";
+  density?: "comfortable" | "compact";
 }) {
   return (
     <div data-slot="table-container" className="relative w-full overflow-x-auto">
       <table
         data-slot="table"
-        data-density={density}
+        data-rush-density={density}
         className={cn("rush-table w-full caption-bottom font-rush text-rush-ink", className)}
         {...props}
       />

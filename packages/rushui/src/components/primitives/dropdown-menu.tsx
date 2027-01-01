@@ -2,9 +2,22 @@
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { IconChevronRight } from "@tabler/icons-react";
-import type * as React from "react";
+import * as React from "react";
 import { cn } from "../../classes.js";
-import { useMergedRef, useStrokeGlide } from "./glide.js";
+import { TILE_MARK, useMergedRef, useStrokeGlide } from "./glide.js";
+import { TileMark } from "./marks.js";
+import { growing, type ListDensity, list, OptionLead, option, optionLabel } from "./option.js";
+
+const MENU_CHOICES =
+  '[data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-segment-item"]';
+
+/** A submenu takes the density of the menu it opens from. */
+const Density = React.createContext<ListDensity["density"]>(undefined);
+
+type Inset = {
+  /** Indents the text to line up with items that have a leading icon. */
+  inset?: boolean;
+};
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
@@ -28,11 +41,16 @@ function DropdownMenuContent({
   align = "start",
   alignOffset = 0,
   side = "bottom",
-  sideOffset = 4,
+  sideOffset = 3,
+  density,
   className,
+  children,
   ...props
 }: MenuPrimitive.Popup.Props &
-  Pick<MenuPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {
+  Pick<MenuPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> &
+  ListDensity) {
+  const inherited = React.useContext(Density);
+  const look = density ?? inherited;
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -44,12 +62,17 @@ function DropdownMenuContent({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
+          data-rush-density={look}
           className={cn(
-            "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rush-panel rounded-rush-xl font-rush bg-rush-popover p-1 text-rush-ink ring-1 ring-rush-border shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0 outline-none data-closed:overflow-hidden",
+            "rush-options z-50 outline-none data-closed:overflow-hidden",
+            list,
+            growing,
             className,
           )}
           {...props}
-        />
+        >
+          <Density value={look}>{children}</Density>
+        </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
   );
@@ -59,22 +82,12 @@ function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
   return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />;
 }
 
-function DropdownMenuLabel({
-  className,
-  inset,
-  ...props
-}: MenuPrimitive.GroupLabel.Props & {
-  /** Indents the text to line up with items that have a leading icon. */
-  inset?: boolean;
-}) {
+function DropdownMenuLabel({ className, inset, ...props }: MenuPrimitive.GroupLabel.Props & Inset) {
   return (
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
-      data-inset={inset}
-      className={cn(
-        "px-1.5 py-1 font-rush-mono text-[0.6875rem] font-medium tracking-[0.08em] text-rush-secondary uppercase data-inset:pl-7",
-        className,
-      )}
+      data-inset={inset || undefined}
+      className={cn(optionLabel, className)}
       {...props}
     />
   );
@@ -82,26 +95,25 @@ function DropdownMenuLabel({
 
 function DropdownMenuItem({
   className,
+  children,
   inset,
   variant = "default",
   ...props
-}: MenuPrimitive.Item.Props & {
-  /** Indents the text to line up with items that have a leading icon. */
-  inset?: boolean;
-  /** `destructive` sets the item in the destructive colour, for an action that deletes or cancels. */
-  variant?: "default" | "destructive";
-}) {
+}: MenuPrimitive.Item.Props &
+  Inset & {
+    /** `destructive` sets the item in the destructive colour, for an action that deletes or cancels. */
+    variant?: "default" | "destructive";
+  }) {
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
-      data-inset={inset}
+      data-inset={inset || undefined}
       data-variant={variant}
-      className={cn(
-        "group/dropdown-menu-item relative flex cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-rush-md px-1.5 py-1 text-sm rush-row select-none data-highlighted:bg-rush-hover focus:bg-rush-hover focus:text-rush-ink not-data-[variant=destructive]:focus:**:text-rush-ink data-inset:pl-7 data-[variant=destructive]:text-[color-mix(in_oklab,var(--rush-destructive),var(--rush-ink)_30%)] data-[variant=destructive]:focus:bg-rush-destructive/10 data-[variant=destructive]:focus:text-[color-mix(in_oklab,var(--rush-destructive),var(--rush-ink)_30%)] rush-dark:data-[variant=destructive]:focus:bg-rush-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-[color-mix(in_oklab,var(--rush-destructive),var(--rush-ink)_30%)]",
-        className,
-      )}
+      className={cn(option, className)}
       {...props}
-    />
+    >
+      <span className="rush-option-body">{children}</span>
+    </MenuPrimitive.Item>
   );
 }
 
@@ -109,27 +121,24 @@ function DropdownMenuSub({ ...props }: MenuPrimitive.SubmenuRoot.Props) {
   return <MenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />;
 }
 
+/** An item that opens a submenu. Its lead tile holds the arrow and fills while the submenu is open. */
 function DropdownMenuSubTrigger({
   className,
   inset,
   children,
   ...props
-}: MenuPrimitive.SubmenuTrigger.Props & {
-  /** Indents the text to line up with items that have a leading icon. */
-  inset?: boolean;
-}) {
+}: MenuPrimitive.SubmenuTrigger.Props & Inset) {
   return (
     <MenuPrimitive.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
-      data-inset={inset}
-      className={cn(
-        "flex cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-rush-md px-1.5 py-1 text-sm rush-row select-none data-highlighted:bg-rush-hover focus:bg-rush-hover focus:text-rush-ink not-data-[variant=destructive]:focus:**:text-rush-ink data-inset:pl-7 data-popup-open:bg-rush-hover data-popup-open:text-rush-ink data-open:bg-rush-hover data-open:text-rush-ink [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      data-inset={inset || undefined}
+      className={cn(option, className)}
       {...props}
     >
-      {children}
-      <IconChevronRight aria-hidden="true" className="ml-auto" />
+      <span className="rush-option-body">{children}</span>
+      <span aria-hidden="true" className="rush-option-lead">
+        <IconChevronRight className="rtl:rotate-180" />
+      </span>
     </MenuPrimitive.SubmenuTrigger>
   );
 }
@@ -137,18 +146,15 @@ function DropdownMenuSubTrigger({
 function DropdownMenuSubContent({
   align = "start",
   alignOffset = -3,
-  side = "right",
-  sideOffset = 0,
+  side = "inline-end",
+  sideOffset = 6,
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuContent>) {
   return (
     <DropdownMenuContent
       data-slot="dropdown-menu-sub-content"
-      className={cn(
-        "w-auto min-w-[96px] rush-panel rounded-rush-xl font-rush bg-rush-popover p-1 text-rush-ink ring-1 ring-rush-border shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0",
-        className,
-      )}
+      className={cn("min-w-36", className)}
       align={align}
       alignOffset={alignOffset}
       side={side}
@@ -158,73 +164,67 @@ function DropdownMenuSubContent({
   );
 }
 
-/** A menu item that turns an option on or off. Each checked item carries the leading accent stroke. */
+/** A menu item that turns an option on or off. Its lead tile fills and draws a check when it is on. */
 function DropdownMenuCheckboxItem({
   className,
   children,
-  checked,
   inset,
   ...props
-}: MenuPrimitive.CheckboxItem.Props & {
-  /** Indents the text to line up with items that have a leading icon. */
-  inset?: boolean;
-}) {
+}: MenuPrimitive.CheckboxItem.Props & Inset) {
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
-      data-inset={inset}
-      className={cn(
-        "relative flex cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-rush-md py-1 pr-2 pl-2.5 text-sm rush-row select-none data-highlighted:bg-rush-hover focus:bg-rush-hover focus:text-rush-ink focus:**:text-rush-ink data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      checked={checked}
+      data-inset={inset || undefined}
+      className={cn(option, className)}
       {...props}
     >
-      {children}
+      <span className="rush-option-body">{children}</span>
+      <OptionLead />
     </MenuPrimitive.CheckboxItem>
   );
 }
 
+/** Holds one choice. Put `DropdownMenuRadioItem`s in it for a list, or `DropdownMenuSegmentItem`s for a row. */
 function DropdownMenuRadioGroup({ ref, ...props }: MenuPrimitive.RadioGroup.Props) {
-  const glide = useMergedRef(ref, useStrokeGlide());
+  const glide = useMergedRef(ref, useStrokeGlide(MENU_CHOICES, { mark: TILE_MARK }));
   return <MenuPrimitive.RadioGroup ref={glide} data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
-/** One part of a segmented tray of radio items (put them in a `DropdownMenuRadioGroup` with the tray's classes); no check mark. The checked segment shows the accent stroke under its label. */
-function DropdownMenuSegmentItem({ className, ...props }: MenuPrimitive.RadioItem.Props) {
+/** One choice of a `DropdownMenuRadioGroup`, as a tile in a row. It fills with the lead when chosen. */
+function DropdownMenuSegmentItem({ className, children, ...props }: MenuPrimitive.RadioItem.Props) {
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-segment-item"
       className={cn(
-        "relative flex h-7 flex-1 cursor-default pointer-coarse:min-h-11 items-center justify-center rounded-rush-button px-2 text-[13px] text-rush-secondary rush-row select-none data-checked:bg-rush-background data-checked:text-rush-ink data-checked:ring-1 data-checked:ring-rush-border data-highlighted:text-rush-ink data-highlighted:not-data-checked:bg-rush-hover data-disabled:pointer-events-none data-disabled:opacity-50",
+        "rush-control rush-tile relative flex min-h-(--rush-option-height) flex-1 cursor-default items-center justify-center rounded-rush-button px-(--rush-option-x) text-(length:--rush-control-text) font-semibold whitespace-nowrap text-rush-ink select-none data-checked:text-rush-on-lead data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
       {...props}
-    />
+    >
+      <TileMark />
+      <span className="rush-tile-label">{children}</span>
+    </MenuPrimitive.RadioItem>
   );
 }
 
-/** One choice of a `DropdownMenuRadioGroup`. The checked item carries the leading accent stroke, which travels when the choice changes. */
+/** One choice of a `DropdownMenuRadioGroup`. Its lead tile shows a dot, and the fill travels when the choice changes. */
 function DropdownMenuRadioItem({
   className,
   children,
   inset,
   ...props
-}: MenuPrimitive.RadioItem.Props & {
-  /** Indents the text to line up with items that have a leading icon. */
-  inset?: boolean;
-}) {
+}: MenuPrimitive.RadioItem.Props & Inset) {
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
-      data-inset={inset}
-      className={cn(
-        "relative flex cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-rush-md py-1 pr-2 pl-2.5 text-sm rush-row select-none data-highlighted:bg-rush-hover focus:bg-rush-hover focus:text-rush-ink focus:**:text-rush-ink data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
+      data-inset={inset || undefined}
+      className={cn(option, className)}
       {...props}
     >
-      {children}
+      <span className="rush-option-body">{children}</span>
+      <OptionLead>
+        <span className="rush-radio-dot" />
+      </OptionLead>
     </MenuPrimitive.RadioItem>
   );
 }
@@ -233,7 +233,7 @@ function DropdownMenuSeparator({ className, ...props }: MenuPrimitive.Separator.
   return (
     <MenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("-mx-1 my-1 h-px bg-rush-border", className)}
+      className={cn("my-1 h-px bg-rush-border", className)}
       {...props}
     />
   );
@@ -243,10 +243,7 @@ function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"spa
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn(
-        "ml-auto text-xs tracking-widest text-rush-secondary group-focus/dropdown-menu-item:text-rush-ink",
-        className,
-      )}
+      className={cn("rush-shortcut", className)}
       {...props}
     />
   );

@@ -65,7 +65,7 @@ export function TabsTrigger({ className, children, ...props }: Primitive.Tab.Pro
     <Primitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "rush-control rush-tab relative inline-flex cursor-pointer items-center font-rush whitespace-nowrap data-disabled:pointer-events-none data-disabled:opacity-50 pointer-coarse:min-h-11 [&_svg]:pointer-events-none [&_svg]:size-5",
+        "rush-control rush-tab relative inline-flex cursor-pointer items-center font-rush whitespace-nowrap data-disabled:pointer-events-none data-disabled:opacity-50 pointer-coarse:min-h-11 [&_svg]:pointer-events-none",
         className,
       )}
       {...props}

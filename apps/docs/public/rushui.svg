@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>RushUI</title>
   <style>
-    path { fill: #21364c }
-    @media (prefers-color-scheme: dark) { path { fill: #e1edf7 } }
+    path { fill: #10211b }
+    @media (prefers-color-scheme: dark) { path { fill: #f1f4f2 } }
   </style>
+  <!-- A block R cut out of a square. Every edge sits on a 2-unit grid, so it stays sharp at 16px. -->
   <path fill-rule="evenodd" d="
-    M8 0H24Q32 0 32 8V24Q32 32 24 32H8Q0 32 0 24V8Q0 0 8 0Z
-    M6 5.5 17.35 12.35 9.75 17.2 17 23.4 15.6 25.05 8.2 18.8V26H6Z
-    M8.2 9.35V15.65L13.25 12.45Z
-    M18 23.8H26V26H18Z"/>
+    M3 0H29Q32 0 32 3V29Q32 32 29 32H3Q0 32 0 29V3Q0 0 3 0Z
+    M8 6H22V8H24V16H22V18H24V26H18V18H14V26H8Z
+    M14 10V14H18V10Z"/>
 </svg>

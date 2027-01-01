@@ -52,10 +52,9 @@ export default function Example() {
   );
   const picked = rows.filter((row) => chosen.includes(row.id)).length;
   return (
-    <div className="grid w-full gap-2">
+    <div data-rush-density="compact" className="grid w-full gap-2">
       <search aria-label="Crossings" className="flex flex-wrap items-center gap-(--rush-gap)">
         <Input
-          size="sm"
           type="search"
           aria-label="Find a crossing"
           placeholder="Find a crossing"
@@ -64,10 +63,10 @@ export default function Example() {
           onChange={(event) => setQuery(event.target.value)}
         />
         <Select items={harbours} value={harbour} onValueChange={setHarbour}>
-          <SelectTrigger size="sm" aria-label="Harbour" className="w-auto min-w-44 flex-1">
+          <SelectTrigger aria-label="Harbour" className="w-auto min-w-44 flex-1">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent size="sm">
+          <SelectContent density="compact">
             {Object.entries(harbours).map(([value, label]) => (
               <SelectItem key={value} value={value}>
                 {label}
@@ -77,23 +76,19 @@ export default function Example() {
         </Select>
         <ToggleGroup
           aria-label="Day"
-          size="sm"
           value={day}
           onValueChange={(next) => next.length > 0 && setDay(next)}
         >
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="tomorrow">Tomorrow</ToggleGroupItem>
         </ToggleGroup>
-        <Button size="sm" lead={<IconDownload />}>
-          Export
-        </Button>
+        <Button lead={<IconDownload />}>Export</Button>
       </search>
-      <Table density="compact" aria-label="Crossings">
+      <Table aria-label="Crossings">
         <TableHeader>
           <TableRow>
             <TableHead scope="col" className="w-px">
               <Checkbox
-                size="sm"
                 aria-label="Select every crossing shown"
                 checked={rows.length > 0 && picked === rows.length}
                 indeterminate={picked > 0 && picked < rows.length}
@@ -119,7 +114,6 @@ export default function Example() {
               <TableRow key={id} data-state={selected ? "selected" : undefined}>
                 <TableCell>
                   <Checkbox
-                    size="sm"
                     aria-label={`Select ${id} to ${to}`}
                     checked={selected}
                     onCheckedChange={(on) =>
@@ -137,7 +131,6 @@ export default function Example() {
                 </TableCell>
                 <TableCell>
                   <Switch
-                    size="sm"
                     aria-label={`Booking open for ${id}`}
                     checked={!closed.includes(id)}
                     onCheckedChange={(on) =>

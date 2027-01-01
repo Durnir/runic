@@ -226,7 +226,7 @@ test("fills the current page with the lead and marks it with an ink edge", async
   await expect(other).toHaveCSS("background-color", await token(page, "muted"));
 });
 
-test("small controls line up in a toolbar and fit a compact table row", async ({ page }) => {
+test("compact controls line up in a toolbar and fit a compact table row", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${root}table`);
   const toolbar = page.getByRole("search", { name: "Crossings" });
@@ -253,7 +253,7 @@ test("small controls line up in a toolbar and fit a compact table row", async ({
   // The toolbar filters the rows, and the header checkbox follows the rows on screen.
   await toolbar.getByRole("combobox", { name: "Harbour" }).click();
   const option = page.getByRole("option", { name: "Sandhamn" });
-  await expect.poll(() => height(option)).toBe(36);
+  await expect.poll(() => height(option)).toBe(32);
   await option.click();
   await expect(table.getByRole("row")).toHaveCount(3);
   await table.getByRole("checkbox", { name: "Select every crossing shown" }).click();
@@ -350,4 +350,53 @@ test("says why an empty tally cell is empty", async ({ page }) => {
   await expect(warlock.locator('[data-slot="tally-cell-empty"]')).toHaveText("Nobody signed up");
   const druid = page.getByRole("listitem").filter({ hasText: "Druid" });
   await expect(druid.locator('[data-slot="tally-cell-empty"]')).toHaveCount(0);
+});
+
+test("density sets every control, and open lists follow the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  const height = async (locator: Locator) => (await locator.boundingBox())?.height;
+  const sizes = {
+    comfortable: { control: 44, field: 56, option: 40, box: 32, row: 44 },
+    compact: { control: 36, field: 48, option: 32, box: 28, row: 36 },
+  };
+
+  // One page can hold both. A list opens elsewhere in the page, so it sets its own.
+  await page.goto("/docs/v0/theming");
+  for (const [density, size] of Object.entries(sizes)) {
+    const part = page.getByRole("region", { name: density });
+    expect(await height(part.getByRole("button", { name: "Find trip" })), density).toBe(
+      size.control,
+    );
+    expect(await height(part.getByRole("button", { name: "Clear" }))).toBe(size.control);
+    expect(await height(part.getByRole("textbox", { name: "Booking code" }))).toBe(size.field);
+    expect(await height(part.getByRole("checkbox"))).toBe(size.box);
+    const harbour = part.getByRole("combobox", { name: "Arrival harbour" });
+    expect(await height(harbour)).toBe(size.field);
+    await harbour.click();
+    await expect.poll(() => height(page.getByRole("option", { name: "Utö" }))).toBe(size.option);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("option")).toHaveCount(0);
+  }
+
+  // Set on the root, it reaches every control and list that has no density of its own.
+  await page.locator(".studio").getByRole("button", { name: "Compact" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-rush-density", "compact");
+  for (const [density, size] of Object.entries(sizes).reverse()) {
+    if (density === "comfortable") {
+      await page.goto("/docs/v0/theming");
+      await page.locator(".studio").getByRole("button", { name: "Comfortable" }).click();
+    }
+    await page.goto(`${root}dropdown-menu`);
+    await page.getByRole("button", { name: "Booking actions" }).click();
+    const item = page.getByRole("menuitem", { name: "Show receipt" });
+    await expect.poll(() => height(item), density).toBe(size.option);
+    await page.goto(`${root}combobox`);
+    await page.getByRole("button", { name: "Show options" }).first().click();
+    await expect
+      .poll(() => height(page.getByRole("option", { name: "Oslo" })), density)
+      .toBe(size.option);
+    await page.goto(`${root}table`);
+    const departures = page.locator("article table").first();
+    expect(await height(departures.getByRole("row", { name: /Oslo/ })), density).toBe(size.row);
+  }
 });

@@ -14,8 +14,7 @@ export function Switch({ className, size = "default", ...props }: SwitchProps) {
       data-slot="switch"
       data-size={size}
       className={cn(
-        "rush-control rush-switch relative inline-block shrink-0 align-middle cursor-pointer after:absolute after:-inset-y-1 after:inset-x-0 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        size === "sm" && "pointer-coarse:after:-inset-y-2",
+        "rush-control rush-switch relative inline-block shrink-0 align-middle cursor-pointer data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
       {...props}

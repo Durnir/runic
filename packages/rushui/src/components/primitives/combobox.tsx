@@ -4,7 +4,7 @@ import { Combobox as Primitive } from "@base-ui/react/combobox";
 import { IconChevronDown } from "@tabler/icons-react";
 import { cn } from "../../classes.js";
 import { textField } from "../../field.js";
-import { CheckMark } from "./marks.js";
+import { type ListDensity, list, OptionLead, option, optionLabel } from "./option.js";
 
 export const Combobox = Primitive.Root;
 export const ComboboxList = Primitive.List;
@@ -16,10 +16,7 @@ export function ComboboxGroupLabel({ className, ...props }: Primitive.GroupLabel
   return (
     <Primitive.GroupLabel
       data-slot="combobox-group-label"
-      className={cn(
-        "px-3.5 pt-3 pb-1 text-[0.8125rem] font-semibold text-rush-secondary",
-        className,
-      )}
+      className={cn(optionLabel, className)}
       {...props}
     />
   );
@@ -65,13 +62,11 @@ export function ComboboxContent({
   sideOffset = 3,
   align = "start",
   side = "bottom",
-  size = "default",
+  density,
   ...props
 }: Primitive.Popup.Props &
-  Pick<Primitive.Positioner.Props, "sideOffset" | "align" | "side"> & {
-    /** `sm` sets options 36px tall, to match a small input. Touch keeps 44px. */
-    size?: "sm" | "default";
-  }) {
+  Pick<Primitive.Positioner.Props, "sideOffset" | "align" | "side"> &
+  ListDensity) {
   return (
     <Primitive.Portal>
       <Primitive.Positioner
@@ -82,9 +77,10 @@ export function ComboboxContent({
       >
         <Primitive.Popup
           data-slot="combobox-content"
-          data-size={size}
+          data-rush-density={density}
           className={cn(
-            "max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-auto overscroll-contain rush-panel rounded-rush-xl bg-rush-popover p-(--rush-gap) font-rush text-rush-ink shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0",
+            list,
+            "w-(--anchor-width) min-w-36 overflow-auto overscroll-contain",
             className,
           )}
           {...props}
@@ -96,18 +92,9 @@ export function ComboboxContent({
 
 export function ComboboxItem({ className, children, ...props }: Primitive.Item.Props) {
   return (
-    <Primitive.Item
-      data-slot="combobox-item"
-      className={cn(
-        "rush-option font-medium select-none data-disabled:pointer-events-none data-disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    >
+    <Primitive.Item data-slot="combobox-item" className={cn(option, className)} {...props}>
       <span className="rush-option-body justify-between">{children}</span>
-      <span aria-hidden="true" className="rush-option-lead">
-        <CheckMark etched width="20" height="20" />
-      </span>
+      <OptionLead />
     </Primitive.Item>
   );
 }
@@ -115,7 +102,10 @@ export function ComboboxEmpty({ className, ...props }: Primitive.Empty.Props) {
   return (
     <Primitive.Empty
       data-slot="combobox-empty"
-      className={cn("px-3.5 py-3 text-rush-secondary empty:hidden", className)}
+      className={cn(
+        "px-(--rush-option-x) py-2 text-sm text-rush-secondary empty:hidden",
+        className,
+      )}
       {...props}
     />
   );

@@ -15,20 +15,23 @@ Controls are flat tiles, set 3px apart. In a button or a select, one tile holds 
 
 - A toggle, a tab, a radio, a checkbox and the current page in Pagination each fill their own tile.
 - A switch is one track with a square block. Turning it on fills the track and slides the block to the far end.
+- An item in a menu or an open list is a tile. If it can be chosen or opens a submenu, it has a lead tile beside it.
 - Each row of a table is a tile. A selected row takes a stronger tint instead of the lead colour, so the text in it stays easy to read.
 
-Menus, the slider, progress, notices, cards and badges don’t follow these rules yet. They still use thin strokes and borders.
+The slider, progress, notices, cards and badges don’t follow these rules yet. They still use thin strokes and borders.
 
 ## More than colour
 
 A pale lead can look close to a plain tile, so a filled tile always carries a second sign of its state.
 
 - A toggle, a tab or a page link has an ink edge: under the label in a row, and on the leading side in a column.
-- A radio shows a dot, and a checkbox or a chosen option shows a check.
+- A radio shows a dot, and a checkbox or a chosen option shows a check. Menu items do the same: a check when several can be on, a dot when only one can.
 - A switch moves its block.
 - A selected table row has an ink edge on its leading side.
 
 <SelectedPair />
+
+<MenuPair />
 
 When one choice replaces another, the fill travels from the old tile to the new one. Choose a view or a pier with the pointer or the keyboard.
 
@@ -48,17 +51,17 @@ Focus never uses the lead colour, so a focused tile never looks selected. It mov
 
 Tiles have no borders, gradients or shadows. An outline appears only where a plain tile would not show that something is a control, such as an empty checkbox or a switch that is off. Cast shadows are kept for things that float above the page, such as menus, popovers and dialogs, and for the slider grip.
 
-Corners come from two tokens: `--rush-radius` for surfaces, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs and switches. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill.
+Corners come from two tokens: `--rush-radius` for surfaces, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs and switches. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill. With rounded or pill corners, a button’s lead sits inside the button instead of beside the label: a smaller rounded tile, or a circle.
 
 Every colour is mixed from two: an ink for text and dark tiles, and the lead. Choose a pair in [Theming](/docs/v0/theming).
 
-## Two sizes that line up
+## Two densities that line up
 
-Controls that sit in a row share a height: 48px by default and 36px for `size="sm"`. Checkboxes, radios and switches are 36px, or 28px for `size="sm"`, which fits a compact table row. On touch screens every target is at least 44px.
+Controls that sit in a row share a height: 44px when comfortable, which is the default, and 36px when compact. Everything else steps down with them, so a compact checkbox fits a compact table row and an open list keeps its tiles, only smaller. [Theming](/docs/v0/theming#density) lists every size. On touch screens every target is at least 44px.
 
 ## Motion moves the tiles
 
-Motion shows which tile changed. A button’s lead reaches out on hover and the gap closes on press. Fills and blocks slide to their new place, and checks draw along their path.
+Motion shows which tile changed. Every button shrinks slightly while it is pressed. A button’s lead stretches towards its label on hover. Fills and blocks slide to their new place, and checks draw along their path.
 
 - Pointer and keyboard play the same animations.
 - Only a person’s action moves a fill. A value set in code, such as a restored setting, appears in place.

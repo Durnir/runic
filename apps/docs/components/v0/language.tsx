@@ -134,11 +134,51 @@ export function SelectedPair() {
   );
 }
 
+const extras = [{ label: "Bicycle", on: true }, { label: "Pram" }, { label: "Pet", on: true }];
+
+/** A menu drawn open and in place, since a real one floats above the page. */
+function ExtrasMenu({ bare = false }: { bare?: boolean }) {
+  return (
+    <div className="specimen-menu rush-menu rush-options">
+      {extras.map(({ label, on }) => (
+        <div
+          key={label}
+          data-slot="dropdown-menu-checkbox-item"
+          data-checked={on ? "" : undefined}
+          className="rush-option font-medium"
+        >
+          <span className="rush-option-body">{label}</span>
+          <span className="rush-option-lead">
+            <span data-slot="tile-mark" className="rush-tile-mark" />
+            {on && !bare && <IconCheck stroke={3} strokeLinecap="butt" strokeLinejoin="miter" />}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function MenuPair() {
+  return (
+    <div className="pair">
+      <Side
+        kind="dont"
+        text="A filled lead and nothing else. When the lead is pale, it is hard to tell which extras are on."
+      >
+        <ExtrasMenu bare />
+      </Side>
+      <Side kind="do" text="A check on every item that is on, drawn in its lead tile.">
+        <ExtrasMenu />
+      </Side>
+    </div>
+  );
+}
+
 const timings = [
-  ["A button’s lead reaches out on hover", "220ms"],
-  ["A gap closes on press", "90ms"],
+  ["A button shrinks slightly on press", "90ms"],
+  ["A button’s lead stretches on hover", "220ms"],
   ["A tab’s fill or a switch’s block slides", "220ms"],
-  ["A fill travels to a new toggle, page or radio", "240ms"],
+  ["A fill travels to a new toggle, page, radio or menu choice", "240ms"],
   ["A fill grows from its centre", "150ms"],
   ["A check draws along its path", "200ms"],
   ["A menu or popover grows out of its trigger", "180ms"],
@@ -160,6 +200,41 @@ export function MotionTimings() {
           <TableRow key={change}>
             <TableCell>{change}</TableCell>
             <TableCell className="font-rush-mono tabular-nums">{duration}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+const sizes = [
+  ["Buttons, fields, tabs and toggles", "44px", "36px"],
+  ["Fields with the label inside", "56px", "48px"],
+  ["Items in a menu, select or combobox", "40px", "32px"],
+  ["Table rows", "44px", "36px"],
+  ["Checkboxes, radios and switches", "32px", "28px"],
+];
+
+export function DensitySizes() {
+  return (
+    <Table density="compact" className="timings">
+      <TableCaption>Heights with a mouse. Touch screens keep 44px targets.</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead scope="col">Control</TableHead>
+          <TableHead scope="col">Comfortable</TableHead>
+          <TableHead scope="col">Compact</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {sizes.map(([control, ...heights]) => (
+          <TableRow key={control}>
+            <TableCell>{control}</TableCell>
+            {heights.map((height) => (
+              <TableCell key={height} className="font-rush-mono tabular-nums">
+                {height}
+              </TableCell>
+            ))}
           </TableRow>
         ))}
       </TableBody>

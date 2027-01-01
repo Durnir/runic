@@ -174,6 +174,7 @@ it("passes a small size to the styles and keeps an input's native width", () => 
       <Switch aria-label="Open" size="sm" />
       <Switch aria-label="Alerts" />
       <Table density="compact" aria-label="Crossings" />
+      <Table aria-label="Fares" />
     </>,
   );
   const search = view.getByRole("textbox", { name: "Search" });
@@ -185,5 +186,7 @@ it("passes a small size to the styles and keeps an input's native width", () => 
   expect(view.getByRole("checkbox", { name: "Select" }).dataset.size).toBe("sm");
   expect(view.getByRole("switch", { name: "Open" }).dataset.size).toBe("sm");
   expect(view.getByRole("switch", { name: "Alerts" }).dataset.size).toBe("default");
-  expect(view.getByRole("table", { name: "Crossings" }).dataset.density).toBe("compact");
+  expect(view.getByRole("table", { name: "Crossings" }).dataset.rushDensity).toBe("compact");
+  // Without a density of its own, a table follows the page.
+  expect(view.getByRole("table", { name: "Fares" }).dataset.rushDensity).toBeUndefined();
 });

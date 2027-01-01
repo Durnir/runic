@@ -36,8 +36,7 @@ export function RadioGroupItem<Value>({
       data-slot="radio-group-item"
       data-size={size}
       className={cn(
-        "rush-control rush-radio relative inline-grid shrink-0 cursor-pointer place-items-center after:absolute after:-inset-y-1 after:inset-x-0 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        size === "sm" && "pointer-coarse:after:-inset-x-1 pointer-coarse:after:-inset-y-2",
+        "rush-control rush-radio relative inline-grid shrink-0 cursor-pointer place-items-center data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
       {...props}
@@ -83,7 +82,7 @@ export function RadioGroupOption<Value>({
       <span data-slot="radio-group-option-body" className="rush-choice-body">
         <span className="flex items-center justify-between gap-3">
           <span className="grid min-w-0">
-            <span id={`${id}-name`} className="text-[0.9375rem] font-semibold">
+            <span id={`${id}-name`} className="text-(length:--rush-control-text) font-semibold">
               {children}
             </span>
             {description != null && (

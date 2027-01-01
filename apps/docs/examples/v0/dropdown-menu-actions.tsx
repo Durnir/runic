@@ -26,7 +26,7 @@ export default function Example() {
           >
             <IconDots aria-hidden="true" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuContent align="end">
             <DropdownMenuGroup>
               <DropdownMenuLabel inset>Booking</DropdownMenuLabel>
               <DropdownMenuItem onClick={() => setLast("Change departure")}>

@@ -16,13 +16,13 @@ import Pending from "@/examples/v0/button-pending";
 
 <Import module="button" />
 
-Choose `primary` for the main action, `secondary` for other actions and `ghost` for a quiet one. Use `outline` where a plain tile would not show, such as on a tinted panel. A main button has a second tile, the lead, with an icon for what happens next. `Button` renders a native `button` with `type="button"`, so set `type="submit"` on the button that sends a form.
+Choose `primary` for the main action, `secondary` for other actions and `ghost` for a quiet one. Use `outline` where a plain tile would not show, such as on a tinted panel. A main button has a second tile, the lead, with an icon for what happens next. With [rounded or pill corners](/docs/v0/theming#shape) the lead sits inside the button. `Button` renders a native `button` with `type="button"`, so set `type="submit"` on the button that sends a form.
 
 ## Examples
 
 ### Sizes
 
-Set `size` to match the button to what sits around it: `sm` (36px) in dense rows, `md` (48px) in forms, `lg` (56px) for a main action on its own. Sizes run from `xs` to `lg`, plus `icon`, `icon-sm` and `icon-xs` for square buttons. On touch screens every size grows to a 44px target.
+Set `size` to match the button to what sits around it: `sm` (36px) in dense rows, `md` (44px) in forms, `lg` (52px) for a main action on its own. Sizes run from `xs` to `lg`, plus `icon`, `icon-sm` and `icon-xs` for square buttons. With a [compact density](/docs/v0/theming#density), `md` is 36px and `lg` 44px. On touch screens the smaller sizes grow to a 44px target.
 
 <Demo sizes />
 

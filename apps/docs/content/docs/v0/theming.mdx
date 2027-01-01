@@ -3,6 +3,8 @@ title: Theming
 description: Choose Pine, Ice or two colours of your own. Your choice follows you across the docs.
 ---
 
+import Density from "@/examples/v0/density";
+
 <ThemeStudio />
 
 ## How a theme works
@@ -36,10 +38,24 @@ The mixed colours use CSS relative colour syntax, which needs Chrome 125, Safari
 Choose **Corners** above, or set `data-rush-corners` on the root element. It accepts `sharp`, `rounded` or `pill`, and defaults to `sharp`.
 
 - `sharp`: 3px corners on everything.
-- `rounded`: 8px corners on everything.
-- `pill`: 12px surfaces and fields, fully rounded buttons and tabs.
+- `rounded`: 8px corners on everything. A button’s lead sits inside the button.
+- `pill`: 12px surfaces and fields, fully rounded buttons and tabs. A button’s lead is a circle inside it.
 
-For other values, set the two tokens directly. `--rush-radius` rounds cards, notices, fields, checkboxes, radios, menus, dialogs and sheets. `--rush-button-radius` rounds buttons, toggles, tabs, switches and badges. `--rush-gap` sets the space between tiles and defaults to 3px.
+For other values, set the two tokens directly. `--rush-radius` rounds cards, notices, fields, checkboxes, radios, menus, dialogs and sheets. `--rush-button-radius` rounds buttons, toggles, tabs, switches and badges. `--rush-gap` sets the space between tiles and defaults to 3px. Set `--rush-lead-nest` to `1` to put a button’s lead inside it, or `0` to keep it as a tile beside the label.
+
+## Density
+
+Choose **Density** above, or set `data-rush-density` on the root element. It accepts `comfortable` or `compact`, and defaults to `comfortable`.
+
+<ExamplePreview name="density">
+  <Density />
+</ExamplePreview>
+
+<DensitySizes />
+
+Set the attribute on part of a page, such as a toolbar, to change only the controls inside it. Open lists are drawn at the end of the page, so they follow the root element. Set `density` on `DropdownMenuContent`, `SelectContent` or `ComboboxContent` to change one. `Table` takes `density` too, and its controls follow it.
+
+`size="sm"` gives a single control its compact size in either density. On touch screens every target is at least 44px.
 
 ## State, focus and motion
 

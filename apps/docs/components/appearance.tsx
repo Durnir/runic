@@ -32,14 +32,23 @@ const presets: readonly string[] = Object.values(schemes).flatMap((scheme) =>
 );
 export const corners = ["sharp", "rounded", "pill"] as const;
 type Corners = (typeof corners)[number];
+export const densities = ["comfortable", "compact"] as const;
+type Density = (typeof densities)[number];
 
 /** `ink` and `lead` are the reader's own pair, used when the theme is `own`. */
-export type Appearance = { theme: Theme; ink: string; lead: string; corners: Corners };
+export type Appearance = {
+  theme: Theme;
+  ink: string;
+  lead: string;
+  corners: Corners;
+  density: Density;
+};
 export const defaults: Appearance = {
   theme: "pine",
   ink: schemes.pine.ink,
   lead: "#1b6a4e",
   corners: "sharp",
+  density: "comfortable",
 };
 const Preferences = createContext({ settings: defaults, update: (_next: Appearance) => {} });
 export function useAppearance() {
@@ -50,10 +59,11 @@ const colour = (value: unknown): value is string =>
   typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
 
 /** The boot script in lib/appearance does the same before the first paint. */
-function apply({ theme, ink, lead, corners }: Appearance) {
+function apply({ theme, ink, lead, corners, density }: Appearance) {
   const root = document.documentElement;
   root.dataset.rushTheme = theme;
   root.dataset.rushCorners = corners;
+  root.dataset.rushDensity = density;
   for (const [name, value] of [
     ["--rush-theme-ink", ink],
     ["--rush-theme-lead", lead],
@@ -74,6 +84,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
           ink: colour(saved?.ink) ? saved.ink : defaults.ink,
           lead: colour(saved?.lead) ? saved.lead : defaults.lead,
           corners: corners.includes(saved?.corners) ? saved.corners : defaults.corners,
+          density: densities.includes(saved?.density) ? saved.density : defaults.density,
         };
         apply(next);
         set(next);

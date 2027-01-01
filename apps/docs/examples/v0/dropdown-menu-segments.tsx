@@ -13,8 +13,6 @@ import {
 } from "@durnir/rushui";
 import { useState } from "react";
 
-const tray = "mx-1 mb-1 flex gap-0.5 rounded-rush-button bg-rush-muted p-0.5";
-
 export default function Example() {
   const [clock, setClock] = useState("24");
   const [rows, setRows] = useState("comfortable");
@@ -24,10 +22,10 @@ export default function Example() {
         <DropdownMenuTrigger render={<Button variant="secondary" />}>
           Timetable view
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-60">
+        <DropdownMenuContent>
           <DropdownMenuGroup>
             <DropdownMenuLabel>Clock</DropdownMenuLabel>
-            <DropdownMenuRadioGroup value={clock} onValueChange={setClock} className={tray}>
+            <DropdownMenuRadioGroup value={clock} onValueChange={setClock}>
               <DropdownMenuSegmentItem value="24">24-hour</DropdownMenuSegmentItem>
               <DropdownMenuSegmentItem value="12">12-hour</DropdownMenuSegmentItem>
             </DropdownMenuRadioGroup>
@@ -35,7 +33,7 @@ export default function Example() {
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuLabel>Rows</DropdownMenuLabel>
-            <DropdownMenuRadioGroup value={rows} onValueChange={setRows} className={tray}>
+            <DropdownMenuRadioGroup value={rows} onValueChange={setRows}>
               <DropdownMenuSegmentItem value="compact">Compact</DropdownMenuSegmentItem>
               <DropdownMenuSegmentItem value="comfortable">Comfortable</DropdownMenuSegmentItem>
             </DropdownMenuRadioGroup>

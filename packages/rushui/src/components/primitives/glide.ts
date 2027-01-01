@@ -3,10 +3,7 @@
 import type * as React from "react";
 import { useCallback } from "react";
 
-/** Library items that mark their on state with a stroke. */
-export const STROKE_ITEMS =
-  '[data-slot="dropdown-menu-segment-item"], [data-slot="dropdown-menu-radio-item"]';
-/** The lead fill inside a toggle or page link. */
+/** The lead fill inside a toggle, a page link or a menu choice. */
 export const TILE_MARK = '[data-slot="tile-mark"]';
 
 const isOn = (element: Element) =>
@@ -70,7 +67,7 @@ const identify = (element: Element) =>
  * each page, hands its stroke to the next group with the same `aria-label`.
  */
 export function useStrokeGlide(
-  items: string = STROKE_ITEMS,
+  items: string,
   { mark, follow }: { mark?: string; follow?: "scroll" } = {},
 ) {
   return useCallback(

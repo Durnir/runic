@@ -35,7 +35,7 @@ export default function Example() {
           <SelectTrigger id="bicycles" size="sm" className="flex-1">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent density="compact">
             {bicycles.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {option.label}

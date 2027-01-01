@@ -26,7 +26,7 @@ import {
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
-import { corners, defaults, useAppearance } from "../appearance";
+import { corners, defaults, densities, useAppearance } from "../appearance";
 import { ColourChoices } from "../colour-picker";
 import { CopyCode } from "./demo";
 
@@ -160,7 +160,7 @@ export function ThemeStudio() {
     settings.theme === "own"
       ? `/* After the RushUI import */\n[data-rush-theme="own"] {\n  --rush-theme-ink: ${settings.ink};\n  --rush-theme-lead: ${settings.lead};\n}\n\n`
       : "";
-  const snippet = `${own}<html${ready && theme === "dark" ? '\n  class="dark"' : ""}\n  data-rush-theme="${settings.theme}"\n  data-rush-corners="${settings.corners}"\n>`;
+  const snippet = `${own}<html${ready && theme === "dark" ? '\n  class="dark"' : ""}\n  data-rush-theme="${settings.theme}"\n  data-rush-corners="${settings.corners}"\n  data-rush-density="${settings.density}"\n>`;
   return (
     <>
       <div className="studio">
@@ -209,6 +209,22 @@ export function ThemeStudio() {
                   onClick={() => update({ ...settings, corners: shape })}
                 >
                   {label(shape)}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Density</legend>
+            <div className="segments">
+              {densities.map((density) => (
+                <button
+                  className="rush-control"
+                  type="button"
+                  key={density}
+                  aria-pressed={settings.density === density}
+                  onClick={() => update({ ...settings, density })}
+                >
+                  {label(density)}
                 </button>
               ))}
             </div>

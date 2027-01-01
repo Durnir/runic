@@ -25,7 +25,7 @@ export default function Example() {
     <div className="grid justify-items-center gap-3">
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="secondary" />}>Tickets</DropdownMenuTrigger>
-        <DropdownMenuContent className="w-48">
+        <DropdownMenuContent>
           <DropdownMenuItem onClick={() => setLast("Tickets downloaded as a PDF.")}>
             Download PDF
           </DropdownMenuItem>

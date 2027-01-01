@@ -3,8 +3,8 @@ import { cva } from "class-variance-authority";
 export const buttonVariants = cva(
   [
     "inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center rounded-rush-button font-rush font-bold whitespace-nowrap select-none touch-manipulation",
-    "pointer-coarse:min-h-11 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-5",
+    "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-(--rush-icon-size)",
   ],
   {
     variants: {
@@ -28,18 +28,19 @@ export const buttonVariants = cva(
         link: "text-rush-signal underline-offset-4 enabled:not-data-disabled:hover:underline",
       },
       /**
-       * The height and padding: 28px for `xs`, 36px for `sm`, 48px for `md` and
-       * 56px for `lg`. `icon`, `icon-sm` and `icon-xs` make a square button
-       * for a single icon: give it an `aria-label`. Coarse pointers always get a 44px target.
+       * The height and padding: 28px for `xs`, 36px for `sm`, 44px for `md` and
+       * 52px for `lg`. Under a compact density, `md` is 36px and `lg` 44px.
+       * `icon`, `icon-sm` and `icon-xs` make a square button for a single icon:
+       * give it an `aria-label`. Coarse pointers always get a target of at least 44px.
        */
       size: {
-        icon: "size-12",
+        icon: "size-(--rush-control-height)",
         "icon-sm": "size-9 [&_svg]:size-4.5 pointer-coarse:size-11",
         "icon-xs": "size-7 [&_svg]:size-4 pointer-coarse:size-11",
-        xs: "min-h-7 gap-1 px-2.5 text-xs [&_svg]:size-4",
-        sm: "min-h-9 gap-1.5 px-3.5 text-sm [&_svg]:size-4.5",
-        md: "min-h-12 gap-2 px-4.5 text-[0.9375rem]",
-        lg: "min-h-14 gap-2 px-5.5 text-base",
+        xs: "min-h-7 pointer-coarse:min-h-11 gap-1 px-2.5 text-xs [&_svg]:size-4",
+        sm: "min-h-9 pointer-coarse:min-h-11 gap-1.5 px-3.5 text-sm [&_svg]:size-4.5",
+        md: "min-h-(--rush-control-height) gap-2 px-[calc(var(--rush-control-x)+0.125rem)] text-(length:--rush-control-text)",
+        lg: "min-h-[calc(var(--rush-control-height)+0.5rem)] gap-2 px-5.5 text-base [&_svg]:size-5",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

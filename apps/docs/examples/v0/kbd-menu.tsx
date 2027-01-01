@@ -17,7 +17,7 @@ export default function Example() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="secondary" />}>Map view</DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-56">
+      <DropdownMenuContent align="start">
         <DropdownMenuItem aria-keyshortcuts="+">
           Zoom in
           <DropdownMenuShortcut aria-hidden="true">

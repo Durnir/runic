@@ -1110,7 +1110,7 @@ html:has(dialog[open]) {
     transition: transform 150ms var(--rush-ease);
   }
   :where(.steps a, .icon, .segments button, .shades button, .picker button):active {
-    transform: translateY(1px);
+    transform: scale(0.975);
   }
 }
 /* Without translucency, the header falls back to a solid surface when scrolled. */
@@ -1346,6 +1346,9 @@ article > [data-slot="table-container"] {
 article > [data-slot="table-container"]:has(.timings) {
   max-width: 560px;
 }
+.timings td:first-child {
+  white-space: normal;
+}
 .specimen,
 .pair {
   margin: 16px 0 24px;
@@ -1407,6 +1410,13 @@ article > [data-slot="table-container"]:has(.timings) {
 .pair figcaption svg {
   width: 16px;
   height: 16px;
+}
+.specimen-menu {
+  width: 208px;
+  padding: var(--rush-gap);
+  border-radius: calc(var(--rush-radius) * 4 / 3);
+  background: var(--rush-popover);
+  box-shadow: var(--rush-shadow);
 }
 /* What RushUI avoids, drawn only as counterexamples. */
 .pair .is-glow {

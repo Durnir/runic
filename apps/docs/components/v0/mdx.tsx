@@ -4,7 +4,15 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import { release } from "@/lib/docs";
 import { CopyCode, Demo, Preview } from "./demo";
-import { FocusPair, MotionTimings, SelectedPair, StateSpecimen, TypeSpecimen } from "./language";
+import {
+  DensitySizes,
+  FocusPair,
+  MenuPair,
+  MotionTimings,
+  SelectedPair,
+  StateSpecimen,
+  TypeSpecimen,
+} from "./language";
 import { ApiReference, Import, Keyboard } from "./reference";
 import { ColourCard, ThemeStudio } from "./theme-studio";
 
@@ -88,7 +96,9 @@ export const v0Components = {
   Keyboard,
   StateSpecimen,
   FocusPair,
+  MenuPair,
   SelectedPair,
+  DensitySizes,
   MotionTimings,
   TypeSpecimen,
 };
