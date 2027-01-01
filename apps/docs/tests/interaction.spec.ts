@@ -566,22 +566,14 @@ test("anchored popups grow out of their trigger on open and close", async ({ pag
   }
 });
 
-test("current-page strokes draw in, tooltips grow and the spinner etches", async ({ page }) => {
+test("the spinner turns and etches", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/docs/v0/components/spinner");
-  const current = page.locator(".component-nav a[aria-current]");
-  await expect(current).toHaveCount(1);
-  expect(await current.evaluate((link) => getComputedStyle(link, "::after").animationName)).toBe(
-    "draw-y",
-  );
   const spinner = page.locator('[data-slot="spinner"]').first();
   await expect(spinner).toHaveCSS("animation-name", "rush-spin");
   await expect(spinner.locator(".rush-spinner-arc")).toHaveCSS("animation-name", "rush-etch");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(spinner).toHaveCSS("animation-name", "none");
-  expect(await current.evaluate((link) => getComputedStyle(link, "::after").animationName)).toBe(
-    "none",
-  );
 });
 
 // Records every stroke or fill glide the page starts, by item label.
@@ -595,7 +587,7 @@ async function recordGlides(page: import("@playwright/test").Page) {
         log.push(this.textContent?.trim() ?? "");
       } else if (this.matches('[data-slot="radio-group-indicator"]')) {
         log.push(`radio ${this.closest("label")?.textContent?.trim() ?? ""}`);
-      } else if (this.matches('[data-slot="tile-mark"]')) {
+      } else if (this.matches(".rush-tile-mark")) {
         const item = this.closest(".rush-option") ?? this.parentElement;
         log.push(item?.textContent?.trim() ?? "");
       }
@@ -621,13 +613,22 @@ test("the fill travels to the newly current page", async ({ page }) => {
   expect(await glides(page)).not.toContain("1");
 });
 
-test("the sidebar stroke travels to the next page", async ({ page }) => {
+test("the docs navigation's fill travels to the next page, section and view", async ({ page }) => {
   await recordGlides(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/docs/v0/components/button");
   await page.locator(".component-nav").getByRole("link", { name: "Checkbox" }).click();
   await expect(page).toHaveURL(/checkbox$/);
   await expect.poll(() => glides(page)).toContain("Checkbox");
+  // The keyboard plays the same slide, and the view switch slides too.
+  await page.locator(".bar nav").getByRole("link", { name: "Theming" }).press("Enter");
+  await expect(page).toHaveURL(/theming$/);
+  await expect.poll(() => glides(page)).toContain("Theming");
+  await page.locator(".studio .toolbar").getByRole("button", { name: "Code", exact: true }).click();
+  await expect.poll(() => glides(page)).toContain("Code");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".studio .toolbar").getByRole("button", { name: "Preview" }).click();
+  expect(await glides(page)).not.toContain("Preview");
 });
 
 test("a skeleton waits with one faint stroke instead of pulsing", async ({ page }) => {
@@ -661,7 +662,7 @@ test("the radio fill travels to the newly checked radio", async ({ page }) => {
   expect(await glides(page)).not.toContain("radio Daily");
 });
 
-test("the section being read carries a stroke that follows the scroll", async ({ page }) => {
+test("the section being read sits on a grey tile that follows the scroll", async ({ page }) => {
   await recordGlides(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1280, height: 700 });
@@ -670,9 +671,9 @@ test("the section being read carries a stroke that follows the scroll", async ({
   const current = toc.locator('a[aria-current="location"]');
   await expect(current).toHaveCount(1);
   const first = await current.textContent();
-  await expect(current.evaluate((link) => getComputedStyle(link, "::after").width)).resolves.toBe(
-    "2px",
-  );
+  const mark = current.locator(".rush-tile-mark");
+  await expect(mark).toHaveCSS("background-color", await token(page, "muted"));
+  await expect(mark).toHaveCSS("box-shadow", `${await token(page, "ink")} 4px 0px 0px 0px inset`);
   await page.mouse.move(400, 400);
   for (let step = 0; step < 6; step++) await page.mouse.wheel(0, 500);
   await expect.poll(() => current.textContent()).not.toBe(first);

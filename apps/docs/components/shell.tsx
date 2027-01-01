@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { ColourChoices, ColourMenu } from "./colour-picker";
+import { LINK_MARK, PageLink } from "./page-link";
 
 type Entry = {
   url: string;
@@ -75,7 +76,7 @@ export function Shell({
       document.removeEventListener("focusin", outside);
     };
   }, []);
-  const glide = useStrokeGlide("a");
+  const glide = useStrokeGlide("a", { mark: LINK_MARK });
   const base = `/docs/${version}`;
   // One tab per root page, and one per section folder linking to its first page.
   const tabs = pages.filter(
@@ -86,15 +87,14 @@ export function Shell({
       {tabs.map((p) => {
         const active = p.folder ? url.startsWith(`${base}/${p.folder}/`) : url === p.url;
         return (
-          <Link
-            className="rush-control"
+          <PageLink
             key={p.url}
             href={p.url}
             aria-current={active ? "page" : undefined}
             onClick={() => drawer.current?.close()}
           >
             {p.folder ? p.section : p.title}
-          </Link>
+          </PageLink>
         );
       })}
     </nav>
@@ -116,7 +116,7 @@ export function Shell({
           <div className="identity">
             <Link className="brand rush-control" translate="no" href={base}>
               <span className="brand-mark" aria-hidden="true" />
-              RushUI
+              <span>RushUI</span>
             </Link>
             <div className="picker" ref={picker}>
               <button
@@ -127,19 +127,21 @@ export function Shell({
                 onClick={() => toggle(!open)}
               >
                 {version}
-                <IconChevronDown aria-hidden="true" size={14} />
+                <span className="nested-lead">
+                  <IconChevronDown aria-hidden="true" />
+                </span>
               </button>
               {open && (
                 <div className="versions">
                   {versions.map((v) => (
-                    <Link
-                      className="rush-row"
+                    <PageLink
                       key={v}
                       href={`/docs/${v}`}
+                      aria-current={v === version ? "true" : undefined}
                       onClick={() => toggle(false)}
                     >
                       {v} {v === current ? "(current)" : "(archived)"}
-                    </Link>
+                    </PageLink>
                   ))}
                 </div>
               )}
@@ -156,7 +158,7 @@ export function Shell({
             >
               <IconSearch aria-hidden="true" />
               <span>Search</span>
-              <kbd>
+              <kbd className="nested-lead">
                 <IconCommand aria-hidden="true" size={12} />
               </kbd>
             </button>
@@ -203,7 +205,7 @@ export function Shell({
         </button>
         {nav}
         <ColourChoices />
-        <a className="repo" href="https://github.com/Durnir/runic">
+        <a className="repo rush-control rush-tile" href="https://github.com/Durnir/runic">
           RushUI on GitHub
         </a>
       </dialog>
@@ -213,9 +215,10 @@ export function Shell({
         aria-label="Search documentation"
         onClose={() => setQuery("")}
       >
-        <div className="rush-control">
+        <div className="find-field">
           <IconSearch aria-hidden="true" />
           <input
+            className="rush-control rush-input"
             type="search"
             name="q"
             autoComplete="off"
@@ -233,18 +236,20 @@ export function Shell({
             <IconX aria-hidden="true" />
           </button>
         </div>
-        {results.map((p) => (
-          <Link
-            className="rush-row"
-            key={p.url}
-            href={p.url}
-            onClick={() => dialog.current?.close()}
-          >
-            {p.title}
-            <small>{p.group ?? p.section}</small>
-          </Link>
-        ))}
-        {!results.length && <p role="status">No pages found. Try “Button” or “Theming”.</p>}
+        <div className="results">
+          {results.map((p) => (
+            <Link
+              className="rush-control rush-tile"
+              key={p.url}
+              href={p.url}
+              onClick={() => dialog.current?.close()}
+            >
+              {p.title}
+              <small>{p.group ?? p.section}</small>
+            </Link>
+          ))}
+          {!results.length && <p role="status">No pages found. Try “Button” or “Theming”.</p>}
+        </div>
       </dialog>
     </>
   );

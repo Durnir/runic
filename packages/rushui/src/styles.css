@@ -253,6 +253,14 @@
   }
 }
 
+@keyframes rush-label {
+  from {
+    color: var(--rush-ink);
+  }
+  45% {
+    color: inherit;
+  }
+}
 @keyframes rush-spin {
   to {
     rotate: 1turn;
@@ -2322,6 +2330,12 @@
        retract. */
     [data-rush-glide] :is(.rush-radio-mark, .rush-tile-mark) {
       transition: none;
+    }
+    /* The new label stays ink until the fill is under it. */
+    [data-rush-glide]
+      .rush-tile:is([aria-pressed="true"], [aria-current], [data-checked])
+      > .rush-tile-label {
+      animation: rush-label 240ms step-end;
     }
   }
 

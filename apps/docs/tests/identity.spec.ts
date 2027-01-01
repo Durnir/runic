@@ -172,15 +172,22 @@ test("the selected option in a list fills its lead and draws a check", async ({ 
   await expect(check("Oslo")).toHaveCSS("stroke-dashoffset", "1px");
 });
 
-test("the docs sidebar marks the current page with a leading stroke", async ({ page }) => {
+test("the docs sidebar fills the current page's tile, with an ink edge on its leading side", async ({
+  page,
+}) => {
   await page.goto(`${root}button`);
-  const current = page.locator('.component-nav a[aria-current="page"]');
+  const links = page.locator(".component-nav a");
+  const current = links.and(page.locator('[aria-current="page"]'));
   await expect(current).toHaveText("Button");
-  const after = await current.evaluate((el) => {
-    const style = getComputedStyle(el, "::after");
-    return { content: style.content, width: style.width, left: style.left };
-  });
-  expect(after).toEqual({ content: '""', width: "2px", left: "2px" });
+  const mark = current.locator(".rush-tile-mark");
+  await expect(mark).toHaveCSS("background-color", await token(page, "lead"));
+  await expect(mark).toHaveCSS("box-shadow", `${await token(page, "ink")} 4px 0px 0px 0px inset`);
+  await expect(current).toHaveCSS("color", await token(page, "on-lead"));
+  // The others are tiles in the card tint, a gap apart.
+  const other = links.filter({ hasText: "Checkbox" });
+  await expect(other).toHaveCSS("background-color", await token(page, "card"));
+  await expect(other.locator(".rush-tile-mark")).toHaveCSS("scale", "0");
+  await expect(page.locator(".links").first()).toHaveCSS("row-gap", "3px");
 });
 
 test("icons have square ends and sharp joins, and labels are plain sentence case", async ({
@@ -469,14 +476,13 @@ test("docs chrome stays isolated from the library's state styles", async ({ page
   await expect(page.locator('.controls [aria-pressed="true"]')).toHaveCount(5);
   for (const segment of await segments.all())
     expect(await segment.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
-  // Preview and Code keep the toolbar's own underline rather than the library bar.
+  // Preview and Code are grey with an ink edge, so the example keeps the lead to itself.
   const preview = page.locator(".studio .toolbar").getByRole("button", { name: "Preview" });
   await expect(preview).toHaveAttribute("aria-pressed", "true");
-  const underline = await preview.evaluate((el) => {
-    const after = getComputedStyle(el, "::after");
-    return { content: after.content, bottom: after.bottom, height: after.height };
-  });
-  expect(underline).toEqual({ content: '""', bottom: "-1px", height: "2px" });
+  const mark = preview.locator(".rush-tile-mark");
+  await expect(mark).toHaveCSS("box-shadow", `${await token(page, "ink")} 0px -3px 0px 0px inset`);
+  await expect(mark).not.toHaveCSS("background-color", await token(page, "lead"));
+  await expect(preview).toHaveCSS("color", await token(page, "ink"));
   const slots = await page.evaluate(
     () =>
       document.querySelectorAll(

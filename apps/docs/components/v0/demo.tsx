@@ -1,7 +1,8 @@
 "use client";
-import { Button } from "@durnir/rushui";
+import { Button, useStrokeGlide } from "@durnir/rushui";
 import { IconCode, IconCopy, IconEye } from "@tabler/icons-react";
 import { useState } from "react";
+import { LINK_MARK } from "../page-link";
 
 /** RushUI's angular check, etched along its path when the copy succeeds. */
 function EtchedCheck() {
@@ -88,29 +89,47 @@ export function Demo({
   );
 }
 
+const views = [
+  ["Preview", IconEye, false],
+  ["Code", IconCode, true],
+] as const;
+/** Switches a stage between its preview and its code, with a button that copies the code. */
+export function StageToolbar({
+  code,
+  source,
+  show,
+}: {
+  code: string;
+  source: boolean;
+  show: (source: boolean) => void;
+}) {
+  const glide = useStrokeGlide("button", { mark: LINK_MARK });
+  return (
+    <div className="toolbar" ref={glide}>
+      {views.map(([name, Icon, on]) => (
+        <button
+          className="rush-control rush-tile"
+          key={name}
+          type="button"
+          aria-pressed={source === on}
+          onClick={() => show(on)}
+        >
+          <span className="rush-tile-mark" aria-hidden="true" />
+          <span className="rush-tile-label">
+            <Icon aria-hidden="true" /> {name}
+          </span>
+        </button>
+      ))}
+      <CopyCode code={code} />
+    </div>
+  );
+}
+
 export function Preview({ code, children }: { code: string; children: React.ReactNode }) {
   const [source, show] = useState(false);
   return (
     <div className="stage example">
-      <div className="toolbar">
-        <button
-          className="rush-control"
-          type="button"
-          aria-pressed={!source}
-          onClick={() => show(false)}
-        >
-          <IconEye aria-hidden="true" /> Preview
-        </button>
-        <button
-          className="rush-control"
-          type="button"
-          aria-pressed={source}
-          onClick={() => show(true)}
-        >
-          <IconCode aria-hidden="true" /> Code
-        </button>
-        <CopyCode code={code} />
-      </div>
+      <StageToolbar code={code} source={source} show={show} />
       {source ? (
         <pre>
           <code>{code}</code>

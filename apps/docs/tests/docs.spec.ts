@@ -240,7 +240,15 @@ test("header controls float over a gradient blur instead of a bar", async ({ pag
   await expect.poll(async () => (await blur()).opacity).toBe("1");
   expect((await blur()).filter).toContain("blur");
   expect((await blur()).mask).toContain("linear-gradient");
-  await expect(header.locator(".bar nav")).toHaveCSS("backdrop-filter", /blur/);
+  // The tiles are opaque, so text passing under the header never shows through.
+  await expect(header.locator(".bar nav a").first()).toHaveCSS(
+    "background-color",
+    await token(page, "muted"),
+  );
+  await expect(header.getByRole("button", { name: "Colours" })).toHaveCSS(
+    "background-color",
+    await token(page, "muted"),
+  );
   await page.emulateMedia({ contrast: "more" });
   await expect(header).toHaveCSS("border-bottom-width", "1px");
   await expect(header).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -321,9 +329,7 @@ test("code is set in Commit Mono", async ({ page }) => {
   expect(fonts.check).toBe(true);
 });
 
-test("header nav links use the button radius and the current page is a tint with a stroke", async ({
-  page,
-}) => {
+test("header links are tiles, and the current page fills with the lead", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/docs/v0/theming");
   const links = page.locator("header .bar nav a");
@@ -332,20 +338,69 @@ test("header nav links use the button radius and the current page is a tint with
   }
   const current = links.and(page.locator('[aria-current="page"]'));
   await expect(current).toHaveText("Theming");
-  await expect(current).toHaveCSS("background-color", await token(page, "inlay"));
-  await expect(current).toHaveCSS("color", await token(page, "ink"));
-  const bar = await current.evaluate((el) => {
-    const after = getComputedStyle(el, "::after");
-    return { content: after.content, background: after.backgroundColor, height: after.height };
-  });
-  expect(bar).toEqual({
-    content: '""',
-    background: await token(page, "signal"),
-    height: "2px",
-  });
+  await expect(current).toHaveCSS("color", await token(page, "on-lead"));
+  const mark = current.locator(".rush-tile-mark");
+  await expect(mark).toHaveCSS("background-color", await token(page, "lead"));
+  await expect(mark).toHaveCSS("box-shadow", `${await token(page, "ink")} 0px -3px 0px 0px inset`);
   const other = links.filter({ hasText: "Installation" });
-  await expect(other).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  expect(await other.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
+  await expect(other).toHaveCSS("background-color", await token(page, "muted"));
+  await expect(other.locator(".rush-tile-mark")).toHaveCSS("scale", "0");
+});
+
+test("the header fits every width without its tiles touching", async ({ page }) => {
+  await page.goto("/docs/v0/components/checkbox");
+  for (const width of [320, 360, 390, 768, 1007, 1010, 1119, 1122, 1183, 1186, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { gaps, end } = await page.evaluate(() => {
+      const parts = [
+        ...document.querySelectorAll<HTMLElement>(".brand, .picker, .bar nav, .utilities"),
+      ]
+        .filter((part) => part.offsetWidth)
+        .map((part) => part.getBoundingClientRect());
+      return {
+        gaps: parts.slice(1).map((part, i) => part.left - parts[i].right),
+        end: innerWidth - parts[parts.length - 1].right,
+      };
+    });
+    expect(Math.min(...gaps), `gaps at ${width}px`).toBeGreaterThanOrEqual(4);
+    expect(end, `edge at ${width}px`).toBeGreaterThanOrEqual(13);
+  }
+});
+
+test("the search field stays in view while its results scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 500 });
+  await page.goto("/docs/v0");
+  await page.keyboard.press("ControlOrMeta+k");
+  const field = page.getByRole("searchbox", { name: "Search pages" });
+  await expect(field).toBeFocused();
+  await expect(field).toHaveCSS("box-shadow", `${await token(page, "ink")} 0px 0px 0px 3px inset`);
+  const last = page.locator(".results a").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await expect(field).toBeInViewport();
+  await field.fill("zzz");
+  await expect(page.locator(".find").getByRole("status")).toContainText("No pages found");
+});
+
+test.describe("docs navigation by touch", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 1200, height: 800 } });
+  test("every navigation target is at least 44px", async ({ page }) => {
+    await page.goto("/docs/v0/components/checkbox");
+    const targets = ".bar a, .bar button, .links a, .toc a, .toolbar button, .browse select";
+    for (const width of [1200, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      const small = await page
+        .locator(targets)
+        .evaluateAll((items) =>
+          (items as HTMLElement[])
+            .filter(
+              (item) => item.offsetWidth && Math.min(item.offsetWidth, item.offsetHeight) < 44,
+            )
+            .map((item) => item.getAttribute("aria-label") ?? item.textContent),
+        );
+      expect(small, `at ${width}px`).toEqual([]);
+    }
+  });
 });
 
 /** Whether a tile's lead fill is drawn at full size. */

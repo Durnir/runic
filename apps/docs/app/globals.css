@@ -76,8 +76,11 @@ pre,
   position: fixed;
   top: -10rem;
   left: 12px;
-  padding: 8px;
-  background: var(--rush-background);
+  padding: 8px 12px;
+  background: var(--rush-primary);
+  border-radius: var(--rush-button-radius);
+  color: var(--rush-foreground);
+  font-weight: 600;
   z-index: 6;
 }
 .skip:focus {
@@ -107,7 +110,7 @@ header::after {
 header::before {
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--rush-background) 78%, transparent),
+    color-mix(in srgb, var(--rush-background) 92%, transparent) 40%,
     transparent
   );
   -webkit-backdrop-filter: blur(4px);
@@ -124,19 +127,31 @@ header[data-scrolled="true"]::after {
   opacity: 1;
 }
 
-/* Floating controls carry their own frosted surface and hairline. */
-.bar nav,
+/* The docs' own controls are flat tiles, drawn like the library's. They are
+   opaque, so they stay readable while the page scrolls under the header. */
 .picker button,
 .utilities .icon,
 .utilities .search {
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
+  background: var(--rush-muted);
 }
-.picker button,
-.utilities .icon,
-.utilities .search {
-  background: color-mix(in srgb, var(--rush-surface) 72%, transparent);
-  border: 1px solid var(--rush-border);
+/* A lead inside a docs control. Like a button's, it is evenly inset and grows to
+   the control's full height on hover. */
+.nested-lead {
+  --inset: 3px;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 36px;
+  background: color-mix(in oklab, var(--rush-ink) 20%, var(--rush-muted));
+  clip-path: inset(
+    var(--inset) round
+      min(var(--rush-button-radius), max(2px, calc(var(--rush-button-radius) - var(--inset))))
+  );
+}
+@media (hover: hover) {
+  :is(.picker button, .search):hover > .nested-lead {
+    --inset: 0px;
+  }
 }
 .bar {
   height: 64px;
@@ -152,27 +167,24 @@ header[data-scrolled="true"]::after {
 .utilities,
 .icon,
 .search,
-.search kbd,
-.bar nav,
 .steps,
 .steps a,
 .toolbar,
-.toolbar button,
 .panel-title,
 .form-actions,
 .segments,
 .segments button,
 .token-table dt,
-.find > div,
-.find a,
 .command {
   display: flex;
   align-items: center;
 }
 .identity,
-.utilities,
 .brand {
   gap: 8px;
+}
+.utilities {
+  gap: var(--rush-gap);
 }
 .brand {
   font-size: 0.9375rem;
@@ -187,56 +199,60 @@ header[data-scrolled="true"]::after {
 .picker {
   position: relative;
 }
-.picker button,
 .icon,
 .search {
   justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 8px;
+}
+.picker button,
+.icon,
+.search {
+  min-height: 36px;
   border-radius: var(--rush-button-radius);
 }
 .picker button {
-  font: 0.75rem var(--rush-mono);
-  color: var(--rush-secondary);
+  gap: 2px;
+  padding-inline-start: 12px;
+  font: 0.8125rem var(--rush-mono);
 }
+.picker svg {
+  width: 16px;
+  height: 16px;
+}
+.picker [aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+/* Floating panels. Tiles inside one keep the same 3px gap. */
 .versions,
-.find {
-  border-radius: calc(var(--rush-radius) * 4 / 3);
-  padding: 8px;
+.find,
+.palette-panel {
+  --rush-ground: var(--rush-popover);
   background: var(--rush-popover);
-  border: 1px solid var(--rush-border);
+  border-radius: var(--rush-radius);
   box-shadow: var(--rush-shadow);
 }
 .versions {
   position: absolute;
   top: calc(100% + 6px);
-  min-width: 148px;
   left: 0;
-}
-.versions a {
-  display: block;
-  font-size: 0.875rem;
-  padding: 8px;
-  border-radius: calc(var(--rush-radius) * 0.8);
+  display: grid;
+  gap: var(--rush-gap);
+  min-width: 148px;
+  padding: 6px;
 }
 .utilities {
   justify-content: flex-end;
 }
 .icon {
-  height: 32px;
-  width: 32px;
+  height: 36px;
+  width: 36px;
   padding: 0;
   flex-shrink: 0;
+  background: color-mix(in oklab, var(--rush-ink) 10%, transparent);
 }
 .icon > svg,
 .search > svg {
   width: 17px;
   height: 17px;
-}
-.theme,
-.search {
-  border: 1px solid var(--rush-border);
 }
 .theme svg:first-child,
 .dark .theme svg:last-child,
@@ -247,88 +263,76 @@ header[data-scrolled="true"]::after {
   display: block;
 }
 .search {
-  font-size: 0.875rem;
-  color: var(--rush-secondary);
   gap: 8px;
-  padding: 0 12px;
+  padding-inline-start: 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 .search kbd {
-  font-size: 0.6875rem;
-  gap: 2px;
+  grid-auto-flow: column;
+  gap: 1px;
+  margin-inline-start: 2px;
+  padding-inline: 11px;
+  font-size: 0.75rem;
 }
 .search kbd::after {
   content: "K";
 }
-.bar nav {
-  padding: 4px;
-  gap: 2px;
-  background: var(--rush-muted);
-  border-radius: calc(var(--rush-button-radius) + 4px);
+/* Page links are the library's tiles: the lead fills the current one, and the
+   fill slides there from the last. The ink edge sits under a tile in a row and
+   on the leading side of a tile in a column. */
+:is(.bar, .drawer) nav,
+.links,
+.toc,
+.toolbar,
+.versions {
+  isolation: isolate;
 }
 .bar nav {
-  background: color-mix(in srgb, var(--rush-muted) 78%, transparent);
-  box-shadow: inset 0 0 0 1px var(--rush-border);
+  display: flex;
+  gap: var(--rush-gap);
 }
-/* Only the nav casts a shadow: header buttons keep the library's focus ring. */
-header[data-scrolled="true"] .bar nav {
-  box-shadow:
-    inset 0 0 0 1px var(--rush-border),
-    0 4px 14px rgb(20 28 24 / 9%);
-}
-.bar nav a,
-.drawer nav a {
+:where(.bar nav, .drawer nav, .links, .toc, .versions) a {
+  --rush-edge-size: 4px;
+  --rush-edge: inset var(--rush-edge-size) 0 0 var(--rush-ink);
+  position: relative;
   display: flex;
   align-items: center;
-  min-height: 32px;
-  padding: 0 16px;
+  min-height: 36px;
+  padding-inline: 14px;
   border-radius: var(--rush-button-radius);
-  color: var(--rush-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+:where(.drawer nav, .links, .toc, .versions) a:dir(rtl) {
+  --rush-edge: inset calc(-1 * var(--rush-edge-size)) 0 0 var(--rush-ink);
+}
+.bar nav a {
+  --rush-edge-size: 3px;
+  --rush-edge: inset 0 calc(-1 * var(--rush-edge-size)) 0 var(--rush-ink);
   white-space: nowrap;
 }
-.bar nav a:hover,
-.drawer nav a:hover {
-  color: var(--rush-ink);
+:is(.bar nav, .drawer nav, .links, .toc, .versions) a[aria-current],
+.toolbar button[aria-pressed="true"] {
+  color: var(--rush-on-lead);
 }
-/* Docs chrome follows the library's state language: a flat tint plus one
-   short stroke, never a solid fill. */
-.bar nav a,
-.drawer nav a {
-  position: relative;
+/* The lead says which page this is. Inside the page, a stronger grey and the
+   same ink edge mark the place, so the examples keep the lead to themselves. */
+.toc {
+  --rush-lead: var(--rush-muted);
+  --rush-on-lead: var(--rush-ink);
 }
-.bar nav a[aria-current],
-.drawer nav a[aria-current] {
-  background: var(--rush-inlay);
-  color: var(--rush-ink);
+.toolbar {
+  --rush-lead: color-mix(in oklab, var(--rush-ink) 20%, var(--rush-background));
+  --rush-on-lead: var(--rush-ink);
 }
-.bar nav a[aria-current]::after,
-.drawer nav a[aria-current]::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 3px;
-  margin-inline: auto;
-  width: min(1rem, 45%);
-  height: 2px;
-  border-radius: 1px;
-  background: var(--rush-signal);
-  pointer-events: none;
-}
-@media (forced-colors: active) {
-  .bar nav a[aria-current]::after,
-  .drawer nav a[aria-current]::after {
-    forced-color-adjust: none;
-    background: Highlight;
+@media (hover: hover) {
+  .icon:hover,
+  .utilities .icon:hover,
+  .picker button:hover,
+  .utilities .search:hover {
+    background: var(--rush-hover);
   }
-}
-.icon:hover,
-.picker button:hover,
-.search:hover,
-.versions a:hover,
-.find a:hover {
-  background: var(--rush-muted);
-  color: var(--rush-ink);
 }
 main {
   padding: 24px;
@@ -338,70 +342,43 @@ main {
   grid-template-columns: 172px minmax(0, 1fr);
   gap: 32px;
 }
+/* The links scroll on their own, so the padding leaves room for a focus ring. */
 .component-nav {
   position: sticky;
-  top: 84px;
+  top: 79px;
   align-self: start;
-  max-height: calc(100dvh - 100px);
+  max-height: calc(100dvh - 95px);
+  margin-inline-start: -5px;
   overflow-y: auto;
   scrollbar-width: thin;
-  padding: 5px 12px 4px 0;
+  padding: 5px 12px 5px 5px;
 }
-.component-nav select {
+.browse {
   display: none;
 }
-.component-nav div + div {
-  margin-top: 18px;
+.links {
+  display: grid;
+  gap: var(--rush-gap);
+}
+.links + .links {
+  margin-top: 16px;
 }
 .component-nav h2 {
-  margin: 0 10px 6px;
+  margin: 0 12px 4px;
 }
-.component-nav a {
-  display: flex;
-  align-items: center;
-  padding-inline: 10px;
+/* A long list takes a lighter tint and a shorter tile, so it stays behind the page. */
+.links a {
   min-height: 30px;
-  font-size: 0.875rem;
-  border-radius: var(--rush-radius);
-  color: var(--rush-secondary);
+  padding-inline: 12px;
+  background: var(--rush-card);
+  font-weight: 500;
 }
-.component-nav a:focus-visible {
-  outline-offset: -2px;
-}
-.component-nav a:hover {
-  color: var(--rush-ink);
-}
-/* Vertical lists carry the stroke on their leading edge. */
-.component-nav a {
-  position: relative;
-}
-.component-nav a[aria-current] {
-  background: var(--rush-muted);
-  color: var(--rush-ink);
+.links a[aria-current] {
   font-weight: 600;
 }
-.component-nav a[aria-current]::after,
-.drawer nav a[aria-current]::after {
-  content: "";
-  position: absolute;
-  inset-inline: 2px auto;
-  inset-block: 0;
-  margin: auto 0;
-  width: 2px;
-  height: min(1rem, 55%);
-  border-radius: 1px;
-  background: var(--rush-signal);
-  pointer-events: none;
-}
-@media (forced-colors: active) {
-  .component-nav a[aria-current]::after {
-    forced-color-adjust: none;
-    background: Highlight;
-  }
-}
-@media (pointer: coarse) {
-  .component-nav a {
-    min-height: 44px;
+@media (hover: hover) {
+  .links a:not([aria-current]):hover {
+    background: var(--rush-hover);
   }
 }
 @container docs (width <= 56.25rem) {
@@ -410,19 +387,35 @@ main {
   }
   .component-nav {
     position: static;
+    margin: 0;
     padding: 0 0 16px;
+    overflow: visible;
   }
-  .component-nav div {
+  .links {
     display: none;
   }
-  .component-nav select {
-    display: block;
-    width: 100%;
+  .browse {
+    position: relative;
+    display: grid;
     min-height: 44px;
-    padding-inline: 12px;
-    background-color: var(--rush-surface);
-    border-width: 1px;
-    border-radius: var(--rush-radius);
+  }
+  .browse select {
+    position: absolute;
+    inset: 0;
+    padding-inline: var(--rush-control-x) calc(var(--rush-lead-size) + 8px);
+    appearance: none;
+    outline: none;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .browse option,
+  .browse optgroup {
+    background: var(--rush-popover);
+    color: var(--rush-ink);
+  }
+  .browse:has(:focus-visible) > .rush-select-body {
+    box-shadow: inset 0 0 0 3px var(--rush-ink);
   }
 }
 .page-heading {
@@ -449,38 +442,31 @@ article {
 }
 .toc {
   position: sticky;
-  top: 90px;
+  top: 84px;
   display: grid;
-  gap: 10px;
-  padding-left: 16px;
-  border-left: 1px solid var(--rush-border);
+  gap: var(--rush-gap);
 }
+.toc h2 {
+  margin: 0 12px 4px;
+}
+/* The section being read sits on a tile, which slides down the list with the page. */
 .toc a {
-  position: relative;
+  min-height: 30px;
+  padding: 5px 12px;
+  background: none;
   color: var(--rush-secondary);
-  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
-/* The section being read carries a stroke on the list's rail. */
-.toc a[aria-current] {
-  color: var(--rush-ink);
+.toc .rush-tile-label {
+  display: block;
 }
-.toc a[aria-current]::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: -17.5px;
-  inset-block: 0;
-  width: 2px;
-  border-radius: 1px;
-  background: var(--rush-signal);
-  pointer-events: none;
-}
-@media (forced-colors: active) {
-  .toc a[aria-current]::after {
-    forced-color-adjust: none;
-    background: Highlight;
+@media (hover: hover) {
+  .toc a:not([aria-current]):hover {
+    background: var(--rush-card);
+    color: var(--rush-ink);
   }
 }
-.toc a:hover,
 .quick a,
 article p a,
 article > ul a,
@@ -488,7 +474,6 @@ main > p a {
   color: var(--rush-signal);
   text-underline-offset: 4px;
 }
-.toc a:hover,
 .quick a:hover,
 article p a,
 article > ul a {
@@ -655,8 +640,19 @@ article > .command {
 }
 .command,
 .panel-title {
-  flex-wrap: wrap;
   justify-content: space-between;
+}
+.panel-title {
+  flex-wrap: wrap;
+}
+/* A long line wraps, so the copy button stays beside it. */
+.command {
+  gap: 12px;
+}
+.command code {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .steps,
 .form-actions {
@@ -702,48 +698,33 @@ article > .command {
 .steps a:first-child:hover {
   background: color-mix(in oklab, var(--rush-primary) 88%, transparent);
 }
+/* The toolbar's tiles sit in the stage's corner, a gap away from its edge. */
 .toolbar {
   container: toolbar / inline-size;
   flex-wrap: wrap;
-  gap: 0 min(20px, 3vw);
-  border-bottom: 1px solid var(--rush-border);
-  margin: 0 16px;
-  min-height: 48px;
+  gap: var(--rush-gap);
+  margin: var(--rush-gap) var(--rush-gap) 0;
 }
-.toolbar button {
-  color: var(--rush-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  gap: 6px;
+.toolbar button[aria-pressed] {
+  --rush-edge-size: 3px;
   position: relative;
-  padding: 0;
-  line-height: 1.4;
-}
-.toolbar button:not(.icon) {
   display: flex;
   align-items: center;
-  min-height: 46px;
-  border-radius: calc(var(--rush-radius) / 2);
+  min-height: 36px;
+  padding-inline: 12px 16px;
+  border-radius: var(--rush-button-radius);
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
-.toolbar button:hover,
-.toolbar button[aria-pressed="true"] {
-  color: var(--rush-ink);
-}
-.toolbar button[aria-pressed="true"]:not(:focus-visible)::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--rush-signal);
+.toolbar .rush-tile-label {
+  gap: 6px;
 }
 .toolbar svg {
   width: 16px;
   height: 16px;
 }
 .toolbar .icon {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 /* A stage on the page background, so an example looks as it would in an app. */
 .stage {
@@ -939,13 +920,9 @@ svg.tabler-icon {
   right: 0;
   width: min(360px, calc(100vw - 32px));
   padding: 16px;
-  background: var(--rush-popover);
-  border-radius: var(--rush-radius);
-  box-shadow: var(--rush-shadow);
 }
 .drawer .colours {
-  margin-top: 16px;
-  padding: 16px;
+  margin-top: 20px;
 }
 .studio-preview form,
 .snippet {
@@ -1026,63 +1003,112 @@ html:has(dialog[open]) {
 .drawer > button {
   margin-left: auto;
 }
+.drawer nav {
+  display: grid;
+  gap: var(--rush-gap);
+  margin-top: 12px;
+}
 .drawer nav a,
 .repo {
-  min-height: 46px;
-  padding: 0 16px;
+  min-height: 44px;
+  font-size: 0.875rem;
 }
 .repo {
-  display: block;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--rush-border);
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  padding-inline: 14px;
+  border-radius: var(--rush-button-radius);
+  font-weight: 600;
 }
+/* The field stays put while the results scroll under it. */
 .find {
   margin: 12vh auto 0;
   width: min(92vw, 560px);
   max-height: 78dvh;
+  padding: 8px;
 }
-.find > div,
-.find a,
-.find p {
-  padding: 12px;
-  gap: 10px;
+.find[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.find-field {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: var(--rush-gap);
+}
+.find-field > svg {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  inset-inline-start: 12px;
+  width: 20px;
+  height: 20px;
+  translate: 0 -50%;
+  color: var(--rush-secondary);
+  pointer-events: none;
+}
+.find-field input {
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 42px 8px;
+}
+.find-field .icon {
+  width: auto;
+  height: auto;
   border-radius: var(--rush-radius);
 }
-.find > div {
-  border-radius: calc(var(--rush-radius) * 0.8);
+.results {
+  display: grid;
+  gap: var(--rush-gap);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-/* Like a field, focus lights the search row's lower edge in the accent. */
-.find > div:has(input:focus) {
-  background-color: var(--rush-hover);
-  box-shadow: inset 0 -1px 0 var(--rush-signal);
+.results a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--rush-radius);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
-@media (forced-colors: active), (prefers-contrast: more) {
-  .find > div:has(input:focus) {
-    outline: 2px solid currentColor;
-    outline-offset: -2px;
-    box-shadow: none;
-  }
+/* The list clips a wider ring, so this one fills the gap. */
+.results a:focus-visible {
+  outline-offset: -3px;
 }
-.find input {
-  min-width: 0;
-  flex: 1;
-  outline: none;
-}
-.find small {
-  margin-left: auto;
+.results small {
+  margin-inline-start: auto;
   color: var(--rush-secondary);
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
-/* The current page's stroke draws from its centre when it changes, like the
-   library's state strokes. */
-@keyframes draw-x {
-  from {
-    scale: 0 1;
+.results p {
+  padding: 12px;
+}
+/* Touch keeps every target at 44px, whatever the screen's width. */
+@media (pointer: coarse) {
+  .brand,
+  .bar nav a,
+  .links a,
+  .toc a,
+  .versions a,
+  .results a,
+  .toolbar button[aria-pressed],
+  .picker button,
+  .icon,
+  .search {
+    min-height: 44px;
   }
-}
-@keyframes draw-y {
-  from {
-    scale: 1 0;
+  .brand,
+  .icon,
+  .search,
+  .nested-lead {
+    min-width: 44px;
   }
 }
 /* The copy button's check is etched along its path. */
@@ -1092,36 +1118,37 @@ html:has(dialog[open]) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bar nav a[aria-current]::after {
-    animation: draw-x 160ms var(--rush-ease);
-  }
-  .component-nav a[aria-current]::after,
-  .drawer nav a[aria-current]::after,
-  .toc a[aria-current]::after {
-    animation: draw-y 160ms var(--rush-ease);
-  }
-  /* A stroke travelling to the new page or segment skips its draw-in. */
-  [data-rush-glide] :is(a, button)::after {
-    animation: none;
-  }
   .etched path {
     stroke-dasharray: 1 2;
     animation: etch 200ms cubic-bezier(0.65, 0, 0.35, 1);
   }
   header::before,
-  header::after,
-  .bar nav {
-    transition:
-      opacity 200ms var(--rush-ease),
-      box-shadow 200ms var(--rush-ease);
+  header::after {
+    transition: opacity 200ms var(--rush-ease);
   }
-  .steps a:first-child span + span {
+  .steps a:first-child span + span,
+  .nested-lead {
     transition: clip-path var(--rush-travel);
   }
-  :where(.steps a, .icon, .segments button, .shades button, .picker button) {
-    transition: transform 150ms var(--rush-ease);
+  .picker svg {
+    transition: rotate 180ms var(--rush-ease);
   }
-  :where(.steps a, .icon, .segments button, .shades button, .picker button):active {
+  :where(.steps a, .icon, .search, .segments button, .shades button, .picker button),
+  .toolbar button[aria-pressed] {
+    transition:
+      transform 150ms var(--rush-ease),
+      background-color 120ms var(--rush-ease),
+      color 120ms var(--rush-ease);
+  }
+  :where(
+    .steps a,
+    .icon,
+    .search,
+    .segments button,
+    .shades button,
+    .picker button,
+    .toolbar button
+  ):active {
     transform: scale(0.975);
   }
 }
@@ -1140,25 +1167,17 @@ html:has(dialog[open]) {
     background: var(--rush-background);
     border-bottom: 1px solid var(--rush-border);
   }
-  .bar nav,
-  .picker button,
-  .utilities .icon,
-  .utilities .search {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .bar nav {
-    background: var(--rush-muted);
-  }
-  .picker button,
-  .utilities .icon,
-  .utilities .search {
-    background: var(--rush-surface);
-  }
 }
 @media (forced-colors: active) {
   header {
     background: Canvas;
+  }
+  /* Tiles and panels lose their fills, so each gets an edge. */
+  :is(.icon, .search, .picker button) {
+    border: 1px solid ButtonText;
+  }
+  :is(.versions, .find, .palette-panel, .drawer) {
+    border: 1px solid CanvasText;
   }
   /* Swatches are colour samples, so they keep their colour. */
   .shades i {
@@ -1180,26 +1199,28 @@ html:has(dialog[open]) {
     --rush-input: var(--rush-ink);
   }
 }
-@container docs (width <= 72rem) {
+@container docs (width <= 74rem) {
   .bar nav a {
-    padding: 0 9px;
+    padding-inline: 9px;
   }
 }
-@container docs (width <= 65.625rem) {
+@container docs (width <= 70rem) {
   .search span,
   .search kbd {
     display: none;
   }
   .search {
     padding: 0;
-    width: 32px;
+    width: 36px;
   }
+}
+@container docs (width <= 65.625rem) {
   .columns {
     grid-template-columns: minmax(0, 1fr) 160px;
     gap: 24px;
   }
 }
-@container docs (width <= 62rem) {
+@container docs (width <= 63rem) {
   .bar nav,
   .github,
   .palette {
@@ -1207,7 +1228,6 @@ html:has(dialog[open]) {
   }
   .mobile {
     display: flex;
-    border: 1px solid var(--rush-border);
   }
   .bar {
     display: flex;
@@ -1237,21 +1257,14 @@ html:has(dialog[open]) {
   .bar {
     gap: 0;
   }
-  .identity,
-  .utilities {
-    gap: 4px;
-  }
   .icon,
   .search,
   .picker button,
-  .toolbar button,
+  .toolbar button[aria-pressed],
   .steps a,
   .form-actions button {
     min-height: 44px;
     min-width: 44px;
-  }
-  .toolbar {
-    gap: 0 10px;
   }
   .token-table code {
     font-size: 0.75rem;
@@ -1291,16 +1304,25 @@ html:has(dialog[open]) {
     font-size: 0.6875rem;
   }
 }
-@container docs (width < 22.5rem) {
-  .utilities .search {
-    border: none;
-  }
-  .utilities,
+@container docs (width < 24rem) {
   .identity {
-    gap: 0;
+    gap: 4px;
   }
   .bar {
     padding: 0 14px;
+  }
+}
+/* Small screens and large text leave room for the mark alone. */
+@container docs (width < 22.5rem) {
+  .identity {
+    gap: 8px;
+  }
+  .brand > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
@@ -1343,9 +1365,6 @@ html:has(dialog[open]) {
   }
   .bar {
     padding: 0 6px;
-  }
-  .brand-mark {
-    display: none;
   }
 }
 

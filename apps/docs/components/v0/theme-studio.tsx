@@ -14,9 +14,7 @@ import {
   TabsTrigger,
 } from "@durnir/rushui";
 import {
-  IconCode,
   IconDeviceDesktop,
-  IconEye,
   IconFolder,
   IconMoon,
   IconRotate,
@@ -28,7 +26,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { corners, defaults, densities, useAppearance } from "../appearance";
 import { ColourChoices } from "../colour-picker";
-import { CopyCode } from "./demo";
+import { StageToolbar } from "./demo";
 
 function label(name: string) {
   return name[0].toUpperCase() + name.slice(1);
@@ -235,27 +233,7 @@ export function ThemeStudio() {
           </fieldset>
         </Card>
         <div className="stage studio-preview">
-          <div className="toolbar">
-            <button
-              className="rush-control"
-              type="button"
-              aria-pressed={!code}
-              onClick={() => show(false)}
-            >
-              <IconEye aria-hidden="true" />
-              Preview
-            </button>
-            <button
-              className="rush-control"
-              type="button"
-              aria-pressed={code}
-              onClick={() => show(true)}
-            >
-              <IconCode aria-hidden="true" />
-              Code
-            </button>
-            <CopyCode code={snippet} />
-          </div>
+          <StageToolbar code={snippet} source={code} show={show} />
           {code ? (
             <div className="snippet">
               <p>
