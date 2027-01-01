@@ -30,7 +30,7 @@ export const option =
 export const optionLabel = "rush-option-label font-semibold text-rush-secondary";
 
 /** The lead tile of a row that can be on. It fills, and draws a check unless it is given another mark. */
-export function OptionLead({ children = <CheckMark etched /> }: { children?: ReactNode }) {
+export function OptionLead({ children = <CheckMark drawn /> }: { children?: ReactNode }) {
   return (
     <span aria-hidden="true" className="rush-option-lead">
       <TileMark />

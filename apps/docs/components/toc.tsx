@@ -1,5 +1,5 @@
 "use client";
-import { useStrokeGlide } from "@durnir/rushui";
+import { useTileGlide } from "@durnir/rushui";
 import { type ReactNode, useEffect, useState } from "react";
 import { LINK_MARK } from "./page-link";
 
@@ -11,7 +11,7 @@ const idOf = (url: string) => decodeURIComponent(url.slice(1));
  * and the tile travels down the list as the page scrolls.
  */
 export function Toc({ items }: { items: Item[] }) {
-  const glide = useStrokeGlide("a", { mark: LINK_MARK, follow: "scroll" });
+  const glide = useTileGlide("a", { mark: LINK_MARK, follow: "scroll" });
   const [active, setActive] = useState<string>();
   useEffect(() => {
     const headings = items

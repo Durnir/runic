@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-/** Selects the fill that slides between page links, for `useStrokeGlide`. */
+/** Selects the fill that slides between page links, for `useTileGlide`. */
 export const LINK_MARK = ".rush-tile-mark";
 
 /**

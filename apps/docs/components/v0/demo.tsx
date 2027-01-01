@@ -1,14 +1,14 @@
 "use client";
-import { Button, useStrokeGlide } from "@durnir/rushui";
+import { Button, useTileGlide } from "@durnir/rushui";
 import { IconCode, IconCopy, IconEye } from "@tabler/icons-react";
 import { useState } from "react";
 import { LINK_MARK } from "../page-link";
 
-/** RushUI's angular check, etched along its path when the copy succeeds. */
-function EtchedCheck() {
+/** RushUI's angular check, drawn along its path when the copy succeeds. */
+function DrawnCheck() {
   return (
     <svg
-      className="etched"
+      className="drawn-check"
       aria-hidden="true"
       viewBox="0 0 16 16"
       width="16"
@@ -43,7 +43,7 @@ export function CopyCode({ code }: { code: string }) {
       aria-label={status}
       onClick={copy}
     >
-      {status === "Copied" ? <EtchedCheck /> : <IconCopy aria-hidden="true" />}
+      {status === "Copied" ? <DrawnCheck /> : <IconCopy aria-hidden="true" />}
       <span className="sr-only" aria-live="polite">
         {status}
       </span>
@@ -103,7 +103,7 @@ export function StageToolbar({
   source: boolean;
   show: (source: boolean) => void;
 }) {
-  const glide = useStrokeGlide("button", { mark: LINK_MARK });
+  const glide = useTileGlide("button", { mark: LINK_MARK });
   return (
     <div className="toolbar" ref={glide}>
       {views.map(([name, Icon, on]) => (

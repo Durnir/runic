@@ -64,7 +64,9 @@ it("represents an indeterminate task without a made-up percentage", () => {
   expect(bar.hasAttribute("aria-valuenow")).toBe(false);
   expect(bar.querySelector('[data-slot="progress-indicator"][data-indeterminate]')).toBeTruthy();
   view.rerender(<Spinner aria-label="Indexing" />);
-  expect(view.getByRole("status", { name: "Indexing" })).toBeTruthy();
+  const spinner = view.getByRole("status", { name: "Indexing" });
+  expect(spinner.getAttribute("fill")).toBe("currentColor");
+  expect(spinner.querySelectorAll(".rush-spinner-block")).toHaveLength(1);
 });
 
 it("supports avatar initials and renders a linked badge with a native anchor", () => {

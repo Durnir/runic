@@ -39,7 +39,7 @@ function PopoverContent({
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "z-50 flex w-72 max-w-(--available-width) max-h-(--available-height) overflow-auto origin-(--transform-origin) flex-col gap-2.5 rush-panel rounded-rush-xl font-rush bg-rush-popover p-2.5 text-sm text-rush-ink ring-1 ring-rush-border shadow-(--rush-shadow) outline-hidden rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0",
+            "z-50 flex w-72 max-w-(--available-width) max-h-(--available-height) overflow-auto origin-(--transform-origin) flex-col gap-2.5 rush-panel rounded-rush-xl font-rush bg-rush-popover p-2.5 text-sm text-rush-ink shadow-(--rush-shadow) outline-hidden rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0",
             className,
           )}
           {...props}

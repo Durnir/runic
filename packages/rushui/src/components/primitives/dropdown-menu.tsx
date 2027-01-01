@@ -4,7 +4,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { IconChevronRight } from "@tabler/icons-react";
 import * as React from "react";
 import { cn } from "../../classes.js";
-import { TILE_MARK, useMergedRef, useStrokeGlide } from "./glide.js";
+import { TILE_MARK, useMergedRef, useTileGlide } from "./glide.js";
 import { TileMark } from "./marks.js";
 import { growing, type ListDensity, list, OptionLead, option, optionLabel } from "./option.js";
 
@@ -186,7 +186,7 @@ function DropdownMenuCheckboxItem({
 
 /** Holds one choice. Put `DropdownMenuRadioItem`s in it for a list, or `DropdownMenuSegmentItem`s for a row. */
 function DropdownMenuRadioGroup({ ref, ...props }: MenuPrimitive.RadioGroup.Props) {
-  const glide = useMergedRef(ref, useStrokeGlide(MENU_CHOICES, { mark: TILE_MARK }));
+  const glide = useMergedRef(ref, useTileGlide(MENU_CHOICES, { mark: TILE_MARK }));
   return <MenuPrimitive.RadioGroup ref={glide} data-slot="dropdown-menu-radio-group" {...props} />;
 }
 

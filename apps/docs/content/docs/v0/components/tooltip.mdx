@@ -32,7 +32,7 @@ An icon button keeps its own `aria-label`; the tooltip shows the same words to p
 
 ### Sides
 
-Set `side` on `TooltipContent` to `top`, `right`, `bottom` or `left`, or to `inline-start` or `inline-end` to follow the reading direction. Controls along the right edge of a map show their tooltips on the left, away from the edge. The tooltip moves to the opposite side when there isn’t room.
+Set `side` on `TooltipContent` to `top`, `right`, `bottom` or `left`, or to `inline-start` or `inline-end` to follow the reading direction. Controls along the right edge of a map show their tooltips on the left, away from the edge. The tooltip moves to the opposite side when there isn’t room. It sits 6px from its trigger, clear of the focus outline; change that with `sideOffset`.
 
 <ExamplePreview name="tooltip-sides">
   <Sides />

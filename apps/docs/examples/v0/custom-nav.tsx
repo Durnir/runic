@@ -1,6 +1,6 @@
 "use client";
 
-import { useStrokeGlide } from "@durnir/rushui";
+import { useTileGlide } from "@durnir/rushui";
 import { useState } from "react";
 
 const pages = [
@@ -32,7 +32,7 @@ const fill = [
 export default function Example() {
   // In an app, your router decides the current page.
   const [current, setCurrent] = useState(pages[0].href);
-  const glide = useStrokeGlide("a", { mark: "[data-fill]" });
+  const glide = useTileGlide("a", { mark: "[data-fill]" });
   return (
     <nav ref={glide} aria-label="Timetable" className="group isolate grid w-48 gap-(--rush-gap)">
       {pages.map((page) => (

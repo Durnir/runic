@@ -29,7 +29,13 @@ test("no corner is bevelled or clipped", async ({ page }) => {
 });
 
 test("nothing is drawn as a diamond", async ({ page }) => {
-  for (const path of ["/docs/v0", "/docs/v0/theming", `${root}kbd`, `${root}breadcrumb`]) {
+  for (const path of [
+    "/docs/v0",
+    "/docs/v0/theming",
+    `${root}kbd`,
+    `${root}breadcrumb`,
+    `${root}avatar`,
+  ]) {
     await page.goto(path);
     const turned = await page.evaluate(() => {
       const quarter = (style: CSSStyleDeclaration) => {
@@ -62,6 +68,51 @@ test("corners are sharp by default: 3px on tiles and surfaces alike", async ({ p
   await expect(primary.locator('[data-slot="button-lead"]')).toHaveCSS("clip-path", /round 2px/);
   await page.goto(`${root}card`);
   expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("3px"));
+});
+
+test("avatars follow the corner preset, and a group never overlaps them", async ({ page }) => {
+  await page.goto(`${root}avatar`);
+  const preview = page.locator(".example").first();
+  const group = preview.locator('[data-slot="avatar-group"]');
+  const count = group.locator('[data-slot="avatar-group-count"]');
+  const badge = preview.locator('[data-slot="avatar-badge"]').first();
+  for (const [preset, radius, small] of [
+    ["sharp", "3px", "2px"],
+    ["rounded", "8px", "2.4px"],
+    ["pill", "9999px", "2999.7px"],
+  ] as const) {
+    await page.evaluate((value) => {
+      document.documentElement.dataset.rushCorners = value;
+    }, preset);
+    for (const part of [
+      group.locator('[data-slot="avatar"]').first(),
+      group.locator('[data-slot="avatar-fallback"]').first(),
+      count,
+    ])
+      expect(await geometry(part), preset).toEqual(all(radius));
+    expect(await geometry(badge), preset).toEqual(all(small));
+  }
+  // The badge is cut out of the avatar by 2px of what is underneath.
+  await expect(badge).toHaveCSS("box-shadow", `${await token(page, "background")} 0px 0px 0px 2px`);
+  const boxes = () =>
+    group.locator(":scope > *").evaluateAll((els) =>
+      els.map((el) => {
+        const { left, right, top, width, height } = el.getBoundingClientRect();
+        return { left, right, top, width, height };
+      }),
+    );
+  const row = await boxes();
+  expect(row).toHaveLength(4);
+  for (const [index, box] of row.entries()) {
+    expect([box.width, box.height]).toEqual([32, 32]);
+    if (index) expect(Math.round(box.left - row[index - 1].right)).toBe(3);
+  }
+  // In a narrow space they wrap, with the same gap between the lines.
+  await group.evaluate((el) => {
+    el.style.width = "70px";
+  });
+  const wrapped = await boxes();
+  expect(Math.round(wrapped[2].top - wrapped[0].top)).toBe(35);
 });
 
 /** The edges of a button's lead as painted, in pixels from the button's own edges. */
@@ -142,7 +193,7 @@ test("a control is a body tile and a lead tile, 3px apart", async ({ page }) => 
   expect(await gap(option.locator(".rush-choice-body"), option.getByRole("radio"))).toBe(3);
 });
 
-test("controls are flat: no carved or raised edges", async ({ page }) => {
+test("controls are flat: no recessed or raised edges", async ({ page }) => {
   await page.goto("/docs/v0");
   // A layer that moves, blurs or spreads has a length other than 0px.
   const raised = /[1-9]\d*px|\.\d+px/;
@@ -522,6 +573,9 @@ test("every theme keeps its text, leads and marks readable in both modes", async
     ["destructive", "muted", 4.5],
     ["on-destructive", "destructive", 4.5],
     ["on-success", "success", 4.5],
+    // An avatar's badge, on the avatar and the page.
+    ["success", "muted", 3],
+    ["success", "background", 3],
     ["on-warning", "warning-fill", 4.5],
     ["ink", "card", 7],
     ["secondary", "card", 4.5],
@@ -636,4 +690,51 @@ test("menu rows stay readable in every theme", async ({ page }) => {
     }
   }
   expect(failures).toEqual([]);
+});
+
+test("a floating panel stands out from the page without an outline", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/docs/v0/components/popover");
+  await page.locator('[data-slot="popover-trigger"]').first().click();
+  const panel = page.locator('[data-slot="popover-content"]');
+  await expect(panel).toBeVisible();
+  const steps = await panel.evaluate((el) => {
+    const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const lightness = (host: Element, token: string) => {
+      const probe = host.appendChild(document.createElement("i"));
+      probe.style.color = `var(${token})`;
+      if (!canvas) return 0;
+      canvas.fillStyle = getComputedStyle(probe).color;
+      canvas.fillRect(0, 0, 1, 1);
+      probe.remove();
+      return canvas.getImageData(0, 0, 1, 1).data[1] ?? 0;
+    };
+    return [
+      lightness(document.body, "--rush-background"),
+      lightness(document.body, "--rush-card"),
+      lightness(el, "--rush-popover"),
+      lightness(el, "--rush-muted"),
+      lightness(el, "--rush-hover"),
+    ];
+  });
+  // Page, card, panel, a tile in the panel and that tile hovered, each lighter than the last.
+  expect(steps).toEqual([...new Set(steps)].sort((a, b) => a - b));
+  await page.emulateMedia({ colorScheme: "light" });
+  // The tight shadow marks the edge where the panel and the page are both white.
+  expect(await panel.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("0px 0px 5px");
+});
+
+test("a spinner keeps its distance from a button's label", async ({ page }) => {
+  await page.goto("/docs/v0/components/spinner");
+  await page.getByRole("button", { name: "Book 2 seats" }).click();
+  const label = page.locator('[data-slot="button-label"]', { hasText: "Booking" });
+  const gap = await label.evaluate((el) => {
+    const text = document.createRange();
+    text.selectNodeContents(el.lastChild as Node);
+    return (
+      text.getBoundingClientRect().left -
+      (el.querySelector("svg") as SVGElement).getBoundingClientRect().right
+    );
+  });
+  expect(gap).toBeCloseTo(8, 0);
 });

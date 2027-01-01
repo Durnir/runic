@@ -19,7 +19,9 @@ import Sizes from "@/examples/v0/avatar-sizes";
 
 <Import module="avatar" />
 
-Put an `AvatarImage` and an `AvatarFallback` inside `Avatar`. The initials show until the image loads, and stay if it fails. Add `AvatarBadge` for a small status dot, and wrap several avatars in `AvatarGroup` with an `AvatarGroupCount` for the people not shown.
+Put an `AvatarImage` and an `AvatarFallback` inside `Avatar`. The initials show until the image loads, and stay if it fails. Add `AvatarBadge` for a small status tile in the corner, and wrap several avatars in `AvatarGroup` with an `AvatarGroupCount` for the people not shown. A group sets its avatars side by side and wraps them, so none covers another.
+
+An avatar is a flat tile with the same corners as a button: square when sharp and a circle in a pill. [Theming](/docs/v0/theming#shape) switches them.
 
 ## Examples
 
@@ -55,7 +57,7 @@ When the name is already in the text, hide the avatar from screen readers so the
 
 An avatar on its own needs a name. Set `role="img"` and an `aria-label` with the full name on `Avatar`, and leave the image’s `alt` empty, so screen readers hear the same name whether the image or the initials are showing.
 
-Next to a visible name, set `aria-hidden="true"` on `Avatar` instead. The badge is a coloured dot, so put its meaning in the label or the text beside it, such as "Astrid Lind, online".
+Next to a visible name, set `aria-hidden="true"` on `Avatar` instead. The badge is only a colour, so put its meaning in the label or the text beside it, such as "Astrid Lind, online".
 
 ## Related
 

@@ -4,19 +4,19 @@ type CheckMarkProps = ComponentProps<"svg"> & {
   /** Draws a straight bar for the mixed state. */
   indeterminate?: boolean;
   /**
-   * Adds the `rush-stroke` hook so the stylesheet can etch the stroke in and
-   * out. Only use it inside a control that sets the stroke's checked state
-   * (the checkbox); elsewhere the hidden-by-default dash would hide the mark.
+   * Adds the `rush-check-path` class so the stylesheet can draw the path in and
+   * out. Only use it inside a control that sets the path's checked state, such
+   * as a checkbox; elsewhere the hidden-by-default dash would hide the mark.
    */
-  etched?: boolean;
+  drawn?: boolean;
 };
 
 /**
- * RushUI's angular check: one stroke with mitred joins and butt caps, so its
+ * RushUI's angular check: one path with mitred joins and butt caps, so its
  * ends read as cut rather than rounded. `pathLength` is normalised to 1 for the
- * etch animation.
+ * drawing animation.
  */
-export function CheckMark({ indeterminate, etched, ...props }: CheckMarkProps) {
+export function CheckMark({ indeterminate, drawn, ...props }: CheckMarkProps) {
   return (
     <svg
       aria-hidden="true"
@@ -31,7 +31,7 @@ export function CheckMark({ indeterminate, etched, ...props }: CheckMarkProps) {
       {...props}
     >
       <path
-        className={etched ? "rush-stroke" : undefined}
+        className={drawn ? "rush-check-path" : undefined}
         pathLength={1}
         d={indeterminate ? "M3.5 8H12.5" : "M2.75 8.25 6.25 11.75 13.25 3.5"}
       />

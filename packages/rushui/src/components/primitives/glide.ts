@@ -11,75 +11,59 @@ const isOn = (element: Element) =>
   element.getAttribute("aria-current") != null ||
   element.hasAttribute("data-checked");
 
-/** The offset an animation currently gives a stroke or mark. */
-function offset(element: Element, pseudo?: string) {
-  const value = getComputedStyle(element, pseudo).translate;
-  const [x = 0, y = 0] = (value === "none" ? "" : value).split(" ").map(Number.parseFloat);
-  return { x: x || 0, y: y || 0 };
-}
+type Place = { x: number; y: number; width: number; height: number };
 
-/**
- * Where an item's stroke sits: bottom centre, or the leading edge when it is
- * vertical. A mark, such as a radio's fill, sits at its own centre. A stroke or
- * mark still in flight is measured where it is drawn.
- */
-function anchor(element: Element, vertical: boolean, mark?: string): Place {
-  const dot = mark ? element.querySelector(mark) : null;
-  if (dot) {
-    // The box already includes a flight's offset. The size is read from layout,
-    // because a mark that has just turned off is scaled to nothing.
-    const box = dot.getBoundingClientRect();
-    const { offsetWidth: width, offsetHeight: height } = dot as HTMLElement;
-    return { x: box.left + box.width / 2, y: box.top + box.height / 2, width, height };
-  }
-  const box = element.getBoundingClientRect();
-  const moved = offset(element, "::after");
-  const rtl = getComputedStyle(element).direction === "rtl";
+/** Test environments such as jsdom don't animate elements. */
+const canFly = (fill: Element) => typeof fill.animate === "function";
+
+/** Where a fill is drawn now, by its centre, and the size it has at rest. */
+function measure(fill: HTMLElement): Place {
+  // The box already includes a flight's offset. The size is read from layout,
+  // because a fill that has just turned off is scaled to nothing.
+  const box = fill.getBoundingClientRect();
   return {
-    x: (vertical ? (rtl ? box.right : box.left) : box.left + box.width / 2) + moved.x,
-    y: (vertical ? box.top + box.height / 2 : box.bottom) + moved.y,
+    x: box.left + box.width / 2,
+    y: box.top + box.height / 2,
+    width: fill.offsetWidth,
+    height: fill.offsetHeight,
   };
 }
 
-type Place = { x: number; y: number; width?: number; height?: number };
 type Handoff = Place & { id: string; at: number };
 /**
- * The last stroke of a group that was replaced, such as a page's navigation
- * after a route change, so the new group's stroke can travel from it.
+ * The last fill of a group that was replaced, such as a page's navigation
+ * after a route change, so the new group's fill can travel from it.
  */
 const handoffs = new Map<string, Handoff>();
 const identify = (element: Element) =>
   element.getAttribute("href") ?? element.textContent?.trim() ?? "";
 
 /**
- * Lets the state stroke travel. When a person changes the one on item in a
- * group, the new item's stroke slides over from the old one, stretching a
- * little in flight, instead of one stroke retracting while the other grows.
+ * Lets the lead fill travel. When a person changes the one on item in a group,
+ * the new item's fill slides over from the old one and takes the new item's
+ * size on the way, instead of one fill shrinking while the other grows.
  * Pointer and keyboard play the same glide. Groups that allow several on
- * items, changes made in code, and reduced motion keep the strokes in place.
+ * items, changes made in code, and reduced motion keep the fills in place.
  *
- * Returns a callback ref for the group element. `items` selects the marked
- * items inside it; their `::after` must draw the stroke. Pass `mark` to move
- * an element inside each item instead, such as a radio's fill: it slides over
- * and takes the new item's size on the way. Pass `follow: "scroll"` for a
- * list that tracks the page, so scrolling also moves its stroke. A group that is
- * replaced right after a person acts in it, such as navigation rendered by
- * each page, hands its stroke to the next group with the same `aria-label`.
+ * Returns a callback ref for the group element. `items` selects the items
+ * inside it, and `mark` selects the fill inside each item. Pass
+ * `follow: "scroll"` for a list that tracks the page, so scrolling also moves
+ * its fill. A group that is replaced right after a person acts in it, such as
+ * navigation rendered by each page, hands its fill to the next group with the
+ * same `aria-label`.
  */
-export function useStrokeGlide(
-  items: string,
-  { mark, follow }: { mark?: string; follow?: "scroll" } = {},
-) {
+export function useTileGlide(items: string, { mark, follow }: { mark: string; follow?: "scroll" }) {
   return useCallback(
     (root: HTMLElement | null) => {
       if (!root || typeof MutationObserver === "undefined") return;
       const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-      const key = `${root.getAttribute("aria-label") ?? ""}|${items}|${mark ?? ""}`;
+      const key = `${root.getAttribute("aria-label") ?? ""}|${items}|${mark}`;
       const onItems = () => [...root.querySelectorAll(items)].filter(isOn);
+      const fillOf = (item: Element) => item.querySelector<HTMLElement>(mark);
       let last = onItems();
       let flight: Animation | undefined;
-      // Only a person's action moves the stroke: a change made in code, such
-      // as a restored setting on load, keeps the stroke in place.
+      // Only a person's action moves the fill: a change made in code, such as
+      // a restored setting on load, keeps the fill in place.
       let acted = Number.NEGATIVE_INFINITY;
       const act = () => {
         acted = performance.now();
@@ -91,46 +75,25 @@ export function useStrokeGlide(
       const scrolls = follow === "scroll" ? (["wheel", "touchmove", "keydown"] as const) : [];
       for (const type of scrolls) window.addEventListener(type, act, { passive: true });
 
-      // Strokes keep their direction. A mark is a fill, so it has none.
-      const upright = (item: Element) => {
-        if (mark) return false;
-        const stroke = getComputedStyle(item, "::after");
-        return Number.parseFloat(stroke.height) > Number.parseFloat(stroke.width);
-      };
-
-      function fly(next: Element, start: Place, vertical: boolean) {
-        const target = mark ? next.querySelector(mark) : next;
-        if (!target || typeof target.animate !== "function" || !root) return;
+      function fly(fill: HTMLElement, start: Place) {
         if (flight) {
           flight.oncancel = null;
           flight.cancel();
         }
-        const end = anchor(next, vertical, mark);
-        const dx = start.x - end.x;
-        const dy = start.y - end.y;
-        const from = `${dx}px ${dy}px`;
-        const size =
-          start.width && start.height && end.width && end.height
-            ? `${start.width / end.width} ${start.height / end.height}`
-            : "1";
-        flight = target.animate(
-          mark
-            ? [
-                { translate: from, scale: size },
-                { translate: "0 0", scale: "1" },
-              ]
-            : [
-                { translate: from, scale: "1" },
-                { scale: vertical ? "1 1.6" : "1.6 1", offset: 0.45 },
-                { translate: "0 0", scale: "1" },
-              ],
-          {
-            duration: 240,
-            easing: "cubic-bezier(0.32, 0.72, 0, 1)",
-            ...(mark ? {} : { pseudoElement: "::after" }),
-          },
+        const end = measure(fill);
+        // A fill measured while hidden has no size to scale from.
+        const sized = start.width && start.height && end.width && end.height;
+        flight = fill.animate(
+          [
+            {
+              translate: `${start.x - end.x}px ${start.y - end.y}px`,
+              scale: sized ? `${start.width / end.width} ${start.height / end.height}` : "1",
+            },
+            { translate: "0 0", scale: "1" },
+          ],
+          { duration: 240, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
         );
-        const done = () => root.removeAttribute("data-rush-glide");
+        const done = () => root?.removeAttribute("data-rush-glide");
         flight.onfinish = done;
         flight.oncancel = done;
       }
@@ -146,8 +109,11 @@ export function useStrokeGlide(
         identify(current) !== handoff.id &&
         !reduce?.matches
       ) {
-        root.setAttribute("data-rush-glide", "");
-        fly(current, handoff, upright(current));
+        const fill = fillOf(current);
+        if (fill && canFly(fill)) {
+          root.setAttribute("data-rush-glide", "");
+          fly(fill, handoff);
+        }
       }
 
       const observer = new MutationObserver(() => {
@@ -157,12 +123,14 @@ export function useStrokeGlide(
         last = now;
         if (now.length !== 1 || !next || !previous || next === previous || reduce?.matches) return;
         if (performance.now() - acted > 1500) return;
-        // Turn off the strokes' own transitions before anything is measured,
-        // so the old stroke vanishes and the new one appears at full length.
+        const from = fillOf(previous);
+        const to = fillOf(next);
+        if (!from || !to || !canFly(to)) return;
+        // Turn off the fills' own transitions before anything is measured, so
+        // the old fill vanishes and the new one appears at full size.
         root.setAttribute("data-rush-glide", "");
-        const vertical = upright(next);
-        // An interrupted glide continues from where its stroke is drawn now.
-        fly(next, anchor(previous, vertical, mark), vertical);
+        // An interrupted glide continues from where its fill is drawn now.
+        fly(to, measure(from));
       });
       observer.observe(root, {
         subtree: true,
@@ -175,12 +143,9 @@ export function useStrokeGlide(
         for (const type of scrolls) window.removeEventListener(type, act);
         observer.disconnect();
         const [on] = last;
-        if (on && last.length === 1 && on.isConnected && performance.now() - acted < 1500) {
-          handoffs.set(key, {
-            ...anchor(on, upright(on), mark),
-            id: identify(on),
-            at: performance.now(),
-          });
+        const fill = on && fillOf(on);
+        if (fill && last.length === 1 && on.isConnected && performance.now() - acted < 1500) {
+          handoffs.set(key, { ...measure(fill), id: identify(on), at: performance.now() });
         }
         flight?.cancel();
       };

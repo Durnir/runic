@@ -68,4 +68,4 @@ Controls are flat tiles with a 3px gap. Buttons, fields, checkboxes, radios, swi
 
 Keyboard focus draws a 3px ink outline around a control and inside the edge of a field. High contrast and forced colours use solid outlines. Reduced motion makes every change instant.
 
-`--rush-radius` rounds surfaces and fields, `--rush-button-radius` rounds buttons and tabs, and `--rush-gap` sets the space between tiles.
+`--rush-radius` rounds surfaces and fields, `--rush-button-radius` rounds buttons, tabs and avatars, and `--rush-gap` sets the space between tiles.

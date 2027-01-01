@@ -20,12 +20,12 @@ export const tabsListVariants = cva(
     variants: {
       /**
        * `default` sets each tab on a tile, and the lead fill slides to the selected
-       * one. `line` sets plain tabs over a hairline, with a bar that moves to the
-       * selected tab.
+       * one. `line` sets plain labels on a hairline, and an ink bar slides to
+       * the selected one.
        */
       variant: {
         default: "",
-        line: "gap-5 border-rush-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-e",
+        line: "gap-5 border-rush-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-s",
       },
     },
     defaultVariants: { variant: "default" },

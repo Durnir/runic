@@ -52,7 +52,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rush-panel rounded-rush-xl max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain font-rush bg-rush-popover p-4 text-rush-ink ring-1 ring-rush-border shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm",
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rush-panel rounded-rush-xl max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain font-rush bg-rush-popover p-4 text-rush-ink shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm",
           className,
         )}
         {...props}

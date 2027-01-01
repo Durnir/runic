@@ -281,7 +281,7 @@ export function Slot({
         />
         {body}
         <span aria-hidden="true" data-slot="slot-check" className="rush-slot-check">
-          <CheckMark etched strokeWidth={2.25} />
+          <CheckMark drawn strokeWidth={2.25} />
         </span>
       </label>
     </li>

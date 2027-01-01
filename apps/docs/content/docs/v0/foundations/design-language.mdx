@@ -60,7 +60,7 @@ Focus never uses the lead colour, so a focused tile never looks selected. It mov
 
 Tiles have no borders, gradients or shadows. An outline appears only where a plain tile would not show that something is a control, such as an empty checkbox or a switch that is off. Cast shadows are kept for things that float above the page, such as menus, popovers and dialogs.
 
-Corners come from two tokens: `--rush-radius` for cards, notices, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs, switches and badges. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill. A button’s lead follows its corners: a small square when sharp, and a circle in a pill.
+Corners come from two tokens: `--rush-radius` for cards, notices, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs, switches, badges and avatars. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill. A button’s lead follows its corners: a small square when sharp, and a circle in a pill.
 
 Every colour is mixed from two: an ink for text and dark tiles, and the lead. Choose a pair in [Theming](/docs/v0/theming).
 
@@ -109,10 +109,10 @@ When RushUI doesn’t have the component you need, follow the same rules so it s
 - Put an empty element in each item for the fill. Give it the `--rush-lead` colour and a 4px ink edge, and set its text in `--rush-on-lead`.
 - Scale the fill from its centre, and make it instant with reduced motion.
 - Show keyboard focus as a 3px outline in `--rush-ink`, 2px outside the tile.
-- Pass the group to `useStrokeGlide` so the fill travels when a person changes the one on item.
+- Pass the group to `useTileGlide` so the fill travels when a person changes the one on item.
 
 <ExamplePreview name="custom-nav">
   <CustomNav />
 </ExamplePreview>
 
-`useStrokeGlide(items, options)` returns a callback ref for the group. `items` is a CSS selector for the items, and `mark` is one for the fill inside each of them. Without `mark`, the hook moves a stroke drawn with the item’s `::after`. Set `follow: "scroll"` for a list that tracks the section being read. While a fill travels, the group carries `data-rush-glide`: turn off the fills’ own transitions there. Groups that allow several on items, changes made in code and reduced motion keep the fills in place.
+`useTileGlide(items, options)` returns a callback ref for the group. `items` is a CSS selector for the items, and `mark` is one for the fill inside each of them. Both are required. Set `follow: "scroll"` for a list that tracks the section being read. While a fill travels, the group carries `data-rush-glide`: turn off the fills’ own transitions there. Groups that allow several on items, changes made in code and reduced motion keep the fills in place.

@@ -23,8 +23,9 @@ export const buttonVariants = cva(
           "bg-rush-muted text-rush-ink enabled:not-data-disabled:hover:bg-rush-hover aria-expanded:bg-rush-hover",
         ghost:
           "text-rush-ink enabled:not-data-disabled:hover:bg-rush-muted aria-expanded:bg-rush-muted",
+        // Ink in the red keeps the label at 4.5:1 on a hovered tile inside a panel.
         destructive:
-          "bg-rush-muted text-rush-destructive enabled:not-data-disabled:hover:bg-rush-hover",
+          "bg-rush-muted text-[color-mix(in_oklab,var(--rush-destructive),var(--rush-ink)_40%)] enabled:not-data-disabled:hover:bg-rush-hover",
         link: "text-rush-signal underline-offset-4 enabled:not-data-disabled:hover:underline",
       },
       /**

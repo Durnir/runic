@@ -6,6 +6,7 @@ group: Navigation
 
 import Example from "@/examples/v0/tabs";
 import Disabled from "@/examples/v0/tabs-disabled";
+import Line from "@/examples/v0/tabs-line";
 import Segmented from "@/examples/v0/tabs-segmented";
 import Vertical from "@/examples/v0/tabs-vertical";
 
@@ -19,16 +20,24 @@ import Vertical from "@/examples/v0/tabs-vertical";
 
 <Import module="tabs" />
 
-Put a `TabsList` of `TabsTrigger`s and one `TabsContent` per trigger inside `Tabs`, and match each trigger’s `value` to its panel. Use `defaultValue` for the first view, or pair `value` with `onValueChange` to control it. Set `variant="line"` on `TabsList` for plain tabs over a hairline, as in the preview, or leave the default for a row of tiles. `size="sm"` on `TabsList` makes them 36px tall, and a [compact density](/docs/v0/theming#density) does the same for every control.
+Put a `TabsList` of `TabsTrigger`s and one `TabsContent` per trigger inside `Tabs`, and match each trigger’s `value` to its panel. Use `defaultValue` for the first view, or pair `value` with `onValueChange` to control it. Each tab is a tile, and the lead fill slides to the selected one, with an ink edge under it. `size="sm"` on `TabsList` makes the tiles 36px tall, and a [compact density](/docs/v0/theming#density) does the same for every control.
 
 ## Examples
 
-### Tiles
+### With icons
 
-The default variant sets each tab on a tile. The lead fill slides to the selected tab, with an ink edge under it. Add an icon before a label with `aria-hidden="true"`.
+Add an icon before each label with `aria-hidden="true"`, and keep the label: an icon alone rarely says what a view holds.
 
 <ExamplePreview name="tabs-segmented">
   <Segmented />
+</ExamplePreview>
+
+### Line
+
+Set `variant="line"` on `TabsList` for plain labels on a hairline. An ink bar slides under the selected label. Use it where a row of tiles would be too heavy, such as under a page heading. In a vertical list the hairline and the bar sit on the leading side.
+
+<ExamplePreview name="tabs-line">
+  <Line />
 </ExamplePreview>
 
 ### Vertical
@@ -65,7 +74,7 @@ Set `disabled` on a `TabsTrigger` that can’t be chosen right now. It still tak
 
 ## Accessibility
 
-Name every `TabsList` with `aria-label`, or with `aria-labelledby` pointing at a visible heading. The arrow keys only move focus, and Enter or Space selects, so people can look across the tabs without loading each panel. Set `activateOnFocus` on `TabsList` to select on focus when panels are quick to show. The selected tab also has an ink edge, so its state never rests on colour alone.
+Name every `TabsList` with `aria-label`, or with `aria-labelledby` pointing at a visible heading. The arrow keys only move focus, and Enter or Space selects, so people can look across the tabs without loading each panel. Set `activateOnFocus` on `TabsList` to select on focus when panels are quick to show. The selected tab also has an ink edge or bar, so its state never rests on colour alone.
 
 ## Related
 

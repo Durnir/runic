@@ -28,6 +28,14 @@ A `Notice` is a flat tile with its icon in a small lead tile: grey for a tip, am
 
 An `Accordion` header is a label tile with a chevron in a lead tile, which fills while its section is open, and the content is a tile underneath. Headers are 44px tall, or 36px when compact. `CollapsibleTrigger` is now a small grey button with its own chevron: remove yours from its children, or pass `render` to use another control. A `Kbd` has no border. It takes its grey from the text around it, and `KbdGroup` sets keys 3px apart in place of a dot.
 
+An `Avatar` is a flat tile that follows the corner preset: a square when sharp and a circle in a pill. `AvatarBadge` is a small tile in its corner. An `AvatarGroup` sets its avatars 3px apart and wraps them, in place of overlapping them, so a group is wider than before.
+
+A `Spinner` is four blocks with a solid one that slides round them, in place of a ring. A darker block slides across a `Skeleton`, in place of the line on its lower edge. For an avatar’s placeholder, use `rounded-rush-button` in place of `rounded-full`.
+
+`TabsList` with `variant="line"` marks the selected tab with an ink label and an ink bar under the whole label, in place of a short bar in the lead colour. In a vertical list the bar and the hairline are now on the leading side. Keyboard focus is the same outline as on other tabs.
+
+A `Tooltip` has no arrow, and sits 6px from its trigger in place of 4px. `Dialog`, `AlertDialog`, `Popover` and `Sheet` have no outline, like menus. In forced colours each keeps an edge. In dark mode every panel is lighter than before, and so are the tiles in it: `--rush-popover` is a 12% step above the page, and `--rush-secondary` is lighter to match. Red labels on plain tiles have more ink in them, so they read at 4.5:1 while hovered.
+
 In a `DropdownMenu`, checkbox items show a check and radio items a dot in the lead tile, in place of the leading stroke. A menu now grows to fit its longest item instead of matching the trigger. `DropdownMenuSegmentItem`s line up without extra classes, so remove the tray classes from their `DropdownMenuRadioGroup`.
 
 Text on the lead stays at 4.5:1 or better on any colour you choose.
@@ -35,3 +43,5 @@ Text on the lead stays at 4.5:1 or better on any colour you choose.
 The typeface is now Archivo, in place of Familjen Grotesk.
 
 A combobox's button keeps its own name, "Show options", inside a `Field`. Tabs and the action of a `Notice` wrap when space is tight. Dialog footers lose their tinted band, and `Cancel` and `Close` buttons in them are `secondary`.
+
+`useStrokeGlide` is now `useTileGlide`, and its `mark` option is required: a selector for the fill inside each item. It no longer moves a stroke drawn with an item’s `::after`.

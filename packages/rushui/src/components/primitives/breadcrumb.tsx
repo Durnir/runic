@@ -47,7 +47,7 @@ function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProp
     props: mergeProps<"a">(
       {
         className: cn(
-          "inline-flex min-h-6 items-center rounded-sm px-1 underline-offset-4 hover:text-rush-signal hover:underline rush-control pointer-coarse:min-h-11",
+          "inline-flex min-h-6 items-center rounded-rush-md px-1 underline-offset-4 hover:text-rush-signal hover:underline rush-control pointer-coarse:min-h-11",
           className,
         ),
       },

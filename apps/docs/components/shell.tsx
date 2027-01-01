@@ -1,5 +1,5 @@
 "use client";
-import { useStrokeGlide } from "@durnir/rushui";
+import { useTileGlide } from "@durnir/rushui";
 import {
   IconChevronDown,
   IconCommand,
@@ -76,7 +76,7 @@ export function Shell({
       document.removeEventListener("focusin", outside);
     };
   }, []);
-  const glide = useStrokeGlide("a", { mark: LINK_MARK });
+  const glide = useTileGlide("a", { mark: LINK_MARK });
   const base = `/docs/${version}`;
   // One tab per root page, and one per section folder linking to its first page.
   const tabs = pages.filter(

@@ -25,7 +25,7 @@ export function Checkbox({ className, size = "default", ...props }: CheckboxProp
         data-slot="checkbox-indicator"
         className="grid place-content-center"
       >
-        <CheckMark etched indeterminate={props.indeterminate} strokeWidth={2.25} />
+        <CheckMark drawn indeterminate={props.indeterminate} strokeWidth={2.25} />
       </Primitive.Indicator>
     </Primitive.Root>
   );

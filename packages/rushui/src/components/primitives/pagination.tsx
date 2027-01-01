@@ -6,7 +6,7 @@ import type * as React from "react";
 import { buttonVariants } from "../../button-variants.js";
 import { cn } from "../../classes.js";
 import type { ButtonProps } from "./button.js";
-import { TILE_MARK, useMergedRef, useStrokeGlide } from "./glide.js";
+import { TILE_MARK, useMergedRef, useTileGlide } from "./glide.js";
 import { TileMark } from "./marks.js";
 
 const PAGE_LINKS = '[data-slot="pagination-link"]';
@@ -23,7 +23,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
 }
 
 function PaginationContent({ className, ref, ...props }: React.ComponentProps<"ul">) {
-  const glide = useMergedRef(ref, useStrokeGlide(PAGE_LINKS, { mark: TILE_MARK }));
+  const glide = useMergedRef(ref, useTileGlide(PAGE_LINKS, { mark: TILE_MARK }));
   return (
     <ul
       ref={glide}

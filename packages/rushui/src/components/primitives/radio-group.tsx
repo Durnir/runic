@@ -4,14 +4,14 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup as Group } from "@base-ui/react/radio-group";
 import { type ReactNode, useId } from "react";
 import { cn } from "../../classes.js";
-import { useMergedRef, useStrokeGlide } from "./glide.js";
+import { useMergedRef, useTileGlide } from "./glide.js";
 
 const RADIO_ITEMS = '[data-slot="radio-group-item"]';
 const RADIO_MARK = '[data-slot="radio-group-indicator"]';
 
 export function RadioGroup<Value>({ className, ref, ...props }: Group.Props<Value>) {
   // The fill travels from the old radio to the newly checked one.
-  const glide = useMergedRef(ref, useStrokeGlide(RADIO_ITEMS, { mark: RADIO_MARK }));
+  const glide = useMergedRef(ref, useTileGlide(RADIO_ITEMS, { mark: RADIO_MARK }));
   return (
     <Group
       ref={glide}

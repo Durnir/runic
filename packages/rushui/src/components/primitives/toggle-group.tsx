@@ -3,7 +3,7 @@
 import { ToggleGroup as Primitive } from "@base-ui/react/toggle-group";
 import { createContext, useContext } from "react";
 import { cn } from "../../classes.js";
-import { TILE_MARK, useMergedRef, useStrokeGlide } from "./glide.js";
+import { TILE_MARK, useMergedRef, useTileGlide } from "./glide.js";
 import { Toggle, type ToggleProps } from "./toggle.js";
 
 type Options = Pick<ToggleProps, "size" | "variant"> & {
@@ -30,7 +30,7 @@ export function ToggleGroup<Value extends string>({
   ...props
 }: Primitive.Props<Value> & Options) {
   // In a single choice, the fill travels from the old item to the new one.
-  const glide = useMergedRef(ref, useStrokeGlide(TOGGLE_ITEMS, { mark: TILE_MARK }));
+  const glide = useMergedRef(ref, useTileGlide(TOGGLE_ITEMS, { mark: TILE_MARK }));
   return (
     <Primitive
       ref={glide}

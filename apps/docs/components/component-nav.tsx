@@ -1,5 +1,5 @@
 "use client";
-import { useStrokeGlide } from "@durnir/rushui";
+import { useTileGlide } from "@durnir/rushui";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -19,7 +19,7 @@ export function ComponentNav({
   url: string;
 }) {
   const router = useRouter();
-  const glide = useStrokeGlide("a", { mark: LINK_MARK });
+  const glide = useTileGlide("a", { mark: LINK_MARK });
   const active = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     const link = active.current;

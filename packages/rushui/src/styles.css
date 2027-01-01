@@ -98,7 +98,10 @@
   :root,
   [data-rush-theme] {
     --rush-scrim: color-mix(in srgb, var(--rush-theme-ink) 34%, transparent);
-    --rush-shadow: 0 12px 32px color-mix(in srgb, var(--rush-theme-ink) 20%, transparent);
+    /* The tight shadow marks a panel's edge, and the wide one lifts it. */
+    --rush-shadow:
+      0 0 5px color-mix(in srgb, var(--rush-theme-ink) 18%, transparent),
+      0 12px 32px color-mix(in srgb, var(--rush-theme-ink) 20%, transparent);
     --rush-background: #fff;
     --rush-surface: #fff;
     --rush-popover: #fff;
@@ -148,14 +151,16 @@
     --rush-shadow: 0 12px 32px rgb(0 0 0 / 50%);
     --rush-background: color-mix(in oklab, var(--rush-theme-ink) 82%, #000);
     --rush-surface: var(--rush-background);
-    --rush-popover: color-mix(in oklab, #fff 5%, var(--rush-background));
+    /* Shadows barely show in the dark, so a panel is lighter than the cards under it. */
+    --rush-popover: color-mix(in oklab, #fff 12%, var(--rush-background));
     --rush-card: color-mix(in oklab, #fff 9%, var(--rush-background));
     --rush-step: 10%;
     --rush-ink: color-mix(in oklab, var(--rush-theme-ink) 5%, #fff);
     --rush-muted: color-mix(in oklab, #fff 13%, var(--rush-background));
     --rush-hover: color-mix(in oklab, #fff 22%, var(--rush-background));
     --rush-inlay: color-mix(in oklab, #fff 19%, var(--rush-background));
-    --rush-secondary: color-mix(in oklab, #fff 72%, var(--rush-background));
+    /* Keeps 4.5:1 on a hovered tile inside a panel, the lightest grey it sits on. */
+    --rush-secondary: color-mix(in oklab, #fff 78%, var(--rush-background));
     --rush-border: color-mix(in oklab, #fff 24%, var(--rush-background));
     --rush-input: color-mix(in oklab, #fff 72%, var(--rush-background));
     --rush-success: #7fdba4;
@@ -261,34 +266,33 @@
     color: inherit;
   }
 }
-@keyframes rush-spin {
-  to {
-    rotate: 1turn;
+/* The spinner's solid block goes round the four places, resting at each. */
+@keyframes rush-spinner {
+  0%,
+  10% {
+    translate: 0 0;
   }
-}
-/* The spinner's stroke draws out and retracts along the ring. */
-@keyframes rush-etch {
-  0% {
-    stroke-dasharray: 0.06 1;
-    stroke-dashoffset: 0;
+  25%,
+  35% {
+    translate: 9px 0;
   }
-  50% {
-    stroke-dasharray: 0.55 1;
-    stroke-dashoffset: -0.1;
+  50%,
+  60% {
+    translate: 9px 9px;
+  }
+  75%,
+  85% {
+    translate: 0 9px;
   }
   100% {
-    stroke-dasharray: 0.06 1;
-    stroke-dashoffset: -0.94;
+    translate: 0 0;
   }
 }
-/* A skeleton's stroke crosses its lower edge, then rests before it repeats. */
-@keyframes rush-scan {
-  0% {
-    translate: -100% 0;
-  }
+/* A skeleton's darker block crosses it, then rests out of sight. */
+@keyframes rush-skeleton {
   65%,
   100% {
-    translate: 260% 0;
+    translate: calc(var(--rush-along) * 250%) 0;
   }
 }
 @keyframes rush-progress {
@@ -302,7 +306,7 @@
   .rush-control {
     --rush-light: var(--rush-signal);
     --rush-depth: inset 0 0 transparent;
-    /* Focus is slate, so the accent always means state. Filled controls
+    /* Focus is ink, so the lead always means state. Filled controls
        switch the key to the background colour to keep the ring visible. */
     --rush-key: var(--rush-ink);
     box-shadow: var(--rush-depth);
@@ -356,10 +360,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: inherit;
   }
   .rush-button[data-lead] > [data-slot="button-label"] {
     flex: 1;
+    gap: 0.5rem;
     justify-content: flex-start;
     min-width: 0;
     padding-block: 0.25rem;
@@ -660,7 +664,7 @@
     --rush-option-lead: calc(var(--rush-control-height) - var(--rush-gap));
     /* Off outlines are quieter than in a form, because a menu stacks many of
        them. They keep 3:1 on the tile. */
-    --rush-input: color-mix(in oklab, var(--rush-ink) 56%, var(--rush-background));
+    --rush-input: color-mix(in oklab, var(--rush-ink) 60%, var(--rush-background));
   }
   .rush-options,
   .rush-menu :is([role="group"], [role="listbox"]) {
@@ -736,7 +740,7 @@
     color: var(--rush-on-lead);
   }
   .rush-option[data-variant="destructive"] > .rush-option-body {
-    color: color-mix(in oklab, var(--rush-destructive), var(--rush-ink) 30%);
+    color: color-mix(in oklab, var(--rush-destructive), var(--rush-ink) 40%);
   }
   .rush-option[data-variant="destructive"]:is([data-highlighted], :focus-visible)
     > .rush-option-body {
@@ -832,40 +836,42 @@
     translate: calc(var(--rush-block) - var(--rush-track)) 0;
   }
 
-  /* A skeleton is a flat placeholder. While it waits, one faint stroke
-     crosses its lower edge instead of the whole block pulsing. */
+  /* A skeleton is a flat placeholder. While it waits, a darker block slides
+     across it instead of the whole tile pulsing. */
   .rush-skeleton {
+    --rush-along: 1;
     position: relative;
     overflow: hidden;
+    background-color: color-mix(in oklab, var(--rush-ink) 9%, var(--rush-ground));
+  }
+  .rush-skeleton:dir(rtl) {
+    --rush-along: -1;
   }
   .rush-skeleton::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    left: 0;
+    inset-block: 0;
+    inset-inline-start: 0;
     width: 40%;
-    height: 2px;
-    background: var(--rush-ink);
-    opacity: 0.18;
-    translate: -100% 0;
+    background: color-mix(in oklab, var(--rush-ink) 17%, var(--rush-ground));
+    translate: calc(var(--rush-along) * -100%) 0;
     pointer-events: none;
   }
 
-  /* A still spinner shows a quarter of the ring, starting at twelve o’clock. */
-  .rush-spinner-arc {
-    stroke-dasharray: 0.25 1;
-    rotate: -90deg;
-    transform-origin: center;
-    transform-box: fill-box;
+  /* An avatar's badge is a small tile, cut out of it by 2px of the ground. Its
+     corners are the button's, scaled to its size: square in sharp and round in pill. */
+  .rush-avatar-badge {
+    border-radius: max(2px, calc(var(--rush-button-radius) * 0.3));
+    box-shadow: 0 0 0 2px var(--rush-ground);
   }
 
-  /* The check is etched along its path. Butt caps keep the hidden end clean. */
-  .rush-stroke {
+  /* The check is drawn along its path. Butt caps keep the hidden end clean. */
+  .rush-check-path {
     stroke-dasharray: 1 2;
     stroke-dashoffset: 1;
   }
-  .rush-option:is([data-checked], [data-selected]) .rush-stroke,
-  .rush-checkbox:is([data-checked], [data-indeterminate]) .rush-stroke {
+  .rush-option:is([data-checked], [data-selected]) .rush-check-path,
+  .rush-checkbox:is([data-checked], [data-indeterminate]) .rush-check-path {
     stroke-dashoffset: 0;
   }
 
@@ -1088,6 +1094,7 @@
   /* Tabs are tiles with their labels at the start. The lead fill slides to the
      selected tab. */
   .rush-tabs[data-variant="default"] {
+    --rush-tab-fill: var(--rush-lead);
     gap: var(--rush-gap);
   }
   /* Tiles that no longer fit on one line stack like a wall. */
@@ -1122,66 +1129,47 @@
     background: var(--rush-lead);
     box-shadow: var(--rush-edge);
   }
-  /* Before the indicator is measured, the selected tab fills itself. */
-  .rush-tabs[data-variant="default"]:where(:not(:has(.rush-indicator:not([hidden]))))
-    .rush-tab[data-active] {
-    background: var(--rush-lead);
+  /* Before the indicator is measured, the selected tab draws its own fill and edge. */
+  .rush-tabs[data-variant]:where(:not(:has(.rush-indicator:not([hidden])))) .rush-tab[data-active] {
+    background: var(--rush-tab-fill, none);
     box-shadow: var(--rush-edge);
   }
+
+  /* Line tabs are plain labels on a hairline. An ink bar as thick as a tile's
+     edge slides to the selected one: under it in a row, and on its leading side
+     in a column. Each tab covers the hairline, so its focus outline clears the
+     bar. */
   .rush-tabs[data-variant="line"] .rush-tab {
     flex: none;
-    padding: 4px 2px 8px;
-    border-radius: 5px;
-  }
-  .rush-tabs[data-variant="line"] .rush-tab:focus {
-    box-shadow: none;
-  }
-  .rush-tabs[data-variant="line"] .rush-tab[data-active] {
-    color: var(--rush-signal);
+    margin-block-end: -1px;
+    padding: 4px 2px calc(var(--rush-edge-size) + 5px);
+    /* Small enough for the focus outline to clear the ends of the bar. */
+    border-radius: calc(var(--rush-radius) / 3);
     font-weight: 600;
   }
-  .rush-tabs[data-variant="line"] .rush-indicator,
-  .rush-tabs[data-variant="line"] .rush-tab:focus-visible::after {
-    border-radius: 4px;
-    background: var(--rush-signal);
-    box-shadow: none;
+  .rush-tabs[data-variant="line"][data-orientation="vertical"] .rush-tab {
+    margin-block-end: 0;
+    margin-inline-start: -1px;
+    padding: 4px;
+    padding-inline-start: calc(var(--rush-edge-size) + 8px);
+  }
+  .rush-tabs[data-variant="line"] .rush-tab[data-active] {
+    color: var(--rush-ink);
   }
   .rush-tabs[data-variant="line"] .rush-indicator {
     top: auto;
     bottom: -1px;
-    height: 3px;
-    width: 24px;
-    transform: translateX(calc(var(--active-tab-left) + var(--active-tab-width) / 2 - 50%));
+    width: var(--active-tab-width);
+    height: var(--rush-edge-size);
+    transform: translateX(var(--active-tab-left));
+    background: var(--rush-ink);
   }
   .rush-tabs[data-variant="line"][data-orientation="vertical"] .rush-indicator {
-    inset: 0 -1px auto auto;
-    height: 20px;
-    width: 3px;
-    transform: translateY(calc(var(--active-tab-top) + var(--active-tab-height) / 2 - 50%));
-  }
-  .rush-tabs[data-variant="line"][data-orientation="vertical"]:dir(rtl) .rush-indicator {
-    inset: 0 auto auto -1px;
-  }
-
-  /* Arrow keys can move focus before activation. Show one bar at the focused label. */
-  @media (forced-colors: none) and (prefers-contrast: no-preference) {
-    .rush-tabs[data-variant="line"]:has(.rush-tab:focus-visible) .rush-indicator {
-      visibility: hidden;
-    }
-    .rush-tabs[data-variant="line"] .rush-tab:focus-visible::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 -2px;
-      margin: auto;
-      width: 32px;
-      height: 3px;
-    }
-    .rush-tabs[data-variant="line"][data-orientation="vertical"] .rush-tab:focus-visible::after {
-      inset: 0 auto;
-      inset-inline-end: -2px;
-      width: 3px;
-      height: 24px;
-    }
+    inset: 0 auto auto;
+    inset-inline-start: -1px;
+    width: var(--rush-edge-size);
+    height: var(--active-tab-height);
+    transform: translateY(var(--active-tab-top));
   }
 
   /* A table is a stack of row tiles, one gap apart. Rows are as tall as the
@@ -1261,12 +1249,21 @@
     scale: 1;
   }
 
-  /* Cards and notices are tiles that sit on the page. Everything inside one
-     steps up from its fill, so a field, a grey button or a table row still shows
-     as a tile. */
+  /* Cards and notices are tiles that sit on the page, and an overlay floats
+     above it. Everything inside one steps up from its fill, so a field, a grey
+     button or a table row still shows as a tile. */
   .rush-card,
   .rush-notice {
     --rush-fill: var(--rush-card);
+    background-color: var(--rush-fill);
+  }
+  .rush-overlay {
+    --rush-fill: var(--rush-popover);
+    --rush-card: color-mix(in oklab, var(--rush-ink) 7%, var(--rush-popover));
+  }
+  .rush-card,
+  .rush-notice,
+  .rush-overlay {
     --rush-ground: var(--rush-fill);
     --rush-muted: color-mix(in oklab, var(--rush-ink) var(--rush-step), var(--rush-fill));
     --rush-inlay: color-mix(
@@ -1280,14 +1277,9 @@
       var(--rush-fill)
     );
     --rush-border: color-mix(in oklab, var(--rush-ink) 20%, var(--rush-fill));
-    background-color: var(--rush-fill);
   }
   .rush-card :is(.rush-card, .rush-notice) {
     --rush-fill: color-mix(in oklab, var(--rush-ink) var(--rush-step), var(--rush-card));
-  }
-  .rush-overlay {
-    --rush-ground: var(--rush-popover);
-    --rush-card: color-mix(in oklab, var(--rush-ink) 7%, var(--rush-popover));
   }
 
   /* A card in sections is a stack of tiles, so the card itself has no fill. */
@@ -1448,7 +1440,7 @@
     .rush-switch,
     .rush-badge
   ):focus-visible,
-  .rush-tabs[data-variant="default"] .rush-tab:focus-visible,
+  .rush-tabs[data-variant] .rush-tab:focus-visible,
   .rush-grip:has(:focus-visible) {
     z-index: 3;
     outline: 3px solid var(--rush-ink);
@@ -1827,7 +1819,7 @@
     background-color: var(--rush-lead);
     box-shadow: none;
   }
-  .rush-slot-input:checked ~ .rush-slot-check .rush-stroke {
+  .rush-slot-input:checked ~ .rush-slot-check .rush-check-path {
     stroke-dashoffset: 0;
   }
   @media (hover: hover) {
@@ -2471,26 +2463,23 @@
     :where(.rush-table tbody > tr > :first-child)::after {
       transition: scale 150ms var(--rush-ease);
     }
-    :is(.rush-checkbox, .rush-option, .rush-slot-check) .rush-stroke {
+    :is(.rush-checkbox, .rush-option, .rush-slot-check) .rush-check-path {
       transition: stroke-dashoffset 90ms cubic-bezier(0.65, 0, 0.35, 1);
     }
     :is(.rush-checkbox, .rush-option):is([data-checked], [data-indeterminate], [data-selected])
-      .rush-stroke,
-    .rush-slot-input:checked ~ .rush-slot-check .rush-stroke {
+      .rush-check-path,
+    .rush-slot-input:checked ~ .rush-slot-check .rush-check-path {
       transition-duration: 200ms;
     }
     .rush-radio-mark,
     .rush-tile-mark {
       transition: scale 150ms var(--rush-ease);
     }
-    .rush-spinner {
-      animation: rush-spin 1.1s linear infinite;
+    .rush-spinner-block {
+      animation: rush-spinner 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
     .rush-skeleton::after {
-      animation: rush-scan 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-    .rush-spinner-arc {
-      animation: rush-etch 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      animation: rush-skeleton 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
     .rush-slider-track::before,
     .rush-slider-track::after {
@@ -2566,6 +2555,7 @@
     .rush-notice,
     .rush-accordion-body,
     .rush-kbd,
+    .rush-avatar,
     .rush-badge:not([data-variant="ghost"], [data-variant="link"]) {
       border: 1px solid CanvasText;
     }
@@ -2627,11 +2617,22 @@
     .rush-grip:focus-within {
       outline: 2px solid Highlight;
     }
-    .rush-tabs .rush-tab[data-active] {
+    .rush-tabs[data-variant="default"] .rush-tab[data-active] {
       text-decoration: underline;
     }
-    .rush-tabs .rush-indicator {
+    .rush-tabs[data-variant="default"] .rush-indicator {
       display: none;
+    }
+    .rush-tabs[data-variant="line"] .rush-indicator {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .rush-avatar-badge {
+      forced-color-adjust: none;
+      box-shadow: 0 0 0 2px Canvas;
+    }
+    .rush-skeleton {
+      border: 1px solid GrayText;
     }
     .rush-tile-mark,
     .rush-radio-mark {

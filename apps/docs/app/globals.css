@@ -28,7 +28,7 @@ button:disabled {
   cursor: not-allowed;
 }
 /* Leave component focus styles in charge of their own indicators. Focus is
-   slate ink, so the accent only ever means state. */
+   ink, so the lead only ever means state. */
 @layer base {
   :focus-visible {
     outline: 3px solid var(--rush-ink);
@@ -221,12 +221,30 @@ header[data-scrolled="true"]::after {
 .picker [aria-expanded="true"] svg {
   rotate: 180deg;
 }
-/* Floating panels. Tiles inside one keep the same 3px gap. */
+/* Floating panels. Tiles inside one step up from its fill, as in the library's
+   own overlays, and keep the same 3px gap. */
+dialog,
+.versions,
+.palette-panel,
+.specimen-menu {
+  --rush-ground: var(--rush-popover);
+  --rush-card: color-mix(in oklab, var(--rush-ink) 7%, var(--rush-popover));
+  --rush-muted: color-mix(in oklab, var(--rush-ink) var(--rush-step), var(--rush-popover));
+  --rush-inlay: color-mix(
+    in oklab,
+    var(--rush-ink) calc(var(--rush-step) + 5%),
+    var(--rush-popover)
+  );
+  --rush-hover: color-mix(
+    in oklab,
+    var(--rush-ink) calc(var(--rush-step) + 8%),
+    var(--rush-popover)
+  );
+  background: var(--rush-popover);
+}
 .versions,
 .find,
 .palette-panel {
-  --rush-ground: var(--rush-popover);
-  background: var(--rush-popover);
   border-radius: var(--rush-radius);
   box-shadow: var(--rush-shadow);
 }
@@ -983,7 +1001,6 @@ svg.tabler-icon {
   font-size: 0.75rem;
 }
 dialog {
-  background: var(--rush-popover);
   color: var(--rush-ink);
   overscroll-behavior: contain;
 }
@@ -1111,16 +1128,16 @@ html:has(dialog[open]) {
     min-width: 44px;
   }
 }
-/* The copy button's check is etched along its path. */
-@keyframes etch {
+/* The copy button's check is drawn along its path. */
+@keyframes draw-check {
   from {
     stroke-dashoffset: 1;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .etched path {
+  .drawn-check path {
     stroke-dasharray: 1 2;
-    animation: etch 200ms cubic-bezier(0.65, 0, 0.35, 1);
+    animation: draw-check 200ms cubic-bezier(0.65, 0, 0.35, 1);
   }
   header::before,
   header::after {
@@ -1446,7 +1463,6 @@ article > [data-slot="table-container"]:has(.timings) {
   width: 208px;
   padding: var(--rush-gap);
   border-radius: calc(var(--rush-radius) * 4 / 3);
-  background: var(--rush-popover);
   box-shadow: var(--rush-shadow);
 }
 /* What RushUI avoids, drawn only as counterexamples. */

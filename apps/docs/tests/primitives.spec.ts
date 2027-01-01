@@ -246,7 +246,7 @@ test("reports completed downloads and shows a stationary spinner under reduced m
   await page.getByRole("button", { name: "Reset" }).click();
   await expect(bar).toHaveAttribute("aria-valuenow", "0");
   await page.goto(`${root}spinner`);
-  await expect(page.locator('[data-slot="spinner"]')).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".rush-spinner-block")).toHaveCSS("animation-name", "none");
 });
 
 test("uses page links and browser history and preserves a versioned breadcrumb", async ({

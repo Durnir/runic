@@ -149,18 +149,18 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await toggle.press("Space");
   await expect(toggle).toBeChecked();
   await expect(thumb).toHaveCSS("transition-duration", "0.22s, 0.22s, 0.12s");
-  // The check is etched along its path: drawn on, then erased faster.
+  // The check is drawn along its path: drawn on, then erased faster.
   const checkbox = preview.getByRole("checkbox", { name: "Download on Wi-Fi only" });
-  const stroke = checkbox.locator(".rush-stroke");
-  await expect(stroke).toHaveCSS("transition-property", "stroke-dashoffset");
+  const path = checkbox.locator(".rush-check-path");
+  await expect(path).toHaveCSS("transition-property", "stroke-dashoffset");
   await checkbox.press("Space");
   await expect(checkbox).not.toBeChecked();
-  await expect(stroke).toHaveCSS("transition-duration", "0.09s");
-  await expect(stroke).toHaveCSS("stroke-dashoffset", "1px");
+  await expect(path).toHaveCSS("transition-duration", "0.09s");
+  await expect(path).toHaveCSS("stroke-dashoffset", "1px");
   await checkbox.click();
   await expect(checkbox).toBeChecked();
-  await expect(stroke).toHaveCSS("transition-duration", "0.2s");
-  await expect(stroke).toHaveCSS("stroke-dashoffset", "0px");
+  await expect(path).toHaveCSS("transition-duration", "0.2s");
+  await expect(path).toHaveCSS("stroke-dashoffset", "0px");
   await checkbox.press("Space");
   await expect(checkbox).not.toBeChecked();
   const indicator = preview.locator('[data-slot="tabs-indicator"]');
@@ -172,7 +172,7 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(indicator).toHaveCSS("transition-duration", "0.22s");
   await expect(checkbox).not.toBeChecked();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(stroke).toHaveCSS("transition-duration", "0s");
+  await expect(path).toHaveCSS("transition-duration", "0s");
   await expect(label).toHaveCSS("transition-duration", "0s");
   await expect(indicator).toHaveCSS("transition-duration", "0s");
 });
@@ -439,26 +439,86 @@ test("a switch reads as on or off without its colour in every theme", async ({ p
   }
 });
 
-test("line tabs use a moving bar with no shadow around the label", async ({ page }) => {
+/** The bar of a line tab list against its selected tab, in whole pixels. */
+const lineBar = (list: Locator) =>
+  list.evaluate((el) => {
+    const bar = (
+      el.querySelector('[data-slot="tabs-indicator"]') as Element
+    ).getBoundingClientRect();
+    const tab = (el.querySelector("[data-active]") as Element).getBoundingClientRect();
+    const near = (a: number, b: number) => Math.abs(a - b) < 1;
+    return {
+      size: [Math.round(bar.width), Math.round(bar.height)],
+      fills: [near(bar.width, tab.width), near(bar.height, tab.height)],
+      edges: {
+        left: near(bar.left, tab.left),
+        right: near(bar.right, tab.right),
+        top: near(bar.top, tab.top),
+        bottom: near(bar.bottom, tab.bottom),
+      },
+    };
+  });
+
+test("line tabs slide an ink bar under the whole label and take the tile focus outline", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/docs/v0/components/tabs");
-  const outbound = page.getByRole("tab", { name: "Outbound" });
-  const back = page.getByRole("tab", { name: "Return" });
-  const indicator = page.locator('[data-slot="tabs-indicator"]').first();
-  await back.click();
-  await expect(back).toHaveCSS("box-shadow", "none");
-  await expect(back).toHaveCSS("outline-style", "none");
-  expect(await back.evaluate((el) => getComputedStyle(el, "::before").content)).toBe("none");
+  const list = page.getByRole("tablist", { name: "Café" });
+  const menu = list.getByRole("tab", { name: "Menu" });
+  const shifts = list.getByRole("tab", { name: "Weekly shifts" });
+  const indicator = list.locator('[data-slot="tabs-indicator"]');
+  const ink = await token(page, "ink");
+  await shifts.click();
+  await expect(shifts).toHaveCSS("color", ink);
+  await expect(menu).toHaveCSS("color", await token(page, "secondary"));
+  await expect(shifts).toHaveCSS("outline-style", "none");
+  await expect(indicator).toHaveCSS("background-color", ink);
+  await expect(indicator).toHaveCSS("transition-duration", "0.22s");
+  await expect
+    .poll(() => lineBar(list))
+    .toMatchObject({ fills: [true, false], edges: { left: true, right: true, bottom: true } });
+  expect((await lineBar(list)).size[1]).toBe(4);
+  // Focus moves without selecting, and the bar stays under the selected tab.
+  await shifts.press("ArrowRight");
+  await expect(menu).toBeFocused();
+  await expectTileRing(menu, ink);
   await expect(indicator).toBeVisible();
-  await expect(indicator).toHaveCSS("box-shadow", "none");
-  await back.press("ArrowLeft");
-  await expect(outbound).toBeFocused();
-  await expect(outbound).toHaveCSS("box-shadow", "none");
-  await expect(indicator).toBeHidden();
-  expect(await outbound.evaluate((el) => getComputedStyle(el, "::after").height)).toBe("3px");
+  expect(await menu.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
+  expect((await lineBar(list)).edges.right).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(indicator).toHaveCSS("transition-duration", "0s");
   await page.keyboard.press("Enter");
-  await expect(outbound).toHaveAttribute("aria-selected", "true");
+  await expect(menu).toHaveAttribute("aria-selected", "true");
+  await expect.poll(async () => (await lineBar(list)).edges.left).toBe(true);
   await page.emulateMedia({ forcedColors: "active" });
-  await expect(outbound).toHaveCSS("outline-style", "solid");
+  await expect(menu).toHaveCSS("outline-style", "solid");
+  await expect(indicator).toBeVisible();
+});
+
+test("a vertical line list draws its bar on the leading side", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const dir of ["ltr", "rtl"] as const) {
+    await page.goto("/docs/v0/components/tabs");
+    const list = page.getByRole("tablist", { name: "Café" });
+    await expect(list.locator('[data-slot="tabs-indicator"]')).toBeVisible();
+    await list.evaluate((el, direction) => {
+      // The built CSS matches right-to-left by language as well as by direction.
+      document.documentElement.dir = direction;
+      document.documentElement.lang = direction === "rtl" ? "ar" : "en";
+      for (const part of [el, ...el.querySelectorAll("[data-orientation]")])
+        part.setAttribute("data-orientation", "vertical");
+    }, dir);
+    await expect
+      .poll(() => lineBar(list))
+      .toMatchObject({
+        fills: [false, true],
+        edges: { left: dir === "ltr", right: dir === "rtl", top: true, bottom: true },
+      });
+    expect((await lineBar(list)).size[0]).toBe(4);
+    const leading = dir === "ltr" ? "left" : "right";
+    await expect(list).toHaveCSS(`border-${leading}-width`, "1px");
+  }
 });
 
 test("a field's lower edge has 3:1 contrast against its tile and the page", async ({ page }) => {
@@ -566,26 +626,82 @@ test("anchored popups grow out of their trigger on open and close", async ({ pag
   }
 });
 
-test("the spinner turns and etches", async ({ page }) => {
+test("the spinner's solid block goes round its places, and holds still with reduced motion", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/docs/v0/components/spinner");
   const spinner = page.locator('[data-slot="spinner"]').first();
-  await expect(spinner).toHaveCSS("animation-name", "rush-spin");
-  await expect(spinner.locator(".rush-spinner-arc")).toHaveCSS("animation-name", "rush-etch");
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  const block = spinner.locator(".rush-spinner-block");
   await expect(spinner).toHaveCSS("animation-name", "none");
+  await expect(block).toHaveCSS("animation-name", "rush-spinner");
+  const stops = await block.evaluate((el) => {
+    const [animation] = el.getAnimations();
+    animation.pause();
+    const round = Number(animation.effect?.getComputedTiming().duration);
+    return [0.05, 0.3, 0.55, 0.8].map((at) => {
+      animation.currentTime = round * at;
+      return getComputedStyle(el).translate;
+    });
+  });
+  expect(stops).toEqual(["0px", "9px", "9px 9px", "0px 9px"]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(block).toHaveCSS("animation-name", "none");
+  await expect(block).toHaveCSS("translate", "none");
 });
 
-// Records every stroke or fill glide the page starts, by item label.
+test("a tooltip has no arrow and clears its trigger's focus outline", async ({ page }) => {
+  await page.goto("/docs/v0/components/tooltip");
+  const trigger = page.getByRole("button", { name: "Save route" });
+  await trigger.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  const tooltip = page.getByRole("tooltip");
+  await expect(tooltip).toBeVisible();
+  await expect(tooltip.locator("*")).toHaveCount(0);
+  await expectRounded(tooltip, "4px");
+  await expect(trigger).toHaveCSS("outline-width", "3px");
+  await expect
+    .poll(async () => {
+      const [tip, button] = await Promise.all([tooltip.boundingBox(), trigger.boundingBox()]);
+      return Math.round((button?.y ?? 0) - (tip?.y ?? 0) - (tip?.height ?? 0));
+    })
+    .toBe(6);
+});
+
+test("floating panels have no outline, and an edge in forced colours", async ({ page }) => {
+  for (const [slug, name, slot] of [
+    ["dialog", "View itinerary", "dialog-content"],
+    ["alert-dialog", "Archive route", "alert-dialog-content"],
+    ["popover", "Fare details", "popover-content"],
+    ["sheet", "Route filters", "sheet-content"],
+  ] as const) {
+    await page.emulateMedia({ forcedColors: "none" });
+    await page.goto(`/docs/v0/components/${slug}`);
+    await page.getByRole("button", { name }).click();
+    const panel = page.locator(`[data-slot="${slot}"]`);
+    await expect(panel).toBeVisible();
+    for (const side of ["top", "right", "bottom", "left"])
+      await expect(panel).toHaveCSS(`border-${side}-width`, "0px");
+    // The only shadow is the cast one, with no ring around the panel.
+    expect(
+      await panel.evaluate((el) => getComputedStyle(el).boxShadow.match(/0px 0px 0px 1px/)),
+    ).toBeNull();
+    expect(await outerShadow(panel)).toBe(true);
+    await page.emulateMedia({ forcedColors: "active" });
+    for (const side of ["top", "right", "bottom", "left"])
+      await expect(panel).toHaveCSS(`border-${side}-width`, "1px");
+  }
+});
+
+// Records every fill glide the page starts, by item label.
 async function recordGlides(page: import("@playwright/test").Page) {
   await page.addInitScript(() => {
     const log: string[] = [];
     Object.assign(window, { glides: log });
     const animate = Element.prototype.animate;
     Element.prototype.animate = function (keyframes, options) {
-      if (typeof options === "object" && options?.pseudoElement === "::after") {
-        log.push(this.textContent?.trim() ?? "");
-      } else if (this.matches('[data-slot="radio-group-indicator"]')) {
+      if (this.matches('[data-slot="radio-group-indicator"]')) {
         log.push(`radio ${this.closest("label")?.textContent?.trim() ?? ""}`);
       } else if (this.matches(".rush-tile-mark")) {
         const item = this.closest(".rush-option") ?? this.parentElement;
@@ -631,18 +747,204 @@ test("the docs navigation's fill travels to the next page, section and view", as
   expect(await glides(page)).not.toContain("Preview");
 });
 
-test("a skeleton waits with one faint stroke instead of pulsing", async ({ page }) => {
+// Holds every glide partway, so the next choice always interrupts it. Each entry
+// has the fill's centre within its group as the glide starts and where it is held.
+type Held = { item: string; start: number[]; drawn: number[] };
+async function holdGlides(page: import("@playwright/test").Page) {
+  await page.addInitScript(() => {
+    const log: Held[] = [];
+    Object.assign(window, { held: log });
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      const animation = animate.call(this, keyframes, options);
+      const group = this.closest("[data-rush-glide]");
+      if (!group) return animation;
+      const centre = (time: number) => {
+        animation.currentTime = time;
+        const fill = this.getBoundingClientRect();
+        const box = group.getBoundingClientRect();
+        return [fill.x + fill.width / 2 - box.x, fill.y + fill.height / 2 - box.y];
+      };
+      animation.pause();
+      const item = this.closest("label, a, button, [role]")?.textContent?.trim() ?? "";
+      log.push({ item, start: centre(0), drawn: centre(60) });
+      return animation;
+    };
+  });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  return () => page.evaluate(() => (window as unknown as { held: Held[] }).held);
+}
+const apart = ([x, y]: number[], [left, top]: number[]) => Math.hypot(x - left, y - top);
+/** The second glide starts where the first was held, and both really move. */
+function continues([first, second]: Held[]) {
+  expect(apart(first.start, first.drawn)).toBeGreaterThan(2);
+  expect(apart(second.start, first.drawn)).toBeLessThan(1);
+  expect(apart(second.start, second.drawn)).toBeGreaterThan(2);
+}
+
+for (const { name, path, group, role, choices } of [
+  {
+    name: "toggle group",
+    path: "components/toggle-group",
+    group: ["group", "Sort departures"],
+    role: "button",
+    choices: ["Fastest", "Cheapest", "Fastest"],
+  },
+  {
+    name: "radio group",
+    path: "components/radio-group",
+    group: ["radiogroup", "Delivery schedule"],
+    role: "radio",
+    choices: ["Monthly", "Weekly", "Monthly"],
+  },
+  {
+    name: "pagination",
+    path: "components/pagination",
+    group: ["navigation", "Departures"],
+    role: "link",
+    choices: ["Page 2", "Page 3", "Page 2"],
+  },
+] as const) {
+  test(`a fill interrupted mid-slide continues from where it is: ${name}`, async ({ page }) => {
+    const held = await holdGlides(page);
+    await page.goto(`/docs/v0/${path}`);
+    const choose = (choice: string) =>
+      page.getByRole(group[0], { name: group[1] }).getByRole(role, { name: choice }).click();
+    await choose(choices[0]);
+    await expect.poll(async () => (await held()).length).toBe(1);
+    await choose(choices[1]);
+    await expect.poll(async () => (await held()).length).toBe(2);
+    continues(await held());
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await choose(choices[2]);
+    await page.waitForTimeout(100);
+    expect(await held()).toHaveLength(2);
+  });
+}
+
+test("a fill interrupted mid-slide continues from where it is: menu segments", async ({ page }) => {
+  const held = await holdGlides(page);
+  await page.goto("/docs/v0/components/dropdown-menu");
+  await page.locator("article").getByRole("button", { name: "Timetable view" }).click();
+  const popup = page.getByRole("menu");
+  await expect
+    .poll(() => popup.evaluate((el) => el.getAnimations({ subtree: true }).length))
+    .toBe(0);
+  const twelve = popup.getByRole("menuitemradio", { name: "12-hour" });
+  const twentyFour = popup.getByRole("menuitemradio", { name: "24-hour" });
+  await twelve.click();
+  await expect.poll(async () => (await held()).length).toBe(1);
+  await twentyFour.click();
+  await expect.poll(async () => (await held()).length).toBe(2);
+  continues(await held());
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await twelve.click();
+  await expect(twelve).toHaveAttribute("aria-checked", "true");
+  await page.waitForTimeout(100);
+  expect(await held()).toHaveLength(2);
+});
+
+// Each docs page renders its own navigation, so these groups are replaced.
+for (const { name, nav, links } of [
+  { name: "header", nav: ".bar nav", links: ["Components", "Theming", "Foundations"] },
+  { name: "sidebar", nav: ".component-nav", links: ["Button", "Checkbox", "Combobox"] },
+]) {
+  test(`a replaced group hands its fill to the next one: ${name}`, async ({ page }) => {
+    const held = await holdGlides(page);
+    await page.goto("/docs/v0/components/button");
+    const link = (index: number) =>
+      page.locator(nav).getByRole("link", { name: links[index], exact: true });
+    const mark = await link(0).evaluate((el) => {
+      // Tells a replaced group from one that was kept.
+      (el.closest("nav") as HTMLElement).dataset.first = "";
+      const fill = (el.querySelector(".rush-tile-mark") as Element).getBoundingClientRect();
+      const box = (el.closest("nav") as Element).getBoundingClientRect();
+      return [fill.x + fill.width / 2 - box.x, fill.y + fill.height / 2 - box.y];
+    });
+    await link(1).click();
+    await expect.poll(async () => (await held()).length).toBe(1);
+    await expect(page.locator(`${nav}[data-first]`)).toHaveCount(0);
+    expect(apart((await held())[0].start, mark)).toBeLessThan(1);
+    await link(2).click();
+    await expect.poll(async () => (await held()).length).toBe(2);
+    continues(await held());
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await link(1).click();
+    await expect(link(1)).toHaveAttribute("aria-current", "page");
+    await page.waitForTimeout(100);
+    expect(await held()).toHaveLength(2);
+  });
+}
+
+test("a fill that follows the scroll continues from where it is", async ({ page }) => {
+  const held = await holdGlides(page);
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto("/docs/v0/theming");
+  await expect(page.locator('.toc a[aria-current="location"]')).toHaveCount(1);
+  await page.mouse.move(400, 400);
+  for (let count = 1; count <= 2; count++) {
+    await expect
+      .poll(
+        async () => {
+          await page.mouse.wheel(0, 200);
+          return (await held()).length;
+        },
+        { intervals: [50] },
+      )
+      .toBeGreaterThanOrEqual(count);
+  }
+  continues(await held());
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(300);
+  const before = (await held()).length;
+  const current = page.locator('.toc a[aria-current="location"]');
+  const section = await current.textContent();
+  await expect
+    .poll(
+      async () => {
+        await page.mouse.wheel(0, -400);
+        return current.textContent();
+      },
+      { intervals: [50] },
+    )
+    .not.toBe(section);
+  await page.waitForTimeout(100);
+  expect(await held()).toHaveLength(before);
+});
+
+test("a darker block crosses a skeleton, mirrored in right-to-left and hidden when still", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/docs/v0/components/skeleton");
   const skeleton = page.locator('[data-slot="skeleton"]').first();
+  const block = () =>
+    skeleton.evaluate((el) => {
+      const style = getComputedStyle(el, "::after");
+      const { height, backgroundColor, backgroundImage, animationName, translate } = style;
+      return { height, backgroundColor, backgroundImage, animationName, translate };
+    });
+  const height = await skeleton.evaluate((el) => getComputedStyle(el).height);
   await expect(skeleton).toHaveCSS("animation-name", "none");
-  expect(await skeleton.evaluate((node) => getComputedStyle(node, "::after").animationName)).toBe(
-    "rush-scan",
-  );
+  expect(await block()).toMatchObject({
+    height,
+    backgroundImage: "none",
+    animationName: "rush-skeleton",
+  });
+  const [tile, darker, ground] = await paint(page, [
+    await background(skeleton),
+    (await block()).backgroundColor,
+    await token(page, "background"),
+  ]);
+  expect(contrast(tile, ground)).toBeGreaterThan(1.1);
+  expect(contrast(darker, ground)).toBeGreaterThan(contrast(tile, ground));
   await page.emulateMedia({ reducedMotion: "reduce" });
-  expect(await skeleton.evaluate((node) => getComputedStyle(node, "::after").animationName)).toBe(
-    "none",
-  );
+  expect(await block()).toMatchObject({ animationName: "none", translate: "-100%" });
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+    document.documentElement.lang = "ar";
+  });
+  expect((await block()).translate).toBe("100%");
 });
 
 test("the radio fill travels to the newly checked radio", async ({ page }) => {
@@ -739,7 +1041,7 @@ test("menu choices fill their square and show a check or a dot", async ({ page }
   const fill = (item: import("@playwright/test").Locator) =>
     item.locator('[data-slot="tile-mark"]').evaluate((el) => getComputedStyle(el).scale);
   const drawn = (item: import("@playwright/test").Locator) =>
-    item.locator(".rush-stroke").evaluate((el) => getComputedStyle(el).strokeDashoffset);
+    item.locator(".rush-check-path").evaluate((el) => getComputedStyle(el).strokeDashoffset);
   await page.goto("/docs/v0/components/dropdown-menu");
   await page.getByRole("button", { name: "Map layers" }).click();
   const rail = page.getByRole("menuitemcheckbox", { name: "Rail lines" });

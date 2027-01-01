@@ -58,7 +58,7 @@ it("exposes an indeterminate checkbox as mixed", () => {
   const view = render(<Checkbox aria-label="All" indeterminate />);
   expect(view.getByRole("checkbox").getAttribute("aria-checked")).toBe("mixed");
 });
-it("keeps the radio mark mounted so it can etch in and out", () => {
+it("keeps the radio mark mounted so it can grow in and out", () => {
   const view = render(
     <RadioGroup aria-label="Departure" defaultValue="0830">
       <Label>
@@ -80,7 +80,7 @@ it("keeps the radio mark mounted so it can etch in and out", () => {
   const earlier = view.getByRole("radio", { name: "08:30" });
   expect(earlier.querySelector(".rush-radio-mark")?.hasAttribute("data-unchecked")).toBe(true);
 });
-it("draws the checkbox mark as one normalised stroke", () => {
+it("draws the checkbox mark as one normalised path", () => {
   const view = render(
     <>
       <Checkbox aria-label="Breakfast" />
@@ -89,7 +89,7 @@ it("draws the checkbox mark as one normalised stroke", () => {
   );
   const check = view.getByRole("checkbox", { name: "Breakfast" }).querySelector("path");
   expect(check?.getAttribute("pathLength")).toBe("1");
-  expect(check?.classList.contains("rush-stroke")).toBe(true);
+  expect(check?.classList.contains("rush-check-path")).toBe(true);
   expect(check?.closest("svg")?.getAttribute("stroke-linecap")).toBe("butt");
   const bar = view.getByRole("checkbox", { name: "All" }).querySelector("path");
   expect(bar?.getAttribute("d")).toBe("M3.5 8H12.5");
