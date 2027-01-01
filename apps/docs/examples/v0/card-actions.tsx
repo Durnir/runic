@@ -1,9 +1,9 @@
 import { Badge, Button, Card, CardSection } from "@durnir/rushui";
 
 const details = [
-  ["Departs", "08:25, platform 3"],
-  ["Arrives", "15:20, Oslo S"],
-  ["Seat", "Car 4, seat 52"],
+  ["Drinks", "2 flat whites"],
+  ["Food", "1 almond croissant"],
+  ["Total", "£10.40"],
 ];
 
 export default function Example() {
@@ -11,10 +11,10 @@ export default function Example() {
     <Card className="w-full max-w-sm">
       <CardSection className="grid gap-1">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-medium">Bergen to Oslo</h3>
-          <Badge variant="success">On time</Badge>
+          <h3 className="font-medium">Order for table 4</h3>
+          <Badge variant="success">Ready</Badge>
         </div>
-        <p className="text-sm text-rush-secondary">Thursday, 1 adult with a bicycle</p>
+        <p className="text-sm text-rush-secondary">Two guests, ordered at 09:12</p>
       </CardSection>
       <CardSection>
         <dl className="grid gap-3 text-sm">
@@ -28,9 +28,9 @@ export default function Example() {
       </CardSection>
       <CardSection className="flex flex-wrap justify-end gap-2">
         <Button size="sm" variant="secondary">
-          Change seat
+          Change order
         </Button>
-        <Button size="sm">Show ticket</Button>
+        <Button size="sm">Take payment</Button>
       </CardSection>
     </Card>
   );

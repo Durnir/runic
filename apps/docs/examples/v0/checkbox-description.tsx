@@ -8,19 +8,19 @@ export default function Example() {
       <div className="grid gap-1">
         <Label>
           <Checkbox name="sms" defaultChecked aria-describedby="sms-hint" />
-          Text me boarding updates
+          Text me when it’s ready
         </Label>
         <p id="sms-hint" className="ps-14 text-sm text-rush-secondary">
-          Gate changes and delays, sent to the number on your booking.
+          One message, sent to the number on your order.
         </p>
       </div>
       <div className="grid gap-1">
         <Label>
-          <Checkbox name="print" disabled aria-describedby="print-hint" />
-          Printed tickets
+          <Checkbox name="receipt" disabled aria-describedby="receipt-hint" />
+          Paper receipt
         </Label>
-        <p id="print-hint" className="ps-14 text-sm text-rush-secondary">
-          Not offered on this route.
+        <p id="receipt-hint" className="ps-14 text-sm text-rush-secondary">
+          The receipt printer is being repaired.
         </p>
       </div>
     </div>

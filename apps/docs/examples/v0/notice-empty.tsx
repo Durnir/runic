@@ -9,12 +9,12 @@ export default function Example() {
       className="w-full max-w-sm"
       action={
         <Button size="sm" variant="secondary">
-          Browse timetables
+          Copy this week
         </Button>
       }
     >
-      <p className="font-medium text-rush-ink">No saved routes yet</p>
-      <p>Save a route from any timetable to find it here.</p>
+      <p className="font-medium text-rush-ink">No shifts next week yet</p>
+      <p>Copy this week’s shifts to start, then change who works when.</p>
     </Notice>
   );
 }

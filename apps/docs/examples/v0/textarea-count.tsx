@@ -10,11 +10,11 @@ export default function Example() {
   const left = limit - requests.length;
   return (
     <Field
-      label="Requests for the crew"
+      label="Requests for the kitchen"
       lead={<span aria-hidden="true">{left}</span>}
       description={
         <>
-          A wheelchair, a guide dog or anything else we should prepare for.{" "}
+          An allergy, a birthday or anything else we should prepare for.{" "}
           {left === 1 ? "1 character left." : `${left} characters left.`}
         </>
       }

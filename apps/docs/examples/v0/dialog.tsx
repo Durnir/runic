@@ -10,27 +10,34 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  Separator,
 } from "@durnir/rushui";
+
+const items = [
+  ["2 flat whites", "£6.80"],
+  ["1 almond croissant", "£3.60"],
+  ["Total", "£10.40"],
+];
 
 export default function Example() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button />}>View itinerary</DialogTrigger>
+      <DialogTrigger render={<Button />}>View order</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Bergen to Oslo</DialogTitle>
-          <DialogDescription>Direct train on the Bergen Line</DialogDescription>
+          <DialogTitle>Order for table 4</DialogTitle>
+          <DialogDescription>Taken by Maja at 09:12</DialogDescription>
         </DialogHeader>
-        <div className="grid gap-3">
-          <div className="flex justify-between">
-            Bergen station <strong>07:15</strong>
-          </div>
-          <Separator />
-          <div className="flex justify-between">
-            Oslo Central <strong>14:05</strong>
-          </div>
-        </div>
+        <dl className="grid gap-(--rush-gap)">
+          {items.map(([item, price]) => (
+            <div
+              key={item}
+              className="flex min-h-11 items-center justify-between gap-4 rounded-rush bg-rush-muted px-3 last:font-semibold"
+            >
+              <dt>{item}</dt>
+              <dd className="tabular-nums">{price}</dd>
+            </div>
+          ))}
+        </dl>
         <DialogFooter>
           <DialogClose render={<Button />}>Done</DialogClose>
         </DialogFooter>

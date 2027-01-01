@@ -6,11 +6,11 @@ import { IconArrowsExchange, IconDownload, IconShare } from "@tabler/icons-react
 export default function Example() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
-      <Button lead={<IconDownload />}>Download tickets</Button>
+      <Button lead={<IconDownload />}>Download schedule</Button>
       <Button variant="secondary" lead={<IconShare />}>
-        Share trip
+        Share week
       </Button>
-      <Button variant="secondary" size="icon" aria-label="Swap departure and arrival">
+      <Button variant="secondary" size="icon" aria-label="Swap shifts">
         <IconArrowsExchange aria-hidden="true" />
       </Button>
     </div>

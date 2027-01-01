@@ -8,8 +8,8 @@ export default function Example() {
   const invalid = item.trim().length < 20;
   return (
     <Field
-      label="What did you leave on board?"
-      description="The colour, the brand and where you sat help the crew find it."
+      label="What did you leave behind?"
+      description="The colour, the brand and where you sat help us find it."
       error={invalid && "Describe the item in a few more words."}
       className="w-full max-w-xs"
     >

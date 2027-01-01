@@ -9,24 +9,24 @@ import {
   SelectValue,
 } from "@durnir/rushui";
 
-const departures = [
-  { value: "07:30", label: "07:30" },
-  { value: "10:15", label: "10:15" },
-  { value: "13:00", label: "13:00, fully booked", disabled: true },
-  { value: "16:45", label: "16:45" },
+const times = [
+  { value: "09:00", label: "09:00" },
+  { value: "10:30", label: "10:30" },
+  { value: "12:00", label: "12:00, fully booked", disabled: true },
+  { value: "13:30", label: "13:30" },
 ];
 
 export default function Example() {
   return (
-    <Field label="Boat to Sandhamn" className="w-full max-w-xs">
-      <Select items={departures} name="time">
+    <Field label="Table on Saturday" className="w-full max-w-xs">
+      <Select items={times} name="time">
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Choose a time" />
         </SelectTrigger>
         <SelectContent>
-          {departures.map((departure) => (
-            <SelectItem key={departure.value} value={departure.value} disabled={departure.disabled}>
-              {departure.label}
+          {times.map((time) => (
+            <SelectItem key={time.value} value={time.value} disabled={time.disabled}>
+              {time.label}
             </SelectItem>
           ))}
         </SelectContent>

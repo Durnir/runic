@@ -1,21 +1,21 @@
 "use client";
 
 import { Toggle } from "@durnir/rushui";
-import { IconBike, IconChargingPile, IconShip } from "@tabler/icons-react";
+import { IconLeaf, IconMilkOff, IconWheatOff } from "@tabler/icons-react";
 
 export default function Example() {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-semibold">Map layers</legend>
+      <legend className="mb-2 text-sm font-semibold">Diet</legend>
       <div className="flex gap-(--rush-gap)">
-        <Toggle aria-label="Ferry routes" defaultPressed>
-          <IconShip aria-hidden="true" />
+        <Toggle aria-label="Vegan" defaultPressed>
+          <IconLeaf aria-hidden="true" />
         </Toggle>
-        <Toggle aria-label="Cycle paths">
-          <IconBike aria-hidden="true" />
+        <Toggle aria-label="Gluten-free">
+          <IconWheatOff aria-hidden="true" />
         </Toggle>
-        <Toggle aria-label="Charging points">
-          <IconChargingPile aria-hidden="true" />
+        <Toggle aria-label="Dairy-free">
+          <IconMilkOff aria-hidden="true" />
         </Toggle>
       </div>
     </fieldset>

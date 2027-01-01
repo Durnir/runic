@@ -20,54 +20,55 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@durnir/rushui";
-import { IconDots, IconDownload } from "@tabler/icons-react";
+import { IconDownload, IconPlus } from "@tabler/icons-react";
 import { useState } from "react";
 
-const crossings = [
-  { id: "FL-204", to: "Vaxholm", time: "07:30", day: "today", seats: 42 },
-  { id: "FL-208", to: "Sandhamn", time: "09:40", day: "today", seats: 8 },
-  { id: "FL-212", to: "Utö", time: "11:05", day: "today", seats: 0 },
-  { id: "FL-216", to: "Sandhamn", time: "13:20", day: "today", seats: 61 },
-  { id: "FL-304", to: "Vaxholm", time: "07:45", day: "tomorrow", seats: 88 },
-  { id: "FL-309", to: "Utö", time: "10:15", day: "tomorrow", seats: 73 },
+const menu = [
+  { name: "Porridge", section: "Breakfast", time: "07:00", day: "today", left: 22 },
+  { name: "Almond croissant", section: "Bakery", time: "07:30", day: "today", left: 8 },
+  { name: "Leek soup", section: "Lunch", time: "11:30", day: "today", left: 0 },
+  { name: "Cheese scone", section: "Bakery", time: "09:00", day: "today", left: 16 },
+  { name: "Baked eggs", section: "Breakfast", time: "08:00", day: "tomorrow", left: 30 },
+  { name: "Squash salad", section: "Lunch", time: "11:30", day: "tomorrow", left: 24 },
 ];
-const harbours = {
-  all: "All harbours",
-  Vaxholm: "Vaxholm",
-  Sandhamn: "Sandhamn",
-  Utö: "Utö",
+const sections = {
+  all: "All sections",
+  Breakfast: "Breakfast",
+  Bakery: "Bakery",
+  Lunch: "Lunch",
 };
 
 export default function Example() {
   const [query, setQuery] = useState("");
-  const [harbour, setHarbour] = useState<string | null>("all");
+  const [section, setSection] = useState<string | null>("all");
   const [day, setDay] = useState(["today"]);
-  const [chosen, setChosen] = useState<string[]>(["FL-208"]);
-  const [closed, setClosed] = useState<string[]>(["FL-212"]);
-  const rows = crossings.filter(
+  const [chosen, setChosen] = useState<string[]>(["Almond croissant"]);
+  const [paused, setPaused] = useState<string[]>(["Leek soup"]);
+  const [added, setAdded] = useState<Record<string, number>>({});
+  const rows = menu.filter(
     (row) =>
       day.includes(row.day) &&
-      (harbour === "all" || row.to === harbour) &&
-      `${row.id} ${row.to}`.toLowerCase().includes(query.trim().toLowerCase()),
+      (section === "all" || row.section === section) &&
+      row.name.toLowerCase().includes(query.trim().toLowerCase()),
   );
-  const picked = rows.filter((row) => chosen.includes(row.id)).length;
+  const picked = rows.filter((row) => chosen.includes(row.name)).length;
   return (
     <div data-rush-density="compact" className="grid w-full gap-2">
-      <search aria-label="Crossings" className="flex flex-wrap items-center gap-(--rush-gap)">
+      <search aria-label="Menu items" className="flex flex-wrap items-center gap-(--rush-gap)">
         <Input
           type="search"
-          aria-label="Find a crossing"
-          placeholder="Find a crossing"
+          aria-label="Find an item"
+          placeholder="Find an item"
           className="min-w-40 flex-3"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <Select items={harbours} value={harbour} onValueChange={setHarbour}>
-          <SelectTrigger aria-label="Harbour" className="w-auto min-w-44 flex-1">
+        <Select items={sections} value={section} onValueChange={setSection}>
+          <SelectTrigger aria-label="Section" className="w-auto min-w-44 flex-1">
             <SelectValue />
           </SelectTrigger>
           <SelectContent density="compact">
-            {Object.entries(harbours).map(([value, label]) => (
+            {Object.entries(sections).map(([value, label]) => (
               <SelectItem key={value} value={value}>
                 {label}
               </SelectItem>
@@ -84,65 +85,73 @@ export default function Example() {
         </ToggleGroup>
         <Button lead={<IconDownload />}>Export</Button>
       </search>
-      <Table aria-label="Crossings">
+      <Table aria-label="Menu items">
         <TableHeader>
           <TableRow>
             <TableHead scope="col" className="w-px">
               <Checkbox
-                aria-label="Select every crossing shown"
+                aria-label="Select every item shown"
                 checked={rows.length > 0 && picked === rows.length}
                 indeterminate={picked > 0 && picked < rows.length}
-                onCheckedChange={(on) => setChosen(on ? rows.map((row) => row.id) : [])}
+                onCheckedChange={(on) => setChosen(on ? rows.map((row) => row.name) : [])}
               />
             </TableHead>
-            <TableHead scope="col">Crossing</TableHead>
-            <TableHead scope="col">To</TableHead>
-            <TableHead scope="col">Departs</TableHead>
+            <TableHead scope="col">Item</TableHead>
+            <TableHead scope="col">Section</TableHead>
+            <TableHead scope="col">From</TableHead>
             <TableHead scope="col" className="text-end">
-              Seats left
+              Left
             </TableHead>
-            <TableHead scope="col">Booking open</TableHead>
+            <TableHead scope="col">On sale</TableHead>
             <TableHead scope="col">
               <span className="sr-only">Actions</span>
             </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {rows.map(({ id, to, time, seats }) => {
-            const selected = chosen.includes(id);
+          {rows.map(({ name, section: part, time, left }) => {
+            const selected = chosen.includes(name);
+            const stock = left + (added[name] ?? 0);
             return (
-              <TableRow key={id} data-state={selected ? "selected" : undefined}>
+              <TableRow key={name} data-state={selected ? "selected" : undefined}>
                 <TableCell>
                   <Checkbox
-                    aria-label={`Select ${id} to ${to}`}
+                    aria-label={`Select ${name}`}
                     checked={selected}
                     onCheckedChange={(on) =>
                       setChosen((current) =>
-                        on ? [...current, id] : current.filter((other) => other !== id),
+                        on ? [...current, name] : current.filter((other) => other !== name),
                       )
                     }
                   />
                 </TableCell>
-                <TableCell className="font-semibold tabular-nums">{id}</TableCell>
-                <TableCell>{to}</TableCell>
+                <TableCell className="font-semibold">{name}</TableCell>
+                <TableCell>{part}</TableCell>
                 <TableCell className="tabular-nums">{time}</TableCell>
                 <TableCell className="text-end tabular-nums">
-                  {seats === 0 ? <Badge variant="secondary">Full</Badge> : seats}
+                  {stock === 0 ? <Badge variant="secondary">Sold out</Badge> : stock}
                 </TableCell>
                 <TableCell>
                   <Switch
-                    aria-label={`Booking open for ${id}`}
-                    checked={!closed.includes(id)}
+                    aria-label={`${name} on sale`}
+                    checked={!paused.includes(name)}
                     onCheckedChange={(on) =>
-                      setClosed((current) =>
-                        on ? current.filter((other) => other !== id) : [...current, id],
+                      setPaused((current) =>
+                        on ? current.filter((other) => other !== name) : [...current, name],
                       )
                     }
                   />
                 </TableCell>
                 <TableCell className="text-end">
-                  <Button variant="ghost" size="icon-xs" aria-label={`More for ${id}`}>
-                    <IconDots aria-hidden="true" />
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label={`Add 10 to ${name}`}
+                    onClick={() =>
+                      setAdded((current) => ({ ...current, [name]: (current[name] ?? 0) + 10 }))
+                    }
+                  >
+                    <IconPlus aria-hidden="true" />
                   </Button>
                 </TableCell>
               </TableRow>
@@ -151,7 +160,7 @@ export default function Example() {
           {rows.length === 0 && (
             <TableRow>
               <TableCell colSpan={7} className="text-center text-rush-secondary">
-                No crossings match. Clear the search or pick another harbour.
+                No items match. Clear the search or pick another section.
               </TableCell>
             </TableRow>
           )}

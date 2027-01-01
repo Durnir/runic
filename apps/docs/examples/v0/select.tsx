@@ -10,21 +10,21 @@ import {
 } from "@durnir/rushui";
 
 export default function Example() {
-  const ports = [
-    { value: "bgo", label: "Bergen" },
-    { value: "osl", label: "Oslo" },
-    { value: "tos", label: "Tromsø" },
+  const stations = [
+    { value: "bar", label: "Bar" },
+    { value: "kitchen", label: "Kitchen" },
+    { value: "tables", label: "Tables" },
   ];
   return (
-    <Field label="Departure port" className="w-full max-w-xs">
-      <Select items={ports} defaultValue="bgo" name="port">
+    <Field label="Station" className="w-full max-w-xs">
+      <Select items={stations} defaultValue="bar" name="station">
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {ports.map((port) => (
-            <SelectItem key={port.value} value={port.value}>
-              {port.label}
+          {stations.map((station) => (
+            <SelectItem key={station.value} value={station.value}>
+              {station.label}
             </SelectItem>
           ))}
         </SelectContent>

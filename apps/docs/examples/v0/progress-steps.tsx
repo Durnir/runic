@@ -2,7 +2,7 @@
 
 import { Progress, ProgressLabel, ProgressValue } from "@durnir/rushui";
 
-const steps = ["Passengers", "Seats", "Bicycles", "Payment"];
+const steps = ["Details", "Station", "Hours", "Contract"];
 const done = 2;
 
 export default function Example() {
@@ -13,7 +13,7 @@ export default function Example() {
         max={steps.length}
         getAriaValueText={(_, value) => `${value} of ${steps.length} steps done`}
       >
-        <ProgressLabel>Check-in</ProgressLabel>
+        <ProgressLabel>New team member</ProgressLabel>
         <ProgressValue>{(_, value) => `${value} of ${steps.length}`}</ProgressValue>
       </Progress>
       <p className="text-sm text-rush-secondary">Next: {steps[done]}</p>

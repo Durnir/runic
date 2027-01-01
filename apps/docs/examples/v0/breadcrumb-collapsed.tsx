@@ -13,8 +13,8 @@ import {
 import { Fragment, useEffect, useRef, useState } from "react";
 
 const middle = [
-  { label: "Timetables", href: "#timetables" },
-  { label: "Stockholm archipelago", href: "#archipelago" },
+  { label: "Menus", href: "#menus" },
+  { label: "Winter lunch", href: "#winter-lunch" },
 ];
 
 export default function Example() {
@@ -25,7 +25,7 @@ export default function Example() {
     if (expanded) firstHidden.current?.focus();
   }, [expanded]);
   return (
-    <Breadcrumb aria-label="Ferry timetable">
+    <Breadcrumb aria-label="Menu item">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="#home">Home</BreadcrumbLink>
@@ -58,11 +58,11 @@ export default function Example() {
           </>
         )}
         <BreadcrumbItem>
-          <BreadcrumbLink href="#vaxholm-line">Vaxholm line</BreadcrumbLink>
+          <BreadcrumbLink href="#soups">Soups</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>Strömkajen departures</BreadcrumbPage>
+          <BreadcrumbPage>Leek and potato soup</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

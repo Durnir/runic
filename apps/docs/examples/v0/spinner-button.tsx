@@ -26,10 +26,10 @@ export default function Example() {
         }}
       >
         {pending && <Spinner aria-hidden="true" />}
-        {pending ? "Booking…" : "Book 2 seats"}
+        {pending ? "Booking…" : "Book a table"}
       </Button>
       <p role="status" className="min-h-5 text-sm text-rush-secondary">
-        {booked ? "2 seats booked on the 08:15 to Vaxholm." : ""}
+        {booked ? "Table booked for Saturday at 10:30." : ""}
       </p>
     </div>
   );

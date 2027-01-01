@@ -15,44 +15,44 @@ import { useRef } from "react";
 
 const terms = [
   [
-    "Changing a ticket",
-    "Change a flexible ticket for free until the ferry leaves. A standard ticket can be changed once, for a fee, up to a day before departure.",
+    "Booking a table",
+    "Book up to four weeks ahead, for two people or more. You can also walk in whenever a table is free.",
   ],
   [
-    "Refunds",
-    "Flexible tickets are refunded in full until departure. Standard tickets are refunded only when we cancel the sailing.",
+    "Deposits",
+    "Groups of six or more pay £5 a person when they book. It comes off the bill on the day.",
+  ],
+  [
+    "Changing a booking",
+    "Change the time or the number of people until noon the day before. After that, ring the café.",
+  ],
+  [
+    "Cancelling",
+    "Cancel by noon the day before and the deposit goes back to your card. After that, we keep it.",
+  ],
+  [
+    "Arriving late",
+    "We hold your table for 15 minutes. Ring us if you need longer and we will keep it if we can.",
+  ],
+  [
+    "How long you can stay",
+    "On Saturday a table is yours for 90 minutes. On weekdays you can stay as long as you like.",
   ],
   [
     "Children",
-    "Children under seven travel free with an adult and don’t need a seat of their own. Older children need a child ticket.",
+    "We have four high chairs, so ask for one when you book. Prams fit best at the window tables.",
   ],
   [
-    "Bicycles and prams",
-    "Bicycles need their own ticket and travel on the rack at the bow. Prams and wheelchairs travel free and board first.",
+    "Dogs",
+    "Dogs on a lead are welcome at the tables by the door and in the garden. Ask for a water bowl.",
   ],
   [
-    "Pets",
-    "Dogs on a lead and pets in a carrier are welcome on the outer deck and in the marked area of the saloon.",
+    "Allergies",
+    "Tell us when you book and again when you order. The kitchen handles nuts, milk and wheat every day.",
   ],
   [
-    "Luggage",
-    "Bring as much as you can carry in one trip. Leave large bags on the shelves by the door, not in the aisle.",
-  ],
-  [
-    "Boarding",
-    "Boarding closes two minutes before departure. Show your ticket on your phone or on paper to the crew at the gangway.",
-  ],
-  [
-    "Delays and cancellations",
-    "When ice or storms stop a sailing, we move you to the next one that runs or refund your ticket, as you choose.",
-  ],
-  [
-    "Lost property",
-    "Things left on board are kept at the harbour office for a month. Describe what you lost and which sailing you took.",
-  ],
-  [
-    "On board",
-    "Smoking is not allowed anywhere on board. Keep children with you on deck and stay behind the railings.",
+    "Your own food",
+    "Bring a birthday cake and we will lend you plates and a knife. Please buy other food and drinks here.",
   ],
 ];
 
@@ -60,12 +60,12 @@ export default function Example() {
   const popup = useRef<HTMLDivElement>(null);
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="secondary" />}>Read ticket terms</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Read booking terms</DialogTrigger>
       {/* Start on the dialog itself, so the reader begins at the top instead of at the button. */}
       <DialogContent ref={popup} initialFocus={popup}>
         <DialogHeader>
-          <DialogTitle>Ticket terms</DialogTitle>
-          <DialogDescription>For every archipelago ferry from Strömkajen.</DialogDescription>
+          <DialogTitle>Booking terms</DialogTitle>
+          <DialogDescription>For every table at Halfmoon Café.</DialogDescription>
         </DialogHeader>
         {terms.map(([title, text]) => (
           <section key={title} className="grid gap-1">

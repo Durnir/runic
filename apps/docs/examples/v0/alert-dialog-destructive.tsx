@@ -22,8 +22,8 @@ export default function Example() {
     <div className="grid w-full max-w-xs justify-items-start gap-3">
       <p ref={summary} tabIndex={-1} className="text-sm outline-none">
         {cancelled
-          ? "Booking cancelled. The fare goes back to your card."
-          : "Utö, Saturday 09:15. Two seats."}
+          ? "Booking cancelled. The deposit goes back to your card."
+          : "Saturday at 10:30. Table for six."}
       </p>
       <AlertDialog>
         {cancelled ? (
@@ -43,10 +43,10 @@ export default function Example() {
         )}
         <AlertDialogContent finalFocus={summary}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Cancel your trip to Utö?</AlertDialogTitle>
+            <AlertDialogTitle>Cancel your table on Saturday?</AlertDialogTitle>
             <AlertDialogDescription>
-              Both seats on Saturday’s 09:15 ferry are released and the fare goes back to your card.
-              You can’t undo this.
+              Your table for six at 10:30 goes to someone else, and the deposit goes back to your
+              card. You can’t undo this.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

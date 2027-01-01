@@ -34,11 +34,11 @@ export function StateSpecimen() {
         {states.map(({ label, on = false, frozen }) => (
           <div key={label} data-state-label={label}>
             <Toggle pressed={on} className={frozen}>
-              Ferry
+              Oat milk
             </Toggle>
-            <ToggleGroup orientation="vertical" value={on ? ["ferry"] : []}>
-              <ToggleGroupItem value="ferry" className={`justify-start ${frozen ?? ""}`}>
-                Ferry
+            <ToggleGroup orientation="vertical" value={on ? ["oat"] : []}>
+              <ToggleGroupItem value="oat" className={`justify-start ${frozen ?? ""}`}>
+                Oat milk
               </ToggleGroupItem>
             </ToggleGroup>
             <span className="micro">{label}</span>
@@ -79,13 +79,13 @@ function Side({
   );
 }
 
-function Transport({ focus }: { focus: string }) {
+function Stations({ focus }: { focus: string }) {
   return (
-    <ToggleGroup value={["ferry"]}>
-      <ToggleGroupItem value="train">Train</ToggleGroupItem>
-      <ToggleGroupItem value="ferry">Ferry</ToggleGroupItem>
-      <ToggleGroupItem value="bus" className={focus}>
-        Bus
+    <ToggleGroup value={["kitchen"]}>
+      <ToggleGroupItem value="bar">Bar</ToggleGroupItem>
+      <ToggleGroupItem value="kitchen">Kitchen</ToggleGroupItem>
+      <ToggleGroupItem value="tables" className={focus}>
+        Tables
       </ToggleGroupItem>
     </ToggleGroup>
   );
@@ -96,15 +96,15 @@ export function FocusPair() {
     <div className="pair">
       <Side
         kind="dont"
-        text="An outline in the lead colour. Beside the selected Ferry, the focused Bus looks selected too."
+        text="An outline in the lead colour. Beside the selected Kitchen tile, the focused Tables tile looks selected too."
       >
-        <Transport focus="is-glow" />
+        <Stations focus="is-glow" />
       </Side>
       <Side
         kind="do"
         text="A 3px outline in ink. The lead colour still marks only the selected tile."
       >
-        <Transport focus="is-focus" />
+        <Stations focus="is-focus" />
       </Side>
     </div>
   );
@@ -112,10 +112,10 @@ export function FocusPair() {
 
 function Extras({ raised = false }: { raised?: boolean }) {
   return (
-    <ToggleGroup multiple value={["bicycle"]} className={raised ? "is-raised" : undefined}>
-      <ToggleGroupItem value="bicycle">Bicycle</ToggleGroupItem>
-      <ToggleGroupItem value="pram">Pram</ToggleGroupItem>
-      <ToggleGroupItem value="pet">Pet</ToggleGroupItem>
+    <ToggleGroup multiple value={["shot"]} className={raised ? "is-raised" : undefined}>
+      <ToggleGroupItem value="shot">Extra shot</ToggleGroupItem>
+      <ToggleGroupItem value="syrup">Syrup</ToggleGroupItem>
+      <ToggleGroupItem value="cream">Cream</ToggleGroupItem>
     </ToggleGroup>
   );
 }
@@ -133,7 +133,11 @@ export function SelectedPair() {
   );
 }
 
-const extras = [{ label: "Bicycle", on: true }, { label: "Pram" }, { label: "Pet", on: true }];
+const extras = [
+  { label: "Extra shot", on: true },
+  { label: "Syrup" },
+  { label: "Cream", on: true },
+];
 
 /** A menu drawn open and in place, since a real one floats above the page. */
 function ExtrasMenu({ bare = false }: { bare?: boolean }) {

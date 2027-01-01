@@ -17,24 +17,24 @@ import {
 export default function Example() {
   return (
     <Sheet>
-      <SheetTrigger render={<Button variant="secondary" />}>Route filters</SheetTrigger>
+      <SheetTrigger render={<Button variant="secondary" />}>Menu filters</SheetTrigger>
       <SheetContent side="right" keepMounted>
         <SheetHeader>
-          <SheetTitle>Route filters</SheetTitle>
-          <SheetDescription>Choose which services to include.</SheetDescription>
+          <SheetTitle>Menu filters</SheetTitle>
+          <SheetDescription>Choose what to show.</SheetDescription>
         </SheetHeader>
         <div className="grid gap-3 px-4">
           <Label>
             <Checkbox defaultChecked />
-            Trains
+            Drinks
           </Label>
           <Label>
             <Checkbox defaultChecked />
-            Ferries
+            Bakery
           </Label>
           <Label>
             <Checkbox />
-            Night buses
+            Lunch
           </Label>
         </div>
         <SheetFooter>

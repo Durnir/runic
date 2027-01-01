@@ -7,8 +7,8 @@ export default function Example() {
     <div className="flex items-end gap-6">
       {(["sm", "default", "lg"] as const).map((size) => (
         <div key={size} className="grid justify-items-center gap-2">
-          <Avatar size={size} role="img" aria-label="Ingrid Dahl">
-            <AvatarFallback>ID</AvatarFallback>
+          <Avatar size={size} role="img" aria-label="Priya Nair">
+            <AvatarFallback>PN</AvatarFallback>
           </Avatar>
           <span className="font-rush-mono text-xs text-rush-secondary">{size}</span>
         </div>

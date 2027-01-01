@@ -18,17 +18,17 @@ import {
 import { IconColumns3 } from "@tabler/icons-react";
 import { useState } from "react";
 
-const columns = ["Departs", "Pier", "Seats left"] as const;
+const columns = ["Starts", "Station", "Hours"] as const;
 type Column = (typeof columns)[number];
 
-const crossings: ({ to: string } & Record<Column, string>)[] = [
-  { to: "Vaxholm", Departs: "07:30", Pier: "3", "Seats left": "42" },
-  { to: "Sandhamn", Departs: "09:40", Pier: "1", "Seats left": "8" },
-  { to: "Utö", Departs: "11:05", Pier: "2", "Seats left": "61" },
+const shifts: ({ name: string } & Record<Column, string>)[] = [
+  { name: "Maja Lind", Starts: "06:30", Station: "Bar", Hours: "8" },
+  { name: "Jonas Okafor", Starts: "07:00", Station: "Kitchen", Hours: "8" },
+  { name: "Priya Nair", Starts: "10:15", Station: "Tables", Hours: "6" },
 ];
 
 export default function Example() {
-  const [shown, setShown] = useState<Column[]>(["Departs", "Seats left"]);
+  const [shown, setShown] = useState<Column[]>(["Starts", "Hours"]);
   const visible = columns.filter((column) => shown.includes(column));
   return (
     <div className="grid w-full max-w-lg gap-2">
@@ -58,10 +58,10 @@ export default function Example() {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-      <Table density="compact" aria-label="Crossings">
+      <Table density="compact" aria-label="Friday’s shifts">
         <TableHeader>
           <TableRow>
-            <TableHead scope="col">To</TableHead>
+            <TableHead scope="col">Name</TableHead>
             {visible.map((column) => (
               <TableHead key={column} scope="col">
                 {column}
@@ -70,12 +70,12 @@ export default function Example() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {crossings.map((crossing) => (
-            <TableRow key={crossing.to}>
-              <TableCell>{crossing.to}</TableCell>
+          {shifts.map((shift) => (
+            <TableRow key={shift.name}>
+              <TableCell>{shift.name}</TableCell>
               {visible.map((column) => (
                 <TableCell key={column} className="tabular-nums">
-                  {crossing[column]}
+                  {shift[column]}
                 </TableCell>
               ))}
             </TableRow>

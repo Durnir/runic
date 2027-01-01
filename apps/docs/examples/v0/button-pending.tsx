@@ -12,7 +12,7 @@ export default function Example() {
     // Stands in for a request to your server.
     const request = setTimeout(() => {
       setPending(false);
-      setStatus("Trip saved.");
+      setStatus("Menu saved.");
     }, 1500);
     return () => clearTimeout(request);
   }, [pending]);
@@ -22,12 +22,12 @@ export default function Example() {
       className="grid w-full max-w-xs gap-3"
       onSubmit={(event) => {
         event.preventDefault();
-        setStatus("Saving your trip…");
+        setStatus("Saving your menu…");
         setPending(true);
       }}
     >
-      <Field label="Trip name">
-        <Input name="trip" defaultValue="Midsummer on Utö" required />
+      <Field label="Menu name">
+        <Input name="menu" defaultValue="Winter lunch" required />
       </Field>
       <div className="flex flex-wrap items-center gap-3">
         <Button
@@ -36,7 +36,7 @@ export default function Example() {
           focusableWhenDisabled
           lead={pending ? <Spinner aria-hidden="true" /> : <IconCheck />}
         >
-          {pending ? "Saving…" : "Save trip"}
+          {pending ? "Saving…" : "Save menu"}
         </Button>
         <p role="status" className="min-h-5 text-sm text-rush-secondary">
           {status}

@@ -9,7 +9,7 @@ export default function Example() {
   return (
     <Toggle pressed={saved} onPressedChange={setSaved}>
       <IconBookmark aria-hidden="true" fill={saved ? "currentColor" : "none"} />
-      Save route
+      Save recipe
     </Toggle>
   );
 }

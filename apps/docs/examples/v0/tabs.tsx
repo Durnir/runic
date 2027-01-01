@@ -4,13 +4,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/rushui";
 
 export default function Example() {
   return (
-    <Tabs defaultValue="out" className="w-full max-w-xs">
-      <TabsList aria-label="Journey">
-        <TabsTrigger value="out">Outbound</TabsTrigger>
-        <TabsTrigger value="back">Return</TabsTrigger>
+    <Tabs defaultValue="today" className="w-full max-w-xs">
+      <TabsList aria-label="Shifts">
+        <TabsTrigger value="today">Today</TabsTrigger>
+        <TabsTrigger value="tomorrow">Tomorrow</TabsTrigger>
       </TabsList>
-      <TabsContent value="out">Bergen to Oslo · 07:15</TabsContent>
-      <TabsContent value="back">Oslo to Bergen · 17:30</TabsContent>
+      <TabsContent value="today">Maja opens at 06:30.</TabsContent>
+      <TabsContent value="tomorrow">Jonas opens at 07:30.</TabsContent>
     </Tabs>
   );
 }

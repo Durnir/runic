@@ -20,31 +20,31 @@ test("selects and toggles settings by keyboard", async ({ page }) => {
   await expect(toggle).not.toBeChecked();
 });
 
-test("selects a port and filters destinations", async ({ page }) => {
+test("selects a station and filters the menu", async ({ page }) => {
   await page.goto(`${root}select`);
-  const port = page.locator("article").getByRole("combobox", { name: "Departure port" });
-  await port.press("Space");
-  await expect(page.getByRole("option", { name: "Bergen" })).toBeVisible();
+  const station = page.locator("article").getByRole("combobox", { name: "Station" });
+  await station.press("Space");
+  await expect(page.getByRole("option", { name: "Bar" })).toBeVisible();
   await page.keyboard.press("End");
   await page.keyboard.press("Enter");
-  await expect(port).toHaveText("Tromsø");
+  await expect(station).toHaveText("Tables");
   await page.goto(`${root}combobox`);
-  const city = page.getByRole("combobox", { name: "Destination" });
-  await city.fill("zzz");
-  await expect(page.getByText("No matching cities")).toBeVisible();
-  await city.fill("berg");
+  const item = page.getByRole("combobox", { name: "Menu item" });
+  await item.fill("zzz");
+  await expect(page.getByText("No matching items")).toBeVisible();
+  await item.fill("latte");
   await expect(page.getByRole("option")).toHaveCount(1);
-  await city.press("ArrowDown");
-  await city.press("Enter");
-  await expect(city).toHaveValue("Bergen");
+  await item.press("ArrowDown");
+  await item.press("Enter");
+  await expect(item).toHaveValue("Oat latte");
 });
 
 for (const [slug, trigger, role] of [
-  ["dialog", "View itinerary", "dialog"],
-  ["alert-dialog", "Archive route", "alertdialog"],
-  ["sheet", "Route filters", "dialog"],
-  ["popover", "Fare details", "dialog"],
-  ["dropdown-menu", "Map layers", "menu"],
+  ["dialog", "View order", "dialog"],
+  ["alert-dialog", "Archive menu", "alertdialog"],
+  ["sheet", "Menu filters", "dialog"],
+  ["popover", "Allergens", "dialog"],
+  ["dropdown-menu", "Schedule view", "menu"],
 ] as const) {
   test(`${slug} returns focus after Escape`, async ({ page }) => {
     await page.goto(root + slug);
@@ -59,22 +59,22 @@ for (const [slug, trigger, role] of [
 }
 test("confirms and restores an archive", async ({ page }) => {
   await page.goto(`${root}alert-dialog`);
-  await page.getByText("Archive route").click();
+  await page.getByText("Archive menu").click();
   await page.getByRole("button", { name: "Archive", exact: true }).click();
-  await page.getByText("Restore route").click();
-  await expect(page.getByText("Archive route")).toBeVisible();
+  await page.getByText("Restore menu").click();
+  await expect(page.getByText("Archive menu")).toBeVisible();
 });
-test("changes map layers from the menu", async ({ page }) => {
+test("changes what the schedule shows from the menu", async ({ page }) => {
   await page.goto(`${root}dropdown-menu`);
-  await page.getByRole("button", { name: "Map layers" }).click();
-  await page.getByRole("menuitemcheckbox", { name: "Ferry routes" }).click();
-  await expect(page.getByText("2 of 2 layers visible")).toBeVisible();
+  await page.getByRole("button", { name: "Schedule view" }).click();
+  await page.getByRole("menuitemcheckbox", { name: "Open shifts" }).click();
+  await expect(page.getByText("2 of 2 details shown")).toBeVisible();
 });
 test("opens a tooltip with an accessible description", async ({ page }) => {
   await page.goto(`${root}tooltip`);
-  await page.getByRole("button", { name: "Save route" }).hover();
+  await page.getByRole("button", { name: "Save recipe" }).hover();
   await expect(page.getByRole("tooltip")).toHaveText("Add to favourites");
-  await expect(page.getByRole("button", { name: "Save route" })).toHaveAccessibleDescription(
+  await expect(page.getByRole("button", { name: "Save recipe" })).toHaveAccessibleDescription(
     "Add to favourites",
   );
   await page.keyboard.press("Escape");
@@ -85,10 +85,12 @@ test("renders separators and navigates between tabs", async ({ page }) => {
   await expect(page.getByRole("separator")).toHaveCSS("height", "1px");
   await page.goto(`${root}tabs`);
   await expect(page.locator('[data-slot="tabs"]').first()).toHaveCSS("flex-direction", "column");
-  await page.getByRole("tab", { name: "Outbound" }).press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Return" })).toBeFocused();
+  await page.getByRole("tab", { name: "Today" }).press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Tomorrow" })).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("tabpanel", { name: "Return" })).toHaveText("Oslo to Bergen · 17:30");
+  await expect(page.getByRole("tabpanel", { name: "Tomorrow" })).toHaveText(
+    "Jonas opens at 07:30.",
+  );
 });
 test("compact navigation keeps example source on screen", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 760 });
@@ -104,25 +106,25 @@ test("compact navigation keeps example source on screen", async ({ page }) => {
 test("opens sections by keyboard and honours reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${root}accordion`);
-  const first = page.getByRole("button", { name: "When does boarding start?" });
-  const next = page.getByRole("button", { name: "Can I bring a bicycle?" });
+  const first = page.getByRole("button", { name: "Do I need to book a table?" });
+  const next = page.getByRole("button", { name: "Can I bring my dog?" });
   await expect(first).toHaveAttribute("aria-expanded", "true");
   await first.press("Tab");
   await expect(next).toBeFocused();
   await next.press("Enter");
   await expect(first).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("region", { name: "Can I bring a bicycle?" })).toHaveCSS(
+  await expect(page.getByRole("region", { name: "Can I bring my dog?" })).toHaveCSS(
     "transition-duration",
     "0s",
   );
   await next.press("Space");
   await expect(next).toHaveAttribute("aria-expanded", "false");
   await page.goto(`${root}collapsible`);
-  const stops = page.getByRole("button", { name: "3 stops" });
-  await stops.press("Space");
-  await expect(page.getByText("Voss")).toBeVisible();
-  await stops.press("Enter");
-  await expect(page.getByText("Voss")).toBeHidden();
+  const items = page.getByRole("button", { name: "3 items" });
+  await items.press("Space");
+  await expect(page.getByText("Cheese scone")).toBeVisible();
+  await items.press("Enter");
+  await expect(page.getByText("Cheese scone")).toBeHidden();
 });
 
 test("fills the lead and turns the chevron of an open section", async ({ page }) => {
@@ -130,8 +132,8 @@ test("fills the lead and turns the chevron of an open section", async ({ page })
   await page.goto(`${root}accordion`);
   const lead = await token(page, "lead");
   const plain = await token(page, "muted");
-  const open = page.getByRole("button", { name: "When does boarding start?" });
-  const closed = page.getByRole("button", { name: "Can I change my departure?" });
+  const open = page.getByRole("button", { name: "Do I need to book a table?" });
+  const closed = page.getByRole("button", { name: "Can I change my order?" });
   const tile = (header: Locator) => header.locator('[data-slot="accordion-lead"]');
   await expect(tile(open)).toHaveCSS("background-color", lead);
   await expect(open.locator("svg")).toHaveCSS("rotate", "180deg");
@@ -147,24 +149,24 @@ test("fills the lead and turns the chevron of an open section", async ({ page })
   // The ring goes round both tiles.
   await open.focus();
   await page.keyboard.press("Tab");
-  const focused = page.getByRole("button", { name: "Can I bring a bicycle?" });
+  const focused = page.getByRole("button", { name: "Can I bring my dog?" });
   await expect(focused).toHaveCSS("outline-width", "3px");
   await expect(focused).toHaveCSS("outline-color", await token(page, "ink"));
   await expect(focused).toHaveCSS("outline-offset", "2px");
 
   await page.goto(`${root}collapsible`);
-  const stops = page.getByRole("button", { name: "3 stops" });
-  await expect(stops.locator("svg")).toHaveCount(1);
-  await stops.click();
-  await expect(stops.locator('[data-slot="button-lead"]')).toHaveCSS("background-color", lead);
-  await expect(stops.locator("svg")).toHaveCSS("rotate", "180deg");
+  const items = page.getByRole("button", { name: "3 items" });
+  await expect(items.locator("svg")).toHaveCount(1);
+  await items.click();
+  await expect(items.locator('[data-slot="button-lead"]')).toHaveCSS("background-color", lead);
+  await expect(items.locator("svg")).toHaveCSS("rotate", "180deg");
 });
 
 test("keeps a disabled section's header readable and the headers on the density", async ({
   page,
 }) => {
   await page.goto(`${root}accordion`);
-  const header = page.getByRole("button", { name: "Café on board" });
+  const header = page.getByRole("button", { name: "Garden tables" });
   await expect(header).toBeDisabled();
   await expect(header).toHaveCSS("opacity", "1");
   for (const colorScheme of ["light", "dark"] as const) {
@@ -175,7 +177,7 @@ test("keeps a disabled section's header readable and the headers on the density"
     const [a, b] = await paint(page, [text, tile]);
     expect(contrast(a, b), colorScheme).toBeGreaterThanOrEqual(4.5);
   }
-  const first = page.getByRole("button", { name: "When does boarding start?" });
+  const first = page.getByRole("button", { name: "Do I need to book a table?" });
   expect((await first.boundingBox())?.height).toBe(44);
   await page.evaluate(() => {
     document.documentElement.dataset.rushDensity = "compact";
@@ -190,8 +192,8 @@ test("draws keys as tiles in a tint of the text around them", async ({ page }) =
   await expect(keys.first()).toHaveCSS("border-top-width", "0px");
   const [command, letter] = [await keys.nth(0).boundingBox(), await keys.nth(1).boundingBox()];
   expect(Math.round((letter?.x ?? 0) - (command?.x ?? 0) - (command?.width ?? 0))).toBe(3);
-  await page.getByRole("button", { name: "Map view" }).click();
-  const shortcut = page.getByRole("menuitem", { name: "Zoom in" }).locator('[data-slot="kbd"]');
+  await page.getByRole("button", { name: "Edit order" }).click();
+  const shortcut = page.getByRole("menuitem", { name: "Add another" }).locator('[data-slot="kbd"]');
   await expect(shortcut).toBeVisible();
   // The tint is see-through, so a key stands out on whatever tile it is on.
   const alpha = await shortcut.evaluate((el) => {
@@ -205,30 +207,30 @@ test("draws keys as tiles in a tint of the text around them", async ({ page }) =
 
 test("moves each slider thumb independently and reports the new range", async ({ page }) => {
   await page.goto(`${root}slider`);
-  const low = page.getByRole("slider", { name: "Minimum duration" });
-  const high = page.getByRole("slider", { name: "Maximum duration" });
+  const low = page.getByRole("slider", { name: "Shortest shift" });
+  const high = page.getByRole("slider", { name: "Longest shift" });
   await low.press("ArrowRight");
   await expect(low).toHaveAttribute("aria-valuetext", "3 hours");
   await high.press("End");
   await expect(high).toHaveValue("12");
-  await expect(page.getByText("3–12 h")).toBeVisible();
+  await expect(page.getByText("3 to 12 h")).toBeVisible();
   await low.press("End");
   await expect(low).toHaveValue("11");
 });
 
 test("toggles saved state and navigates a group by keyboard", async ({ page }) => {
   await page.goto(`${root}toggle`);
-  const save = page.getByRole("button", { name: "Save route" });
+  const save = page.getByRole("button", { name: "Save recipe" });
   await save.press("Space");
   await expect(save).toHaveAttribute("aria-pressed", "true");
   await page.goto(`${root}toggle-group`);
-  const train = page.getByRole("button", { name: "Train" });
-  const ferry = page.getByRole("button", { name: "Ferry" });
-  await train.press("ArrowRight");
-  await expect(ferry).toBeFocused();
-  await ferry.press("Space");
-  await expect(ferry).toHaveAttribute("aria-pressed", "false");
-  await expect(train).toHaveAttribute("aria-pressed", "true");
+  const drinks = page.getByRole("button", { name: "Drinks" });
+  const bakery = page.getByRole("button", { name: "Bakery" });
+  await drinks.press("ArrowRight");
+  await expect(bakery).toBeFocused();
+  await bakery.press("Space");
+  await expect(bakery).toHaveAttribute("aria-pressed", "false");
+  await expect(drinks).toHaveAttribute("aria-pressed", "true");
 });
 
 test("reports completed downloads and shows a stationary spinner under reduced motion", async ({
@@ -236,7 +238,7 @@ test("reports completed downloads and shows a stationary spinner under reduced m
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${root}progress`);
-  const bar = page.getByRole("progressbar", { name: "Map download" });
+  const bar = page.getByRole("progressbar", { name: "Menu upload" });
   const step = page.getByRole("button", { name: "Advance" });
   await expect(bar).toHaveAttribute("aria-valuenow", "60");
   await step.click();
@@ -253,10 +255,10 @@ test("uses page links and browser history and preserves a versioned breadcrumb",
   page,
 }) => {
   await page.goto(`${root}pagination`);
-  const pages = page.getByRole("navigation", { name: "Departures" });
+  const pages = page.getByRole("navigation", { name: "Daily shifts" });
   await pages.getByRole("link", { name: "Next" }).click();
   await expect(pages.getByRole("link", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
-  await expect(page.getByText(/Oslo to Trondheim/)).toBeVisible();
+  await expect(page.getByText(/Jonas opens/)).toBeVisible();
   await page.goBack();
   await expect(pages.getByRole("link", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
   await page.goto(`${root}breadcrumb`);
@@ -291,7 +293,7 @@ test("keeps the selected component in view and keyboard hints visible on mobile"
 test("fills the current page with the lead and marks it with an ink edge", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto(`${root}pagination`);
-  const pages = page.getByRole("navigation", { name: "Departures" });
+  const pages = page.getByRole("navigation", { name: "Daily shifts" });
   const current = pages.getByRole("link", { name: "Page 1" });
   const other = pages.getByRole("link", { name: "Page 2" });
   const fill = (link: typeof current) => link.locator('[data-slot="tile-mark"]');
@@ -307,41 +309,41 @@ test("fills the current page with the lead and marks it with an ink edge", async
 test("compact controls line up in a toolbar and fit a compact table row", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${root}table`);
-  const toolbar = page.getByRole("search", { name: "Crossings" });
+  const toolbar = page.getByRole("search", { name: "Menu items" });
   const height = async (locator: Locator) => (await locator.boundingBox())?.height;
   for (const control of [
-    toolbar.getByRole("searchbox", { name: "Find a crossing" }),
-    toolbar.getByRole("combobox", { name: "Harbour" }),
+    toolbar.getByRole("searchbox", { name: "Find an item" }),
+    toolbar.getByRole("combobox", { name: "Section" }),
     toolbar.getByRole("button", { name: "Today" }),
     toolbar.getByRole("button", { name: "Export" }),
   ]) {
     expect(await height(control)).toBe(36);
   }
-  const table = page.getByRole("table", { name: "Crossings" });
-  const row = table.getByRole("row", { name: /FL-204/ });
+  const table = page.getByRole("table", { name: "Menu items" });
+  const row = table.getByRole("row", { name: /Porridge/ });
   for (const control of [
     row.getByRole("checkbox"),
     row.getByRole("switch"),
-    row.getByRole("button", { name: "More for FL-204" }),
+    row.getByRole("button", { name: "Add 10 to Porridge" }),
   ]) {
     expect(await height(control)).toBe(28);
   }
   expect(await height(row)).toBe(36);
 
   // The toolbar filters the rows, and the header checkbox follows the rows on screen.
-  await toolbar.getByRole("combobox", { name: "Harbour" }).click();
-  const option = page.getByRole("option", { name: "Sandhamn" });
+  await toolbar.getByRole("combobox", { name: "Section" }).click();
+  const option = page.getByRole("option", { name: "Bakery" });
   await expect.poll(() => height(option)).toBe(32);
   await option.click();
   await expect(table.getByRole("row")).toHaveCount(3);
-  await table.getByRole("checkbox", { name: "Select every crossing shown" }).click();
+  await table.getByRole("checkbox", { name: "Select every item shown" }).click();
   await expect(page.getByText("2 of 2 selected")).toBeVisible();
-  await expect(table.getByRole("row", { name: /FL-216/ })).toHaveAttribute(
+  await expect(table.getByRole("row", { name: /Cheese scone/ })).toHaveAttribute(
     "data-state",
     "selected",
   );
   await toolbar.getByRole("searchbox").fill("nowhere");
-  await expect(table.getByText(/No crossings match/)).toBeVisible();
+  await expect(table.getByText(/No items match/)).toBeVisible();
 });
 
 test("reads a slot's title and subtitle apart and colours its title", async ({ page }) => {
@@ -565,16 +567,16 @@ test("density sets every control, and open lists follow the page", async ({ page
   await page.goto("/docs/v0/theming");
   for (const [density, size] of Object.entries(sizes)) {
     const part = page.getByRole("region", { name: density });
-    expect(await height(part.getByRole("button", { name: "Find trip" })), density).toBe(
+    expect(await height(part.getByRole("button", { name: "Add shift" })), density).toBe(
       size.control,
     );
     expect(await height(part.getByRole("button", { name: "Clear" }))).toBe(size.control);
-    expect(await height(part.getByRole("textbox", { name: "Booking code" }))).toBe(size.field);
+    expect(await height(part.getByRole("textbox", { name: "Start time" }))).toBe(size.field);
     expect(await height(part.getByRole("checkbox"))).toBe(size.box);
-    const harbour = part.getByRole("combobox", { name: "Arrival harbour" });
-    expect(await height(harbour)).toBe(size.field);
-    await harbour.click();
-    await expect.poll(() => height(page.getByRole("option", { name: "Utö" }))).toBe(size.option);
+    const station = part.getByRole("combobox", { name: "Station" });
+    expect(await height(station)).toBe(size.field);
+    await station.click();
+    await expect.poll(() => height(page.getByRole("option", { name: "Tables" }))).toBe(size.option);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("option")).toHaveCount(0);
   }
@@ -594,10 +596,10 @@ test("density sets every control, and open lists follow the page", async ({ page
     await page.goto(`${root}combobox`);
     await page.getByRole("button", { name: "Show options" }).first().click();
     await expect
-      .poll(() => height(page.getByRole("option", { name: "Oslo" })), density)
+      .poll(() => height(page.getByRole("option", { name: "Flat white" })), density)
       .toBe(size.option);
     await page.goto(`${root}table`);
-    const departures = page.locator("article table").first();
-    expect(await height(departures.getByRole("row", { name: /Oslo/ })), density).toBe(size.row);
+    const shifts = page.locator("article table").first();
+    expect(await height(shifts.getByRole("row", { name: /Maja/ })), density).toBe(size.row);
   }
 });

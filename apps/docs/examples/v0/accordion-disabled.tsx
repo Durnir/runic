@@ -5,21 +5,21 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@d
 export default function Example() {
   return (
     <Accordion className="max-w-md">
-      <AccordionItem value="timetable">
-        <AccordionTrigger>Sandhamn timetable</AccordionTrigger>
+      <AccordionItem value="hours">
+        <AccordionTrigger>Opening hours</AccordionTrigger>
         <AccordionContent>
-          Boats leave Strömkajen several times a day in summer and twice a day in winter.
+          We open at 07:00 on weekdays and at 08:00 on Saturday. We are closed on Sunday.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="luggage">
-        <AccordionTrigger>Bicycles and luggage</AccordionTrigger>
+      <AccordionItem value="access">
+        <AccordionTrigger>Prams and wheelchairs</AccordionTrigger>
         <AccordionContent>
-          Leave bicycles on the rack at the bow. Large bags go on the shelves by the door.
+          The side door has no step. There is room for a pram or a wheelchair at every window table.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="cafe" disabled>
-        <AccordionTrigger>Café on board (closed for the winter)</AccordionTrigger>
-        <AccordionContent>Coffee, cinnamon buns and sandwiches on every sailing.</AccordionContent>
+      <AccordionItem value="garden" disabled>
+        <AccordionTrigger>Garden tables (closed for the winter)</AccordionTrigger>
+        <AccordionContent>Eight tables behind the café, first come, first served.</AccordionContent>
       </AccordionItem>
     </Accordion>
   );

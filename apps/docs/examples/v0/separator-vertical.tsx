@@ -6,15 +6,15 @@ export default function Example() {
   return (
     <div className="grid justify-items-center gap-4 text-sm">
       <div className="flex items-center gap-3">
-        <span className="font-rush-mono tabular-nums">08:15</span>
+        <span className="font-rush-mono tabular-nums">06:30</span>
         <Separator orientation="vertical" aria-hidden="true" />
-        <span>1 h 5 min</span>
+        <span>8 hours</span>
         <Separator orientation="vertical" aria-hidden="true" />
-        <span>Pier 16</span>
+        <span>Bar</span>
       </div>
       <div className="flex items-center gap-1">
         <Button size="sm" variant="ghost">
-          Save route
+          Swap shift
         </Button>
         <Button size="sm" variant="ghost">
           Share

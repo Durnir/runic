@@ -21,11 +21,11 @@ describe("Button lead", () => {
   it("gives main and destructive buttons a second tile that screen readers skip", () => {
     const view = render(
       <>
-        <Button>Book</Button>
-        <Button variant="destructive">Cancel trip</Button>
+        <Button>Order</Button>
+        <Button variant="destructive">Cancel order</Button>
       </>,
     );
-    for (const name of ["Book", "Cancel trip"]) {
+    for (const name of ["Order", "Cancel order"]) {
       const button = view.getByRole("button", { name });
       expect(button.hasAttribute("data-lead")).toBe(true);
       expect(leadOf(button)?.getAttribute("aria-hidden")).toBe("true");
@@ -67,7 +67,7 @@ describe("Button lead", () => {
 describe("Field", () => {
   it("names the control and links its hint and error", () => {
     const view = render(
-      <Field label="Email" description="For your ticket." error="Enter an email address.">
+      <Field label="Email" description="For your receipt." error="Enter an email address.">
         <Input name="email" />
       </Field>,
     );
@@ -76,7 +76,7 @@ describe("Field", () => {
     const described = (input.getAttribute("aria-describedby") ?? "")
       .split(" ")
       .map((id) => document.getElementById(id)?.textContent);
-    expect(described).toContain("For your ticket.");
+    expect(described).toContain("For your receipt.");
     expect(described).toContain("Enter an email address.");
   });
   it("is valid with no error, and shows a lead only when it has one", () => {
@@ -108,7 +108,7 @@ describe("Field", () => {
           </Select>
         </Field>
         <Field label="City">
-          <Combobox items={["Bergen"]}>
+          <Combobox items={["Flat white"]}>
             <ComboboxInput triggerLabel="Show cities" />
           </Combobox>
         </Field>
@@ -122,8 +122,8 @@ describe("Field", () => {
 
 it("names a radio option by its choice and describes it with the rest of the row", () => {
   const view = render(
-    <RadioGroup aria-label="Departure" name="departure" defaultValue="0730">
-      <RadioGroupOption value="0730" description="Arrives 12:30" detail="NOK 590">
+    <RadioGroup aria-label="Start time" name="start" defaultValue="0730">
+      <RadioGroupOption value="0730" description="Bar, 8 hours" detail="Open">
         07:30
       </RadioGroupOption>
       <RadioGroupOption value="1115">11:15</RadioGroupOption>
@@ -133,7 +133,7 @@ it("names a radio option by its choice and describes it with the rest of the row
   const described = (early.getAttribute("aria-describedby") ?? "")
     .split(" ")
     .map((id) => document.getElementById(id)?.textContent);
-  expect(described).toEqual(["Arrives 12:30", "NOK 590"]);
+  expect(described).toEqual(["Bar, 8 hours", "Open"]);
   const late = view.getByRole("radio", { name: "11:15" });
   expect(late.hasAttribute("aria-describedby")).toBe(false);
   // The whole row is the target.

@@ -7,7 +7,7 @@ export default function Example() {
   return (
     <div className="grid max-w-sm gap-3 text-sm">
       <p>
-        Press <Kbd>Esc</Kbd> to close the route map.
+        Press <Kbd>Esc</Kbd> to close the order.
       </p>
       <p>
         Use{" "}
@@ -20,7 +20,7 @@ export default function Example() {
           <IconArrowRight aria-hidden="true" />
           <span className="sr-only">Right arrow</span>
         </Kbd>{" "}
-        to move between departures.
+        to move between days.
       </p>
       <p>
         Press{" "}

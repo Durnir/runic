@@ -5,30 +5,30 @@ import { Button, Checkbox, Label, RadioGroup, RadioGroupItem, Switch } from "@du
 export default function Example() {
   return (
     <div className="flex flex-wrap items-start justify-center gap-x-14 gap-y-8">
-      <RadioGroup name="crossing" defaultValue="vaxholm" aria-label="Crossing">
+      <RadioGroup name="drink" defaultValue="flat-white" aria-label="Drink">
         <Label>
-          <RadioGroupItem value="vaxholm" />
-          Vaxholm
+          <RadioGroupItem value="flat-white" />
+          Flat white
         </Label>
         <Label>
-          <RadioGroupItem value="sandhamn" />
-          Sandhamn
+          <RadioGroupItem value="oat-latte" />
+          Oat latte
         </Label>
         <Label>
-          <RadioGroupItem value="uto" />
-          Utö
+          <RadioGroupItem value="earl-grey" />
+          Earl Grey
         </Label>
       </RadioGroup>
       <div className="grid gap-3">
         <Label>
-          <Checkbox name="bicycle" defaultChecked />
-          Bring a bicycle
+          <Checkbox name="shot" defaultChecked />
+          Extra shot
         </Label>
         <Label>
-          <Switch name="alerts" />
-          Delay alerts
+          <Switch name="text" />
+          Text me when ready
         </Label>
-        <Button size="sm">Book crossing</Button>
+        <Button size="sm">Place order</Button>
       </div>
     </div>
   );

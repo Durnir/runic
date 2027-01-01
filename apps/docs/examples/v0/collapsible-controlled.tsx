@@ -11,14 +11,14 @@ import {
 import { useRef, useState } from "react";
 
 const options = [
-  { value: "0", label: "No bicycles" },
-  { value: "1", label: "One bicycle" },
-  { value: "2", label: "Two bicycles" },
+  { value: "whole", label: "Whole" },
+  { value: "skimmed", label: "Semi-skimmed" },
+  { value: "oat", label: "Oat" },
 ];
 
 export default function Example() {
   const [open, setOpen] = useState(false);
-  const [bicycles, setBicycles] = useState("0");
+  const [milk, setMilk] = useState("whole");
   const trigger = useRef<HTMLButtonElement>(null);
   function done() {
     setOpen(false);
@@ -29,15 +29,15 @@ export default function Example() {
     <Collapsible open={open} onOpenChange={setOpen} className="w-full max-w-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          Bicycles: <strong>{options.find((option) => option.value === bicycles)?.label}</strong>
+          Milk: <strong>{options.find((option) => option.value === milk)?.label}</strong>
         </span>
-        <CollapsibleTrigger ref={trigger} aria-label="Change bicycles">
+        <CollapsibleTrigger ref={trigger} aria-label="Change milk">
           Change
         </CollapsibleTrigger>
       </div>
       <CollapsibleContent>
         <div className="grid justify-items-start gap-4 pt-3">
-          <RadioGroup aria-label="Bicycles" value={bicycles} onValueChange={setBicycles}>
+          <RadioGroup aria-label="Milk" value={milk} onValueChange={setMilk}>
             {options.map((option) => (
               <RadioGroupOption key={option.value} value={option.value}>
                 {option.label}

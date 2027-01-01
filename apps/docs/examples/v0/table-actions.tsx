@@ -13,9 +13,9 @@ import {
 import { IconPencil, IconTrash } from "@tabler/icons-react";
 
 const bookings = [
-  { name: "Ingrid Dahl", to: "Vaxholm", time: "08:15" },
-  { name: "Mikael Berg", to: "Sandhamn", time: "09:40" },
-  { name: "Sanna Lind", to: "Utö", time: "11:05" },
+  { name: "Nina Price", guests: 6, time: "10:30" },
+  { name: "Owen Hall", guests: 2, time: "11:15" },
+  { name: "Farah Aziz", guests: 4, time: "12:45" },
 ];
 
 export default function Example() {
@@ -25,19 +25,19 @@ export default function Example() {
         <TableCaption>Saturday’s bookings.</TableCaption>
         <TableHeader>
           <TableRow>
-            <TableHead scope="col">Passenger</TableHead>
-            <TableHead scope="col">To</TableHead>
-            <TableHead scope="col">Departs</TableHead>
+            <TableHead scope="col">Name</TableHead>
+            <TableHead scope="col">Guests</TableHead>
+            <TableHead scope="col">Time</TableHead>
             <TableHead scope="col" className="text-right">
               <span className="sr-only">Actions</span>
             </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {bookings.map(({ name, to, time }) => (
+          {bookings.map(({ name, guests, time }) => (
             <TableRow key={name}>
               <TableCell>{name}</TableCell>
-              <TableCell>{to}</TableCell>
+              <TableCell className="tabular-nums">{guests}</TableCell>
               <TableCell className="tabular-nums">{time}</TableCell>
               <TableCell className="text-right">
                 <div className="inline-flex gap-(--rush-gap)">

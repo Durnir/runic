@@ -16,26 +16,26 @@ import {
 export default function Example() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="secondary" />}>Map view</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="secondary" />}>Edit order</DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuItem aria-keyshortcuts="+">
-          Zoom in
+          Add another
           <DropdownMenuShortcut aria-hidden="true">
             <Kbd>+</Kbd>
           </DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem aria-keyshortcuts="-">
-          Zoom out
+          Remove one
           <DropdownMenuShortcut aria-hidden="true">
             <Kbd>−</Kbd>
           </DropdownMenuShortcut>
         </DropdownMenuItem>
-        <DropdownMenuItem aria-keyshortcuts="Shift+L">
-          Show my location
+        <DropdownMenuItem aria-keyshortcuts="Shift+B">
+          Split the bill
           <DropdownMenuShortcut aria-hidden="true">
             <KbdGroup>
               <Kbd>Shift</Kbd>
-              <Kbd>L</Kbd>
+              <Kbd>B</Kbd>
             </KbdGroup>
           </DropdownMenuShortcut>
         </DropdownMenuItem>

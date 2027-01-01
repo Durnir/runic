@@ -5,12 +5,12 @@ import { useState } from "react";
 
 export default function Example() {
   const [view, setView] = useState(["week"]);
-  const [pier, setPier] = useState(["2"]);
+  const [station, setStation] = useState(["kitchen"]);
   return (
     <div className="flex flex-wrap items-start justify-center gap-10">
       {/* Keep one item on: ignore the change that would turn the last one off. */}
       <ToggleGroup
-        aria-label="Timetable view"
+        aria-label="Schedule view"
         value={view}
         onValueChange={(next) => next.length && setView(next)}
       >
@@ -19,19 +19,19 @@ export default function Example() {
         <ToggleGroupItem value="month">Month</ToggleGroupItem>
       </ToggleGroup>
       <ToggleGroup
-        aria-label="Departure pier"
+        aria-label="Station"
         orientation="vertical"
-        value={pier}
-        onValueChange={(next) => next.length && setPier(next)}
+        value={station}
+        onValueChange={(next) => next.length && setStation(next)}
       >
-        <ToggleGroupItem className="justify-start" value="1">
-          Pier 1
+        <ToggleGroupItem className="justify-start" value="bar">
+          Bar
         </ToggleGroupItem>
-        <ToggleGroupItem className="justify-start" value="2">
-          Pier 2
+        <ToggleGroupItem className="justify-start" value="kitchen">
+          Kitchen
         </ToggleGroupItem>
-        <ToggleGroupItem className="justify-start" value="3">
-          Pier 3
+        <ToggleGroupItem className="justify-start" value="tables">
+          Tables
         </ToggleGroupItem>
       </ToggleGroup>
     </div>

@@ -15,30 +15,30 @@ import {
 import { useState } from "react";
 
 export default function Example() {
-  const [rail, setRail] = useState(true);
-  const [ferry, setFerry] = useState(false);
-  const [style, setStyle] = useState("Terrain");
+  const [breaks, setBreaks] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [group, setGroup] = useState("Station");
   return (
     <div className="grid justify-items-center gap-3">
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="secondary" />}>
-          Map layers
+          Schedule view
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Transport</DropdownMenuLabel>
-            <DropdownMenuCheckboxItem checked={rail} onCheckedChange={setRail}>
-              Rail lines
+            <DropdownMenuLabel>Show</DropdownMenuLabel>
+            <DropdownMenuCheckboxItem checked={breaks} onCheckedChange={setBreaks}>
+              Breaks
             </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem checked={ferry} onCheckedChange={setFerry}>
-              Ferry routes
+            <DropdownMenuCheckboxItem checked={open} onCheckedChange={setOpen}>
+              Open shifts
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Map style</DropdownMenuLabel>
-            <DropdownMenuRadioGroup value={style} onValueChange={setStyle}>
-              {["Terrain", "Satellite", "Plain"].map((name) => (
+            <DropdownMenuLabel>Group by</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={group} onValueChange={setGroup}>
+              {["Station", "Person", "Day"].map((name) => (
                 <DropdownMenuRadioItem key={name} value={name} closeOnClick={false}>
                   {name}
                 </DropdownMenuRadioItem>
@@ -48,7 +48,7 @@ export default function Example() {
         </DropdownMenuContent>
       </DropdownMenu>
       <span role="status" className="text-sm text-rush-secondary">
-        {Number(rail) + Number(ferry)} of 2 layers visible on the {style.toLowerCase()} map
+        {Number(breaks) + Number(open)} of 2 details shown, grouped by {group.toLowerCase()}
       </span>
     </div>
   );

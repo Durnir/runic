@@ -4,23 +4,23 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@durnir/rushui";
 
 export default function Example() {
   return (
-    <Tabs defaultValue="itinerary" orientation="vertical" className="w-full max-w-md gap-4">
-      <TabsList aria-label="Trip details">
-        <TabsTrigger value="itinerary">Itinerary</TabsTrigger>
-        <TabsTrigger value="travellers">Travellers</TabsTrigger>
-        <TabsTrigger value="luggage">Luggage</TabsTrigger>
+    <Tabs defaultValue="table" orientation="vertical" className="w-full max-w-md gap-4">
+      <TabsList aria-label="Booking details">
+        <TabsTrigger value="table">Table</TabsTrigger>
+        <TabsTrigger value="guests">Guests</TabsTrigger>
+        <TabsTrigger value="notes">Notes</TabsTrigger>
       </TabsList>
-      <TabsContent value="itinerary" className="grid content-start gap-1">
-        <strong>Bergen to Oslo</strong>
-        <span className="text-rush-secondary">Saturday, 07:15 to 14:05. Direct train.</span>
+      <TabsContent value="table" className="grid content-start gap-1">
+        <strong>Saturday at 10:30</strong>
+        <span className="text-rush-secondary">Table 6 by the window, for 90 minutes.</span>
       </TabsContent>
-      <TabsContent value="travellers" className="grid content-start gap-1">
-        <strong>Two adults, one child</strong>
-        <span className="text-rush-secondary">Seats 14A to 14C in carriage 4.</span>
+      <TabsContent value="guests" className="grid content-start gap-1">
+        <strong>Four adults, two children</strong>
+        <span className="text-rush-secondary">One high chair at the end of the table.</span>
       </TabsContent>
-      <TabsContent value="luggage" className="grid content-start gap-1">
-        <strong>Three bags and a pair of skis</strong>
-        <span className="text-rush-secondary">Skis travel in the luggage rack by the doors.</span>
+      <TabsContent value="notes" className="grid content-start gap-1">
+        <strong>One nut allergy</strong>
+        <span className="text-rush-secondary">Keep their plates apart from the pastries.</span>
       </TabsContent>
     </Tabs>
   );

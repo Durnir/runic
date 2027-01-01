@@ -31,9 +31,9 @@ export default function Example() {
   return (
     <div className="grid w-full justify-items-center gap-4">
       <p aria-live="polite" className="text-sm">
-        Sailings from Strömkajen, page {page} of {total}
+        Orders this month, page {page} of {total}
       </p>
-      <Pagination aria-label="Sailing results">
+      <Pagination aria-label="Order history">
         <PaginationContent>
           <PaginationItem>
             <PaginationPrevious

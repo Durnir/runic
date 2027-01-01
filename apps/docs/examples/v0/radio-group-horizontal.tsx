@@ -6,21 +6,21 @@ export default function Example() {
   return (
     <RadioGroup
       render={<fieldset />}
-      name="seat"
+      name="table"
       defaultValue="window"
-      aria-labelledby="seat-legend"
+      aria-labelledby="table-legend"
     >
-      <legend id="seat-legend" className="mb-3 text-[0.9375rem] font-semibold">
-        Seat
+      <legend id="table-legend" className="mb-3 text-[0.9375rem] font-semibold">
+        Table
       </legend>
       <div className="flex flex-wrap gap-x-6 gap-y-3">
         <Label>
           <RadioGroupItem value="window" />
-          Window
+          By the window
         </Label>
         <Label>
-          <RadioGroupItem value="aisle" />
-          Aisle
+          <RadioGroupItem value="door" />
+          By the door
         </Label>
         <Label>
           <RadioGroupItem value="any" />

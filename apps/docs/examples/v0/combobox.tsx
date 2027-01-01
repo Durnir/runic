@@ -11,17 +11,24 @@ import {
 } from "@durnir/rushui";
 
 export default function Example() {
-  const cities = ["Bergen", "Helsinki", "Oslo", "Reykjavík", "Stockholm", "Tromsø"];
+  const menu = [
+    "Almond croissant",
+    "Cheese scone",
+    "Flat white",
+    "Leek soup",
+    "Oat latte",
+    "Pot of tea",
+  ];
   return (
-    <Field label="Destination" className="w-full max-w-xs">
-      <Combobox items={cities} name="destination">
-        <ComboboxInput placeholder="Find a city…" />
+    <Field label="Menu item" className="w-full max-w-xs">
+      <Combobox items={menu} name="item">
+        <ComboboxInput placeholder="Find an item…" />
         <ComboboxContent>
-          <ComboboxEmpty>No matching cities</ComboboxEmpty>
+          <ComboboxEmpty>No matching items</ComboboxEmpty>
           <ComboboxList>
-            {(city: string) => (
-              <ComboboxItem key={city} value={city}>
-                {city}
+            {(item: string) => (
+              <ComboboxItem key={item} value={item}>
+                {item}
               </ComboboxItem>
             )}
           </ComboboxList>

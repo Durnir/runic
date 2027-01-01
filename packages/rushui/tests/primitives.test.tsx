@@ -75,13 +75,13 @@ it("supports avatar initials and renders a linked badge with a native anchor", (
       <Avatar>
         <AvatarFallback>AL</AvatarFallback>
       </Avatar>
-      <Badge variant="link" render={<a href="/departures" />}>
-        Departures
+      <Badge variant="link" render={<a href="/shifts" />}>
+        Open shifts
       </Badge>
     </>,
   );
   expect(view.getByText("AL")).toBeTruthy();
-  expect(view.getByRole("link", { name: "Departures" }).getAttribute("href")).toBe("/departures");
+  expect(view.getByRole("link", { name: "Open shifts" }).getAttribute("href")).toBe("/shifts");
 });
 
 it("gives status badges a decorative icon unless told otherwise", () => {
@@ -118,10 +118,10 @@ it("draws a notice's icon in a hidden lead tile, and none for an empty state", (
   const view = render(
     <>
       <Notice role="alert" variant="error" action={<button type="button">Retry</button>}>
-        The map was not saved.
+        The order was not sent.
       </Notice>
       <Notice data-testid="empty" variant="empty">
-        No saved routes yet
+        No shifts next week yet
       </Notice>
     </>,
   );
@@ -143,7 +143,7 @@ it("allows consumers to override token-based corner radii", () => {
 it("drops the cut corner when a consumer overrides a surface's radius", () => {
   const view = render(
     <Card data-testid="card" className="rounded-none">
-      Route
+      Shift
     </Card>,
   );
   const classes = view.getByTestId("card").classList;
@@ -153,7 +153,7 @@ it("drops the cut corner when a consumer overrides a surface's radius", () => {
 });
 
 it("rounds a surface with the radius token", () => {
-  const view = render(<Card data-testid="card">Route</Card>);
+  const view = render(<Card data-testid="card">Shift</Card>);
   const classes = view.getByTestId("card").classList;
   expect(classes.contains("rounded-rush")).toBe(true);
   expect([...classes].some((name) => name.includes("cut"))).toBe(false);
@@ -162,7 +162,7 @@ it("rounds a surface with the radius token", () => {
 it("lets a radius override replace the surface radius", () => {
   const view = render(
     <Card data-testid="card" className="rounded-rush-sm">
-      Route
+      Shift
     </Card>,
   );
   const classes = view.getByTestId("card").classList;
@@ -175,11 +175,11 @@ it("separates breadcrumbs with a decorative dot", () => {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/routes">Routes</BreadcrumbLink>
+          <BreadcrumbLink href="/menu">Menu</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator data-testid="separator" />
         <BreadcrumbItem>
-          <BreadcrumbPage>Book</BreadcrumbPage>
+          <BreadcrumbPage>Order</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>,
@@ -197,7 +197,7 @@ it("separates breadcrumbs with a decorative dot", () => {
 it("gives pressed toggles and the current page a hidden fill for their state", () => {
   const view = render(
     <>
-      <Toggle aria-label="Bicycle" defaultPressed />
+      <Toggle aria-label="Extra shot" defaultPressed />
       <Pagination>
         <PaginationContent>
           <PaginationItem>
@@ -209,7 +209,7 @@ it("gives pressed toggles and the current page a hidden fill for their state", (
       </Pagination>
     </>,
   );
-  const toggle = view.getByRole("button", { name: "Bicycle" });
+  const toggle = view.getByRole("button", { name: "Extra shot" });
   expect(toggle.getAttribute("aria-pressed")).toBe("true");
   const page = view.getByRole("link", { name: "2" });
   expect(page.getAttribute("aria-current")).toBe("page");
@@ -228,8 +228,8 @@ it("passes a small size to the styles and keeps an input's native width", () => 
       <Checkbox aria-label="Select" size="sm" />
       <Switch aria-label="Open" size="sm" />
       <Switch aria-label="Alerts" />
-      <Table density="compact" aria-label="Crossings" />
-      <Table aria-label="Fares" />
+      <Table density="compact" aria-label="Shifts" />
+      <Table aria-label="Prices" />
     </>,
   );
   const search = view.getByRole("textbox", { name: "Search" });
@@ -241,34 +241,34 @@ it("passes a small size to the styles and keeps an input's native width", () => 
   expect(view.getByRole("checkbox", { name: "Select" }).dataset.size).toBe("sm");
   expect(view.getByRole("switch", { name: "Open" }).dataset.size).toBe("sm");
   expect(view.getByRole("switch", { name: "Alerts" }).dataset.size).toBe("default");
-  expect(view.getByRole("table", { name: "Crossings" }).dataset.rushDensity).toBe("compact");
+  expect(view.getByRole("table", { name: "Shifts" }).dataset.rushDensity).toBe("compact");
   // Without a density of its own, a table follows the page.
-  expect(view.getByRole("table", { name: "Fares" }).dataset.rushDensity).toBeUndefined();
+  expect(view.getByRole("table", { name: "Prices" }).dataset.rushDensity).toBeUndefined();
 });
 
 it("draws a collapsible trigger as a button with a chevron, unless it renders another control", () => {
   const view = render(
     <>
       <Collapsible>
-        <CollapsibleTrigger className="mt-2">3 stops</CollapsibleTrigger>
-        <CollapsibleContent>Voss</CollapsibleContent>
+        <CollapsibleTrigger className="mt-2">3 items</CollapsibleTrigger>
+        <CollapsibleContent>Cheese scone</CollapsibleContent>
       </Collapsible>
       <Collapsible>
         <CollapsibleTrigger render={<Button variant="ghost" />}>Details</CollapsibleTrigger>
-        <CollapsibleContent>Platform 4</CollapsibleContent>
+        <CollapsibleContent>Table 4</CollapsibleContent>
       </Collapsible>
     </>,
   );
-  const stops = view.getByRole("button", { name: "3 stops" });
-  expect(stops.dataset.slot).toBe("collapsible-trigger");
-  expect(stops.dataset.size).toBe("sm");
-  expect(stops.classList).toContain("mt-2");
-  expect(stops.querySelectorAll("svg")).toHaveLength(1);
+  const items = view.getByRole("button", { name: "3 items" });
+  expect(items.dataset.slot).toBe("collapsible-trigger");
+  expect(items.dataset.size).toBe("sm");
+  expect(items.classList).toContain("mt-2");
+  expect(items.querySelectorAll("svg")).toHaveLength(1);
   const details = view.getByRole("button", { name: "Details" });
   expect(details.querySelector("svg")).toBeNull();
   for (const [trigger, text] of [
-    [stops, "Voss"],
-    [details, "Platform 4"],
+    [items, "Cheese scone"],
+    [details, "Table 4"],
   ] as const) {
     fireEvent.click(trigger);
     expect(trigger.getAttribute("aria-expanded")).toBe("true");

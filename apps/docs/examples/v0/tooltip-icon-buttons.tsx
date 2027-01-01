@@ -5,26 +5,26 @@ import { IconArrowsExchange, IconCalendarPlus, IconPrinter } from "@tabler/icons
 import { useState } from "react";
 
 export default function Example() {
-  const [route, setRoute] = useState(["Bergen", "Oslo"]);
+  const [pair, setPair] = useState(["Maja", "Theo"]);
   const [status, setStatus] = useState("");
   const actions = [
     {
-      label: "Swap stations",
+      label: "Swap shifts",
       icon: IconArrowsExchange,
-      run: () => setRoute(([a, b]) => [b, a]),
+      run: () => setPair(([a, b]) => [b, a]),
     },
     {
       label: "Add to calendar",
       icon: IconCalendarPlus,
       run: () => setStatus("Added to your calendar."),
     },
-    { label: "Print tickets", icon: IconPrinter, run: () => setStatus("Sent to your printer.") },
+    { label: "Print schedule", icon: IconPrinter, run: () => setStatus("Sent to your printer.") },
   ];
   return (
     <div className="grid justify-items-center gap-3">
       <div className="flex items-center gap-4">
         <strong>
-          {route[0]} to {route[1]}
+          {pair[0]} opens, {pair[1]} closes
         </strong>
         {/* One provider shares the delay: once a tooltip shows, the next one opens at once. */}
         <TooltipProvider delay={300}>

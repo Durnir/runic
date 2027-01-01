@@ -6,11 +6,11 @@ export default function Example() {
   return (
     <div className="grid w-full max-w-xs gap-3">
       <Label>
-        <Checkbox name="bicycle" />
-        Bring a bicycle
+        <Checkbox name="highchair" />
+        Add a high chair
       </Label>
       <Label className="justify-between gap-4">
-        Window seat
+        Window table
         <Switch name="window" defaultChecked />
       </Label>
     </div>

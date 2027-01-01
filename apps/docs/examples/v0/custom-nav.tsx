@@ -4,9 +4,9 @@ import { useTileGlide } from "@durnir/rushui";
 import { useState } from "react";
 
 const pages = [
-  { href: "#departures", title: "Departures" },
-  { href: "#arrivals", title: "Arrivals" },
-  { href: "#disruptions", title: "Disruptions" },
+  { href: "#orders", title: "Orders" },
+  { href: "#menu", title: "Menu" },
+  { href: "#shifts", title: "Shifts" },
 ];
 
 const link = [
@@ -34,7 +34,7 @@ export default function Example() {
   const [current, setCurrent] = useState(pages[0].href);
   const glide = useTileGlide("a", { mark: "[data-fill]" });
   return (
-    <nav ref={glide} aria-label="Timetable" className="group isolate grid w-48 gap-(--rush-gap)">
+    <nav ref={glide} aria-label="Café" className="group isolate grid w-48 gap-(--rush-gap)">
       {pages.map((page) => (
         <a
           key={page.href}

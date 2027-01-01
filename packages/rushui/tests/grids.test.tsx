@@ -251,7 +251,7 @@ describe("checklist", () => {
           <ChecklistItem state="partial" detail="ordered">
             Rope
           </ChecklistItem>
-          <ChecklistItem state="missing" detail="Ask the harbour" stateLabel="Still needed">
+          <ChecklistItem state="missing" detail="Ask the kitchen" stateLabel="Still needed">
             Lantern
           </ChecklistItem>
         </ChecklistGroup>

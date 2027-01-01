@@ -171,7 +171,7 @@ describe("DayLedger", () => {
     const view = render(
       <DayLedger>
         <DayGroup date="2026-12-28" today="2026-12-28" locale="en-GB" id="day-2026-12-28">
-          <p>Harbour tour</p>
+          <p>Barista training</p>
         </DayGroup>
         <DayGroup
           date={new Date("2026-12-29T03:00:00Z")}
@@ -179,7 +179,7 @@ describe("DayLedger", () => {
           today="2026-12-28"
           locale="fr-FR"
         >
-          <p>Ferry</p>
+          <p>Early shift</p>
           <p>Market</p>
         </DayGroup>
       </DayLedger>,

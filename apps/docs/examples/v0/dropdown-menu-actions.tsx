@@ -11,7 +11,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@durnir/rushui";
-import { IconBike, IconCalendarEvent, IconDots, IconTrash } from "@tabler/icons-react";
+import { IconClock, IconDots, IconTrash, IconUserPlus } from "@tabler/icons-react";
 import { useState } from "react";
 
 export default function Example() {
@@ -19,7 +19,7 @@ export default function Example() {
   return (
     <div className="grid justify-items-center gap-3">
       <div className="flex items-center gap-3">
-        <span className="text-sm">Bergen to Oslo, Saturday 07:15</span>
+        <span className="text-sm">Table for six, Saturday 10:30</span>
         <DropdownMenu>
           <DropdownMenuTrigger
             render={<Button variant="secondary" size="icon" aria-label="Booking actions" />}
@@ -29,15 +29,15 @@ export default function Example() {
           <DropdownMenuContent align="end">
             <DropdownMenuGroup>
               <DropdownMenuLabel inset>Booking</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => setLast("Change departure")}>
-                <IconCalendarEvent aria-hidden="true" />
-                Change departure
+              <DropdownMenuItem onClick={() => setLast("Change time")}>
+                <IconClock aria-hidden="true" />
+                Change time
                 <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setLast("Add a bicycle")}>
-                <IconBike aria-hidden="true" />
-                Add a bicycle
-                <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
+              <DropdownMenuItem onClick={() => setLast("Add a guest")}>
+                <IconUserPlus aria-hidden="true" />
+                Add a guest
+                <DropdownMenuShortcut>⌘G</DropdownMenuShortcut>
               </DropdownMenuItem>
               <DropdownMenuItem inset onClick={() => setLast("Show receipt")}>
                 Show receipt

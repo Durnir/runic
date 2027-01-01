@@ -12,48 +12,48 @@ import {
 } from "@durnir/rushui";
 import { useState } from "react";
 
-const departures = [
-  ["Oslo", "07:15", "A2"],
-  ["Trondheim", "08:30", "B1"],
-  ["Tromsø", "09:45", "A4"],
+const shifts = [
+  ["Maja", "06:30", "8"],
+  ["Jonas", "07:00", "8"],
+  ["Priya", "10:15", "6"],
 ] as const;
 
 export default function Example() {
-  const [chosen, setChosen] = useState<string[]>(["Trondheim"]);
+  const [chosen, setChosen] = useState<string[]>(["Jonas"]);
   return (
     <Table>
-      <TableCaption>Morning departures from Bergen. Choose departures to compare.</TableCaption>
+      <TableCaption>Friday’s early shifts. Choose the ones to copy to next week.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead scope="col" className="w-10">
-            <span className="sr-only">Compare</span>
+            <span className="sr-only">Copy</span>
           </TableHead>
-          <TableHead scope="col">Destination</TableHead>
-          <TableHead scope="col">Time</TableHead>
+          <TableHead scope="col">Name</TableHead>
+          <TableHead scope="col">Starts</TableHead>
           <TableHead scope="col" className="text-right">
-            Gate
+            Hours
           </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {departures.map(([city, time, gate]) => {
-          const selected = chosen.includes(city);
+        {shifts.map(([name, time, hours]) => {
+          const selected = chosen.includes(name);
           return (
-            <TableRow key={city} data-state={selected ? "selected" : undefined}>
+            <TableRow key={name} data-state={selected ? "selected" : undefined}>
               <TableCell>
                 <Checkbox
-                  aria-label={`Compare ${city}`}
+                  aria-label={`Copy ${name}`}
                   checked={selected}
                   onCheckedChange={(on) =>
                     setChosen((current) =>
-                      on ? [...current, city] : current.filter((name) => name !== city),
+                      on ? [...current, name] : current.filter((other) => other !== name),
                     )
                   }
                 />
               </TableCell>
-              <TableCell>{city}</TableCell>
+              <TableCell>{name}</TableCell>
               <TableCell className="tabular-nums">{time}</TableCell>
-              <TableCell className="text-right">{gate}</TableCell>
+              <TableCell className="text-right tabular-nums">{hours}</TableCell>
             </TableRow>
           );
         })}

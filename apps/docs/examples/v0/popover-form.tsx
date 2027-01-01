@@ -44,9 +44,9 @@ export default function Example() {
       <PopoverContent className="p-4">
         <form onSubmit={save} className="grid gap-4">
           <PopoverHeader>
-            <PopoverTitle>Departure reminder</PopoverTitle>
+            <PopoverTitle>Shift reminder</PopoverTitle>
             <PopoverDescription>
-              We’ll notify you before the 07:15 train leaves Bergen.
+              We’ll notify you before your shift starts at 06:30.
             </PopoverDescription>
           </PopoverHeader>
           <RadioGroup aria-label="Remind me" value={choice} onValueChange={setChoice}>

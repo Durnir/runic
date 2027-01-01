@@ -26,28 +26,30 @@ export default function Example() {
   return (
     <div className="grid justify-items-center gap-3">
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger render={<Button variant="secondary" />}>Add passenger</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>Add team member</DialogTrigger>
         <DialogContent>
           <form onSubmit={save} className="grid gap-4">
             <DialogHeader>
-              <DialogTitle>Add a passenger</DialogTitle>
-              <DialogDescription>They travel with you on the 09:15 ferry to Utö.</DialogDescription>
+              <DialogTitle>Add a team member</DialogTitle>
+              <DialogDescription>
+                They can see the schedule as soon as you add them.
+              </DialogDescription>
             </DialogHeader>
             <Field label="Full name">
-              <Input name="name" autoComplete="name" required />
+              <Input name="name" autoComplete="off" required />
             </Field>
-            <Field label="Email for tickets (optional)">
-              <Input name="email" type="email" autoComplete="email" />
+            <Field label="Email for shift changes (optional)">
+              <Input name="email" type="email" autoComplete="off" />
             </Field>
             <DialogFooter>
               <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
-              <Button type="submit">Add to booking</Button>
+              <Button type="submit">Add to team</Button>
             </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>
       <p role="status" className="text-sm text-rush-secondary">
-        {added && `${added} is on the booking.`}
+        {added && `${added} is on the team.`}
       </p>
     </div>
   );

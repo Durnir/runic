@@ -2,19 +2,19 @@
 
 import { RadioGroup, RadioGroupOption } from "@durnir/rushui";
 
-const fares = [
-  { value: "standard", label: "Standard", price: "NOK 490", description: "No changes or refunds." },
+const sizes = [
+  { value: "small", label: "Small", price: "£3.20", description: "One shot of espresso." },
   {
-    value: "flex",
-    label: "Flex",
-    price: "NOK 640",
-    description: "Change or cancel for free until departure.",
+    value: "regular",
+    label: "Regular",
+    price: "£3.70",
+    description: "Two shots, and the size most people choose.",
   },
   {
-    value: "comfort",
-    label: "Comfort",
-    price: "NOK 820",
-    description: "A quiet carriage. Sold out on this train.",
+    value: "large",
+    label: "Large",
+    price: "£4.20",
+    description: "Two shots and more milk. Out of cups today.",
     disabled: true,
   },
 ];
@@ -22,19 +22,19 @@ const fares = [
 export default function Example() {
   return (
     <div className="grid w-full max-w-sm gap-3">
-      <p id="fare-label" className="text-[0.9375rem] font-semibold">
-        Fare, Bergen to Oslo
+      <p id="size-label" className="text-[0.9375rem] font-semibold">
+        Latte size
       </p>
-      <RadioGroup name="fare" defaultValue="flex" aria-labelledby="fare-label">
-        {fares.map((fare) => (
+      <RadioGroup name="size" defaultValue="regular" aria-labelledby="size-label">
+        {sizes.map((size) => (
           <RadioGroupOption
-            key={fare.value}
-            value={fare.value}
-            disabled={fare.disabled}
-            description={fare.description}
-            detail={fare.price}
+            key={size.value}
+            value={size.value}
+            disabled={size.disabled}
+            description={size.description}
+            detail={size.price}
           >
-            {fare.label}
+            {size.label}
           </RadioGroupOption>
         ))}
       </RadioGroup>

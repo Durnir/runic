@@ -2,18 +2,18 @@
 
 import { Badge } from "@durnir/rushui";
 
-const spaces = [
-  ["Seats", 124],
-  ["Bicycles", 8],
-  ["Prams", 3],
+const served = [
+  ["Coffees", 124],
+  ["Pastries", 38],
+  ["Soups", 9],
 ] as const;
 
 export default function Example() {
   return (
     <div className="grid w-full max-w-xs gap-2 text-sm">
-      <span className="font-medium">Free spaces on the 08:15 to Vaxholm</span>
+      <span className="font-medium">Served so far today</span>
       <dl className="grid gap-(--rush-gap)">
-        {spaces.map(([kind, count]) => (
+        {served.map(([kind, count]) => (
           <div
             key={kind}
             className="flex min-h-11 items-center justify-between rounded-rush bg-rush-card px-3 py-2"

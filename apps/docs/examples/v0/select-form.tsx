@@ -11,11 +11,11 @@ import {
 } from "@durnir/rushui";
 import { useState } from "react";
 
-const bicycles = [
-  { value: "0", label: "No bicycles" },
-  { value: "1", label: "1 bicycle" },
-  { value: "2", label: "2 bicycles" },
-  { value: "3", label: "3 bicycles" },
+const guests = [
+  { value: "2", label: "2 guests" },
+  { value: "3", label: "3 guests" },
+  { value: "4", label: "4 guests" },
+  { value: "5", label: "5 guests" },
 ];
 
 export default function Example() {
@@ -26,17 +26,17 @@ export default function Example() {
       onSubmit={(event) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
-        setSubmitted(`Sent bicycles=${data.get("bicycles")}`);
+        setSubmitted(`Sent guests=${data.get("guests")}`);
       }}
     >
-      <Label htmlFor="bicycles">Bicycles</Label>
+      <Label htmlFor="guests">Guests</Label>
       <div className="flex gap-2">
-        <Select items={bicycles} defaultValue="1" name="bicycles">
-          <SelectTrigger id="bicycles" size="sm" className="flex-1">
+        <Select items={guests} defaultValue="2" name="guests">
+          <SelectTrigger id="guests" size="sm" className="flex-1">
             <SelectValue />
           </SelectTrigger>
           <SelectContent density="compact">
-            {bicycles.map((option) => (
+            {guests.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {option.label}
               </SelectItem>

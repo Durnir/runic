@@ -13,7 +13,7 @@ export default function Example() {
             <Button variant="secondary" aria-pressed={saved} onClick={() => setSaved(!saved)} />
           }
         >
-          {saved ? "Saved" : "Save route"}
+          {saved ? "Saved" : "Save recipe"}
         </TooltipTrigger>
         <TooltipContent>{saved ? "Remove from favourites" : "Add to favourites"}</TooltipContent>
       </Tooltip>

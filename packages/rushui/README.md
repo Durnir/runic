@@ -10,29 +10,29 @@ React 19 components built on Base UI and styled with Tailwind CSS v4.
 ```tsx
 import { Button } from "@durnir/rushui";
 
-export function Save() {
-  return <Button type="submit">Save changes</Button>;
+export function AddShift() {
+  return <Button type="submit">Add shift</Button>;
 }
 ```
 
 ## Components
 
-- **Forms** — Button, Checkbox, Combobox, Field, Input, Label, RadioGroup, Select, Slider, Switch, Textarea, Toggle and ToggleGroup.
-- **Navigation** — Accordion, Breadcrumb, Collapsible, Pagination and Tabs.
-- **Overlays** — AlertDialog, Dialog, DropdownMenu, Popover, Sheet and Tooltip.
-- **Display** — Avatar, Badge, Card, Kbd, Notice, Progress, Separator, Skeleton, Spinner and Table.
-- **Rosters and schedules** — Checklist, DateStrip, DayLedger, SegmentedMeter, SlotGrid and TallyStrip. They need no client JavaScript and render as server components.
+- **Forms:** Button, Checkbox, Combobox, Field, Input, Label, RadioGroup, Select, Slider, Switch, Textarea, Toggle and ToggleGroup.
+- **Navigation:** Accordion, Breadcrumb, Collapsible, Pagination and Tabs.
+- **Overlays:** AlertDialog, Dialog, DropdownMenu, Popover, Sheet and Tooltip.
+- **Display:** Avatar, Badge, Card, Kbd, Notice, Progress, Separator, Skeleton, Spinner and Table.
+- **Rosters and schedules:** Checklist, DateStrip, DayLedger, SegmentedMeter, SlotGrid and TallyStrip. They need no client JavaScript and render as server components.
 
 Compound components use named exports. Import the parts you need from the package root.
 
 ```tsx
 import { Checkbox, Label } from "@durnir/rushui";
 
-export function Preferences() {
+export function OrderAlerts() {
   return (
     <Label>
-      <Checkbox name="updates" defaultChecked />
-      Email updates
+      <Checkbox name="ready" defaultChecked />
+      Text me when my order is ready
     </Label>
   );
 }
@@ -56,7 +56,7 @@ A theme is two colours: an ink for text, dark tiles and greys, and a lead for th
 For your own colours, name a theme and set the two values after the RushUI import. RushUI mixes the rest, including the dark mode lead.
 
 ```css
-[data-rush-theme="harbour"] {
+[data-rush-theme="marmalade"] {
   --rush-theme-ink: #1c1c1f;
   --rush-theme-lead: #ff7a1a;
 }

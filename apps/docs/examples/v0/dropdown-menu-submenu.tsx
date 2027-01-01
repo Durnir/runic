@@ -14,9 +14,9 @@ import {
 import { useState } from "react";
 
 const destinations = [
-  ["Email", "Tickets sent by email."],
-  ["Text message", "Tickets sent by text message."],
-  ["Phone wallet", "Tickets added to your phone wallet."],
+  ["Email", "Receipt sent by email."],
+  ["Text message", "Receipt sent by text message."],
+  ["Accounts", "Receipt sent to accounts."],
 ];
 
 export default function Example() {
@@ -24,9 +24,9 @@ export default function Example() {
   return (
     <div className="grid justify-items-center gap-3">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="secondary" />}>Tickets</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="secondary" />}>Receipt</DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuItem onClick={() => setLast("Tickets downloaded as a PDF.")}>
+          <DropdownMenuItem onClick={() => setLast("Receipt downloaded as a PDF.")}>
             Download PDF
           </DropdownMenuItem>
           <DropdownMenuSub>
@@ -40,7 +40,7 @@ export default function Example() {
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => setLast("Tickets sent to your printer.")}>
+          <DropdownMenuItem onClick={() => setLast("Receipt sent to your printer.")}>
             Print
           </DropdownMenuItem>
         </DropdownMenuContent>

@@ -9,9 +9,9 @@ export default function Example() {
   return (
     <div className="grid w-full max-w-xs gap-1">
       <div className="flex items-center justify-between text-sm">
-        <span>Journey time</span>
+        <span>Shift length</span>
         <span className="font-rush-mono text-xs">
-          {range[0]}–{range[1]} h
+          {range[0]} to {range[1]} h
         </span>
       </div>
       <Slider
@@ -20,8 +20,8 @@ export default function Example() {
         value={range}
         onValueChange={setRange}
         minStepsBetweenValues={1}
-        aria-label="Journey time"
-        getAriaLabel={(index) => (index === 0 ? "Minimum duration" : "Maximum duration")}
+        aria-label="Shift length"
+        getAriaLabel={(index) => (index === 0 ? "Shortest shift" : "Longest shift")}
         getAriaValueText={(_, value) => (value === 1 ? "1 hour" : `${value} hours`)}
       />
     </div>

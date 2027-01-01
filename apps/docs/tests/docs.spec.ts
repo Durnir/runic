@@ -78,17 +78,17 @@ for (const path of [
 test("reduced motion keeps the home scene usable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/docs/v0");
-  const book = page.getByRole("button", { name: "Book crossing" });
+  const book = page.getByRole("button", { name: "Place order" });
   const scene = page.locator(".example").filter({ has: book });
   await expect(book).toHaveCSS("transition-duration", "0s");
   await book.press("Enter");
-  const dialog = page.getByRole("dialog", { name: "Confirm your crossing" });
+  const dialog = page.getByRole("dialog", { name: "Confirm your order" });
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveCSS("transition-duration", "0s");
-  await dialog.getByRole("button", { name: "Confirm booking" }).press("Enter");
+  await dialog.getByRole("button", { name: "Confirm order" }).press("Enter");
   await expect(dialog).toBeHidden();
   await expect(scene.getByRole("status")).toHaveText(
-    "Crossing booked for 2 passengers. Your tickets are on their way.",
+    "Order placed for 2 people. Collect it from 09:15.",
   );
 });
 
@@ -503,32 +503,32 @@ test("the design language page shows each rule with live components", async ({ p
     specimen.locator('[data-state-label="Keyboard focus"] [data-slot="toggle"]'),
   ).toHaveCSS("outline-width", "3px");
 
-  const view = page.getByRole("group", { name: "Timetable view" });
+  const view = page.getByRole("group", { name: "Schedule view" });
   await view.getByRole("button", { name: "Day" }).click();
   await expect(view.getByRole("button", { name: "Day" })).toHaveAttribute("aria-pressed", "true");
   await expect(view.getByRole("button", { name: "Week" })).toHaveAttribute("aria-pressed", "false");
 
   // The build-your-own navigation follows the same rules.
-  const nav = page.getByRole("navigation", { name: "Timetable" });
-  const arrivals = nav.getByRole("link", { name: "Arrivals" });
-  await arrivals.click();
-  await expect(arrivals).toHaveAttribute("aria-current", "page");
-  await expect(nav.getByRole("link", { name: "Departures" })).not.toHaveAttribute("aria-current");
-  await expect.poll(() => filled(arrivals, "[data-fill]")).toBe(true);
-  expect(await filled(nav.getByRole("link", { name: "Departures" }), "[data-fill]")).toBe(false);
+  const nav = page.getByRole("navigation", { name: "Café" });
+  const menu = nav.getByRole("link", { name: "Menu" });
+  await menu.click();
+  await expect(menu).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Orders" })).not.toHaveAttribute("aria-current");
+  await expect.poll(() => filled(menu, "[data-fill]")).toBe(true);
+  expect(await filled(nav.getByRole("link", { name: "Orders" }), "[data-fill]")).toBe(false);
   await page.keyboard.press("Tab");
-  const disruptions = nav.getByRole("link", { name: "Disruptions" });
-  await expect(disruptions).toBeFocused();
-  await expect(disruptions).toHaveCSS("outline-width", "3px");
-  await expect(disruptions).toHaveCSS("outline-offset", "2px");
+  const shifts = nav.getByRole("link", { name: "Shifts" });
+  await expect(shifts).toBeFocused();
+  await expect(shifts).toHaveCSS("outline-width", "3px");
+  await expect(shifts).toHaveCSS("outline-offset", "2px");
   await page.keyboard.press("Enter");
-  await expect(disruptions).toHaveAttribute("aria-current", "page");
-  await expect.poll(() => filled(disruptions, "[data-fill]")).toBe(true);
+  await expect(shifts).toHaveAttribute("aria-current", "page");
+  await expect.poll(() => filled(shifts, "[data-fill]")).toBe(true);
 
   // Fills grow and shrink on their own, except while one travels.
   await expect(nav).not.toHaveAttribute("data-rush-glide");
   const transition = () =>
-    disruptions.locator("[data-fill]").evaluate((element) => {
+    shifts.locator("[data-fill]").evaluate((element) => {
       const style = getComputedStyle(element);
       return `${style.transitionProperty} ${style.transitionDuration}`;
     });

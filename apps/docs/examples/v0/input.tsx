@@ -9,7 +9,7 @@ export default function Example() {
       description="We send the booking confirmation here."
       className="w-full max-w-xs"
     >
-      <Input name="email" type="email" autoComplete="email" placeholder="astrid@example.com" />
+      <Input name="email" type="email" autoComplete="email" placeholder="hannah@example.com" />
     </Field>
   );
 }

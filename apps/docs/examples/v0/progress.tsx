@@ -9,7 +9,7 @@ export default function Example() {
   return (
     <div className="grid w-full max-w-xs gap-4">
       <Progress value={value}>
-        <ProgressLabel>Map download</ProgressLabel>
+        <ProgressLabel>Menu upload</ProgressLabel>
         <ProgressValue />
       </Progress>
       <div className="flex flex-wrap justify-end gap-2">

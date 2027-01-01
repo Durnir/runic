@@ -8,21 +8,21 @@ export default function Example() {
       <Notice
         action={
           <Button size="sm" variant="secondary">
-            Download map
+            Share schedule
           </Button>
         }
       >
-        Coverage is patchy on the outer islands. Download the Utö map before you go.
+        Next week’s schedule is ready. Share it so everyone can see their shifts.
       </Notice>
       <Notice
         variant="warning"
         action={
           <Button size="sm" variant="secondary">
-            Change departure
+            Assign Elif
           </Button>
         }
       >
-        The 08:15 to Sandhamn has no bicycle spaces left. The 10:30 still has room.
+        Friday evening has nobody in the kitchen. Elif is free from 14:00.
       </Notice>
     </div>
   );

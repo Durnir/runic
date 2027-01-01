@@ -13,12 +13,12 @@ import {
 export default function Example() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="secondary" />}>Fare details</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>Allergens</PopoverTrigger>
       <PopoverContent className="p-4">
         <PopoverHeader>
-          <PopoverTitle>Flexible fare</PopoverTitle>
+          <PopoverTitle>Almond croissant</PopoverTitle>
           <PopoverDescription>
-            Change your departure up to one hour before boarding. Fare differences may apply.
+            Contains almonds, wheat, milk and eggs. Baked in a kitchen that also uses sesame.
           </PopoverDescription>
         </PopoverHeader>
       </PopoverContent>

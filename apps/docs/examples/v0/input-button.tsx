@@ -11,9 +11,7 @@ export default function Example() {
       onSubmit={(event) => {
         event.preventDefault();
         const reference = new FormData(event.currentTarget).get("reference");
-        setResult(
-          `${String(reference).trim().toUpperCase()}: Strömkajen to Sandhamn, 9 Jan at 09:15.`,
-        );
+        setResult(`${String(reference).trim().toUpperCase()}: table for six, Saturday at 10:30.`);
       }}
     >
       <div className="flex gap-(--rush-gap)">
@@ -22,7 +20,7 @@ export default function Example() {
             name="reference"
             autoComplete="off"
             spellCheck={false}
-            defaultValue="VX4K2P"
+            defaultValue="HM4K2P"
             required
           />
         </Field>

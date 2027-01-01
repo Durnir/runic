@@ -6,7 +6,7 @@ export default function Example() {
   return (
     <div className="grid w-full max-w-xs gap-1">
       <div className="flex items-center justify-between gap-4 text-sm">
-        <span id="search-radius">Search radius</span>
+        <span id="delivery-distance">Delivery distance</span>
         <span className="font-rush-mono text-xs tabular-nums">5 km</span>
       </div>
       <Slider
@@ -14,12 +14,12 @@ export default function Example() {
         min={1}
         max={20}
         defaultValue={5}
-        aria-labelledby="search-radius"
-        aria-describedby="search-radius-hint"
+        aria-labelledby="delivery-distance"
+        aria-describedby="delivery-distance-hint"
         getAriaValueText={(_, value) => `${value} kilometres`}
       />
-      <p id="search-radius-hint" className="text-sm text-rush-secondary">
-        Turn on location to find piers near you.
+      <p id="delivery-distance-hint" className="text-sm text-rush-secondary">
+        Turn on delivery to change how far you go.
       </p>
     </div>
   );

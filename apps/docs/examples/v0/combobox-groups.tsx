@@ -14,26 +14,26 @@ import {
 
 type Group = { value: string; items: string[] };
 
-const harbours: Group[] = [
-  { value: "Stockholm archipelago", items: ["Grinda", "Möja", "Sandhamn", "Utö", "Vaxholm"] },
-  { value: "Åland", items: ["Kökar", "Mariehamn"] },
-  { value: "Finland", items: ["Helsinki", "Turku"] },
+const menu: Group[] = [
+  { value: "Coffee", items: ["Americano", "Cortado", "Flat white", "Oat latte"] },
+  { value: "Tea", items: ["Earl Grey", "Fresh mint"] },
+  { value: "Bakery", items: ["Almond croissant", "Banana bread", "Cheese scone"] },
 ];
 
 export default function Example() {
   return (
-    <Field label="Harbour" className="w-full max-w-xs">
-      <Combobox items={harbours} name="harbour">
-        <ComboboxInput triggerLabel="Show harbours" placeholder="Find a harbour…" />
+    <Field label="Add to order" className="w-full max-w-xs">
+      <Combobox items={menu} name="item">
+        <ComboboxInput triggerLabel="Show menu" placeholder="Find an item…" />
         <ComboboxContent>
-          <ComboboxEmpty>No harbours match your search.</ComboboxEmpty>
+          <ComboboxEmpty>Nothing on the menu matches.</ComboboxEmpty>
           <ComboboxList>
             {(group: Group) => (
               <ComboboxGroup key={group.value}>
                 <ComboboxGroupLabel>{group.value}</ComboboxGroupLabel>
-                {group.items.map((harbour) => (
-                  <ComboboxItem key={harbour} value={harbour}>
-                    {harbour}
+                {group.items.map((item) => (
+                  <ComboboxItem key={item} value={item}>
+                    {item}
                   </ComboboxItem>
                 ))}
               </ComboboxGroup>

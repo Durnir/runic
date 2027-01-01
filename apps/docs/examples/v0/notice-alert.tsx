@@ -4,18 +4,18 @@ import { Button, Notice } from "@durnir/rushui";
 import { useRef, useState } from "react";
 
 export default function Example() {
-  const [state, setState] = useState<"idle" | "failed" | "saved">("idle");
-  const save = useRef<HTMLButtonElement>(null);
+  const [state, setState] = useState<"idle" | "failed" | "sent">("idle");
+  const send = useRef<HTMLButtonElement>(null);
   function retry() {
-    setState("saved");
+    setState("sent");
     // The notice took focus with it, so return focus to the control that started the task.
-    save.current?.focus();
+    send.current?.focus();
   }
   return (
     <div className="grid w-full max-w-md justify-items-start gap-3">
       {/* The first attempt fails, to show the error. */}
-      <Button ref={save} variant="secondary" onClick={() => setState("failed")}>
-        Save Utö map offline
+      <Button ref={send} variant="secondary" onClick={() => setState("failed")}>
+        Send order to the kitchen
       </Button>
       {state === "failed" && (
         <Notice
@@ -28,11 +28,11 @@ export default function Example() {
             </Button>
           }
         >
-          There isn’t enough space on this device for the map. Free up some space, then try again.
+          The kitchen printer is out of paper. Put in a new roll, then try again.
         </Notice>
       )}
       <p role="status" className="text-sm text-rush-secondary">
-        {state === "saved" ? "Utö map saved for offline use." : ""}
+        {state === "sent" ? "Order sent to the kitchen." : ""}
       </p>
     </div>
   );

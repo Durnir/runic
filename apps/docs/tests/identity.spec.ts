@@ -197,18 +197,15 @@ test("controls are flat: no recessed or raised edges", async ({ page }) => {
   await page.goto("/docs/v0");
   // A layer that moves, blurs or spreads has a length other than 0px.
   const raised = /[1-9]\d*px|\.\d+px/;
-  const bicycle = page.getByRole("checkbox", { name: "Bicycle" });
-  await expect(bicycle).toBeChecked();
-  await expect(bicycle).not.toHaveCSS("box-shadow", raised);
-  const book = page.getByRole("button", { name: "Book crossing" });
-  for (const part of [book, book.locator("> span").first(), book.locator("> span").last()]) {
+  const juice = page.getByRole("checkbox", { name: "Orange juice" });
+  await expect(juice).toBeChecked();
+  await expect(juice).not.toHaveCSS("box-shadow", raised);
+  const order = page.getByRole("button", { name: "Place order" });
+  for (const part of [order, order.locator("> span").first(), order.locator("> span").last()]) {
     await expect(part).not.toHaveCSS("box-shadow", raised);
     await expect(part).toHaveCSS("background-image", "none");
   }
-  await expect(page.getByRole("combobox", { name: "Passengers" })).not.toHaveCSS(
-    "box-shadow",
-    raised,
-  );
+  await expect(page.getByRole("combobox", { name: "People" })).not.toHaveCSS("box-shadow", raised);
 });
 
 test("the selected option in a list fills its lead and draws a check", async ({ page }) => {
@@ -216,11 +213,11 @@ test("the selected option in a list fills its lead and draws a check", async ({ 
   await page.locator("article").getByRole("combobox").first().click();
   const lead = (name: string) => page.getByRole("option", { name }).locator(".rush-tile-mark");
   const check = (name: string) => page.getByRole("option", { name }).locator("path");
-  await expect(lead("Bergen")).toHaveCSS("background-color", await token(page, "lead"));
-  await expect(lead("Bergen")).toHaveCSS("scale", "1");
-  await expect(check("Bergen")).toHaveCSS("stroke-dashoffset", "0px");
-  await expect(lead("Oslo")).toHaveCSS("scale", "0");
-  await expect(check("Oslo")).toHaveCSS("stroke-dashoffset", "1px");
+  await expect(lead("Bar")).toHaveCSS("background-color", await token(page, "lead"));
+  await expect(lead("Bar")).toHaveCSS("scale", "1");
+  await expect(check("Bar")).toHaveCSS("stroke-dashoffset", "0px");
+  await expect(lead("Kitchen")).toHaveCSS("scale", "0");
+  await expect(check("Kitchen")).toHaveCSS("stroke-dashoffset", "1px");
 });
 
 test("the docs sidebar fills the current page's tile, with an ink edge on its leading side", async ({
@@ -256,7 +253,7 @@ test("icons have square ends and sharp joins, and labels are plain sentence case
 test("the corners preset sets surface and button radii", async ({ page }) => {
   await page.goto("/docs/v0");
   const card = page.locator('[data-slot="card"]').first();
-  const button = page.getByRole("button", { name: "Book crossing" });
+  const button = page.getByRole("button", { name: "Place order" });
   const html = page.locator("html");
   for (const [preset, surface, control] of [
     ["pill", "12px", "9999px"],
@@ -323,7 +320,7 @@ test.describe("coarse pointers", () => {
       return { width: Math.max(box.width, hit[0]), height: Math.max(box.height, hit[1]) };
     });
   const scene = (page: Page) =>
-    page.locator(".example").filter({ has: page.getByRole("button", { name: "Book crossing" }) });
+    page.locator(".example").filter({ has: page.getByRole("button", { name: "Place order" }) });
 
   test("medium and large controls keep their full height", async ({ page }) => {
     await page.goto(`${root}button`);
@@ -337,15 +334,15 @@ test.describe("coarse pointers", () => {
   test("controls offer at least 44px targets", async ({ page }) => {
     await page.goto("/docs/v0");
     expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(true);
-    const ferry = scene(page);
+    const demo = scene(page);
     for (const control of [
-      ferry.getByRole("button", { name: "Book crossing" }),
-      ferry.getByRole("button", { name: "Save for later" }),
-      ferry.getByRole("tab", { name: "Return" }),
-      ferry.getByRole("radio").first(),
-      ferry.getByRole("checkbox", { name: "Car" }),
-      ferry.getByRole("combobox", { name: "Passengers" }),
-      ferry.getByRole("switch", { name: "Flexible ticket" }),
+      demo.getByRole("button", { name: "Place order" }),
+      demo.getByRole("button", { name: "Save for later" }),
+      demo.getByRole("tab", { name: "Food" }),
+      demo.getByRole("radio").first(),
+      demo.getByRole("checkbox", { name: "Fruit salad" }),
+      demo.getByRole("combobox", { name: "People" }),
+      demo.getByRole("switch", { name: "Bring our own cups" }),
     ]) {
       const size = await target(control);
       expect(Math.min(size.width, size.height), await control.innerText()).toBeGreaterThanOrEqual(
@@ -354,7 +351,7 @@ test.describe("coarse pointers", () => {
     }
     await page.goto(`${root}pagination`);
     const link = page
-      .getByRole("navigation", { name: "Departures" })
+      .getByRole("navigation", { name: "Daily shifts" })
       .getByRole("link", { name: "Page 2" });
     const size = await target(link);
     expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(44);
@@ -362,8 +359,10 @@ test.describe("coarse pointers", () => {
 
   test("small controls keep 44px targets in a toolbar and a compact table", async ({ page }) => {
     await page.goto(`${root}table`);
-    const toolbar = page.getByRole("search", { name: "Crossings" });
-    const row = page.getByRole("table", { name: "Crossings" }).getByRole("row", { name: /FL-204/ });
+    const toolbar = page.getByRole("search", { name: "Menu items" });
+    const row = page
+      .getByRole("table", { name: "Menu items" })
+      .getByRole("row", { name: /Porridge/ });
     for (const control of [
       toolbar.getByRole("searchbox"),
       toolbar.getByRole("combobox"),
@@ -384,7 +383,7 @@ test.describe("coarse pointers", () => {
 
   test("checkbox offers a 44px target", async ({ page }) => {
     await page.goto("/docs/v0");
-    const size = await target(scene(page).getByRole("checkbox", { name: "Breakfast" }));
+    const size = await target(scene(page).getByRole("checkbox", { name: "Weekend paper" }));
     expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(44);
   });
 });
@@ -506,7 +505,7 @@ test("a slider is a row of tiles, 3px either side of an ink handle", async ({ pa
       };
     });
   await expect.poll(layout).toEqual({ handle: [24, 24], bar: "10px", gaps: [3, 3, 3, 3] });
-  await page.getByRole("slider", { name: "Minimum duration" }).press("ArrowRight");
+  await page.getByRole("slider", { name: "Shortest shift" }).press("ArrowRight");
   await expect.poll(async () => (await layout()).gaps).toEqual([3, 3, 3, 3]);
   const block = await control
     .locator('[data-slot="slider-thumb"]')
@@ -721,12 +720,12 @@ test("a floating panel stands out from the page without an outline", async ({ pa
   expect(steps).toEqual([...new Set(steps)].sort((a, b) => a - b));
   await page.emulateMedia({ colorScheme: "light" });
   // The tight shadow marks the edge where the panel and the page are both white.
-  expect(await panel.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("0px 0px 5px");
+  await expect(panel).toHaveCSS("box-shadow", /0px 0px 5px/);
 });
 
 test("a spinner keeps its distance from a button's label", async ({ page }) => {
   await page.goto("/docs/v0/components/spinner");
-  await page.getByRole("button", { name: "Book 2 seats" }).click();
+  await page.getByRole("button", { name: "Book a table" }).click();
   const label = page.locator('[data-slot="button-label"]', { hasText: "Booking" });
   const gap = await label.evaluate((el) => {
     const text = document.createRange();

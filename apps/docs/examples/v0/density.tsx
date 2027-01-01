@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@durnir/rushui";
 
-const harbours = { vaxholm: "Vaxholm", sandhamn: "Sandhamn", uto: "Utö" };
+const stations = { bar: "Bar", kitchen: "Kitchen", tables: "Tables" };
 
 export default function Example() {
   return (
@@ -28,13 +28,13 @@ export default function Example() {
           <p className="text-sm font-semibold text-rush-secondary first-letter:uppercase">
             {density}
           </p>
-          <Field label="Arrival harbour">
-            <Select items={harbours} defaultValue="sandhamn">
+          <Field label="Station">
+            <Select items={stations} defaultValue="kitchen">
               <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent density={density}>
-                {Object.entries(harbours).map(([value, label]) => (
+                {Object.entries(stations).map(([value, label]) => (
                   <SelectItem key={value} value={value}>
                     {label}
                   </SelectItem>
@@ -42,15 +42,15 @@ export default function Example() {
               </SelectContent>
             </Select>
           </Field>
-          <Field label="Booking code">
-            <Input autoComplete="off" defaultValue="FL-208" />
+          <Field label="Start time">
+            <Input autoComplete="off" defaultValue="07:00" />
           </Field>
           <Label className="my-1 w-fit">
             <Checkbox defaultChecked />
-            Remember this trip
+            Repeat every week
           </Label>
           <div className="flex flex-wrap gap-2">
-            <Button>Find trip</Button>
+            <Button>Add shift</Button>
             <Button variant="secondary">Clear</Button>
           </div>
         </section>

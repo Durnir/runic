@@ -13,41 +13,41 @@ import {
 } from "@durnir/rushui";
 import { Fragment } from "react";
 
-const harbours = [
+const menu = [
   {
-    value: "Stockholm archipelago",
+    value: "Drinks",
     items: [
-      { value: "vaxholm", label: "Vaxholm" },
-      { value: "sandhamn", label: "Sandhamn" },
-      { value: "uto", label: "Utö" },
+      { value: "flat-white", label: "Flat white" },
+      { value: "oat-latte", label: "Oat latte" },
+      { value: "earl-grey", label: "Earl Grey" },
     ],
   },
   {
-    value: "Across the Baltic",
+    value: "Food",
     items: [
-      { value: "mariehamn", label: "Mariehamn" },
-      { value: "turku", label: "Turku" },
-      { value: "helsinki", label: "Helsinki" },
+      { value: "almond-croissant", label: "Almond croissant" },
+      { value: "cheese-scone", label: "Cheese scone" },
+      { value: "soup", label: "Soup of the day" },
     ],
   },
 ];
 
 export default function Example() {
   return (
-    <Field label="Arrival harbour" className="w-full max-w-xs">
-      <Select items={harbours} defaultValue="sandhamn" name="harbour">
+    <Field label="Menu item" className="w-full max-w-xs">
+      <Select items={menu} defaultValue="oat-latte" name="item">
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {harbours.map((group, index) => (
+          {menu.map((group, index) => (
             <Fragment key={group.value}>
               {index > 0 && <SelectSeparator />}
               <SelectGroup>
                 <SelectLabel>{group.value}</SelectLabel>
-                {group.items.map((harbour) => (
-                  <SelectItem key={harbour.value} value={harbour.value}>
-                    {harbour.label}
+                {group.items.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
                   </SelectItem>
                 ))}
               </SelectGroup>

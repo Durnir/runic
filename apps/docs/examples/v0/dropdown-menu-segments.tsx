@@ -20,7 +20,7 @@ export default function Example() {
     <div className="grid justify-items-center gap-3">
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="secondary" />}>
-          Timetable view
+          Order view
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuGroup>
@@ -41,7 +41,7 @@ export default function Example() {
         </DropdownMenuContent>
       </DropdownMenu>
       <p role="status" className="text-sm text-rush-secondary">
-        Arrives in Oslo at {clock === "24" ? "14:05" : "2:05 pm"}, in {rows} rows.
+        Last order at {clock === "24" ? "14:05" : "2:05 pm"}, in {rows} rows.
       </p>
     </div>
   );

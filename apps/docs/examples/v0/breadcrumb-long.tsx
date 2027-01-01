@@ -11,16 +11,16 @@ import {
 import { Fragment } from "react";
 
 const levels = [
-  { label: "Trains", href: "#trains" },
-  { label: "Bergen Line", href: "#bergen-line" },
-  { label: "Bergen to Oslo, Saturday 07:15", href: "#bergen-oslo" },
-  { label: "Carriage 4", href: "#carriage-4" },
+  { label: "Staff", href: "#staff" },
+  { label: "Schedules", href: "#schedules" },
+  { label: "Mill Lane, week of 4 January", href: "#week" },
+  { label: "Friday", href: "#friday" },
 ];
 
 export default function Example() {
   return (
     <div className="w-full max-w-60">
-      <Breadcrumb aria-label="Seat booking">
+      <Breadcrumb aria-label="Shift">
         <BreadcrumbList>
           {levels.map((level) => (
             <Fragment key={level.href}>
@@ -31,7 +31,7 @@ export default function Example() {
             </Fragment>
           ))}
           <BreadcrumbItem>
-            <BreadcrumbPage>Seat 14A, window, quiet zone</BreadcrumbPage>
+            <BreadcrumbPage>Priya Nair, tables from 10:15</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>

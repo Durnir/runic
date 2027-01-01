@@ -26,39 +26,37 @@ const times = [
 
 export default function Example() {
   const [time, setTime] = useState("any");
-  const [bicycle, setBicycle] = useState(false);
-  const [direct, setDirect] = useState(false);
+  const [bar, setBar] = useState(false);
+  const [open, setOpen] = useState(false);
   const label = useId();
-  const active = Number(time !== "any") + Number(bicycle) + Number(direct);
+  const active = Number(time !== "any") + Number(bar) + Number(open);
   const shown = [
     time === "any" && "all",
-    direct && "direct",
+    open && "open",
     time !== "any" && time,
-    "sailings",
-    bicycle && "with space for a bicycle",
+    "shifts",
+    bar && "at the bar",
   ].filter(Boolean);
   function reset() {
     setTime("any");
-    setBicycle(false);
-    setDirect(false);
+    setBar(false);
+    setOpen(false);
   }
   return (
     <div className="grid justify-items-center gap-3">
       <Sheet>
         <SheetTrigger render={<Button variant="secondary" />}>
-          {active ? `Filter sailings (${active})` : "Filter sailings"}
+          {active ? `Filter shifts (${active})` : "Filter shifts"}
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Filter sailings</SheetTitle>
-            <SheetDescription>
-              Strömkajen to Sandhamn. Results update as you choose.
-            </SheetDescription>
+            <SheetTitle>Filter shifts</SheetTitle>
+            <SheetDescription>Week of 4 January. The list updates as you choose.</SheetDescription>
           </SheetHeader>
           <div className="grid gap-6 px-4">
             <div className="grid gap-3">
               <span id={label} className="text-sm font-medium">
-                Departure time
+                Start time
               </span>
               <RadioGroup aria-labelledby={label} value={time} onValueChange={setTime}>
                 {times.map((option) => (
@@ -70,17 +68,17 @@ export default function Example() {
             </div>
             <div className="grid gap-3">
               <Label className="justify-between gap-4">
-                Space for a bicycle
-                <Switch checked={bicycle} onCheckedChange={setBicycle} />
+                Bar only
+                <Switch checked={bar} onCheckedChange={setBar} />
               </Label>
               <Label className="justify-between gap-4">
-                Direct sailings only
-                <Switch checked={direct} onCheckedChange={setDirect} />
+                Open shifts only
+                <Switch checked={open} onCheckedChange={setOpen} />
               </Label>
             </div>
           </div>
           <SheetFooter>
-            <SheetClose render={<Button />}>Show sailings</SheetClose>
+            <SheetClose render={<Button />}>Show shifts</SheetClose>
             <Button variant="secondary" onClick={reset}>
               Reset filters
             </Button>

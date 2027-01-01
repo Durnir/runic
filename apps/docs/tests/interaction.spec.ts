@@ -179,7 +179,7 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
 
 test("a toggle fills and empties on both pointer and keyboard input", async ({ page }) => {
   await page.goto("/docs/v0/components/toggle");
-  const toggle = page.getByRole("button", { name: "Save route" });
+  const toggle = page.getByRole("button", { name: "Save recipe" });
   const fill = mark(toggle);
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await expect(fill).toHaveCSS("scale", "0");
@@ -205,8 +205,8 @@ test("a toggle fills and empties on both pointer and keyboard input", async ({ p
 
 test("switching a control off clears its state mark without moving focus", async ({ page }) => {
   for (const [slug, role, name] of [
-    ["toggle", "button", "Save route"],
-    ["toggle-group", "button", "Bus"],
+    ["toggle", "button", "Save recipe"],
+    ["toggle-group", "button", "Lunch"],
     ["switch", "switch", "Automatic backups"],
     ["checkbox", "checkbox", "Push notifications"],
   ] as const) {
@@ -316,7 +316,7 @@ test("textarea takes the field ring, with a solid high-contrast fallback", async
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/docs/v0/components/textarea");
   await expect(page.locator("html")).toHaveClass(/dark/);
-  const notes = page.getByRole("textbox", { name: "Travel notes" });
+  const notes = page.getByRole("textbox", { name: "Shift notes" });
   const ring = `${await token(page, "ink")} 0px 0px 0px 3px inset`;
   await notes.click();
   await expect(notes).toHaveCSS("outline-style", "none");
@@ -365,9 +365,9 @@ test("fields share one focus ring, with a solid high-contrast alternative", asyn
 
 test("hovered options and menu rows darken without using the lead", async ({ page }) => {
   for (const [slug, trigger, label] of [
-    ["combobox", "Show options", "Oslo"],
-    ["select", "Departure port", "Oslo"],
-    ["dropdown-menu", "Map layers", "Ferry routes"],
+    ["combobox", "Show options", "Flat white"],
+    ["select", "Station", "Kitchen"],
+    ["dropdown-menu", "Schedule view", "Open shifts"],
   ]) {
     await page.goto(`/docs/v0/components/${slug}`);
     await page
@@ -394,7 +394,7 @@ test("hovered options and menu rows darken without using the lead", async ({ pag
 test("a combobox's button has its own name beside the field's", async ({ page }) => {
   await page.goto("/docs/v0/components/combobox");
   const field = page.locator('article [data-slot="field"]').first();
-  await expect(field.getByRole("combobox", { name: "Destination" })).toHaveCount(1);
+  await expect(field.getByRole("combobox", { name: "Menu item" })).toHaveCount(1);
   await expect(field.getByRole("button")).toHaveAccessibleName("Show options");
 });
 
@@ -567,8 +567,8 @@ test("enlarged text reflows the workspace and keeps tab navigation aligned", asy
 
 test("panels slide and fade on both pointer and keyboard input", async ({ page }) => {
   for (const [slug, name, slot, property] of [
-    ["accordion", "Can I bring a bicycle?", "accordion-content", "grid-template-rows, opacity"],
-    ["collapsible", "3 stops", "collapsible-content", "grid-template-rows, opacity"],
+    ["accordion", "Can I bring my dog?", "accordion-content", "grid-template-rows, opacity"],
+    ["collapsible", "3 items", "collapsible-content", "grid-template-rows, opacity"],
     ["progress", "Advance", "progress-indicator", "translate"],
   ] as const) {
     await page.goto(`/docs/v0/components/${slug}`);
@@ -597,10 +597,10 @@ test("panels slide and fade on both pointer and keyboard input", async ({ page }
 
 test("anchored popups grow out of their trigger on open and close", async ({ page }) => {
   for (const [slug, role, name, slot, key] of [
-    ["combobox", "combobox", "Destination", "combobox-content", "ArrowDown"],
-    ["select", "combobox", "Departure port", "select-content", "ArrowDown"],
-    ["dropdown-menu", "button", "Map layers", "dropdown-menu-content", "Enter"],
-    ["popover", "button", "Fare details", "popover-content", "Enter"],
+    ["combobox", "combobox", "Menu item", "combobox-content", "ArrowDown"],
+    ["select", "combobox", "Station", "select-content", "ArrowDown"],
+    ["dropdown-menu", "button", "Schedule view", "dropdown-menu-content", "Enter"],
+    ["popover", "button", "Allergens", "popover-content", "Enter"],
   ] as const) {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(`/docs/v0/components/${slug}`);
@@ -652,7 +652,7 @@ test("the spinner's solid block goes round its places, and holds still with redu
 
 test("a tooltip has no arrow and clears its trigger's focus outline", async ({ page }) => {
   await page.goto("/docs/v0/components/tooltip");
-  const trigger = page.getByRole("button", { name: "Save route" });
+  const trigger = page.getByRole("button", { name: "Save recipe" });
   await trigger.focus();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
@@ -671,10 +671,10 @@ test("a tooltip has no arrow and clears its trigger's focus outline", async ({ p
 
 test("floating panels have no outline, and an edge in forced colours", async ({ page }) => {
   for (const [slug, name, slot] of [
-    ["dialog", "View itinerary", "dialog-content"],
-    ["alert-dialog", "Archive route", "alert-dialog-content"],
-    ["popover", "Fare details", "popover-content"],
-    ["sheet", "Route filters", "sheet-content"],
+    ["dialog", "View order", "dialog-content"],
+    ["alert-dialog", "Archive menu", "alert-dialog-content"],
+    ["popover", "Allergens", "popover-content"],
+    ["sheet", "Menu filters", "sheet-content"],
   ] as const) {
     await page.emulateMedia({ forcedColors: "none" });
     await page.goto(`/docs/v0/components/${slug}`);
@@ -718,7 +718,7 @@ test("the fill travels to the newly current page", async ({ page }) => {
   await recordGlides(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/docs/v0/components/pagination");
-  const pages = page.getByRole("navigation", { name: "Departures" });
+  const pages = page.getByRole("navigation", { name: "Daily shifts" });
   await pages.getByRole("link", { name: "Page 2" }).click();
   await expect.poll(() => glides(page)).toContain("2");
   await pages.getByRole("link", { name: "Page 3" }).press("Enter");
@@ -786,9 +786,9 @@ for (const { name, path, group, role, choices } of [
   {
     name: "toggle group",
     path: "components/toggle-group",
-    group: ["group", "Sort departures"],
+    group: ["group", "Sort menu"],
     role: "button",
-    choices: ["Fastest", "Cheapest", "Fastest"],
+    choices: ["Newest", "Cheapest", "Newest"],
   },
   {
     name: "radio group",
@@ -800,7 +800,7 @@ for (const { name, path, group, role, choices } of [
   {
     name: "pagination",
     path: "components/pagination",
-    group: ["navigation", "Departures"],
+    group: ["navigation", "Daily shifts"],
     role: "link",
     choices: ["Page 2", "Page 3", "Page 2"],
   },
@@ -825,7 +825,7 @@ for (const { name, path, group, role, choices } of [
 test("a fill interrupted mid-slide continues from where it is: menu segments", async ({ page }) => {
   const held = await holdGlides(page);
   await page.goto("/docs/v0/components/dropdown-menu");
-  await page.locator("article").getByRole("button", { name: "Timetable view" }).click();
+  await page.locator("article").getByRole("button", { name: "Order view" }).click();
   const popup = page.getByRole("menu");
   await expect
     .poll(() => popup.evaluate((el) => el.getAnimations({ subtree: true }).length))
@@ -999,19 +999,19 @@ test("a selected table row takes a stronger tint and an ink edge", async ({ page
       return { scale: style.scale, edge: style.boxShadow };
     });
   const ink = `${await token(page, "ink")} 4px 0px 0px 0px inset`;
-  await expect.poll(() => edge("Trondheim")).toEqual({ scale: "1", edge: ink });
-  await expect(cell("Trondheim")).toHaveCSS("background-color", await token(page, "muted"));
-  await expect.poll(() => edge("Oslo")).toEqual({ scale: "1 0", edge: ink });
-  await expect(cell("Oslo")).not.toHaveCSS("background-color", await token(page, "muted"));
-  await page.getByRole("checkbox", { name: "Compare Oslo" }).click();
-  await expect.poll(() => edge("Oslo")).toEqual({ scale: "1", edge: ink });
+  await expect.poll(() => edge("Jonas")).toEqual({ scale: "1", edge: ink });
+  await expect(cell("Jonas")).toHaveCSS("background-color", await token(page, "muted"));
+  await expect.poll(() => edge("Maja")).toEqual({ scale: "1 0", edge: ink });
+  await expect(cell("Maja")).not.toHaveCSS("background-color", await token(page, "muted"));
+  await page.getByRole("checkbox", { name: "Copy Maja" }).click();
+  await expect.poll(() => edge("Maja")).toEqual({ scale: "1", edge: ink });
   await page.mouse.move(0, 0);
-  await expect(cell("Oslo")).toHaveCSS("background-color", await token(page, "muted"));
+  await expect(cell("Maja")).toHaveCSS("background-color", await token(page, "muted"));
 });
 
 test("progress fills with the lead, ends in ink and leaves a gap", async ({ page }) => {
   await page.goto("/docs/v0/components/progress");
-  const bar = page.getByRole("progressbar", { name: "Map download" });
+  const bar = page.getByRole("progressbar", { name: "Menu upload" });
   const track = bar.locator('[data-slot="progress-track"]');
   const fill = bar.locator('[data-slot="progress-indicator"]');
   await expect(track).toHaveCSS("height", "10px");
@@ -1043,30 +1043,30 @@ test("menu choices fill their square and show a check or a dot", async ({ page }
   const drawn = (item: import("@playwright/test").Locator) =>
     item.locator(".rush-check-path").evaluate((el) => getComputedStyle(el).strokeDashoffset);
   await page.goto("/docs/v0/components/dropdown-menu");
-  await page.getByRole("button", { name: "Map layers" }).click();
-  const rail = page.getByRole("menuitemcheckbox", { name: "Rail lines" });
-  const ferry = page.getByRole("menuitemcheckbox", { name: "Ferry routes" });
-  await expect(rail).toHaveAttribute("aria-checked", "true");
-  await expect.poll(() => fill(rail)).toBe("1");
-  await expect.poll(() => drawn(rail)).toBe("0px");
-  await expect.poll(() => fill(ferry)).toBe("0");
-  await expect.poll(() => drawn(ferry)).toBe("1px");
-  await ferry.press("Space");
-  await expect(ferry).toHaveAttribute("aria-checked", "true");
-  await expect.poll(() => fill(ferry)).toBe("1");
-  await expect.poll(() => drawn(ferry)).toBe("0px");
+  await page.getByRole("button", { name: "Schedule view" }).click();
+  const breaks = page.getByRole("menuitemcheckbox", { name: "Breaks" });
+  const open = page.getByRole("menuitemcheckbox", { name: "Open shifts" });
+  await expect(breaks).toHaveAttribute("aria-checked", "true");
+  await expect.poll(() => fill(breaks)).toBe("1");
+  await expect.poll(() => drawn(breaks)).toBe("0px");
+  await expect.poll(() => fill(open)).toBe("0");
+  await expect.poll(() => drawn(open)).toBe("1px");
+  await open.press("Space");
+  await expect(open).toHaveAttribute("aria-checked", "true");
+  await expect.poll(() => fill(open)).toBe("1");
+  await expect.poll(() => drawn(open)).toBe("0px");
 
   // A single choice shows a dot, and its fill moves to the new item.
-  const terrain = page.getByRole("menuitemradio", { name: "Terrain" });
-  const satellite = page.getByRole("menuitemradio", { name: "Satellite" });
-  await expect(terrain.locator(".rush-radio-dot")).toBeVisible();
-  await expect(terrain.locator("svg")).toHaveCount(0);
-  await expect.poll(() => fill(terrain)).toBe("1");
-  await satellite.click();
-  await expect(satellite).toHaveAttribute("aria-checked", "true");
-  await expect.poll(() => fill(satellite)).toBe("1");
-  await expect.poll(() => fill(terrain)).toBe("0");
-  await expect.poll(() => glides(page)).toContain("Satellite");
+  const station = page.getByRole("menuitemradio", { name: "Station" });
+  const person = page.getByRole("menuitemradio", { name: "Person" });
+  await expect(station.locator(".rush-radio-dot")).toBeVisible();
+  await expect(station.locator("svg")).toHaveCount(0);
+  await expect.poll(() => fill(station)).toBe("1");
+  await person.click();
+  await expect(person).toHaveAttribute("aria-checked", "true");
+  await expect.poll(() => fill(person)).toBe("1");
+  await expect.poll(() => fill(station)).toBe("0");
+  await expect.poll(() => glides(page)).toContain("Person");
 });
 
 test("menus keep their items in line and fit their longest one", async ({ page }) => {
@@ -1086,11 +1086,11 @@ test("menus keep their items in line and fit their longest one", async ({ page }
       range.selectNodeContents(text as Node);
       return range.getBoundingClientRect().left;
     });
-  expect(Math.abs((await start("Show receipt")) - (await start("Add a bicycle")))).toBeLessThan(1);
+  expect(Math.abs((await start("Show receipt")) - (await start("Add a guest")))).toBeLessThan(1);
   await page.keyboard.press("Escape");
 
   // A submenu opens beside its item, whose lead stays filled while it is open.
-  await page.getByRole("button", { name: "Tickets" }).click();
+  await page.getByRole("button", { name: "Receipt" }).click();
   const send = page.getByRole("menuitem", { name: "Send to" });
   await send.press("ArrowRight");
   await expect(page.getByRole("menuitem", { name: "Email" })).toBeFocused();
@@ -1103,20 +1103,20 @@ test("menus keep their items in line and fit their longest one", async ({ page }
 
   // A compact menu has shorter items, and checkbox items leave it open.
   await page.getByRole("button", { name: "Columns" }).click();
-  const pier = page.getByRole("menuitemcheckbox", { name: "Pier" });
-  await expect.poll(async () => (await pier.boundingBox())?.height).toBe(32);
-  await pier.click();
+  const station = page.getByRole("menuitemcheckbox", { name: "Station" });
+  await expect.poll(async () => (await station.boundingBox())?.height).toBe(32);
+  await station.click();
   await expect(page.getByRole("menu")).toBeVisible();
-  await expect(page.getByRole("columnheader", { name: "Pier", includeHidden: true })).toHaveCount(
-    1,
-  );
+  await expect(
+    page.getByRole("columnheader", { name: "Station", includeHidden: true }),
+  ).toHaveCount(1);
 });
 
 test("menu items keep a 44px target on touch screens", async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, isMobile: true });
   const page = await context.newPage();
   await page.goto("/docs/v0/components/dropdown-menu");
-  await page.getByRole("button", { name: "Timetable view" }).tap();
+  await page.getByRole("button", { name: "Order view" }).tap();
   const items = page.getByRole("menuitemradio");
   await expect(items).toHaveCount(4);
   for (const item of await items.all()) {

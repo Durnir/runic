@@ -11,10 +11,10 @@ import {
 } from "@durnir/rushui";
 import { useId } from "react";
 
-const departures = [
-  ["09:40", "Stockholm Strömkajen", "2"],
-  ["12:10", "Rindö", "1"],
-  ["14:30", "Stockholm Strömkajen", "2"],
+const shifts = [
+  ["06:30", "Maja Lind", "8"],
+  ["07:00", "Jonas Okafor", "8"],
+  ["10:15", "Priya Nair", "6"],
 ];
 
 export default function Example() {
@@ -23,27 +23,27 @@ export default function Example() {
     <Card className="w-full max-w-md">
       <div className="grid gap-1 p-4 pb-2">
         <h3 id={title} className="font-medium">
-          Today from Vaxholm
+          Friday’s early shifts
         </h3>
-        <p className="text-sm text-rush-secondary">Bicycles travel free on every departure.</p>
+        <p className="text-sm text-rush-secondary">Everyone takes a 30 minute break.</p>
       </div>
       <div className="px-4 pb-4">
         <Table density="compact" aria-labelledby={title}>
           <TableHeader>
             <TableRow>
-              <TableHead scope="col">Time</TableHead>
-              <TableHead scope="col">To</TableHead>
+              <TableHead scope="col">Starts</TableHead>
+              <TableHead scope="col">Name</TableHead>
               <TableHead scope="col" className="text-right">
-                Pier
+                Hours
               </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {departures.map(([time, to, pier]) => (
+            {shifts.map(([time, name, hours]) => (
               <TableRow key={time}>
                 <TableCell className="tabular-nums">{time}</TableCell>
-                <TableCell>{to}</TableCell>
-                <TableCell className="text-right tabular-nums">{pier}</TableCell>
+                <TableCell>{name}</TableCell>
+                <TableCell className="text-right tabular-nums">{hours}</TableCell>
               </TableRow>
             ))}
           </TableBody>

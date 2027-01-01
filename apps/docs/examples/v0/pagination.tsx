@@ -10,29 +10,29 @@ import {
 } from "@durnir/rushui";
 import { useSyncExternalStore } from "react";
 
-const href = (page: number) => `#departure-${page}`;
+const href = (page: number) => `#day-${page}`;
 function subscribe(update: () => void) {
   window.addEventListener("hashchange", update);
   return () => window.removeEventListener("hashchange", update);
 }
 
 export default function Example() {
-  const routes = [
-    "Bergen to Oslo · 07:15",
-    "Oslo to Trondheim · 09:30",
-    "Trondheim to Bodø · 12:10",
+  const days = [
+    "Monday: Maja opens, Jonas closes",
+    "Tuesday: Jonas opens, Elif closes",
+    "Wednesday: Maja opens, Theo closes",
   ];
   const page = useSyncExternalStore(
     subscribe,
-    () => routes.findIndex((_, i) => href(i + 1) === window.location.hash) + 1 || 1,
+    () => days.findIndex((_, i) => href(i + 1) === window.location.hash) + 1 || 1,
     () => 1,
   );
   return (
     <div className="grid w-full justify-items-center gap-4">
       <span aria-live="polite" className="text-sm">
-        {routes[page - 1]}
+        {days[page - 1]}
       </span>
-      <Pagination aria-label="Departures">
+      <Pagination aria-label="Daily shifts">
         <PaginationContent>
           <PaginationItem>
             <PaginationPrevious
@@ -40,8 +40,8 @@ export default function Example() {
               aria-disabled={page === 1}
             />
           </PaginationItem>
-          {routes.map((route, index) => (
-            <PaginationItem key={route}>
+          {days.map((day, index) => (
+            <PaginationItem key={day}>
               <PaginationLink
                 href={href(index + 1)}
                 aria-label={`Page ${index + 1}`}
@@ -53,8 +53,8 @@ export default function Example() {
           ))}
           <PaginationItem>
             <PaginationNext
-              href={page < routes.length ? href(page + 1) : undefined}
-              aria-disabled={page === routes.length}
+              href={page < days.length ? href(page + 1) : undefined}
+              aria-disabled={page === days.length}
             />
           </PaginationItem>
         </PaginationContent>

@@ -60,7 +60,7 @@ it("exposes an indeterminate checkbox as mixed", () => {
 });
 it("keeps the radio mark mounted so it can grow in and out", () => {
   const view = render(
-    <RadioGroup aria-label="Departure" defaultValue="0830">
+    <RadioGroup aria-label="Start time" defaultValue="0830">
       <Label>
         <RadioGroupItem value="0830" />
         08:30

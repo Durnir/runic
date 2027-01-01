@@ -22,7 +22,7 @@ export default function Example() {
       <figure className="grid gap-2">
         <figcaption className={caption}>Loaded</figcaption>
         <Card className="gap-3 p-4">
-          <p className="font-semibold">Flat white</p>
+          <p className="font-semibold leading-6">Flat white</p>
           <p className="text-sm text-rush-secondary">
             A double shot with steamed milk. Oat milk on request.
           </p>

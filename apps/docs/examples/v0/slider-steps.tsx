@@ -8,7 +8,7 @@ export default function Example() {
   return (
     <div className="grid w-full max-w-xs gap-1">
       <div className="flex items-center justify-between gap-4 text-sm">
-        <span id="change-time">Time to change trains</span>
+        <span id="break-length">Break length</span>
         <span className="font-rush-mono text-xs tabular-nums">{minutes} min</span>
       </div>
       <Slider
@@ -17,7 +17,7 @@ export default function Example() {
         step={10}
         value={minutes}
         onValueChange={setMinutes}
-        aria-labelledby="change-time"
+        aria-labelledby="break-length"
         getAriaValueText={(_, value) => `${value} minutes`}
       />
       <div

@@ -22,7 +22,7 @@ const days: { date: string; entries: Entry[] }[] = [
       {
         title: "Monday Hyjal pug",
         detail: "Hyjal Summit, soft reserve",
-        time: "21:00–00:00",
+        time: "21:00 to 00:00",
         host: "Tamsin Reedfall",
         note: "2 on the bench, 6 waiting",
         total: 20,
@@ -36,7 +36,7 @@ const days: { date: string; entries: Entry[] }[] = [
       {
         title: "Scholomance for Dawnbringer bits",
         detail: "Scholomance, main spec over off spec",
-        time: "18:00–19:30",
+        time: "18:00 to 19:30",
         host: "Sorrel Kade",
         note: "2 waiting",
         total: 5,
@@ -45,7 +45,7 @@ const days: { date: string; entries: Entry[] }[] = [
       {
         title: "Barrow Deeps: Tuesday clear",
         detail: "The Barrow Deeps, loot council",
-        time: "19:30–22:00",
+        time: "19:30 to 22:00",
         host: "Hollis Brack",
         note: "3 waiting",
         total: 10,

@@ -6,22 +6,22 @@ export default function Example() {
   return (
     <Collapsible className="w-full max-w-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <strong>Bergen to Oslo</strong>
-        <CollapsibleTrigger>3 stops</CollapsibleTrigger>
+        <strong>Order for table 2</strong>
+        <CollapsibleTrigger>3 items</CollapsibleTrigger>
       </div>
       <CollapsibleContent>
         <ul className="grid gap-(--rush-gap) pt-2">
           {[
-            ["Voss", "08:30"],
-            ["Finse", "10:15"],
-            ["Geilo", "11:08"],
-          ].map(([station, time]) => (
+            ["Pot of Earl Grey", "£3.20"],
+            ["Oat latte", "£3.90"],
+            ["Cheese scone", "£3.10"],
+          ].map(([item, price]) => (
             <li
-              key={station}
+              key={item}
               className="flex items-center justify-between rounded-rush bg-rush-muted px-3 py-2"
             >
-              {station}
-              <span className="font-rush-mono text-xs">{time}</span>
+              {item}
+              <span className="font-rush-mono text-xs">{price}</span>
             </li>
           ))}
         </ul>

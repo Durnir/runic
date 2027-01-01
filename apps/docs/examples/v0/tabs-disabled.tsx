@@ -7,20 +7,20 @@ export default function Example() {
   const reason = useId();
   return (
     <div className="grid w-full max-w-sm gap-3">
-      <Tabs defaultValue="seats" className="gap-4">
-        <TabsList variant="line" aria-label="Night train to Trondheim">
-          <TabsTrigger value="seats">Seats</TabsTrigger>
-          <TabsTrigger value="cabins" disabled aria-describedby={reason}>
-            Cabins
+      <Tabs defaultValue="breakfast" className="gap-4">
+        <TabsList variant="line" aria-label="Weekday menu">
+          <TabsTrigger value="breakfast">Breakfast</TabsTrigger>
+          <TabsTrigger value="brunch" disabled aria-describedby={reason}>
+            Brunch
           </TabsTrigger>
-          <TabsTrigger value="meals">Meals</TabsTrigger>
+          <TabsTrigger value="lunch">Lunch</TabsTrigger>
         </TabsList>
-        <TabsContent value="seats">Reclining seats with a blanket and an eye mask.</TabsContent>
-        <TabsContent value="cabins">Sleeper cabins for one or two, with bedding.</TabsContent>
-        <TabsContent value="meals">Order breakfast to your seat before 22:00.</TabsContent>
+        <TabsContent value="breakfast">Porridge, toast and pastries until 11:30.</TabsContent>
+        <TabsContent value="brunch">Pancakes and baked eggs until 13:00.</TabsContent>
+        <TabsContent value="lunch">Soup, salads and toasties until 15:00.</TabsContent>
       </Tabs>
       <p id={reason} className="text-sm text-rush-secondary">
-        Cabins are sold out on this departure.
+        Brunch is served on Saturday only.
       </p>
     </div>
   );

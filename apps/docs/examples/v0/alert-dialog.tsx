@@ -18,18 +18,18 @@ export default function Example() {
   const [archived, setArchived] = useState(false);
   return archived ? (
     <Button variant="secondary" onClick={() => setArchived(false)}>
-      Restore route
+      Restore menu
     </Button>
   ) : (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="destructive" />}>
-        Archive route
+        Archive menu
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Archive this route?</AlertDialogTitle>
+          <AlertDialogTitle>Archive this menu?</AlertDialogTitle>
           <AlertDialogDescription>
-            This removes Bergen to Oslo from your saved routes. You can restore it later.
+            This takes the winter menu off your website. You can restore it later.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

@@ -11,30 +11,30 @@ import {
 } from "@durnir/rushui";
 import { useState } from "react";
 
-const stations = [
-  "Arna",
-  "Voss",
-  "Myrdal",
-  "Finse",
-  "Geilo",
-  "Gol",
-  "Hønefoss",
-  "Drammen",
-  "Oslo S",
+const staff = [
+  "Aiko Mori",
+  "Elif Demir",
+  "Jonas Okafor",
+  "Maja Lind",
+  "Nora Quinn",
+  "Priya Nair",
+  "Ruben Castro",
+  "Sam Whitlock",
+  "Theo Marsh",
 ];
 
 export default function Example() {
-  const [station, setStation] = useState<string | null>("Myrdal");
+  const [person, setPerson] = useState<string | null>("Theo Marsh");
   return (
     <Field
-      label="Get off at"
-      description={station ? `Bergen to ${station}` : "Choose where you get off."}
+      label="Friday evening, bar"
+      description={person ? `${person} works from 13:30.` : "Choose who takes this shift."}
       className="w-full max-w-xs"
     >
-      <Combobox items={stations} value={station} onValueChange={setStation} name="to">
-        <ComboboxInput triggerLabel="Show stations" placeholder="Find a station…" />
+      <Combobox items={staff} value={person} onValueChange={setPerson} name="person">
+        <ComboboxInput triggerLabel="Show staff" placeholder="Find a person…" />
         <ComboboxContent>
-          <ComboboxEmpty>No stations on this line match.</ComboboxEmpty>
+          <ComboboxEmpty>Nobody on the team matches.</ComboboxEmpty>
           <ComboboxList>
             {(name: string) => (
               <ComboboxItem key={name} value={name}>
