@@ -26,10 +26,7 @@ export function TallyStrip({
     return (
       <p
         data-slot="tally-strip-empty"
-        className={cn(
-          "border-y border-rush-border py-3 font-rush text-sm text-rush-secondary",
-          className,
-        )}
+        className={cn("rush-tally-none font-rush text-sm text-rush-secondary", className)}
       >
         {empty}
       </p>
@@ -61,15 +58,18 @@ export type TallyCount = {
 };
 
 type TallyCellProps = Omit<ComponentProps<"li">, "title"> & {
-  /** A colour for the cap. Always paired with the title. */
+  /** Fills the cap, the tile over the title. Always paired with the title. */
   accent?: string;
-  /** An image or icon before the title. */
+  /**
+   * An image or icon in the cap. An icon takes a colour that reads on `accent`,
+   * so leave its own colour unset.
+   */
   media?: ReactNode;
   /** The cell’s name. Long names truncate. */
   title: ReactNode;
   /** Stacked counts. Counts of zero are left out. */
   counts?: readonly TallyCount[];
-  /** Draws the empty state: no surface, no cap and a greyed media. Defaults to no counts above zero. */
+  /** Draws the empty state: lighter tiles with no colour. Defaults to no counts above zero. */
   empty?: boolean;
   /** Shown in place of the counts while the cell is empty, such as "Nobody signed up". */
   emptyLabel?: ReactNode;
@@ -77,7 +77,7 @@ type TallyCellProps = Omit<ComponentProps<"li">, "title"> & {
 
 const isZero = (value: ReactNode) => value === 0 || value === "0";
 
-/** A cell with an accent cap, media, a title and stacked counts. */
+/** A cell: a coloured cap with media, over a tile with a title and stacked counts. */
 export function TallyCell({
   className,
   accent,
@@ -96,37 +96,42 @@ export function TallyCell({
     <li
       data-slot="tally-cell"
       data-empty={none ? "" : undefined}
+      data-accent={accent ? "" : undefined}
       className={cn("rush-tally-cell", className)}
       style={{ ...(accent ? { "--rush-tally-accent": accent } : {}), ...style } as CSSProperties}
       {...props}
     >
-      <span className="flex min-w-0 items-center gap-2 font-semibold">
-        {media != null && (
-          <span data-slot="tally-cell-media" className="rush-tally-media">
-            {media}
+      {(accent || media != null) && (
+        <span
+          data-slot="tally-cell-media"
+          data-empty={media == null ? "" : undefined}
+          className="rush-tally-media"
+        >
+          {media}
+        </span>
+      )}
+      <div data-slot="tally-cell-body" className="rush-tally-body">
+        <span className="truncate font-semibold">{title}</span>
+        {shown.length > 0 && (
+          <span className="flex flex-col text-xs leading-[1.45] text-rush-secondary">
+            {shown.map((count, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: counts keep their order
+              <span key={index}>
+                <span className="me-1 font-rush-mono font-medium text-rush-ink tabular-nums">
+                  {count.value}
+                </span>
+                {count.label}
+              </span>
+            ))}
           </span>
         )}
-        <span className="truncate">{title}</span>
-      </span>
-      {shown.length > 0 && (
-        <span className="flex flex-col text-xs leading-[1.45] text-rush-secondary">
-          {shown.map((count, index) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: counts keep their order
-            <span key={index}>
-              <span className="me-1 font-rush-mono font-medium text-rush-ink tabular-nums">
-                {count.value}
-              </span>
-              {count.label}
-            </span>
-          ))}
-        </span>
-      )}
-      {none && emptyLabel != null && (
-        <span data-slot="tally-cell-empty" className="text-xs leading-[1.45]">
-          {emptyLabel}
-        </span>
-      )}
-      {children}
+        {none && emptyLabel != null && (
+          <span data-slot="tally-cell-empty" className="text-xs leading-[1.45]">
+            {emptyLabel}
+          </span>
+        )}
+        {children}
+      </div>
     </li>
   );
 }

@@ -45,12 +45,12 @@ const classes = [
 
 export default function Example() {
   return (
-    <TallyStrip aria-label="Classes" className="w-full">
+    <TallyStrip aria-label="Classes" minCellWidth="6rem" className="w-full">
       {classes.map(({ name, color, Icon, roster, waiting }) => (
         <TallyCell
           key={name}
           accent={color}
-          media={<Icon aria-hidden="true" style={{ color }} />}
+          media={<Icon aria-hidden="true" />}
           title={name}
           counts={[
             { value: roster, label: "on the roster" },

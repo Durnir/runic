@@ -28,7 +28,11 @@ export default function Example() {
       >
         {segments.map((segment) => (
           <li key={segment.label} className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="size-2.5" style={{ background: segment.color }} />
+            <span
+              aria-hidden="true"
+              className="size-2.5 forced-color-adjust-none"
+              style={{ background: segment.color }}
+            />
             <span className="font-rush-mono font-medium text-rush-ink tabular-nums">
               {segment.value}
             </span>
@@ -36,7 +40,7 @@ export default function Example() {
           </li>
         ))}
         <li className="inline-flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-px w-2.5 bg-rush-border" />
+          <span aria-hidden="true" className="size-2.5 bg-rush-ink/16 forced-colors:border" />
           <span className="font-rush-mono font-medium text-rush-ink tabular-nums">
             {total - filled}
           </span>

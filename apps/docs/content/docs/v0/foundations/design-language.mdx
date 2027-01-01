@@ -21,8 +21,8 @@ Controls are flat tiles. Tiles that sit side by side are 3px apart. In a button 
 
 - A card is a tile, or a stack of tiles when it has sections. Anything inside it is a step darker, or lighter in dark mode, so it still shows as a tile.
 - A notice and a status badge hold their icon in a small lead tile. It is amber for a warning and red for an error, whatever the theme, and the text stays in ink.
-
-The components for rosters and schedules, such as Slot grid and Day ledger, don’t follow these rules yet. They still use thin strokes and borders.
+- A slot in a roster and a cell in a tally put their own colour, such as a team’s, in a lead tile with the icon. The icon turns white or near-black to suit it. A place with nothing in it is a lighter tile.
+- Today’s date in a strip or a ledger fills with the lead. What happens that day stays on a plain tile.
 
 ## More than colour
 
@@ -33,6 +33,8 @@ A pale lead can look close to a plain tile, so a filled tile always carries a se
 - A switch moves its block.
 - A selected table row has an ink edge on its leading side.
 - A progress bar’s fill ends in ink, and a slider’s handle is solid ink.
+- Today’s date has an ink edge and says "Today".
+- A mark in a checklist has its own shape for each state: a check, a dash or a cross.
 
 <SelectedPair />
 

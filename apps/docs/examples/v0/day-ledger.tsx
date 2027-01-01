@@ -64,7 +64,7 @@ export default function Example() {
           {entries.map((entry) => (
             <div
               key={entry.title}
-              className="grid gap-x-6 gap-y-1.5 py-3.5 @min-[44rem]/rush-day-ledger:grid-cols-[minmax(0,1.4fr)_6.5rem_minmax(10rem,1fr)] @min-[44rem]/rush-day-ledger:items-center"
+              className="grid gap-x-6 gap-y-1.5 @min-[44rem]/rush-day-ledger:grid-cols-[minmax(0,1.4fr)_6.5rem_minmax(10rem,1fr)] @min-[44rem]/rush-day-ledger:items-center"
             >
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2">

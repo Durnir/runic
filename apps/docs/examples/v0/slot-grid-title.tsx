@@ -14,7 +14,7 @@ const glyphs = [
   <IconSword key="damage" role="img" aria-label="Damage" />,
 ];
 
-/** Each name takes its class colour through `titleClassName`, beside the matching edge. */
+/** Each name takes its class colour through `titleClassName`, beside the matching tile. */
 export default function Example() {
   return (
     <SlotGrid className="w-full max-w-xs">

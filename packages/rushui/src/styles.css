@@ -1506,7 +1506,7 @@
   .rush-slot-groups {
     display: grid;
     grid-template-columns: repeat(var(--rush-slot-columns, 1), minmax(0, 1fr));
-    gap: 0.75rem 0.5rem;
+    gap: 1rem 0.5rem;
   }
   .rush-slot-grid[data-density="compact"] > .rush-slot-groups {
     column-gap: 0.375rem;
@@ -1622,49 +1622,94 @@
     }
   }
 
-  /* A slot. Its colour edge is data and always sits beside the title. The
-     glyph trails the text, and moves onto the subtitle line when slots are
-     compact or the grid is narrow, to give the title room. */
-  .rush-slot {
-    --rush-slot-media: 28px;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "media title glyph"
-      "media subtitle glyph";
-    align-content: center;
-    min-height: 52px;
-    padding: 6px 10px 6px 12px;
-    background-color: var(--rush-surface);
-    font-size: 0.875rem;
-    line-height: 1.3;
+  /* Roster and schedule parts come in two strengths: a full tile, and a soft one
+     for detail and for places with nothing in them. */
+  .rush-slot-grid,
+  .rush-date-strip,
+  .rush-day-ledger,
+  .rush-tally-strip,
+  .rush-tally-none,
+  .rush-checklist-item {
+    --rush-tile-soft: color-mix(in oklab, var(--rush-muted) 50%, var(--rush-ground));
   }
-  .rush-slot[data-accent]::before {
-    content: "";
-    position: absolute;
-    inset-block: -1px;
-    inset-inline-start: -1px;
-    width: 4px;
-    border-start-start-radius: inherit;
-    border-end-start-radius: inherit;
-    background: var(--rush-slot-accent);
-    pointer-events: none;
+
+  /* A data colour, such as a team's, fills a lead tile. What sits on it is white
+     or near-black, whichever reads, worked out as it is for the lead. */
+  :is(.rush-slot, .rush-tally-cell)[data-accent] {
+    --rush-on-accent: color(
+      from var(--rush-accent-fill) xyz-d65 calc(max(x * 0.006, 0.9505 * var(--rush-white)))
+        calc(max(y * 0.006, var(--rush-white))) calc(max(z * 0.006, 1.089 * var(--rush-white)))
+    );
   }
-  .rush-slot-media {
-    grid-area: media;
-    display: flex;
-    align-self: center;
-    width: var(--rush-slot-media);
-    height: var(--rush-slot-media);
-    margin-inline-end: 10px;
+  .rush-slot[data-accent] {
+    --rush-accent-fill: var(--rush-slot-accent);
+  }
+  .rush-tally-cell[data-accent] {
+    --rush-accent-fill: var(--rush-tally-accent);
+  }
+  .rush-slot-media,
+  .rush-tally-media {
+    display: grid;
+    place-items: center;
     overflow: hidden;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-accent-fill, var(--rush-inlay));
+    color: var(--rush-on-accent, var(--rush-ink));
   }
-  .rush-slot-media > :is(img, svg) {
+  .rush-slot-media > :is(img, picture),
+  .rush-tally-media > :is(img, picture) {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+  }
+  .rush-slot-media > svg,
+  .rush-tally-media > svg {
+    width: var(--rush-icon-size);
+    height: var(--rush-icon-size);
+  }
+
+  /* A slot is a row of tiles: a lead for its colour and media, a body for its
+     text, and a check if it can be chosen. Slots are 8px taller than a table row. */
+  .rush-slot-grid {
+    --rush-slot-height: calc(var(--rush-row-height) + 0.5rem);
+    --rush-slot-lead: 2.25rem;
+  }
+  .rush-slot-grid[data-density="compact"] {
+    --rush-slot-height: max(2.5rem, var(--rush-row-height));
+    --rush-slot-lead: 2rem;
+    --rush-icon-size: 1rem;
+  }
+  .rush-slot {
+    display: flex;
+    gap: var(--rush-gap);
+    min-width: 0;
+    min-height: var(--rush-slot-height);
+    border-radius: var(--rush-radius);
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+  .rush-slot-media {
+    flex: none;
+    width: var(--rush-slot-lead);
+  }
+  .rush-slot-media[data-empty] {
+    width: 0.5rem;
+  }
+  .rush-slot-body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-muted);
   }
   .rush-slot-title {
-    grid-area: title;
+    grid-column: 1 / -1;
+    min-width: 0;
   }
   /* Read, never seen: the comma between a slot's title and subtitle. */
   .rush-slot-separator {
@@ -1673,178 +1718,208 @@
     user-select: none;
   }
   .rush-slot-subtitle {
-    grid-area: subtitle;
+    grid-row: 2;
+    grid-column: 2;
   }
   .rush-slot-glyph {
-    grid-area: glyph;
     display: flex;
-    align-self: start;
-    margin-block-start: 1px;
-    margin-inline-start: 8px;
+    grid-row: 2;
+    grid-column: 1;
+    margin-inline-end: 0.25rem;
   }
   .rush-slot-glyph > svg {
-    width: 16px;
-    height: 16px;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  /* With no subtitle, the glyph follows the title. */
+  .rush-slot-body:not(:has(> .rush-slot-subtitle)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    & > .rush-slot-title {
+      grid-column: 1;
+    }
+    & > .rush-slot-glyph {
+      grid-row: 1;
+      grid-column: 2;
+      margin-inline: 0.5rem 0;
+    }
   }
   .rush-slot-grid[data-density="compact"] .rush-slot {
-    --rush-slot-media: 22px;
-    min-height: 44px;
-    padding: 4px 6px 4px 9px;
     font-size: 0.8125rem;
   }
-  .rush-slot-grid[data-density="compact"] .rush-slot-media {
-    margin-inline-end: 7px;
+
+  /* The last tile of a slot that can be chosen is a checkbox: outlined when off,
+     and filled with the lead when on. Its outline is quiet, since a roster shows
+     many at once, but still 3:1 against the tile. */
+  .rush-slot[data-selectable] {
+    position: relative;
+    cursor: pointer;
   }
-  .rush-slot-grid[data-density="compact"] .rush-slot {
-    grid-template-columns: auto auto minmax(0, 1fr);
-    grid-template-areas:
-      "media title title"
-      "media glyph subtitle";
-  }
-  .rush-slot-grid[data-density="compact"] .rush-slot-glyph {
-    align-self: center;
-    margin: 0;
-    margin-inline-end: 4px;
-  }
-  .rush-slot-grid[data-density="compact"] .rush-slot-glyph > svg {
-    width: 12px;
-    height: 12px;
-  }
-  @container rush-slot-grid (width < 30rem) {
-    .rush-slot {
-      grid-template-columns: auto auto minmax(0, 1fr);
-      grid-template-areas:
-        "media title title"
-        "media glyph subtitle";
-      padding-inline-end: 8px;
-    }
-    .rush-slot-media {
-      margin-inline-end: 8px;
-    }
-    .rush-slot-glyph {
-      align-self: center;
-      margin: 0;
-      margin-inline-end: 4px;
-    }
-    .rush-slot-glyph > svg {
-      width: 12px;
-      height: 12px;
-    }
-  }
-  /* A selected slot is like a pressed toggle: a flat tint and one short
-     accent stroke under the label. */
-  .rush-slot[data-selectable]:where(:hover):where(:not(:has(:disabled))) {
+  .rush-slot-check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--rush-slot-lead);
+    border-radius: var(--rush-radius);
     background-color: var(--rush-muted);
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--rush-ink) 56%, var(--rush-ground));
+    color: var(--rush-on-lead);
   }
-  .rush-slot[data-selectable]:has(.rush-slot-input:checked) {
-    background-color: var(--rush-inlay);
+  .rush-slot-check > svg {
+    width: calc(var(--rush-slot-lead) / 2);
+    height: calc(var(--rush-slot-lead) / 2);
   }
-  .rush-slot[data-selectable]::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 3px;
-    margin-inline: auto;
-    width: min(1rem, 45%);
-    height: 2px;
-    border-radius: 1px;
-    background: var(--rush-signal);
-    scale: 0 1;
-    pointer-events: none;
+  .rush-slot-input:checked ~ .rush-slot-check {
+    background-color: var(--rush-lead);
+    box-shadow: none;
   }
-  .rush-slot[data-selectable]:has(.rush-slot-input:checked)::after {
-    scale: 1;
+  .rush-slot-input:checked ~ .rush-slot-check .rush-stroke {
+    stroke-dashoffset: 0;
   }
-  .rush-slot[data-selectable]:has(.rush-slot-input:disabled)::after {
-    background: var(--rush-secondary);
+  @media (hover: hover) {
+    .rush-slot[data-selectable]:not(:has(:disabled)):hover > .rush-slot-body,
+    .rush-slot:not(:has(:disabled)):hover > .rush-slot-input:not(:checked) ~ .rush-slot-check {
+      background-color: var(--rush-hover);
+    }
+  }
+  .rush-slot[data-selectable]:has(:disabled) {
+    cursor: not-allowed;
+    & > .rush-slot-body {
+      background-color: var(--rush-tile-soft);
+      color: var(--rush-secondary);
+    }
+    & > :is(.rush-slot-media, .rush-slot-check) {
+      opacity: 0.5;
+    }
   }
   .rush-slot[data-selectable]:has(.rush-slot-input:focus-visible) {
-    box-shadow: inset 0 0 0 2px var(--rush-ink);
-  }
-  .rush-open-slot {
-    min-height: 52px;
-    border: 1px dashed var(--rush-input);
-    background-image: repeating-linear-gradient(
-      135deg,
-      transparent 0 7px,
-      color-mix(in srgb, var(--rush-border) 55%, transparent) 7px 8px
-    );
-  }
-  .rush-slot-grid[data-density="compact"] .rush-open-slot {
-    min-height: 44px;
+    z-index: 3;
+    outline: 3px solid var(--rush-ink);
+    outline-offset: 2px;
   }
 
-  /* Segmented meter: coloured runs on a hairline, one run per segment. An
-     automatic or cells meter cuts each run into one cell per unit with a mask;
-     the 1px cut shrinks to nothing once a cell would be thinner than
-     --rush-meter-min-cell (3px), leaving proportional runs. */
+  /* An open slot is a lighter tile with no lead, so the filled ones stand out. */
+  .rush-open-slot {
+    min-height: var(--rush-slot-height);
+    padding-inline: 0.625rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-tile-soft);
+  }
+
+  /* An icon that carries the accent as its own colour would vanish on it. */
+  [data-accent] > :is(.rush-slot-media, .rush-tally-media) > svg {
+    /* biome-ignore lint/complexity/noImportantStyles: wins over an inline colour */
+    color: inherit !important;
+  }
+
+  /* Segmented meter: one block for each unit of the total. Segments fill them in
+     their own colours and the open ones stay grey. Each run is cut into blocks
+     with a mask. The gap is 3px between wide blocks, narrows with them, and goes
+     once a block would be thinner than --rush-meter-min-cell (3px), which
+     leaves proportional runs. */
   .rush-meter-track {
     container-type: inline-size;
-    position: relative;
     display: flex;
     flex: 1;
-    min-width: 5rem;
-    height: var(--rush-meter-height, 8px);
-  }
-  .rush-meter-track::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 1px;
-    background: var(--rush-border);
+    min-width: min(5rem, 50%);
+    height: var(--rush-meter-height, var(--rush-bar-height));
+    overflow: hidden;
+    border-radius: min(
+      var(--rush-radius),
+      calc(var(--rush-meter-height, var(--rush-bar-height)) / 2)
+    );
   }
   .rush-meter-run,
   .rush-meter-rest {
-    position: relative;
+    --rush-meter-gap: 0px;
     flex-basis: 0;
     min-width: 0;
-  }
-  .rush-meter-run {
     background: var(--rush-meter-color);
   }
-  [data-slot="segmented-meter"]:not([data-layout="runs"]) .rush-meter-run {
-    --rush-meter-cell: calc(100cqi / var(--rush-meter-total));
-    --rush-meter-gap: clamp(0px, (var(--rush-meter-cell) - var(--rush-meter-min-cell)) * 1000, 1px);
-    mask-image: repeating-linear-gradient(
-      to right,
-      #000 0 calc(var(--rush-meter-cell) - var(--rush-meter-gap)),
-      transparent 0 var(--rush-meter-cell)
-    );
+  .rush-meter-rest {
+    --rush-meter-color: color-mix(in oklab, var(--rush-ink) 16%, transparent);
   }
-  [data-slot="segmented-meter"][data-layout="cells"] .rush-meter-run {
-    --rush-meter-gap: 1px;
+  [data-slot="segmented-meter"]:not([data-layout="runs"]) :is(.rush-meter-run, .rush-meter-rest) {
+    --rush-meter-cell: calc(100cqi / var(--rush-meter-total));
+    --rush-meter-gap: clamp(
+      clamp(0px, (var(--rush-meter-cell) - var(--rush-meter-min-cell)) * 1000, 1px),
+      round(down, var(--rush-meter-cell) / 4, 1px),
+      var(--rush-gap)
+    );
+    --rush-meter-pitch: calc((100cqi + var(--rush-meter-gap)) / var(--rush-meter-total));
+    mask-image: repeating-linear-gradient(
+      var(--rush-meter-way, to right),
+      #000 0 calc(var(--rush-meter-pitch) - var(--rush-meter-gap)),
+      transparent 0 var(--rush-meter-pitch)
+    );
+    /* Stop inside a run's last gap, so rounding can't show the next block. */
+    mask-size: calc(100% - var(--rush-meter-gap) / 2);
+    mask-position: var(--rush-meter-start, left);
+    mask-repeat: no-repeat;
+  }
+  [data-slot="segmented-meter"][data-layout="cells"] :is(.rush-meter-run, .rush-meter-rest) {
+    --rush-meter-gap: clamp(1px, round(down, var(--rush-meter-cell) / 4, 1px), var(--rush-gap));
+  }
+  .rush-meter-track:dir(rtl) {
+    --rush-meter-way: to left;
+    --rush-meter-start: right;
+  }
+  /* The last block's own gap hangs past the end, so the bar fills its width. */
+  .rush-meter-track > :last-child {
+    margin-inline-end: calc(-1 * var(--rush-meter-gap));
+  }
+  [data-slot="segmented-meter"][data-layout="runs"] .rush-meter-track {
+    gap: var(--rush-gap);
   }
   [data-slot="segmented-meter"][data-disabled] .rush-meter-run {
-    background: transparent;
-    box-shadow: inset 0 -2px 0 var(--rush-secondary);
-  }
-  [data-slot="segmented-meter"][data-layout="runs"] .rush-meter-run + .rush-meter-run {
-    margin-inline-start: 1px;
+    background: color-mix(in oklab, var(--rush-ink) 52%, transparent);
   }
 
-  /* Checklist marks: a check in ink, a dashed box in grey, a cross in red
-     with the label struck through. */
-  [data-slot="checklist-mark"] {
+  /* Checklist. A mark is an icon on its own tile. What is done stays grey, so
+     what is partial or missing stands out. */
+  .rush-checklist-mark {
     flex: none;
-  }
-  [data-slot="checklist-mark"][data-state="done"] {
+    width: 1rem;
+    height: 1rem;
+    padding: 0.125rem;
+    border-radius: max(2px, calc(var(--rush-radius) / 3));
+    background-color: var(--rush-inlay);
     color: var(--rush-ink);
   }
-  [data-slot="checklist-mark"][data-state="partial"] {
-    color: var(--rush-secondary);
+  .rush-checklist-mark[data-state="partial"] {
+    background-color: var(--rush-warning-fill);
+    color: var(--rush-on-warning);
   }
-  [data-slot="checklist-mark"][data-state="missing"] {
-    color: var(--rush-destructive);
+  .rush-checklist-mark[data-state="missing"] {
+    background-color: var(--rush-destructive);
+    color: var(--rush-on-destructive);
+  }
+  .rush-checklist-item {
+    display: flex;
+    gap: var(--rush-gap);
+    min-height: var(--rush-box-height);
+  }
+  .rush-checklist-item > .rush-checklist-mark {
+    width: var(--rush-box-height);
+    height: auto;
+    padding: calc((var(--rush-box-height) - 1rem) / 2);
+    border-radius: var(--rush-radius);
+  }
+  .rush-checklist-body {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    min-width: 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-tile-soft);
   }
   .rush-checklist-item[data-state="done"] [data-slot="checklist-detail"] {
     font-family: var(--rush-mono);
     color: var(--rush-ink);
     font-variant-numeric: tabular-nums;
-  }
-  .rush-checklist-item[data-state="missing"]
-    :is([data-slot="checklist-label"], [data-slot="checklist-detail"]) {
-    color: var(--rush-destructive);
   }
   .rush-checklist-item[data-state="missing"] [data-slot="checklist-label"] {
     text-decoration: line-through;
@@ -1881,15 +1956,13 @@
   .rush-date-strip {
     container: rush-date-strip / inline-size;
   }
-  /* The days carry the hairlines, so a caption can sit under them. Their
-     inner width is the strip's less the 1px leading hairline. */
+  /* A day is as wide as its share of the row, less the gaps. */
   .rush-date-strip-days {
-    --rush-strip-inner: calc(100cqi - 1px);
+    --rush-strip-inner: calc(100cqi + var(--rush-gap));
     display: grid;
+    gap: var(--rush-gap);
     margin: 0;
     padding: 0;
-    border-block-start: 1px solid var(--rush-border);
-    border-inline-start: 1px solid var(--rush-border);
     list-style: none;
     grid-template-columns: repeat(
         auto-fill,
@@ -1901,10 +1974,15 @@
               min(
                 var(--rush-strip-inner) /
                 var(--rush-strip-narrow),
-                (var(--rush-strip-wide) * var(--rush-day-min) - var(--rush-strip-inner)) *
+                (
+                  var(--rush-strip-wide) *
+                  (var(--rush-day-min) + var(--rush-gap)) -
+                  var(--rush-strip-inner)
+                ) *
                 1000
               )
             ) -
+            var(--rush-gap) -
             0.05px
           ),
           1fr
@@ -1930,49 +2008,48 @@
     container: rush-day / inline-size;
     display: flex;
     min-width: 0;
-    border-inline-end: 1px solid var(--rush-border);
-    border-block-end: 1px solid var(--rush-border);
   }
+  /* A day is a date tile over a tile for what happens on it. */
   .rush-date-strip-day {
-    position: relative;
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--rush-gap);
     min-width: 0;
-    min-height: 6.5rem;
-    padding: 8px 8px 10px;
-    background: var(--rush-surface);
+    min-height: calc(var(--rush-row-height) * 2.25);
+    border-radius: var(--rush-radius);
     color: var(--rush-ink);
     text-decoration: none;
   }
   .rush-date-strip-day[data-empty] {
-    background: transparent;
     color: var(--rush-secondary);
   }
-  a.rush-date-strip-day:hover {
-    background: var(--rush-muted);
+  .rush-date-strip-date {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-muted);
+  }
+  /* An empty day is one soft tile. */
+  .rush-date-strip-day[data-empty] > .rush-date-strip-date {
+    flex: 1;
+    background-color: var(--rush-tile-soft);
+  }
+  a.rush-date-strip-day:focus-visible {
+    z-index: 3;
+    outline: 3px solid var(--rush-ink);
+    outline-offset: 2px;
+    box-shadow: none;
   }
   .rush-date-strip-head {
     display: flex;
     justify-content: space-between;
     gap: 4px;
     font-size: 0.75rem;
+    line-height: 1.3;
     color: var(--rush-secondary);
-  }
-  .rush-date-strip-day[data-today] .rush-date-strip-head {
-    color: var(--rush-ink);
-    font-weight: 600;
-  }
-  .rush-date-strip-day[data-today]::after {
-    content: "";
-    position: absolute;
-    inset-inline-start: 8px;
-    top: -1px;
-    width: 16px;
-    height: 2px;
-    background: var(--rush-signal);
-    pointer-events: none;
   }
   .rush-date-strip-number {
     display: flex;
@@ -1993,21 +2070,42 @@
   }
   .rush-date-strip-content {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 2px;
     min-width: 0;
-    margin-block-start: auto;
+    padding: 0.5rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-tile-soft);
     font-size: 0.75rem;
     line-height: 1.3;
-    color: var(--rush-ink);
+  }
+  @media (hover: hover) {
+    a.rush-date-strip-day:hover > :is(.rush-date-strip-content, .rush-date-strip-date) {
+      background-color: var(--rush-hover);
+    }
+  }
+  /* Today's date fills with the lead. What happens today stays on a plain tile,
+     so its own colours still read. */
+  .rush-date-strip-day[data-today] > .rush-date-strip-date,
+  .rush-date-strip-day[data-today]:hover > .rush-date-strip-date {
+    background-color: var(--rush-lead);
+    box-shadow: inset 0 calc(-1 * var(--rush-edge-size)) 0 var(--rush-ink);
+    color: var(--rush-on-lead);
+  }
+  .rush-date-strip-day[data-today] :is(.rush-date-strip-head, .rush-date-strip-month) {
+    color: inherit;
+  }
+  .rush-date-strip-today {
+    font-weight: 650;
   }
   @container rush-day (width < 4.5rem) {
     .rush-date-strip-day {
-      min-height: 5.25rem;
-      padding: 6px 5px 8px;
+      min-height: calc(var(--rush-row-height) * 2);
     }
-    .rush-date-strip-day[data-today]::after {
-      inset-inline-start: 5px;
+    .rush-date-strip-date,
+    .rush-date-strip-content {
+      padding: 0.375rem;
     }
     .rush-date-strip-today {
       display: none;
@@ -2016,76 +2114,116 @@
       font-size: 1rem;
     }
   }
+  /* A month no longer fits beside its number, so every date keeps a line for it
+     and the tiles under them stay level. */
+  @container rush-day (width < 3.5rem) {
+    .rush-date-strip-date,
+    .rush-date-strip-content {
+      padding-inline: 0.25rem;
+    }
+    .rush-date-strip-number {
+      min-height: 2rem;
+      align-content: flex-start;
+    }
+    .rush-date-strip-month {
+      flex-basis: 100%;
+    }
+  }
 
-  /* Day ledger: a date rail beside each group of rows, or a heading line
-     over them on a narrow ledger. */
+  /* Day ledger: a date tile beside a stack of row tiles, or a heading line over
+     them on a narrow ledger. Days sit further apart than the tiles in one. */
   .rush-day-ledger {
     container: rush-day-ledger / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
-  .rush-day-group {
+  .rush-day-group,
+  .rush-day-rows {
     display: grid;
+    gap: var(--rush-gap);
     grid-template-columns: minmax(0, 1fr);
-    border-block-start: 1px solid var(--rush-border);
   }
   .rush-day-rail {
+    --rush-edge: inset 4px 0 0 var(--rush-ink);
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 12px;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
     margin: 0;
-    padding: 12px 0 4px;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-muted);
     font-size: 0.875rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.3;
+  }
+  .rush-day-rail:dir(rtl) {
+    --rush-edge: inset -4px 0 0 var(--rush-ink);
+  }
+  .rush-day-group[data-today] > .rush-day-rail {
+    background-color: var(--rush-lead);
+    box-shadow: var(--rush-edge);
+    color: var(--rush-on-lead);
   }
   .rush-day-rail-date {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 2px 8px;
+    gap: 0 0.5rem;
   }
   .rush-day-rail-number {
     font-family: var(--rush-mono);
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     font-weight: 500;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
-  .rush-day-rail-today {
-    position: relative;
-    padding-inline-start: 10px;
-    font-size: 0.75rem;
+  .rush-day-rail-weekday {
     font-weight: 600;
-    color: var(--rush-signal);
   }
-  .rush-day-rail-today::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: 0;
-    top: 50%;
-    width: 2px;
-    height: 12px;
-    margin-top: -6px;
-    background: var(--rush-signal);
+  .rush-day-rail-month {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--rush-secondary);
   }
-  .rush-day-rows > * + * {
-    border-block-start: 1px dashed var(--rush-border);
+  .rush-day-rail-today {
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+  .rush-day-group[data-today] .rush-day-rail-month {
+    color: inherit;
+  }
+  /* Rows are the reader's own markup, so each is given a tile to sit on.
+     Controls in one are a step darker than it, as in a table. */
+  .rush-day-rows > * {
+    min-width: 0;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-tile-soft);
+  }
+  .rush-day-rows > * > * {
+    --rush-muted: var(--rush-inlay);
   }
   @container rush-day-ledger (width >= 40rem) {
     .rush-day-group {
-      grid-template-columns: 7rem minmax(0, 1fr);
+      grid-template-columns: 9.5rem minmax(0, 1fr);
     }
+    /* The number sits beside the weekday, with the month and "Today" under it. */
     .rush-day-rail {
       flex-direction: column;
       align-items: flex-start;
-      padding: 14px 0;
+      justify-content: flex-start;
+      padding-block: 0.75rem;
     }
     .rush-day-rail-date {
-      flex-direction: column;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.125rem 0.625rem;
     }
-    .rush-day-rail-number {
-      margin-block-end: 4px;
+    .rush-day-rail-month {
+      grid-column: 1 / -1;
     }
   }
 
@@ -2093,64 +2231,59 @@
      otherwise as many as fit. */
   .rush-tally-strip {
     container-type: inline-size;
-    border-block-start: 1px solid var(--rush-border);
-    border-inline-start: 1px solid var(--rush-border);
   }
   .rush-tally-cells {
     display: grid;
+    gap: var(--rush-gap);
     grid-template-columns: repeat(
         auto-fill,
         minmax(
-          max(calc(100cqi / var(--rush-tally-count) - 0.05px), min(var(--rush-tally-min), 100cqi)),
+          max(
+            calc((100cqi + var(--rush-gap)) / var(--rush-tally-count) - var(--rush-gap) - 0.05px),
+            min(var(--rush-tally-min), 100cqi)
+          ),
           1fr
         )
       );
   }
+  /* A cell is two tiles: a cap in its colour, and its name and counts. */
   .rush-tally-cell {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--rush-gap);
     min-width: 0;
-    padding: 10px 12px 12px;
-    border-inline-end: 1px solid var(--rush-border);
-    border-block-end: 1px solid var(--rush-border);
-    background: var(--rush-surface);
     font-size: 0.875rem;
   }
-  .rush-tally-cell::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: -1px;
-    height: 3px;
-    background: var(--rush-tally-accent, transparent);
-    pointer-events: none;
-  }
   .rush-tally-media {
-    display: flex;
     flex: none;
-    width: 20px;
-    height: 20px;
+    justify-items: start;
+    height: var(--rush-box-height);
+    padding-inline: 0.625rem;
   }
-  .rush-tally-media > :is(img, svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
+  .rush-tally-media[data-empty] {
+    height: 0.5rem;
+  }
+  .rush-tally-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.5rem 0.625rem 0.625rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-muted);
+  }
+  .rush-tally-none {
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--rush-radius);
+    background-color: var(--rush-tile-soft);
   }
   .rush-tally-cell[data-empty] {
-    background: transparent;
     color: var(--rush-secondary);
   }
-  .rush-tally-cell[data-empty]::before {
-    display: none;
-  }
-  .rush-tally-cell[data-empty] > :first-child {
-    font-weight: 500;
-  }
-  .rush-tally-cell[data-empty] .rush-tally-media {
-    opacity: 0.45;
-    filter: grayscale(1);
+  .rush-tally-cell[data-empty] > * {
+    background-color: var(--rush-tile-soft);
+    color: inherit;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -2278,11 +2411,12 @@
     :where(.rush-table tbody > tr > :first-child)::after {
       transition: scale 150ms var(--rush-ease);
     }
-    :is(.rush-checkbox, .rush-option) .rush-stroke {
+    :is(.rush-checkbox, .rush-option, .rush-slot-check) .rush-stroke {
       transition: stroke-dashoffset 90ms cubic-bezier(0.65, 0, 0.35, 1);
     }
     :is(.rush-checkbox, .rush-option):is([data-checked], [data-indeterminate], [data-selected])
-      .rush-stroke {
+      .rush-stroke,
+    .rush-slot-input:checked ~ .rush-slot-check .rush-stroke {
       transition-duration: 200ms;
     }
     .rush-radio-mark,
@@ -2315,15 +2449,9 @@
       transition: transform var(--rush-indicator);
     }
 
-    .rush-slot[data-selectable],
-    a.rush-date-strip-day {
+    .rush-slot[data-selectable] > :is(.rush-slot-body, .rush-slot-check),
+    a.rush-date-strip-day > * {
       transition: background-color 120ms var(--rush-ease);
-    }
-    .rush-slot[data-selectable]::after {
-      transition: scale 100ms var(--rush-ease);
-    }
-    .rush-slot[data-selectable]:has(.rush-slot-input:checked)::after {
-      transition-duration: 160ms;
     }
 
     /* While a fill travels to its new item, the others skip their own grow and
@@ -2456,38 +2584,46 @@
       background: CanvasText;
     }
     /* Data colours stay; each is paired with text. */
-    .rush-slot[data-accent]::before,
-    .rush-tally-cell::before,
+    [data-accent] > :is(.rush-slot-media, .rush-tally-media),
     .rush-meter-run {
       forced-color-adjust: none;
     }
+    .rush-slot-body,
+    .rush-slot-check,
+    .rush-open-slot,
+    .rush-slot-media,
+    .rush-tally-media,
+    .rush-tally-body,
+    .rush-tally-none,
+    .rush-checklist-mark,
+    .rush-checklist-body,
+    .rush-day-rail,
+    .rush-day-rows > *,
+    .rush-date-strip-date,
+    .rush-date-strip-content,
+    .rush-meter-track {
+      border: 1px solid CanvasText;
+    }
+    .rush-open-slot,
+    .rush-tally-cell[data-empty] > *,
+    .rush-date-strip-day[data-empty] > * {
+      border-color: GrayText;
+    }
+    .rush-meter-rest {
+      background: none;
+    }
     [data-slot="segmented-meter"][data-disabled] .rush-meter-run {
-      box-shadow: inset 0 -2px 0 GrayText;
+      background: GrayText;
     }
-    .rush-meter-track::before {
-      forced-color-adjust: none;
-      background: CanvasText;
-    }
-    .rush-slot[data-selectable]::after,
-    .rush-date-strip-day[data-today]::after,
-    .rush-day-rail-today::before {
+    .rush-slot-input:checked ~ .rush-slot-check,
+    .rush-day-group[data-today] > .rush-day-rail,
+    .rush-date-strip-day[data-today] > .rush-date-strip-date {
       forced-color-adjust: none;
       background: Highlight;
+      color: HighlightText;
     }
-    .rush-slot[data-selectable]:has(.rush-slot-input:checked) {
-      outline: 1px solid Highlight;
-      outline-offset: -1px;
-    }
-  }
-  @media (forced-colors: active), (prefers-contrast: more) {
-    .rush-slot[data-selectable]:has(.rush-slot-input:focus-visible) {
-      outline: 2px solid var(--rush-ink);
-      outline-offset: 2px;
-      box-shadow: none;
-    }
-  }
-  @media (forced-colors: active) {
-    .rush-slot[data-selectable]:has(.rush-slot-input:focus-visible) {
+    .rush-slot[data-selectable]:has(.rush-slot-input:focus-visible),
+    a.rush-date-strip-day:focus-visible {
       outline-color: Highlight;
     }
   }

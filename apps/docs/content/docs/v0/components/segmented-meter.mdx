@@ -17,9 +17,9 @@ import Legend from "@/examples/v0/segmented-meter-legend";
 
 <Import module="segmented-meter" />
 
-Pass a `total` and the `segments` that fill it, each with a `value`, a CSS `color` and a `label`. Segments are drawn in order on a hairline, one cell per unit, and the rest of the track stays empty. Add `showCount` for a count such as "10/20". Values past the total are cut off the track, but the count and the spoken label still include them, as in "22/20".
+Pass a `total` and the `segments` that fill it, each with a `value`, a CSS `color` and a `label`. The bar has one block per unit. Segments fill the blocks in order, and the open ones stay grey. Add `showCount` for a count such as "10/20". Values past the total are cut off the track, but the count and the spoken label still include them, as in "22/20".
 
-By default (`layout="auto"`), the meter switches to one proportional run per segment once its cells would be thinner than 3px, like the narrow meter in the preview. It measures its own width with a container query, so no JavaScript runs. Set `layout="cells"` or `layout="runs"` to keep one form. Set `disabled` for a cancelled or closed record: the segments become hollow.
+By default (`layout="auto"`), the meter switches to one proportional run per segment once its blocks would be thinner than 3px, like the narrow meter in the preview. It measures its own width with a container query, so no JavaScript runs. Set `layout="cells"` or `layout="runs"` to keep one form. Set `disabled` for a cancelled or closed record: the segments turn grey.
 
 `segmentedMeterLabel(total, segments)` and `segmentedMeterRuns(total, segments)` return the spoken label and the drawn runs if you need them elsewhere.
 
@@ -41,7 +41,7 @@ When a meter stands on its own, put a key beside it that pairs each colour with 
 
 The meter is one image with a generated label, such as "10 of 20: 2 tanks, 3 healers, 3 ranged, 2 melee". Write each segment label so it reads after its number, and pass `label` to say it your own way, for example when the meter is disabled. The visible count is hidden from assistive technology because the label already says it.
 
-Segment colours are data colours. Name them in a key or nearby text, and check each one against the surface in both themes. Nothing in the meter takes focus.
+Segment colours are data colours. Name them in a key or nearby text, and check each one against the background and the grey blocks in light and dark. Nothing in the meter takes focus.
 
 ## Related
 

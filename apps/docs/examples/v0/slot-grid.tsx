@@ -62,7 +62,7 @@ export default function Example() {
               <Slot
                 key={name}
                 accent={color}
-                media={<Icon aria-hidden="true" style={{ color }} />}
+                media={<Icon aria-hidden="true" />}
                 title={name}
                 subtitle={`${spec} ${kind}`}
                 glyph={roles[role]}

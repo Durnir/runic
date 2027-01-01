@@ -8,12 +8,12 @@ import {
 } from "../../calendar.js";
 import { cn } from "../../classes.js";
 
-/** A dated list: each `DayGroup` sets its date on a rail beside its rows. */
+/** A dated list: each `DayGroup` sets its date in a tile beside its rows. */
 export function DayLedger({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="day-ledger"
-      className={cn("rush-day-ledger flex min-w-0 flex-col font-rush text-rush-ink", className)}
+      className={cn("rush-day-ledger min-w-0 font-rush text-rush-ink", className)}
       {...props}
     />
   );
@@ -32,13 +32,13 @@ type DayGroupProps = Omit<ComponentProps<"section">, "children"> & {
   todayLabel?: string;
   /** The heading level of the date. */
   level?: 2 | 3 | 4 | 5 | 6;
-  /** The day’s rows. */
+  /** The day’s rows. Each child becomes a tile with its own padding. */
   children?: ReactNode;
 };
 
 /**
- * A date rail (a large day number, the weekday and the month) beside a group
- * of rows. On a narrow ledger the rail becomes a heading line over the rows.
+ * A date tile (a large day number, the weekday and the month) beside a stack
+ * of row tiles. On a narrow ledger the date becomes a heading line over them.
  */
 export function DayGroup({
   className,
@@ -70,10 +70,10 @@ export function DayGroup({
           <span className="rush-day-rail-number">
             {formatCalendarDate(day, locale, { day: "numeric" })}
           </span>{" "}
-          <span className="font-semibold">
+          <span className="rush-day-rail-weekday">
             {formatCalendarDate(day, locale, { weekday: "long" })}
           </span>{" "}
-          <span className="text-xs font-normal text-rush-secondary">
+          <span className="rush-day-rail-month">
             {formatCalendarDate(day, locale, { month: "long" })}
           </span>
         </time>
@@ -84,7 +84,7 @@ export function DayGroup({
           </>
         )}
       </Heading>
-      <div data-slot="day-group-rows" className="rush-day-rows min-w-0">
+      <div data-slot="day-group-rows" className="rush-day-rows">
         {children}
       </div>
     </section>

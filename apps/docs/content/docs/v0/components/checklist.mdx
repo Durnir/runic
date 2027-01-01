@@ -20,9 +20,11 @@ import StateWords from "@/examples/v0/checklist-state-words";
 
 Put `ChecklistItem` rows inside a `ChecklistGroup` with a `title` and an optional `summary`, such as "4/6". Set each item’s `state` to `done`, `partial` or `missing`, and put a count or a note in `detail`.
 
-- **Done** draws RushUI’s angular check in ink, and its detail in mono figures.
-- **Partial** draws a dashed box in grey.
-- **Missing** draws a cross in red, strikes through the label and colours the detail.
+- **Done** shows a check on a grey tile, and sets its detail in mono figures.
+- **Partial** shows a dash on an amber tile.
+- **Missing** shows a cross on a red tile and strikes through the label.
+
+What is done stays grey, so the items that still need attention stand out.
 
 Set `legend` on `Checklist` to show a key of the three marks, and put a closing note in `footer`. `ChecklistMark` draws one mark on its own, for a key elsewhere on the page.
 

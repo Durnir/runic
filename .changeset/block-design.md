@@ -2,7 +2,7 @@
 "@durnir/rushui": minor
 ---
 
-Give RushUI its own design, called Block. Controls are flat tiles, and a lead tile shows the action, value or state. This covers buttons, inputs, textareas, selects, comboboxes, checkboxes, radios, switches, tabs, toggles, toggle groups, pagination, dropdown menus, tables, sliders, progress bars, cards, notices and badges.
+Give RushUI its own design, called Block. Controls are flat tiles, and a lead tile shows the action, value or state. This covers buttons, inputs, textareas, selects, comboboxes, checkboxes, radios, switches, tabs, toggles, toggle groups, pagination, dropdown menus, tables, sliders, progress bars, cards, notices, badges, and the components for rosters and schedules.
 
 Themes are now two colours, set with `data-rush-theme`: `pine` (the default), `pine-deep`, `pine-bright`, `ice`, `ice-pale` and `ice-clear`. For your own, set `--rush-theme-ink` and `--rush-theme-lead`. This replaces `data-rush-accent`, `data-rush-buttons`, `--rush-signal-light` and `--rush-signal-dark`.
 
@@ -23,6 +23,8 @@ A `Card` is a flat tile in the new `--rush-card` colour, with no border. Fields,
 A `Notice` is a flat tile with its icon in a small lead tile: grey for a tip, amber for a warning and red for an error. Its text is always in ink.
 
 `Badge` takes a `lead`, an icon in a small tile. `success` shows a check, `warning` a triangle and `destructive` a cross unless you set another icon or `null`. If you already pass an icon as a child of one of these, move it to `lead`.
+
+`SlotGrid`, `DayLedger`, `DateStrip`, `TallyStrip`, `Checklist` and `SegmentedMeter` are built from tiles, in place of hairlines, dashed rules and colour strokes. The `accent` of a `Slot` or a `TallyCell` fills a tile with its `media`. Leave an icon there without a colour, because it turns white or near-black to suit the accent. A selectable slot ends in a checkbox tile. Each child of a `DayGroup` becomes a tile with its own padding, so remove yours, or keep it to replace the default. Today’s date fills with the lead. A partial item in a `Checklist` has a dash on an amber tile. The open units of a `SegmentedMeter` are grey blocks.
 
 In a `DropdownMenu`, checkbox items show a check and radio items a dot in the lead tile, in place of the leading stroke. A menu now grows to fit its longest item instead of matching the trigger. `DropdownMenuSegmentItem`s line up without extra classes, so remove the tray classes from their `DropdownMenuRadioGroup`.
 

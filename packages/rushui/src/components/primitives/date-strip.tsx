@@ -100,9 +100,8 @@ const isEmpty = (content: ReactNode) =>
   content == null || content === false || content === "" || content === true;
 
 /**
- * A strip of days from a start date. Today carries the accent stroke and
- * `aria-current="date"`, days with content get a surface and empty days stay
- * quiet. Weekday and month names come from `Intl` in the given locale.
+ * A strip of day tiles from a start date. Today's date fills with the lead and
+ * carries `aria-current="date"`. An empty day is one lighter tile. Weekday and month names come from `Intl` in the given locale.
  */
 export function DateStrip({
   start,
@@ -179,18 +178,20 @@ export function DateStrip({
                 className={cn("rush-date-strip-day", href && "rush-control")}
               >
                 {/* The short forms are visual; the full date is read instead. */}
-                <span className="rush-date-strip-head" aria-hidden="true">
-                  <span>{formatCalendarDate(day, locale, { weekday: "short" })}</span>
-                  {day.isToday && <span className="rush-date-strip-today">{todayLabel}</span>}
+                <span className="rush-date-strip-date" aria-hidden="true">
+                  <span className="rush-date-strip-head">
+                    <span>{formatCalendarDate(day, locale, { weekday: "short" })}</span>
+                    {day.isToday && <span className="rush-date-strip-today">{todayLabel}</span>}
+                  </span>
+                  <time dateTime={day.iso} className="rush-date-strip-number">
+                    {formatCalendarDate(day, locale, { day: "numeric" })}
+                    {showMonth && (
+                      <span className="rush-date-strip-month">
+                        {formatCalendarDate(day, locale, { month: "short" })}
+                      </span>
+                    )}
+                  </time>
                 </span>
-                <time dateTime={day.iso} className="rush-date-strip-number" aria-hidden="true">
-                  {formatCalendarDate(day, locale, { day: "numeric" })}
-                  {showMonth && (
-                    <span className="rush-date-strip-month">
-                      {formatCalendarDate(day, locale, { month: "short" })}
-                    </span>
-                  )}
-                </time>
                 <span className="sr-only">
                   {day.isToday ? `${full}, ${todayLabel}` : full}
                   {empty ? "" : ": "}

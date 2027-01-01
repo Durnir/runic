@@ -41,20 +41,18 @@ export default function Example() {
           <TallyCell
             key={name}
             accent={color}
-            media={<Icon aria-hidden="true" style={{ color }} />}
+            media={<Icon aria-hidden="true" />}
             title={name}
             counts={[
               { value: roster, label: "on the roster" },
               { value: waiting, label: "waiting" },
             ]}
           >
-            <span className="border-t border-dashed border-rush-border pt-1.5 text-xs text-rush-secondary">
+            <span className="mt-auto text-xs font-semibold">
               {short > 0 ? (
                 <>
-                  <span className="font-rush-mono font-medium text-rush-ink tabular-nums">
-                    {short}
-                  </span>{" "}
-                  more needed
+                  <span className="font-rush-mono font-medium tabular-nums">{short}</span> more
+                  needed
                 </>
               ) : (
                 "Full"

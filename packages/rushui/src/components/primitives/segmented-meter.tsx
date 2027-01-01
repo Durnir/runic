@@ -77,7 +77,7 @@ type SegmentedMeterProps = Omit<ComponentProps<"div">, "children"> & {
   showCount?: boolean;
   /** Overrides the generated spoken label. */
   label?: string;
-  /** A cancelled or closed record: segments become hollow and the colours step back. */
+  /** A cancelled or closed record: the segments turn grey. */
   disabled?: boolean;
   /**
    * `cells` draws one cell per unit, `runs` one proportional run per segment,
@@ -86,7 +86,7 @@ type SegmentedMeterProps = Omit<ComponentProps<"div">, "children"> & {
   layout?: SegmentedMeterLayout;
 };
 
-/** A hairline split into coloured segments, filled against a total. */
+/** A bar of blocks, one for each unit of the total. Segments fill them in their own colours. */
 export function SegmentedMeter({
   total,
   segments,

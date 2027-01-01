@@ -235,7 +235,7 @@ describe("segmented meter", () => {
     expect(styles).toContain("--rush-meter-cell: calc(100cqi / var(--rush-meter-total));");
     const gap = styles.replace(/\s+/g, " ");
     expect(gap).toContain(
-      "--rush-meter-gap: clamp(0px, (var(--rush-meter-cell) - var(--rush-meter-min-cell)) * 1000, 1px);",
+      "--rush-meter-gap: clamp( clamp(0px, (var(--rush-meter-cell) - var(--rush-meter-min-cell)) * 1000, 1px), round(down, var(--rush-meter-cell) / 4, 1px), var(--rush-gap) );",
     );
   });
 });
@@ -273,7 +273,7 @@ describe("checklist", () => {
     expect(marks[0]?.querySelector("path")?.getAttribute("d")).toBe(
       "M2.75 8.25 6.25 11.75 13.25 3.5",
     );
-    expect(marks[1]?.querySelector("rect")?.getAttribute("stroke-dasharray")).toBe("2 2");
+    expect(marks[1]?.querySelector("path")?.getAttribute("d")).toBe("M3.5 8H12.5");
     expect(marks[2]?.querySelector("path")?.getAttribute("d")).toContain("M12.5 3.5");
     expect(styles).toMatch(
       /\.rush-checklist-item\[data-state="missing"\] \[data-slot="checklist-label"\] \{\s*text-decoration: line-through;/,

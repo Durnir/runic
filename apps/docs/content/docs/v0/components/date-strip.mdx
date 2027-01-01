@@ -18,11 +18,11 @@ import Week from "@/examples/v0/date-strip-week";
 
 <Import module="date-strip" />
 
-Pass a `start` date and the number of `days`, 14 by default, and return each day’s content from `renderDay`. A day with no content is drawn quietly, without a surface. `hrefFor` makes a day a link, and `linkComponent` swaps in a router’s link. Keep other links out of a linked day’s content.
+Pass a `start` date and the number of `days`, 14 by default, and return each day’s content from `renderDay`. Each day is a date tile over a tile for its content. A day with no content is one lighter tile. `hrefFor` makes a day a link, and `linkComponent` swaps in a router’s link. Keep other links out of a linked day’s content.
 
 Pass an ISO date such as `"2027-01-04"`, or a `Date`, which is read in `timeZone`. Days are calendar dates, so month and year boundaries and daylight-saving changes never skip a day. Weekday and month names come from `Intl` in the given `locale`. `getDateStripDays` returns the same days if you need them elsewhere.
 
-Today is marked with `aria-current="date"`, the accent stroke on its top edge and a "Today" label. Pass `today` to choose the day; by default it is the current day in `timeZone`. Put a note under the strip with `caption`, such as the time zone the days follow, and a second note at the end of the same line with `captionEnd`, such as a count. The end note wraps under the first on a narrow strip.
+Today’s date tile fills with the lead, and has an ink edge and a "Today" label, which days narrower than 4.5rem leave out. It also carries `aria-current="date"`. The content stays on a plain tile, so its own colours still read. Pass `today` to choose the day; by default it is the current day in `timeZone`. Put a note under the strip with `caption`, such as the time zone the days follow, and a second note at the end of the same line with `captionEnd`, such as a count. The end note wraps under the first on a narrow strip.
 
 ## Examples
 
@@ -36,7 +36,7 @@ The strip puts every day on one row, up to 14, while each day keeps 3.75rem. Bel
 
 ### A past week
 
-Set `today={null}` when the range doesn’t include today, such as last week’s sign-ups, so no day carries the stroke. Leave out `hrefFor` when the days only report: nothing in the strip takes focus. Here `days={7}` crosses the new year, and the month name appears on the first day and on the 1st.
+Set `today={null}` when the range doesn’t include today, such as last week’s sign-ups, so no day is marked. Leave out `hrefFor` when the days only report: nothing in the strip takes focus. Here `days={7}` crosses the new year, and the month name appears on the first day and on the 1st.
 
 <ExamplePreview name="date-strip-week" ground>
   <Week />
@@ -59,7 +59,7 @@ Only linked days take focus. Days without a link are skipped.
 
 ## Accessibility
 
-The strip is a list named by its date range and described by its caption. Each day reads its full date, "Today" when it applies, then its content; the short weekday, number and month are hidden from screen readers. A linked day takes that text as its name, or name it yourself with `labelFor`. Keyboard focus draws the 2px ink ring inside a linked day.
+The strip is a list named by its date range and described by its caption. Each day reads its full date, "Today" when it applies, then its content; the short weekday, number and month are hidden from screen readers. A linked day takes that text as its name, or name it yourself with `labelFor`. Keyboard focus draws the 3px ink ring around a linked day.
 
 Write day content that reads well after the date, and mark a cancelled event in words as well as with a strike, as the preview does. Pass `today` explicitly when the server and the browser may be in different time zones.
 

@@ -20,7 +20,9 @@ import Title from "@/examples/v0/slot-grid-title";
 
 <Import module="slot-grid" />
 
-Put one `SlotGroup` per column inside `SlotGrid`, and fill each group with `Slot` and `OpenSlot` items. A group takes a `label`, set in small mono capitals, and an optional `count` such as "5/5". A `Slot` takes a `title`, a `subtitle`, an `accent` colour for its leading edge, `media` before the text and a trailing `glyph`. `OpenSlot` draws a dashed, hatched outline and reads "Open" unless you pass children.
+Put one `SlotGroup` per column inside `SlotGrid`, and fill each group with `Slot` and `OpenSlot` items. A group takes a `label` and an optional `count` such as "5/5". A `Slot` takes a `title`, a `subtitle`, `media` such as an icon or a picture, an `accent` colour that fills the tile behind the media, and a small `glyph` beside the subtitle. Without `media`, the accent is a narrow tile. `OpenSlot` is a lighter tile that reads "Open" unless you pass children.
+
+Leave the icon in `media` without a colour. It turns white or near-black, whichever reads better on the accent.
 
 The grid measures its own width with a container query and wraps whole groups. It only uses column counts that divide the groups evenly, so every row stays full: eight groups show 8, 4, 2 or 1 columns, and four groups 4, 2 or 1. Use `maxColumns` to cap the count, and `groups` when the children are not one element per group. Long titles truncate. The full text stays in the page and in the native tooltip, which defaults to the title and subtitle.
 
@@ -28,7 +30,7 @@ The grid measures its own width with a container query and wraps whole groups. I
 
 ### Selectable slots
 
-Set `selectable` with a `name` and `value` when people pick slots to act on, such as moving members to the waiting list. The whole slot becomes the label of a real checkbox, so it submits with a plain form and works without JavaScript. A selected slot gets a flat tint and one short accent stroke under the label, like a pressed toggle. Use `defaultChecked` for the starting selection.
+Set `selectable` with a `name` and `value` when people pick slots to act on, such as moving members to the waiting list. The whole slot becomes the label of a real checkbox, so it submits with a plain form and works without JavaScript. Each slot ends in a checkbox tile, which fills and draws a check when the slot is chosen. Use `defaultChecked` for the starting selection.
 
 <ExamplePreview name="slot-grid-selectable" ground>
   <Selectable />
@@ -44,7 +46,7 @@ Pair `checked` with `onCheckedChange` to keep the selection in state, for exampl
 
 ### Compact
 
-Set `density="compact"` for shorter slots in a long roster. Eight compact groups fit side by side from about 1130px, so a 40-slot roster fits a 1200px column. Compact slots, and slots in a grid narrower than 480px, move the glyph onto the subtitle line to give the title more room.
+Set `density="compact"` for shorter slots in a long roster. Eight compact groups fit side by side from about 1130px, so a 40-slot roster fits a 1200px column.
 
 <ExamplePreview name="slot-grid-compact" scene ground>
   <Compact />
@@ -52,7 +54,7 @@ Set `density="compact"` for shorter slots in a long roster. Eight compact groups
 
 ### Coloured titles
 
-`className` styles the slot’s frame. To style its text, pass `titleClassName` or `subtitleClassName`; they merge with the slot’s own classes on the `slot-title` and `slot-subtitle` parts. Here each name takes its class colour from a custom property set on the slot, so the title matches its leading edge.
+`className` styles the slot’s frame. To style its text, pass `titleClassName` or `subtitleClassName`; they merge with the slot’s own classes on the `slot-title` and `slot-subtitle` parts. Here each name takes its class colour from a custom property set on the slot, so the title matches its tile.
 
 <ExamplePreview name="slot-grid-title" ground>
   <Title />
@@ -75,9 +77,9 @@ Only selectable slots take focus. Plain slots and open slots are read in order.
 
 ## Accessibility
 
-Each group is a list named by its label. A slot reads its title and subtitle apart, as "Bram Holt, Protection Warrior", through an unseen comma at the end of the title. A selectable slot’s checkbox takes that text as its name, and keyboard focus draws the 2px ink ring inside the slot, never the accent.
+Each group is a list named by its label. A slot reads its title and subtitle apart, as "Bram Holt, Protection Warrior", through an unseen comma at the end of the title. A selectable slot’s checkbox takes that text as its name, and keyboard focus draws the 3px ink ring around the whole slot.
 
-Never rely on the accent alone: pair it with the title and, where it carries meaning, a glyph with an accessible name. A coloured title must still meet text contrast on the slot surface in both themes. The components need no client JavaScript and render as server components.
+Never rely on the accent alone: pair it with the title and, where it carries meaning, a glyph with an accessible name. A coloured title must still meet text contrast on the slot’s tile in light and dark. The components need no client JavaScript and render as server components.
 
 ## Related
 

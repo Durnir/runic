@@ -13,18 +13,19 @@ export const checklistStateLabels: Record<ChecklistState, string> = {
 
 const order: ChecklistState[] = ["done", "partial", "missing"];
 
-/** The mark for a state: RushUI's angular check, a dashed box or a cross. Decorative. */
+/** The mark for a state, in its own tile: a check on grey, a dash on amber or a cross on red. Decorative. */
 export function ChecklistMark({
   state,
   className,
   ...props
 }: ComponentProps<"svg"> & {
-  /** Which mark to draw: a check for `done`, a dashed box for `partial` or a cross for `missing`. */
+  /** Which mark to draw: a check for `done`, a dash for `partial` or a cross for `missing`. */
   state: ChecklistState;
 }) {
-  if (state === "done") {
+  if (state !== "missing") {
     return (
       <CheckMark
+        indeterminate={state === "partial"}
         data-slot="checklist-mark"
         data-state={state}
         className={cn("rush-checklist-mark", className)}
@@ -47,18 +48,7 @@ export function ChecklistMark({
       className={cn("rush-checklist-mark", className)}
       {...props}
     >
-      {state === "partial" ? (
-        <rect
-          x="2.75"
-          y="2.75"
-          width="10.5"
-          height="10.5"
-          strokeWidth={1.5}
-          strokeDasharray="2 2"
-        />
-      ) : (
-        <path strokeWidth={2} d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" />
-      )}
+      <path strokeWidth={2} d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" />
     </svg>
   );
 }
@@ -110,7 +100,7 @@ export function Checklist({
         >
           {order.map((state) => (
             <li key={state} data-state={state} className="inline-flex items-center gap-1.5">
-              <ChecklistMark state={state} className="size-3" />
+              <ChecklistMark state={state} />
               {words[state] ?? checklistStateLabels[state]}
             </li>
           ))}
@@ -179,7 +169,7 @@ export function ChecklistGroup({
       className={cn("min-w-0", className)}
       {...props}
     >
-      <div className="flex items-baseline justify-between gap-3 border-b border-rush-border pb-1.5">
+      <div className="flex items-baseline justify-between gap-3 pb-1.5">
         <Heading id={id} className="text-sm font-semibold">
           {title}
         </Heading>
@@ -192,7 +182,7 @@ export function ChecklistGroup({
           </span>
         )}
       </div>
-      <ul className="flex flex-col">{children}</ul>
+      <ul className="flex flex-col gap-(--rush-gap)">{children}</ul>
     </section>
   );
 }
@@ -206,7 +196,7 @@ type ChecklistItemProps = ComponentProps<"li"> & {
   stateLabel?: string;
 };
 
-/** One item. Missing items are crossed out and struck through, never shown by colour alone. */
+/** One item: its mark in a lead tile, and its label in a body tile. Missing items are also struck through. */
 export function ChecklistItem({
   className,
   state,
@@ -219,22 +209,21 @@ export function ChecklistItem({
     <li
       data-slot="checklist-item"
       data-state={state}
-      className={cn(
-        "rush-checklist-item grid min-h-[30px] grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-2.5 border-b border-dashed border-rush-border py-[3px]",
-        className,
-      )}
+      className={cn("rush-checklist-item", className)}
       {...props}
     >
       <ChecklistMark state={state} />
-      <span data-slot="checklist-label" className="min-w-0">
-        <span className="sr-only">{stateLabel ?? checklistStateLabels[state]}: </span>
-        {children}
-      </span>
-      {detail != null && (
-        <span data-slot="checklist-detail" className="text-end text-xs text-rush-secondary">
-          {detail}
+      <span data-slot="checklist-body" className="rush-checklist-body">
+        <span data-slot="checklist-label" className="min-w-0">
+          <span className="sr-only">{stateLabel ?? checklistStateLabels[state]}: </span>
+          {children}
         </span>
-      )}
+        {detail != null && (
+          <span data-slot="checklist-detail" className="text-end text-xs text-rush-secondary">
+            {detail}
+          </span>
+        )}
+      </span>
     </li>
   );
 }

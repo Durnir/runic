@@ -7,6 +7,7 @@ import {
   useId,
 } from "react";
 import { cn } from "../../classes.js";
+import { CheckMark } from "./marks.js";
 
 export type SlotGridDensity = "default" | "compact";
 
@@ -83,7 +84,7 @@ export function SlotGrid({
 }
 
 type SlotGroupProps = Omit<ComponentProps<"div">, "children"> & {
-  /** The group's name, set in small mono capitals over the column. */
+  /** The group's name, set over the column. */
   label: ReactNode;
   /** A count such as "5/5", shown opposite the label. */
   count?: ReactNode;
@@ -96,11 +97,20 @@ export function SlotGroup({ className, label, count, children, ...props }: SlotG
   const id = useId();
   return (
     <div data-slot="slot-group" className={cn("min-w-0", className)} {...props}>
-      <div className="flex items-baseline justify-between gap-2 px-0.5 pb-1.5 font-rush-mono text-[11px] font-medium tracking-wider text-rush-secondary uppercase tabular-nums">
-        <span id={id}>{label}</span>
-        {count != null && <span data-slot="slot-group-count">{count}</span>}
+      <div className="flex items-baseline justify-between gap-2 pb-1.5 text-[0.8125rem] font-semibold">
+        <span id={id} className="min-w-0 truncate">
+          {label}
+        </span>
+        {count != null && (
+          <span
+            data-slot="slot-group-count"
+            className="flex-none font-rush-mono text-xs font-medium text-rush-secondary tabular-nums"
+          >
+            {count}
+          </span>
+        )}
       </div>
-      <ol aria-labelledby={id} className="flex flex-col gap-1">
+      <ol aria-labelledby={id} className="flex flex-col gap-(--rush-gap)">
         {children}
       </ol>
     </div>
@@ -108,9 +118,12 @@ export function SlotGroup({ className, label, count, children, ...props }: SlotG
 }
 
 type SlotProps = Omit<ComponentProps<"li">, "title"> & {
-  /** A colour for the leading edge, such as a team or class colour. Always paired with the title. */
+  /** Fills the lead tile, such as with a team or class colour. Always paired with the title. */
   accent?: string;
-  /** An image or icon before the text. */
+  /**
+   * An image or icon in the lead tile. An icon takes a colour that reads on
+   * `accent`, so leave its own colour unset.
+   */
   media?: ReactNode;
   /** The slot's name. Long titles truncate; the full text stays in the page and in the tooltip. */
   title: ReactNode;
@@ -120,13 +133,17 @@ type SlotProps = Omit<ComponentProps<"li">, "title"> & {
   titleClassName?: string;
   /** Classes for the subtitle. Merged with the slot's own. */
   subtitleClassName?: string;
-  /** A trailing icon. Give it an accessible name when it carries meaning. */
+  /**
+   * A small icon before the subtitle, or after the title when there is no
+   * subtitle. Give it an accessible name when it carries meaning.
+   */
   glyph?: ReactNode;
   /** The native tooltip. Defaults to the title and subtitle when they are text. */
   tooltip?: string;
   /**
    * Makes the whole slot the label of a real checkbox, so it submits with a
-   * plain form. Pass `name` and `value`.
+   * plain form, and adds a tile that fills and draws a check when it is chosen.
+   * Pass `name` and `value`.
    */
   selectable?: boolean;
   /** The checkbox’s form name, for a selectable slot. */
@@ -145,9 +162,7 @@ type SlotProps = Omit<ComponentProps<"li">, "title"> & {
   inputProps?: Omit<ComponentProps<"input">, "type">;
 };
 
-const frame = "rush-slot relative grid min-w-0 items-center rounded-rush border border-rush-border";
-
-/** A filled slot: an accent edge, media, a title, a subtitle and a trailing glyph. */
+/** A filled slot: a lead tile for its colour and media, and a body tile for its title, subtitle and glyph. */
 export function Slot({
   className,
   accent,
@@ -177,41 +192,47 @@ export function Slot({
   const accentStyle = accent ? ({ "--rush-slot-accent": accent } as CSSProperties) : undefined;
   const body = (
     <>
-      {media != null && (
-        <span data-slot="slot-media" className="rush-slot-media">
+      {(accent || media != null) && (
+        <span
+          data-slot="slot-media"
+          data-empty={media == null ? "" : undefined}
+          className="rush-slot-media"
+        >
           {media}
         </span>
       )}
-      <span
-        data-slot="slot-title"
-        className={cn("rush-slot-title truncate font-semibold", titleClassName)}
-      >
-        {title}
-        {/* An unseen comma inside the title, and a space after it, keep the
-            title and subtitle apart in the accessible name and textContent:
-            "Bram Holt, Protection Warrior". A visually hidden span would be
-            read as its own block, as "Bram Holt , Protection Warrior". */}
-        {subtitle != null && <span className="rush-slot-separator">,</span>}
-      </span>
-      {subtitle != null && (
-        <>
-          {/* The grid leaves this space out of the layout. */}{" "}
-          <span
-            data-slot="slot-subtitle"
-            className={cn(
-              "rush-slot-subtitle truncate text-xs text-rush-secondary",
-              subtitleClassName,
-            )}
-          >
-            {subtitle}
-          </span>
-        </>
-      )}
-      {glyph != null && (
-        <span data-slot="slot-glyph" className="rush-slot-glyph text-rush-secondary">
-          {glyph}
+      <span data-slot="slot-body" className="rush-slot-body">
+        <span
+          data-slot="slot-title"
+          className={cn("rush-slot-title truncate font-semibold", titleClassName)}
+        >
+          {title}
+          {/* An unseen comma inside the title, and a space after it, keep the
+              title and subtitle apart in the accessible name and textContent:
+              "Bram Holt, Protection Warrior". A visually hidden span would be
+              read as its own block, as "Bram Holt , Protection Warrior". */}
+          {subtitle != null && <span className="rush-slot-separator">,</span>}
         </span>
-      )}
+        {subtitle != null && (
+          <>
+            {/* The grid leaves this space out of the layout. */}{" "}
+            <span
+              data-slot="slot-subtitle"
+              className={cn(
+                "rush-slot-subtitle truncate text-xs text-rush-secondary",
+                subtitleClassName,
+              )}
+            >
+              {subtitle}
+            </span>
+          </>
+        )}
+        {glyph != null && (
+          <span data-slot="slot-glyph" className="rush-slot-glyph text-rush-secondary">
+            {glyph}
+          </span>
+        )}
+      </span>
     </>
   );
   if (!selectable) {
@@ -220,7 +241,7 @@ export function Slot({
         data-slot="slot"
         data-accent={accent ? "" : undefined}
         title={hint}
-        className={cn(frame, className)}
+        className={cn("rush-slot", className)}
         style={{ ...accentStyle, ...style }}
         {...props}
       >
@@ -235,10 +256,7 @@ export function Slot({
         data-selectable=""
         data-accent={accent ? "" : undefined}
         title={hint}
-        className={cn(
-          frame,
-          "cursor-pointer has-disabled:cursor-not-allowed has-disabled:opacity-50",
-        )}
+        className="rush-slot"
         style={accentStyle}
       >
         <input
@@ -262,18 +280,21 @@ export function Slot({
           className={cn("rush-slot-input sr-only", inputProps?.className)}
         />
         {body}
+        <span aria-hidden="true" data-slot="slot-check" className="rush-slot-check">
+          <CheckMark etched strokeWidth={2.25} />
+        </span>
       </label>
     </li>
   );
 }
 
-/** An empty slot: a dashed, hatched outline. */
+/** An empty slot: a lighter tile with no lead. */
 export function OpenSlot({ className, children = "Open", ...props }: ComponentProps<"li">) {
   return (
     <li
       data-slot="open-slot"
       className={cn(
-        "rush-open-slot flex min-w-0 items-center rounded-rush px-3 text-xs text-rush-secondary",
+        "rush-open-slot flex min-w-0 items-center text-xs text-rush-secondary",
         className,
       )}
       {...props}

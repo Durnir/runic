@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { token } from "./colour";
+import { contrast, paint, token } from "./colour";
 
 const root = "/docs/v0/components/";
 
@@ -275,11 +275,134 @@ test("reads a slot's title and subtitle apart and colours its title", async ({ p
   });
   await expect(title).toHaveClass(/text-\(--member\)/);
   const color = await title.evaluate((el) => getComputedStyle(el).color);
-  const edge = await title.evaluate(
-    (el) =>
-      getComputedStyle(el.closest('[data-slot="slot"]') as Element, "::before").backgroundColor,
+  const slot = page.locator('[data-slot="slot"]').filter({ has: title });
+  await expect(slot.locator('[data-slot="slot-media"]')).toHaveCSS("background-color", color);
+});
+
+for (const colorScheme of ["light", "dark"] as const)
+  test(`keeps icons readable on data colours in ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    for (const [slug, slot, tile] of [
+      ["slot-grid", "slot", "slot-media"],
+      ["tally-strip", "tally-cell", "tally-cell-media"],
+    ]) {
+      await page.goto(`${root}${slug}`);
+      const icons = page.locator(
+        `[data-slot="${slot}"][data-accent] > [data-slot="${tile}"] > svg`,
+      );
+      expect(await icons.count()).toBeGreaterThan(5);
+      const pairs = await icons.evaluateAll((all) =>
+        all.map((icon) => [
+          getComputedStyle(icon).color,
+          getComputedStyle(icon.parentElement as Element).backgroundColor,
+        ]),
+      );
+      for (const pair of pairs) {
+        const [ink, fill] = await paint(page, pair);
+        expect(contrast(ink, fill)).toBeGreaterThan(4.5);
+      }
+    }
+  });
+
+test("fills and checks the last tile of a chosen slot", async ({ page }) => {
+  await page.goto(`${root}slot-grid`);
+  const input = page.getByRole("checkbox", { name: /^Bram Holt, Guardian\b/ });
+  const slot = page.locator('[data-slot="slot"]').filter({ has: input });
+  const check = slot.locator('[data-slot="slot-check"]');
+  const drawn = () =>
+    check
+      .locator("path")
+      .evaluate((el) => Number.parseFloat(getComputedStyle(el).strokeDashoffset));
+  await expect(input).not.toBeChecked();
+  await expect(check).toHaveCSS("box-shadow", /inset/);
+  expect(await drawn()).toBeGreaterThan(0);
+  await slot.click();
+  await expect(input).toBeChecked();
+  await page.mouse.move(0, 0);
+  await expect(check).toHaveCSS("background-color", await token(page, "lead"));
+  await expect(check).toHaveCSS("box-shadow", "none");
+  await expect.poll(drawn).toBe(0);
+  // Keyboard focus rings the whole slot in ink.
+  await expect(slot).toHaveCSS("outline-style", "none");
+  await input.press("Space");
+  await expect(input).not.toBeChecked();
+  await expect(slot).toHaveCSS("outline-style", "solid");
+  await expect(slot).toHaveCSS("outline-width", "3px");
+  await expect(slot).toHaveCSS("outline-color", await token(page, "ink"));
+});
+
+test("fills today's date and leaves its content on a plain tile", async ({ page }) => {
+  await page.goto(`${root}date-strip`);
+  const lead = await token(page, "lead");
+  const strip = page.locator('[data-slot="date-strip"]').first();
+  const days = strip.locator(".rush-date-strip-day");
+  await expect(strip.locator("[data-today]")).toHaveCount(1);
+  const today = strip.locator("[data-today]");
+  const date = today.locator(".rush-date-strip-date");
+  await expect(date).toHaveCSS("background-color", lead);
+  await expect(date).toHaveCSS("box-shadow", /0px -4px 0px 0px inset/);
+  await expect(today.locator(".rush-date-strip-content")).not.toHaveCSS("background-color", lead);
+  // A day with nothing on it is one tile, as tall as the others in its row.
+  const empty = strip.locator(".rush-date-strip-day[data-empty]").first();
+  await expect(empty.locator("> :visible:not(.sr-only)")).toHaveCount(1);
+  const height = async (locator: Locator) => (await locator.boundingBox())?.height;
+  expect(await height(empty.locator(".rush-date-strip-date"))).toBe(await height(days.first()));
+  await page.goto(`${root}day-ledger`);
+  const rail = page.locator("[data-today] > .rush-day-rail").first();
+  await expect(rail).toHaveCSS("background-color", lead);
+  await expect(rail).toHaveCSS("box-shadow", /4px 0px 0px 0px inset/);
+  await expect(rail).toContainText("Today");
+});
+
+test("steps rosters and schedules down with the density", async ({ page }) => {
+  const height = async (locator: Locator) => Math.round((await locator.boundingBox())?.height ?? 0);
+  const sizes = async () => {
+    await page.goto(`${root}slot-grid`);
+    const slot = await height(page.locator('[data-slot="open-slot"]').first());
+    await page.goto(`${root}checklist`);
+    const mark = page
+      .locator('[data-slot="checklist-item"] > [data-slot="checklist-mark"]')
+      .first();
+    const row = await height(mark);
+    await page.goto(`${root}segmented-meter`);
+    return [slot, row, await height(page.locator(".rush-meter-track").first())];
+  };
+  expect(await sizes()).toEqual([52, 32, 10]);
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "rushui-appearance",
+      JSON.stringify({
+        theme: "pine",
+        corners: "sharp",
+        density: "compact",
+        ink: "#10201b",
+        lead: "#1b6a4e",
+      }),
+    ),
   );
-  expect(color).toBe(edge);
+  expect(await sizes()).toEqual([44, 28, 8]);
+});
+
+test("draws a meter as blocks that fill the bar", async ({ page }) => {
+  await page.goto(`${root}segmented-meter`);
+  const track = page.locator(".rush-meter-track").first();
+  const parts = await track.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const gap = (part: Element) =>
+      Number.parseFloat(getComputedStyle(part).marginInlineEnd) || undefined;
+    const last = el.lastElementChild as Element;
+    return {
+      // The last block's gap hangs past the end, so the block itself ends there.
+      end: Math.round(last.getBoundingClientRect().right - box.right + (gap(last) ?? 0)),
+      gap: gap(last),
+      color: getComputedStyle(last).backgroundColor,
+      mask: getComputedStyle(last).maskImage,
+    };
+  });
+  expect(parts.end).toBe(0);
+  expect(parts.gap).toBe(-3);
+  expect(parts.color).not.toBe("rgba(0, 0, 0, 0)");
+  expect(parts.mask).toContain("repeating-linear-gradient");
 });
 
 test("sets checklist groups side by side when there is room", async ({ page }) => {
@@ -316,7 +439,7 @@ test("captions the date strip on one line, stacking when narrow", async ({ page 
   await expect(start).toHaveText("Days follow the guild's time zone (Europe/Oslo).");
   await expect(end).toHaveText("11 in the next two weeks, 1 cancelled.");
   await expect(caption).toHaveCSS("font-size", "12px");
-  // The hairlines moved onto the list: every row is still full and fits.
+  // The gaps between days count towards the width: every row is full and fits.
   const rows = await strip.locator("ol").evaluate((list) => {
     const tops = [...list.children].map((cell) => Math.round(cell.getBoundingClientRect().top));
     const last = list.lastElementChild?.getBoundingClientRect().right ?? 0;
