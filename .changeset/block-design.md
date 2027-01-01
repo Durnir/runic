@@ -8,7 +8,7 @@ Themes are now two colours, set with `data-rush-theme`: `pine` (the default), `p
 
 Add `Field`, which puts a label inside the field and links its hint and error for screen readers, and `RadioGroupOption`, a full-width choice with a description and a detail such as a price.
 
-`Button` takes a `lead` icon for its second tile. `primary` shows an arrow and `destructive` a cross unless you set another icon or `null`. The lead sits inside the button: a square, or a circle with pill corners. It grows to the button’s full height on hover. Buttons and fields are taller: 44px for `md` buttons, and 36px for `sm`.
+A `primary` `Button` is a solid tile in the lead colour. `--rush-primary` and `--rush-foreground` are now that colour and its text, in place of the ink. `Button` also takes a `lead` icon for a second tile. With one, a `primary` button turns pale and the icon sits on the lead colour. `destructive` has a cross unless you set another icon or `null`. The lead sits inside the button: a square, or a circle with pill corners. It grows to the button’s full height on hover. Buttons and fields are taller: 44px for `md` buttons, and 36px for `sm`.
 
 Add two densities. Set `data-rush-density` to `comfortable` (the default) or `compact` on the root element, or on part of a page. Controls are 44px or 36px tall, and fields, lists, table rows, checkboxes, radios and switches step down with them. `Table`, `DropdownMenuContent`, `SelectContent` and `ComboboxContent` take `density` to set their own. `size="sm"` gives a single `Input`, `ComboboxInput`, `TabsList`, `Checkbox`, `RadioGroupItem` or `Switch` its compact size, and `Button` has an `icon-xs` size. On touch screens every target stays at least 44px.
 

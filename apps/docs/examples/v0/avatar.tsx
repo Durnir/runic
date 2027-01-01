@@ -11,7 +11,7 @@ export default function Example() {
       </Avatar>
       <AvatarGroup>
         <Avatar role="img" aria-label="Jonas Okafor">
-          <AvatarFallback className="bg-rush-primary text-rush-foreground">JO</AvatarFallback>
+          <AvatarFallback className="bg-rush-ink text-rush-background">JO</AvatarFallback>
         </Avatar>
         <Avatar role="img" aria-label="Priya Nair">
           <AvatarFallback className="bg-rush-hover">PN</AvatarFallback>

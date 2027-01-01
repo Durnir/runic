@@ -42,6 +42,7 @@ const tokens = {
     "foreground",
     "lead",
     "on-lead",
+    "lead-soft",
     "signal",
     "input",
     "border",

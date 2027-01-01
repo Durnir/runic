@@ -18,7 +18,7 @@ const badgeVariants = cva(
        * names the status.
        */
       variant: {
-        default: "bg-rush-primary text-rush-foreground",
+        default: "bg-rush-ink text-rush-background",
         success: "bg-rush-ink/10 text-rush-ink",
         warning: "bg-rush-ink/10 text-rush-ink",
         secondary: "bg-rush-ink/10 text-rush-ink",

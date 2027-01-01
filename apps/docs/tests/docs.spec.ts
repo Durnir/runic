@@ -92,13 +92,12 @@ test("reduced motion keeps the home scene usable", async ({ page }) => {
   );
 });
 
-/** The two tiles of a main button: its label is the ink and its lead is the theme's colour. */
-const tiles = (page: Page, name: string) => {
+/** Checks a main button's fill, which is the theme's lead, and the ink of the text around it. */
+const painted = async (page: Page, name: string, lead: string, ink?: string) => {
   const button = page.getByRole("button", { name, exact: true });
-  return {
-    label: button.locator('[data-slot="button-label"]'),
-    lead: button.locator('[data-slot="button-lead"]'),
-  };
+  await page.mouse.move(0, 0);
+  await expect(button).toHaveCSS("background-color", lead);
+  if (ink) await expect(page.locator("h1")).toHaveCSS("color", ink);
 };
 
 test("the docs start in Pine, and a chosen theme follows the reader", async ({ page }) => {
@@ -109,35 +108,31 @@ test("the docs start in Pine, and a chosen theme follows the reader", async ({ p
   const html = page.locator("html");
   const controls = page.locator(".controls");
   const colour = controls.getByRole("group", { name: "Colour" });
-  const save = tiles(page, "Save changes");
   await expect(html).toHaveAttribute("data-rush-theme", "pine");
   await expect(colour.getByRole("button")).toHaveText(["Pine", "Ice", "Your own"]);
   await expect(colour.getByRole("button", { name: "Pine" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
-  await expect(save.label).toHaveCSS("background-color", "rgb(16, 33, 27)");
-  await expect(save.lead).toHaveCSS("background-color", "rgb(27, 106, 78)");
+  await painted(page, "Save changes", "rgb(27, 106, 78)", "rgb(16, 33, 27)");
 
   await colour.getByRole("button", { name: "Ice" }).click();
   await expect(html).toHaveAttribute("data-rush-theme", "ice");
-  await expect(save.label).toHaveCSS("background-color", "rgb(15, 39, 51)");
-  await expect(save.lead).toHaveCSS("background-color", "rgb(159, 220, 242)");
+  await painted(page, "Save changes", "rgb(159, 220, 242)", "rgb(15, 39, 51)");
   await controls.getByRole("button", { name: "Clear shade" }).click();
-  await expect(save.lead).toHaveCSS("background-color", "rgb(120, 205, 236)");
+  await painted(page, "Save changes", "rgb(120, 205, 236)");
   await page.locator(".studio").getByRole("button", { name: "Code", exact: true }).click();
   await expect(page.locator(".snippet pre")).toContainText('data-rush-theme="ice-clear"');
 
   await page.goto("/docs/v0/components/button");
-  await expect(tiles(page, "Primary").lead).toHaveCSS("background-color", "rgb(120, 205, 236)");
+  await painted(page, "Primary", "rgb(120, 205, 236)");
   await page.goto("/docs/v0/theming");
   await controls.getByRole("button", { name: "Reset" }).click();
   await expect(html).toHaveAttribute("data-rush-theme", "pine");
-  await expect(save.lead).toHaveCSS("background-color", "rgb(27, 106, 78)");
-  // Dark mode lightens the lead and swaps the label to the light ink.
+  await painted(page, "Save changes", "rgb(27, 106, 78)");
+  // Dark mode lightens both colours.
   await controls.getByRole("button", { name: "Dark", exact: true }).click();
-  await expect(save.lead).toHaveCSS("background-color", "rgb(98, 196, 156)");
-  await expect(save.label).toHaveCSS("background-color", await token(page, "ink"));
+  await painted(page, "Save changes", "rgb(98, 196, 156)", await token(page, "ink"));
   expect(errors).toEqual([]);
 });
 
@@ -182,15 +177,13 @@ test("a pair of your own starts from the colours on screen and themes every page
   await page.locator(".studio").getByRole("button", { name: "Code", exact: true }).click();
   await expect(page.locator(".snippet pre")).toContainText("--rush-theme-lead: #ff7a1a;");
   await page.goto("/docs/v0/components/button");
-  const primary = tiles(page, "Primary");
-  await expect(primary.label).toHaveCSS("background-color", "rgb(28, 28, 31)");
-  await expect(primary.lead).toHaveCSS("background-color", "rgb(255, 122, 26)");
+  await painted(page, "Primary", "rgb(255, 122, 26)", "rgb(28, 28, 31)");
   await page.goto("/docs/v0/theming");
   await ink.fill("#8a8a8a");
   await expect(controls.getByText(/light for body text.*Try a darker one/)).toBeVisible();
   // A named theme drops the pair, and picking the pair again brings it back.
   await controls.getByRole("button", { name: "Pine", exact: true }).click();
-  await expect(tiles(page, "Save changes").lead).toHaveCSS("background-color", "rgb(27, 106, 78)");
+  await painted(page, "Save changes", "rgb(27, 106, 78)");
   await controls.getByRole("button", { name: "Your own" }).click();
   await expect(lead).toHaveValue("#ff7a1a");
 });

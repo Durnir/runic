@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Checkbox, Label, RadioGroup, RadioGroupItem, Switch } from "@durnir/rushui";
+import { IconArrowRight } from "@tabler/icons-react";
 
 export default function Example() {
   return (
@@ -28,7 +29,9 @@ export default function Example() {
           <Switch name="text" />
           Text me when ready
         </Label>
-        <Button size="sm">Place order</Button>
+        <Button size="sm" lead={<IconArrowRight />}>
+          Place order
+        </Button>
       </div>
     </div>
   );

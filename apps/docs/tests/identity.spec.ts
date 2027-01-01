@@ -64,8 +64,10 @@ test("corners are sharp by default: 3px on tiles and surfaces alike", async ({ p
   await expect(page.locator("html")).toHaveAttribute("data-rush-corners", "sharp");
   const primary = page.getByRole("button", { name: "Primary" });
   expect(await geometry(primary)).toEqual(all("3px"));
-  await expect(primary.locator('[data-slot="button-label"]')).toHaveCSS("clip-path", /round 3px/);
-  await expect(primary.locator('[data-slot="button-lead"]')).toHaveCSS("clip-path", /round 2px/);
+  await expect(primary.locator("svg")).toHaveCount(0);
+  const iconed = page.getByRole("button", { name: "Confirm booking" });
+  await expect(iconed.locator('[data-slot="button-label"]')).toHaveCSS("clip-path", /round 3px/);
+  await expect(iconed.locator('[data-slot="button-lead"]')).toHaveCSS("clip-path", /round 2px/);
   await page.goto(`${root}card`);
   expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("3px"));
 });
@@ -141,9 +143,9 @@ const leadEdges = (button: Locator) =>
 test("a button's lead sits inside it and grows to its full height on hover", async ({ page }) => {
   await page.goto(`${root}button`);
   const sizes = [
-    { name: "Small", height: 36, inset: 3 },
-    { name: "Medium", height: 44, inset: 4 },
-    { name: "Large", height: 52, inset: 5 },
+    { name: "sm", height: 36, inset: 3 },
+    { name: "md", height: 44, inset: 4 },
+    { name: "lg", height: 52, inset: 5 },
   ];
   for (const preset of ["sharp", "rounded", "pill"]) {
     for (const [lang, dir] of [
@@ -157,7 +159,14 @@ test("a button's lead sits inside it and grows to its full height on hover", asy
         { "data-rush-corners": preset, lang, dir },
       );
       for (const { name, height, inset } of sizes) {
-        const button = page.locator("article").getByRole("button", { name, exact: true }).first();
+        const button = page.getByRole("button", { name: "Confirm booking" });
+        await button.evaluate(
+          (el, [size, tall]) => {
+            el.dataset.size = size;
+            el.style.minHeight = tall;
+          },
+          [name, `${height}px`],
+        );
         await button.scrollIntoViewIfNeeded();
         await page.mouse.move(0, 0);
         const label = button.locator('[data-slot="button-label"]');
@@ -200,12 +209,16 @@ test("controls are flat: no recessed or raised edges", async ({ page }) => {
   const juice = page.getByRole("checkbox", { name: "Orange juice" });
   await expect(juice).toBeChecked();
   await expect(juice).not.toHaveCSS("box-shadow", raised);
-  const order = page.getByRole("button", { name: "Place order" });
-  for (const part of [order, order.locator("> span").first(), order.locator("> span").last()]) {
+  const flat = async (part: Locator) => {
     await expect(part).not.toHaveCSS("box-shadow", raised);
     await expect(part).toHaveCSS("background-image", "none");
-  }
+  };
+  await flat(page.getByRole("button", { name: "Place order" }));
   await expect(page.getByRole("combobox", { name: "People" })).not.toHaveCSS("box-shadow", raised);
+  await page.goto(`${root}button`);
+  const book = page.getByRole("button", { name: "Confirm booking" });
+  for (const part of [book, book.locator("> span").first(), book.locator("> span").last()])
+    await flat(part);
 });
 
 test("the selected option in a list fills its lead and draws a check", async ({ page }) => {
@@ -563,7 +576,9 @@ test("every theme keeps its text, leads and marks readable in both modes", async
     ["ink", "hover", 7],
     ["secondary", "background", 4.5],
     ["secondary", "muted", 4.5],
-    ["foreground", "primary", 7],
+    ["foreground", "primary", 4.5],
+    ["foreground", "primary-hover", 4.5],
+    ["ink", "lead-soft", 7],
     ["on-lead", "lead", 4.5],
     ["signal", "background", 4.5],
     ["signal", "popover", 4.5],
@@ -726,7 +741,7 @@ test("a floating panel stands out from the page without an outline", async ({ pa
 test("a spinner keeps its distance from a button's label", async ({ page }) => {
   await page.goto("/docs/v0/components/spinner");
   await page.getByRole("button", { name: "Book a table" }).click();
-  const label = page.locator('[data-slot="button-label"]', { hasText: "Booking" });
+  const label = page.getByRole("button", { name: "Booking…" });
   const gap = await label.evaluate((el) => {
     const text = document.createRange();
     text.selectNodeContents(el.lastChild as Node);
@@ -736,4 +751,23 @@ test("a spinner keeps its distance from a button's label", async ({ page }) => {
     );
   });
   expect(gap).toBeCloseTo(8, 0);
+});
+
+test("a main button is solid lead, and turns pale around an icon", async ({ page }) => {
+  await page.goto(`${root}button`);
+  const main = page.getByRole("button", { name: "Primary", exact: true });
+  const booking = page.getByRole("button", { name: "Confirm booking" });
+  const label = booking.locator('[data-slot="button-label"]');
+  const lead = booking.locator('[data-slot="button-lead"]');
+  for (const mode of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: mode });
+    await page.mouse.move(0, 0);
+    await expect(main).toHaveCSS("background-color", await token(page, "lead"));
+    await expect(main).toHaveCSS("color", await token(page, "on-lead"));
+    await expect(label).toHaveCSS("background-color", await token(page, "lead-soft"));
+    await expect(label).toHaveCSS("color", await token(page, "ink"));
+    await expect(lead).toHaveCSS("background-color", await token(page, "lead"));
+    await main.hover();
+    await expect(main).toHaveCSS("background-color", await token(page, "primary-hover"));
+  }
 });

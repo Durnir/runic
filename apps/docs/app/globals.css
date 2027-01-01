@@ -77,9 +77,9 @@ pre,
   top: -10rem;
   left: 12px;
   padding: 8px 12px;
-  background: var(--rush-primary);
+  background: var(--rush-ink);
   border-radius: var(--rush-button-radius);
-  color: var(--rush-foreground);
+  color: var(--rush-background);
   font-weight: 600;
   z-index: 6;
 }
@@ -673,7 +673,7 @@ article > .command {
   flex-wrap: wrap;
   gap: 8px;
 }
-/* Links drawn like the library's buttons: the main one has a lead tile. */
+/* Links drawn like the library's buttons, main one first. */
 .steps a {
   min-height: 48px;
   padding: 0 18px;
@@ -686,31 +686,11 @@ article > .command {
   background: var(--rush-hover);
 }
 .steps a:first-child {
-  gap: 12px;
-  padding-inline-end: 0;
   background: var(--rush-primary);
   color: var(--rush-foreground);
 }
-.steps a:first-child span + span {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  background: var(--rush-lead);
-  clip-path: inset(
-    4px round min(var(--rush-button-radius), max(2px, calc(var(--rush-button-radius) - 4px)))
-  );
-  color: var(--rush-on-lead);
-}
-.steps a:first-child:hover span + span {
-  clip-path: inset(0 round var(--rush-button-radius));
-}
-.steps svg {
-  width: 20px;
-  height: 20px;
-}
 .steps a:first-child:hover {
-  background: color-mix(in oklab, var(--rush-primary) 88%, transparent);
+  background: var(--rush-primary-hover);
 }
 /* The toolbar's tiles sit in the stage's corner, a gap away from its edge. */
 .toolbar {
@@ -874,10 +854,10 @@ svg.tabler-icon {
 }
 .shades i {
   height: 40px;
-  background: var(--lead, var(--rush-primary));
+  background: var(--lead, var(--rush-ink));
 }
 .dark .shades i {
-  background: var(--dark-lead, var(--rush-primary));
+  background: var(--dark-lead, var(--rush-ink));
 }
 .shades button[aria-pressed="true"] {
   box-shadow: inset 0 -4px 0 var(--rush-ink);

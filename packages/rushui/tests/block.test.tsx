@@ -18,30 +18,27 @@ afterEach(cleanup);
 const leadOf = (button: HTMLElement) => button.querySelector('[data-slot="button-lead"]');
 
 describe("Button lead", () => {
-  it("gives main and destructive buttons a second tile that screen readers skip", () => {
+  it("gives destructive buttons a cross that screen readers skip", () => {
+    const view = render(<Button variant="destructive">Cancel order</Button>);
+    const button = view.getByRole("button", { name: "Cancel order" });
+    expect(button.hasAttribute("data-lead")).toBe(true);
+    expect(leadOf(button)?.getAttribute("aria-hidden")).toBe("true");
+    expect(leadOf(button)?.querySelector("svg")).not.toBeNull();
+  });
+  it("keeps main buttons and other variants to one tile until they are given a lead", () => {
     const view = render(
       <>
         <Button>Order</Button>
-        <Button variant="destructive">Cancel order</Button>
-      </>,
-    );
-    for (const name of ["Order", "Cancel order"]) {
-      const button = view.getByRole("button", { name });
-      expect(button.hasAttribute("data-lead")).toBe(true);
-      expect(leadOf(button)?.getAttribute("aria-hidden")).toBe("true");
-      expect(leadOf(button)?.querySelector("svg")).not.toBeNull();
-    }
-  });
-  it("keeps other variants to one tile until they are given a lead", () => {
-    const view = render(
-      <>
         <Button variant="secondary">Share</Button>
         <Button variant="secondary" lead={<i data-testid="mark" />}>
           Export
         </Button>
       </>,
     );
-    expect(leadOf(view.getByRole("button", { name: "Share" }))).toBeNull();
+    for (const name of ["Order", "Share"]) {
+      expect(view.getByRole("button", { name }).querySelector("svg")).toBeNull();
+      expect(leadOf(view.getByRole("button", { name }))).toBeNull();
+    }
     expect(
       leadOf(view.getByRole("button", { name: "Export" }))?.contains(view.getByTestId("mark")),
     ).toBe(true);
@@ -49,7 +46,9 @@ describe("Button lead", () => {
   it("drops the tile for null or false, and for icon and link buttons", () => {
     const view = render(
       <>
-        <Button lead={null}>Next</Button>
+        <Button variant="destructive" lead={null}>
+          Delete
+        </Button>
         <Button lead={false}>Back</Button>
         <Button size="icon" aria-label="Search" />
         <Button variant="link" lead={<i />}>

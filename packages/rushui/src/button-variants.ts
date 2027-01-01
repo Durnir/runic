@@ -16,7 +16,7 @@ export const buttonVariants = cva(
        */
       variant: {
         primary:
-          "bg-rush-primary text-rush-foreground enabled:not-data-disabled:hover:bg-rush-primary/88",
+          "bg-rush-primary text-rush-foreground enabled:not-data-disabled:hover:bg-(--rush-primary-hover)",
         outline:
           "bg-transparent text-rush-ink inset-ring-2 inset-ring-rush-input enabled:not-data-disabled:hover:bg-rush-muted aria-expanded:bg-rush-muted",
         secondary:

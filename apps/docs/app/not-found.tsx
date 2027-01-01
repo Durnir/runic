@@ -1,4 +1,3 @@
-import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
 import { Shell } from "@/components/shell";
 import { current, isVersion, versions } from "@/lib/docs";
@@ -49,10 +48,7 @@ export default function NotFound() {
           </div>
           <div className="steps">
             <Link className="rush-control" href={`/docs/${current}`}>
-              <span>Go to the introduction</span>
-              <span aria-hidden="true">
-                <IconArrowRight />
-              </span>
+              Go to the introduction
             </Link>
             <Link className="rush-control" href={`/docs/${current}/components/button`}>
               Browse components

@@ -127,13 +127,18 @@
     --rush-lead: var(--rush-theme-lead);
     /* The lead as text or a thin line: darkened until it reads on pale tiles. */
     --rush-signal: oklch(from var(--rush-lead) min(l, 0.47) c h);
+    /* A pale lead, for the body of a main button that has an icon. */
+    --rush-lead-soft: oklch(
+      from var(--rush-lead) clamp(0.9, l + 0.09, 0.95) min(c * 0.5, 0.05, (1 - l) * 0.23) h
+    );
+    /* Whether a main button turns lighter when hovered, 0 or 1. On a light page
+       it turns darker, unless its near-black text would stop reading. */
+    --rush-lighten: calc((1 - var(--rush-white)) * clamp(0, (0.35 - y) * 100000, 1));
   }
 
   :root,
   .dark,
   [data-rush-theme] {
-    --rush-primary: var(--rush-ink);
-    --rush-foreground: var(--rush-background);
     /* What tiles sit on: the page, or the card or panel around them. */
     --rush-ground: var(--rush-background);
     /* What sits on the lead: white, or the lead at near-black once its luminance
@@ -142,6 +147,16 @@
     --rush-on-lead: color(
       from var(--rush-lead) xyz-d65 calc(max(x * 0.006, 0.9505 * var(--rush-white)))
         calc(max(y * 0.006, var(--rush-white))) calc(max(z * 0.006, 1.089 * var(--rush-white)))
+    );
+    --rush-primary: var(--rush-lead);
+    --rush-foreground: var(--rush-on-lead);
+    --rush-primary-hover: color-mix(
+      in oklab,
+      var(--rush-lead) 91%,
+      color(
+        from var(--rush-lead) xyz-d65 calc(0.9505 * var(--rush-lighten))
+          calc(1 * var(--rush-lighten)) calc(1.089 * var(--rush-lighten))
+      )
     );
   }
 
@@ -172,6 +187,8 @@
     --rush-on-destructive: #2a0705;
     --rush-lead: var(--rush-theme-lead-dark);
     --rush-signal: oklch(from var(--rush-lead) max(l, 0.74) c h);
+    --rush-lead-soft: oklch(from var(--rush-lead) 0.36 min(c * 0.5, 0.05) h);
+    --rush-lighten: calc(1 - var(--rush-white));
   }
 
   [data-rush-corners="sharp"] {
@@ -395,8 +412,9 @@
         var(--rush-lead-radius)
     );
   }
+  /* With an icon, a main button is a pale lead tile around a full one. */
   .rush-button[data-lead][data-rush-variant="primary"] {
-    --rush-label-fill: var(--rush-primary);
+    --rush-label-fill: var(--rush-lead-soft);
     --rush-lead-fill: var(--rush-lead);
     --rush-lead-ink: var(--rush-on-lead);
   }
@@ -409,10 +427,10 @@
       --rush-lead-inset: 0px;
       --rush-lead-tint: 32%;
       /* The lead now shares the button's edge, so the label's fill stops 1px
-         short of it and cannot show as a dark rim. */
+         short of it and cannot show as a rim. */
       --rush-label-cut: 1px;
       &[data-rush-variant="primary"] {
-        --rush-label-fill: color-mix(in oklab, var(--rush-primary) 88%, transparent);
+        --rush-label-fill: color-mix(in oklab, var(--rush-lead) 14%, var(--rush-lead-soft));
       }
       &:is([data-rush-variant="secondary"], [data-rush-variant="destructive"]) {
         --rush-label-fill: var(--rush-hover);

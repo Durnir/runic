@@ -98,11 +98,11 @@ test("a pointer click leaves no focus ring on a tile", async ({ page }) => {
 });
 
 test("pointer and keyboard activation share the same brief motion", async ({ page }) => {
-  await page.goto("/docs/v0/theming");
-  const preview = page.locator(".studio-preview");
+  await page.goto("/docs/v0/components/button");
+  const article = page.locator("article");
   // Every button shrinks by the same amount while pressed, whether it has a lead or not.
   // The lead grows to the button's edges on hover, and pressing leaves it alone.
-  const save = preview.getByRole("button", { name: "Save changes" });
+  const save = article.getByRole("button", { name: "Confirm booking" });
   const label = save.locator('[data-slot="button-label"]');
   const lead = save.locator('[data-slot="button-lead"]');
   const cut = async (tile: Locator) => {
@@ -128,7 +128,7 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(save).toHaveCSS("transform", "matrix(0.975, 0, 0, 0.975, 0, 0)");
   await page.keyboard.up("Space");
   await expect(save).toHaveCSS("transform", "none");
-  const button = preview.getByRole("button", { name: "Cancel" });
+  const button = article.getByRole("button", { name: "Primary", exact: true });
   await button.hover();
   await page.mouse.down();
   await expect(button).toHaveCSS("transition-duration", "0.09s");
@@ -142,6 +142,11 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(button).toHaveCSS("transform", /0.975/);
   await page.keyboard.up("Space");
   await expect(button).toHaveCSS("transform", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(label).toHaveCSS("transition-duration", "0s");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/docs/v0/theming");
+  const preview = page.locator(".studio-preview");
   const toggle = preview.getByRole("switch");
   const thumb = toggle.locator('[data-slot="switch-thumb"]');
   await toggle.click();
@@ -173,7 +178,6 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(checkbox).not.toBeChecked();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(path).toHaveCSS("transition-duration", "0s");
-  await expect(label).toHaveCSS("transition-duration", "0s");
   await expect(indicator).toHaveCSS("transition-duration", "0s");
 });
 

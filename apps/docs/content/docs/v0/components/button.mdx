@@ -16,7 +16,7 @@ import Pending from "@/examples/v0/button-pending";
 
 <Import module="button" />
 
-Choose `primary` for the main action, `secondary` for other actions and `ghost` for a quiet one. Use `outline` where a plain tile would not show, such as on a tinted panel. A main button has a second tile, the lead, with an icon for what happens next. With [rounded or pill corners](/docs/v0/theming#shape) the lead sits inside the button. `Button` renders a native `button` with `type="button"`, so set `type="submit"` on the button that sends a form.
+Choose `primary` for the main action, `secondary` for other actions and `ghost` for a quiet one. Use `outline` where a plain tile would not show, such as on a tinted panel. A main button is a solid tile in the lead colour. `Button` renders a native `button` with `type="button"`, so set `type="submit"` on the button that sends a form.
 
 ## Examples
 
@@ -34,7 +34,7 @@ Use `outline` on a tinted panel, `link` for an action inside text and `destructi
 
 ### Lead tile
 
-`primary` shows an arrow and `destructive` a cross. Pass another icon to `lead` when the arrow would mislead, such as a check for a button that finishes a task. Pass `null` for a single tile.
+Pass an icon to `lead` to add a second tile that shows what the button does, such as an arrow for one that moves on or a check for one that finishes a task. A main button then turns pale, and the icon sits on the lead colour. `destructive` has a cross unless you pass another icon, or `null` for a single tile.
 
 <ExamplePreview name="button-lead">
   <Lead />
