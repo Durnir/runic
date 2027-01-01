@@ -1,6 +1,6 @@
 "use client";
 
-import { Checkbox, Label, RadioGroup, RadioGroupItem } from "@durnir/rushui";
+import { Button, Checkbox, Label, RadioGroup, RadioGroupItem, Switch } from "@durnir/rushui";
 
 export default function Example() {
   return (
@@ -25,9 +25,10 @@ export default function Example() {
           Bring a bicycle
         </Label>
         <Label>
-          <Checkbox name="cabin" />
-          Cabin for the night
+          <Switch name="alerts" />
+          Delay alerts
         </Label>
+        <Button size="sm">Book crossing</Button>
       </div>
     </div>
   );

@@ -8,7 +8,6 @@ export default function Example() {
   return (
     <ToggleGroup
       aria-label="Sort departures"
-      variant="outline"
       value={sort}
       // Pressing the pressed item would empty the group. Ignore that change.
       onValueChange={(next) => {

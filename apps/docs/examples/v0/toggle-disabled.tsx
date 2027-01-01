@@ -6,7 +6,7 @@ import { IconBike } from "@tabler/icons-react";
 export default function Example() {
   return (
     <div className="grid justify-items-center gap-2 text-center">
-      <Toggle variant="outline" disabled aria-describedby="bicycle-space-hint">
+      <Toggle disabled aria-describedby="bicycle-space-hint">
         <IconBike aria-hidden="true" />
         Bicycle space
       </Toggle>

@@ -35,13 +35,19 @@ export const tabsListVariants = cva(
 export function TabsList({
   className,
   variant = "default",
+  size = "default",
   children,
   ...props
-}: Primitive.List.Props & VariantProps<typeof tabsListVariants>) {
+}: Primitive.List.Props &
+  VariantProps<typeof tabsListVariants> & {
+    /** `sm` is 36px tall, to sit beside small buttons. Touch keeps a 44px height. */
+    size?: "sm" | "default";
+  }) {
   return (
     <Primitive.List
       data-slot="tabs-list"
       data-variant={variant}
+      data-size={size}
       className={cn(tabsListVariants({ variant }), className)}
       {...props}
     >

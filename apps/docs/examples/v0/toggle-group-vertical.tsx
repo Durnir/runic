@@ -4,21 +4,14 @@ import { ToggleGroup, ToggleGroupItem } from "@durnir/rushui";
 
 export default function Example() {
   return (
-    <ToggleGroup
-      aria-label="Show on map"
-      orientation="vertical"
-      multiple
-      defaultValue={["piers"]}
-      variant="outline"
-      spacing={0}
-    >
-      <ToggleGroupItem className="justify-start px-3" value="piers">
+    <ToggleGroup aria-label="Show on map" orientation="vertical" multiple defaultValue={["piers"]}>
+      <ToggleGroupItem className="justify-start" value="piers">
         Piers
       </ToggleGroupItem>
-      <ToggleGroupItem className="justify-start px-3" value="tickets">
+      <ToggleGroupItem className="justify-start" value="tickets">
         Ticket offices
       </ToggleGroupItem>
-      <ToggleGroupItem className="justify-start px-3" value="parking">
+      <ToggleGroupItem className="justify-start" value="parking">
         Bicycle parking
       </ToggleGroupItem>
     </ToggleGroup>

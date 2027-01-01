@@ -12,6 +12,8 @@ import {
   BreadcrumbSeparator,
   Button,
   Card,
+  Checkbox,
+  Input,
   Pagination,
   PaginationContent,
   PaginationItem,
@@ -19,6 +21,8 @@ import {
   Progress,
   Slider,
   Spinner,
+  Switch,
+  Table,
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
@@ -135,7 +139,7 @@ it("separates breadcrumbs with a decorative dot", () => {
   expect(mark?.querySelector("circle")).not.toBeNull();
 });
 
-it("marks pressed toggles and the current page without an ink fill", () => {
+it("gives pressed toggles and the current page a hidden fill for their state", () => {
   const view = render(
     <>
       <Toggle aria-label="Bicycle" defaultPressed />
@@ -152,12 +156,34 @@ it("marks pressed toggles and the current page without an ink fill", () => {
   );
   const toggle = view.getByRole("button", { name: "Bicycle" });
   expect(toggle.getAttribute("aria-pressed")).toBe("true");
-  expect(toggle.classList.contains("relative")).toBe(true);
-  expect(toggle.classList.contains("aria-pressed:bg-rush-inlay")).toBe(true);
-  expect(toggle.classList.contains("aria-pressed:bg-rush-primary")).toBe(false);
   const page = view.getByRole("link", { name: "2" });
   expect(page.getAttribute("aria-current")).toBe("page");
-  expect(page.classList.contains("relative")).toBe(true);
-  expect(page.classList.contains("bg-rush-primary")).toBe(false);
-  expect(page.classList.contains("aria-[current=page]:bg-rush-inlay")).toBe(true);
+  for (const tile of [toggle, page]) {
+    expect(tile.classList.contains("rush-tile")).toBe(true);
+    const fill = tile.querySelector('[data-slot="tile-mark"]');
+    expect(fill?.getAttribute("aria-hidden")).toBe("true");
+  }
+});
+
+it("passes a small size to the styles and keeps an input's native width", () => {
+  const view = render(
+    <>
+      <Input aria-label="Search" size="sm" />
+      <Input aria-label="Code" size={6} />
+      <Checkbox aria-label="Select" size="sm" />
+      <Switch aria-label="Open" size="sm" />
+      <Switch aria-label="Alerts" />
+      <Table density="compact" aria-label="Crossings" />
+    </>,
+  );
+  const search = view.getByRole("textbox", { name: "Search" });
+  expect(search.dataset.size).toBe("sm");
+  expect(search.hasAttribute("size")).toBe(false);
+  const code = view.getByRole("textbox", { name: "Code" });
+  expect(code.dataset.size).toBe("default");
+  expect(code.getAttribute("size")).toBe("6");
+  expect(view.getByRole("checkbox", { name: "Select" }).dataset.size).toBe("sm");
+  expect(view.getByRole("switch", { name: "Open" }).dataset.size).toBe("sm");
+  expect(view.getByRole("switch", { name: "Alerts" }).dataset.size).toBe("default");
+  expect(view.getByRole("table", { name: "Crossings" }).dataset.density).toBe("compact");
 });

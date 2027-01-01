@@ -24,13 +24,13 @@ export default function Example() {
         value={pier}
         onValueChange={(next) => next.length && setPier(next)}
       >
-        <ToggleGroupItem className="justify-start px-3" value="1">
+        <ToggleGroupItem className="justify-start" value="1">
           Pier 1
         </ToggleGroupItem>
-        <ToggleGroupItem className="justify-start px-3" value="2">
+        <ToggleGroupItem className="justify-start" value="2">
           Pier 2
         </ToggleGroupItem>
-        <ToggleGroupItem className="justify-start px-3" value="3">
+        <ToggleGroupItem className="justify-start" value="3">
           Pier 3
         </ToggleGroupItem>
       </ToggleGroup>

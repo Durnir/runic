@@ -18,7 +18,7 @@ import Settings from "@/examples/v0/switch-settings";
 
 <Import module="switch" />
 
-Pair `checked` with `onCheckedChange` to apply a setting as soon as it changes, or use `defaultChecked` for an uncontrolled switch. With a `name`, a switch submits `on`, or its `value`, when it is on, and nothing when it is off unless you set `uncheckedValue`.
+Pair `checked` with `onCheckedChange` to apply a setting as soon as it changes, or use `defaultChecked` for an uncontrolled switch. With a `name`, a switch submits `on`, or its `value`, when it is on, and nothing when it is off unless you set `uncheckedValue`. `size="sm"` makes it 28px tall for table rows.
 
 ## Examples
 
@@ -53,7 +53,7 @@ Put the switches in a column so their states line up. A `disabled` switch keeps 
 
 ## Accessibility
 
-Name the setting, not its state: “Delay alerts”, not “On”. The switch announces on or off itself. A switch acts at once, so use a checkbox when the change waits for a submit button. The filled tile sits on the right with a dot when the switch is on, and on the left when it is off, so its position shows the state as well as its colour.
+Name the setting, not its state: “Delay alerts”, not “On”. The switch announces on or off itself. A switch acts at once, so use a checkbox when the change waits for a submit button. The block sits at the end of a filled track when the switch is on, and at the start of an outlined track when it is off, so its position shows the state as well as its colour.
 
 ## Related
 

@@ -19,7 +19,7 @@ import Sizes from "@/examples/v0/toggle-sizes";
 
 <Import module="toggle" />
 
-Use `defaultPressed` for an initial state or pair `pressed` with `onPressedChange`. A pressed toggle sits on a flat tint and draws one accent stroke under its label. Choose `variant="outline"` when the toggle needs a visible edge.
+Use `defaultPressed` for an initial state or pair `pressed` with `onPressedChange`. Pressing a toggle fills its tile with the lead colour and adds an ink edge under the label. Choose `variant="outline"` on a tinted surface, where a plain tile would not show.
 
 ## Examples
 
@@ -33,7 +33,7 @@ Icon toggles keep a toolbar compact. Name each one with `aria-label`, and keep t
 
 ### Sizes
 
-Set `size` to `sm`, `default` or `lg`. On touch screens every size grows to a 44px target.
+Set `size` to `sm` (36px), `default` (48px) or `lg` (56px). They match the heights of buttons and fields, so a row lines up. On touch screens every size is at least 44px.
 
 <ExamplePreview name="toggle-sizes">
   <Sizes />
@@ -62,7 +62,7 @@ Say why a toggle can’t be used in text beside it, and point the toggle’s `ar
 
 ## Accessibility
 
-Keep the label the same in both states. If the text would change, such as “Show map” and “Hide map”, use a button instead. Give an icon-only toggle an `aria-label` and hide its icon with `aria-hidden`. The pressed state shows as a stroke on a tint, so it never rests on colour alone.
+Keep the label the same in both states. If the text would change, such as “Show map” and “Hide map”, use a button instead. Give an icon-only toggle an `aria-label` and hide its icon with `aria-hidden`. A pressed tile carries an ink edge as well as the lead colour, so its state never rests on colour alone.
 
 ## Related
 

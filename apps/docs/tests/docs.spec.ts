@@ -341,14 +341,9 @@ test("header nav links use the button radius and the current page is a tint with
   expect(await other.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
 });
 
-/** Whether an item's `::after` stroke is drawn at full size. */
-const stroked = (item: Locator) =>
-  item.evaluate((element) => {
-    const size = (value: string) =>
-      value.endsWith("%") ? Number.parseFloat(value) / 100 : Number.parseFloat(value);
-    const [x = "", y = x] = getComputedStyle(element, "::after").scale.split(" ");
-    return size(x) > 0.5 && size(y) > 0.5;
-  });
+/** Whether a tile's lead fill is drawn at full size. */
+const filled = (item: Locator, fill = '[data-slot="tile-mark"]') =>
+  item.locator(fill).evaluate((element) => getComputedStyle(element).scale === "1");
 
 test("the design language page shows each rule with live components", async ({ page }) => {
   await page.goto("/docs/v0/foundations/design-language");
@@ -361,7 +356,7 @@ test("the design language page shows each rule with live components", async ({ p
   await expect(page.locator(".component-nav")).toHaveCount(0);
 
   // Specimens are frozen and hidden from assistive technology; their
-  // captions carry the meaning. Only the on states draw a stroke.
+  // captions carry the meaning. Only the on states fill.
   const specimen = page.locator(".specimen-states");
   await expect(specimen).toHaveAttribute("aria-hidden", "true");
   for (const [label, on] of [
@@ -372,12 +367,12 @@ test("the design language page shows each rule with live components", async ({ p
     ["On and focused", true],
   ] as const) {
     const cell = specimen.locator(`[data-state-label="${label}"]`);
-    expect(await stroked(cell.locator('[data-slot="toggle"]'))).toBe(on);
-    expect(await stroked(cell.locator('[data-slot="toggle-group-item"]'))).toBe(on);
+    expect(await filled(cell.locator('[data-slot="toggle"]'))).toBe(on);
+    expect(await filled(cell.locator('[data-slot="toggle-group-item"]'))).toBe(on);
   }
   await expect(
     specimen.locator('[data-state-label="Keyboard focus"] [data-slot="toggle"]'),
-  ).toHaveCSS("box-shadow", /inset/);
+  ).toHaveCSS("outline-width", "3px");
 
   const view = page.getByRole("group", { name: "Timetable view" });
   await view.getByRole("button", { name: "Day" }).click();
@@ -390,24 +385,25 @@ test("the design language page shows each rule with live components", async ({ p
   await arrivals.click();
   await expect(arrivals).toHaveAttribute("aria-current", "page");
   await expect(nav.getByRole("link", { name: "Departures" })).not.toHaveAttribute("aria-current");
-  await expect.poll(() => stroked(arrivals)).toBe(true);
-  expect(await stroked(nav.getByRole("link", { name: "Departures" }))).toBe(false);
+  await expect.poll(() => filled(arrivals, "[data-fill]")).toBe(true);
+  expect(await filled(nav.getByRole("link", { name: "Departures" }), "[data-fill]")).toBe(false);
   await page.keyboard.press("Tab");
   const disruptions = nav.getByRole("link", { name: "Disruptions" });
   await expect(disruptions).toBeFocused();
-  await expect(disruptions).toHaveCSS("box-shadow", /inset/);
+  await expect(disruptions).toHaveCSS("outline-width", "3px");
+  await expect(disruptions).toHaveCSS("outline-offset", "2px");
   await page.keyboard.press("Enter");
   await expect(disruptions).toHaveAttribute("aria-current", "page");
-  await expect.poll(() => stroked(disruptions)).toBe(true);
+  await expect.poll(() => filled(disruptions, "[data-fill]")).toBe(true);
 
-  // Strokes grow and retract on their own, except while one travels.
+  // Fills grow and shrink on their own, except while one travels.
   await expect(nav).not.toHaveAttribute("data-rush-glide");
   const transition = () =>
-    disruptions.evaluate((element) => {
-      const style = getComputedStyle(element, "::after");
+    disruptions.locator("[data-fill]").evaluate((element) => {
+      const style = getComputedStyle(element);
       return `${style.transitionProperty} ${style.transitionDuration}`;
     });
-  expect(await transition()).toBe("scale 0.16s");
+  expect(await transition()).toBe("scale 0.15s");
   await nav.evaluate((element) => element.setAttribute("data-rush-glide", ""));
   expect((await transition()).startsWith("none")).toBe(true);
   await nav.evaluate((element) => element.removeAttribute("data-rush-glide"));

@@ -1,74 +1,79 @@
 ---
 title: Design language
-description: The rules behind every RushUI component. One stroke marks state, focus is ink, surfaces are flat and motion draws.
+description: The rules behind RushUI components. Controls are flat tiles, a lead colour carries state, focus is ink and motion moves the tiles.
 ---
 
 import CustomNav from "@/examples/v0/custom-nav";
-import MotionDraws from "@/examples/v0/motion-draws";
-import StrokeTravel from "@/examples/v0/stroke-travel";
+import LeadTravel from "@/examples/v0/lead-travel";
+import MotionTiles from "@/examples/v0/motion-tiles";
 
-## One stroke marks state
+## Tiles and a lead
 
-Every on, selected, current or checked state is marked with one 2px stroke in the accent colour. Nothing else draws that stroke, so wherever you see it, something is on.
+Controls are flat tiles, set 3px apart. In a button or a select, one tile holds the label or value and a second tile, the lead, holds the action. Anything you can turn on fills with the lead colour when it is on.
 
 <StateSpecimen />
 
-- In a row of controls, the stroke sits under the label: a pressed toggle or toggle group item, the current page in Pagination, the selected segmented tab and the checked menu segment.
-- In a vertical list, it moves to the leading edge: vertical toggle groups and tabs, the selected Select or Combobox option, checked menu checkbox and radio items, and a selected table row.
-- Off states carry no mark. A disabled stroke turns grey.
+- A toggle, a tab, a radio, a checkbox and the current page in Pagination each fill their own tile.
+- A switch is one track with a square block. Turning it on fills the track and slides the block to the far end.
+- Each row of a table is a tile. A selected row takes a stronger tint instead of the lead colour, so the text in it stays easy to read.
 
-When one choice replaces another, the stroke travels from the old item to the new one. Choose a view or a pier with the pointer or the keyboard.
+Menus, the slider, progress, notices, cards and badges don’t follow these rules yet. They still use thin strokes and borders.
 
-<ExamplePreview name="stroke-travel">
-  <StrokeTravel />
+## More than colour
+
+A pale lead can look close to a plain tile, so a filled tile always carries a second sign of its state.
+
+- A toggle, a tab or a page link has an ink edge: under the label in a row, and on the leading side in a column.
+- A radio shows a dot, and a checkbox or a chosen option shows a check.
+- A switch moves its block.
+- A selected table row has an ink edge on its leading side.
+
+<SelectedPair />
+
+When one choice replaces another, the fill travels from the old tile to the new one. Choose a view or a pier with the pointer or the keyboard.
+
+<ExamplePreview name="lead-travel">
+  <LeadTravel />
 </ExamplePreview>
-
-A few controls draw their state as a stroke of their own shape. A checked radio etches its ring with one accent stroke and grows a dot from the centre. A checked checkbox fills with the accent and draws an angular check. Progress is one stroke drawn along a hairline.
-
-Menus use the same leading stroke for single and multiple choice, so a chosen menu item looks like every other selected item in RushUI.
-
-<MenuPair />
 
 ## Focus is ink
 
-Keyboard focus draws a 2px ink ring inside the control’s edge. Filled controls, such as a primary button or a checked checkbox, draw the ring in the background colour instead. On a checked radio, the etched ring turns ink while it has focus, and the accent dot still shows the choice.
+Keyboard focus draws a 3px ink outline, 2px outside the tile. A text field draws it inside its edge instead, and a radio option with a description draws it around the whole row.
 
-Focus never uses the accent, so a focused item never looks selected. Text fields are the one exception: while a field has focus, its border takes the accent to show where your typing goes, and keyboard focus adds one inner edge.
-
-Focus moves instantly. With increased contrast or forced colours, the ring becomes a solid outline.
+Focus never uses the lead colour, so a focused tile never looks selected. It moves instantly, and in forced colours it stays a solid outline.
 
 <FocusPair />
 
 ## Flat surfaces
 
-Surfaces are flat and separated by 1px hairlines. Rows in tables, accordions and checklists are divided by dashed rules. A pressed or selected control sits on a flat tint and carries its stroke.
+Tiles have no borders, gradients or shadows. An outline appears only where a plain tile would not show that something is a control, such as an empty checkbox or a switch that is off. Cast shadows are kept for things that float above the page, such as menus, popovers and dialogs, and for the slider grip.
 
-Cast shadows are kept for things that float above the page, such as menus, popovers, dialogs and sheets, and for the two parts you drag or flip: the slider grip and the switch thumb.
+Corners come from two tokens: `--rush-radius` for surfaces, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs and switches. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill.
 
-Corners come from two tokens: `--rush-radius` for surfaces and fields, and `--rush-button-radius` for buttons and controls. They default to sharp, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill.
+Every colour is mixed from two: an ink for text and dark tiles, and the lead. Choose a pair in [Theming](/docs/v0/theming).
 
-<SelectedPair />
+## Two sizes that line up
 
-## Motion draws
+Controls that sit in a row share a height: 48px by default and 36px for `size="sm"`. Checkboxes, radios and switches are 36px, or 28px for `size="sm"`, which fits a compact table row. On touch screens every target is at least 44px.
 
-Motion follows the stroke. Checks draw along their path, strokes grow from their centre, and indicators glide to their new place. Overlays grow out of the control that opened them.
+## Motion moves the tiles
+
+Motion shows which tile changed. A button’s lead reaches out on hover and the gap closes on press. Fills and blocks slide to their new place, and checks draw along their path.
 
 - Pointer and keyboard play the same animations.
-- Only a person’s action moves a stroke. A value set in code, such as a restored setting, appears in place.
+- Only a person’s action moves a fill. A value set in code, such as a restored setting, appears in place.
 - Moving focus is instant.
 - With reduced motion, every change is instant.
 
-<ExamplePreview name="motion-draws">
-  <MotionDraws />
+<ExamplePreview name="motion-tiles">
+  <MotionTiles />
 </ExamplePreview>
 
 <MotionTimings />
 
-Strokes, checks and overlays ease with `--rush-ease`. A travelling stroke stretches a little in flight and settles at full length on its new item.
-
 ## Type
 
-Familjen Grotesk sets prose and interface text. Commit Mono sets code and data, with tabular figures so numbers line up. Group and section labels use small, spaced Commit Mono capitals.
+Archivo sets prose, labels and headings. Commit Mono sets code and data, with tabular figures so numbers line up. Labels use sentence case.
 
 <TypeSpecimen />
 
@@ -76,10 +81,9 @@ Familjen Grotesk sets prose and interface text. Commit Mono sets code and data, 
 
 - No glow, gradients, or carved, recessed or raised edges.
 - No bevelled or clipped corners.
-- No accent on focus or hover. The accent always means state.
-- No check or dot beside a chosen menu item or option.
+- No lead colour on focus. Focus is always ink.
+- No filled tile without a second sign, such as an edge, a dot or a check.
 - No bar inside a checked radio. It reads as the power symbol.
-- No mark on an off state.
 - No error shown by colour alone. Pair red with an icon and a message.
 - No cast shadow on a surface that sits on the page.
 - No animation when focus moves, and none at all with reduced motion.
@@ -89,13 +93,14 @@ Familjen Grotesk sets prose and interface text. Commit Mono sets code and data, 
 When RushUI doesn’t have the component you need, follow the same rules so it sits with the rest:
 
 - Put the on state in `aria-pressed="true"` or `aria-current`, so assistive technology announces it too.
-- Draw the stroke with `::after` in `--rush-signal`: 2px tall under the label, or 2px wide on the leading edge of a vertical list. Leave off states unmarked.
-- Grow the stroke from its centre with `scale`, and make it instant with reduced motion.
-- Show keyboard focus as a 2px inner ring in `--rush-ink`, and keep an outline for forced colours.
-- Pass the group to `useStrokeGlide` so the stroke travels when a person changes the one on item.
+- Make each item a flat tile in `--rush-muted`, `--rush-gap` apart, and use `--rush-hover` on hover.
+- Put an empty element in each item for the fill. Give it the `--rush-lead` colour and a 4px ink edge, and set its text in `--rush-on-lead`.
+- Scale the fill from its centre, and make it instant with reduced motion.
+- Show keyboard focus as a 3px outline in `--rush-ink`, 2px outside the tile.
+- Pass the group to `useStrokeGlide` so the fill travels when a person changes the one on item.
 
 <ExamplePreview name="custom-nav">
   <CustomNav />
 </ExamplePreview>
 
-`useStrokeGlide(items, options)` returns a callback ref for the group. `items` is a CSS selector for the marked items, whose `::after` draws the stroke. Pass `mark` to move an element inside each item instead, such as a dot, or `follow: "scroll"` for a list that tracks the section being read. While a stroke travels, the group carries `data-rush-glide`: turn off the strokes’ own transitions there. Groups that allow several on items, changes made in code and reduced motion keep the strokes in place.
+`useStrokeGlide(items, options)` returns a callback ref for the group. `items` is a CSS selector for the items, and `mark` is one for the fill inside each of them. Without `mark`, the hook moves a stroke drawn with the item’s `::after`. Set `follow: "scroll"` for a list that tracks the section being read. While a fill travels, the group carries `data-rush-glide`: turn off the fills’ own transitions there. Groups that allow several on items, changes made in code and reduced motion keep the fills in place.

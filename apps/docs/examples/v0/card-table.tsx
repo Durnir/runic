@@ -27,9 +27,8 @@ export default function Example() {
         </h3>
         <p className="text-sm text-rush-secondary">Bicycles travel free on every departure.</p>
       </div>
-      {/* Cells pad 8px, so 8px here lines the text up with the card’s 16px inset. */}
-      <div className="px-2 pb-2">
-        <Table aria-labelledby={title}>
+      <div className="px-4 pb-4">
+        <Table density="compact" aria-labelledby={title}>
           <TableHeader>
             <TableRow>
               <TableHead scope="col">Time</TableHead>

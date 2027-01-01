@@ -38,7 +38,7 @@ export function StateSpecimen() {
               Ferry
             </Toggle>
             <ToggleGroup orientation="vertical" value={on ? ["ferry"] : []}>
-              <ToggleGroupItem value="ferry" className={`justify-start px-3 ${frozen ?? ""}`}>
+              <ToggleGroupItem value="ferry" className={`justify-start ${frozen ?? ""}`}>
                 Ferry
               </ToggleGroupItem>
             </ToggleGroup>
@@ -47,9 +47,9 @@ export function StateSpecimen() {
         ))}
       </Card>
       <figcaption>
-        Hover adds a flat tint and keyboard focus adds an ink ring. Only the on state draws the
-        accent stroke: under the label in a row of controls, and on the leading edge in a vertical
-        list.
+        Hover strengthens the tile’s tint and keyboard focus draws an ink outline around it. Only
+        the on state takes the lead colour and an ink edge: under the label in a row, and on the
+        leading side in a column.
       </figcaption>
     </figure>
   );
@@ -82,7 +82,7 @@ function Side({
 
 function Transport({ focus }: { focus: string }) {
   return (
-    <ToggleGroup variant="outline" value={["ferry"]}>
+    <ToggleGroup value={["ferry"]}>
       <ToggleGroupItem value="train">Train</ToggleGroupItem>
       <ToggleGroupItem value="ferry">Ferry</ToggleGroupItem>
       <ToggleGroupItem value="bus" className={focus}>
@@ -97,13 +97,13 @@ export function FocusPair() {
     <div className="pair">
       <Side
         kind="dont"
-        text="An accent ring outside the edge. Beside the selected Ferry, the focused Bus looks selected too."
+        text="An outline in the lead colour. Beside the selected Ferry, the focused Bus looks selected too."
       >
         <Transport focus="is-glow" />
       </Side>
       <Side
         kind="do"
-        text="A 2px ink ring inside the edge. The accent stroke still marks only the selected item."
+        text="A 3px outline in ink. The lead colour still marks only the selected tile."
       >
         <Transport focus="is-focus" />
       </Side>
@@ -113,12 +113,7 @@ export function FocusPair() {
 
 function Extras({ raised = false }: { raised?: boolean }) {
   return (
-    <ToggleGroup
-      multiple
-      variant="outline"
-      value={["bicycle"]}
-      className={raised ? "is-raised" : undefined}
-    >
+    <ToggleGroup multiple value={["bicycle"]} className={raised ? "is-raised" : undefined}>
       <ToggleGroupItem value="bicycle">Bicycle</ToggleGroupItem>
       <ToggleGroupItem value="pram">Pram</ToggleGroupItem>
       <ToggleGroupItem value="pet">Pet</ToggleGroupItem>
@@ -129,75 +124,35 @@ function Extras({ raised = false }: { raised?: boolean }) {
 export function SelectedPair() {
   return (
     <div className="pair">
-      <Side kind="dont" text="A gradient, a glow and a raised edge on the pressed item.">
+      <Side kind="dont" text="A gradient, a glow and a raised edge on the pressed tile.">
         <Extras raised />
       </Side>
-      <Side kind="do" text="A flat tint with one short accent stroke under the label.">
+      <Side kind="do" text="A flat fill in the lead colour, with an ink edge under the label.">
         <Extras />
       </Side>
     </div>
   );
 }
 
-const seats = [
-  { label: "Window seat", on: true },
-  { label: "Quiet carriage", on: true },
-  { label: "Near the exit", on: false },
-];
-
-export function MenuPair() {
-  return (
-    <div className="pair">
-      <Side kind="dont" text="A check beside each chosen item, a mark used nowhere else in RushUI.">
-        <div className="specimen-menu">
-          {seats.map(({ label, on }) => (
-            <div key={label} className="specimen-menu-item">
-              <span className="specimen-menu-check">{on && <IconCheck aria-hidden="true" />}</span>
-              {label}
-            </div>
-          ))}
-        </div>
-      </Side>
-      <Side
-        kind="do"
-        text="The leading accent stroke, the same mark as a selected option, a selected row and the current page."
-      >
-        <div className="specimen-menu">
-          {seats.map(({ label, on }) => (
-            <div
-              key={label}
-              data-slot="dropdown-menu-checkbox-item"
-              data-checked={on ? "" : undefined}
-              className="specimen-menu-item rush-row"
-            >
-              {label}
-            </div>
-          ))}
-        </div>
-      </Side>
-    </div>
-  );
-}
-
 const timings = [
-  ["A stroke grows from its centre", "160ms"],
-  ["A stroke retracts", "100ms"],
-  ["A stroke travels to a new item", "240ms"],
-  ["A check draws along its path", "180ms"],
-  ["A radio dot grows from its centre", "150ms"],
+  ["A button’s lead reaches out on hover", "220ms"],
+  ["A gap closes on press", "90ms"],
+  ["A tab’s fill or a switch’s block slides", "220ms"],
+  ["A fill travels to a new toggle, page or radio", "240ms"],
+  ["A fill grows from its centre", "150ms"],
+  ["A check draws along its path", "200ms"],
   ["A menu or popover grows out of its trigger", "180ms"],
-  ["A button compresses while pressed", "90ms"],
   ["Focus moves", "Instant"],
 ];
 
 export function MotionTimings() {
   return (
-    <Table className="timings">
+    <Table density="compact" className="timings">
       <TableCaption>With reduced motion, every change is instant.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead>Change</TableHead>
-          <TableHead>Duration</TableHead>
+          <TableHead scope="col">Change</TableHead>
+          <TableHead scope="col">Duration</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -223,8 +178,8 @@ export function TypeSpecimen() {
     <Card className="type-specimen">
       <div>
         <p>
-          Familjen Grotesk
-          <small>Prose and interface text</small>
+          Archivo
+          <small>Prose, labels and headings</small>
         </p>
         <div>
           <p className="type-display">Book the morning crossing</p>
@@ -245,13 +200,6 @@ export function TypeSpecimen() {
             </div>
           ))}
         </dl>
-      </div>
-      <div>
-        <p>
-          Labels
-          <small>Small, spaced Commit Mono capitals</small>
-        </p>
-        <p className="micro">Rosters and schedules</p>
       </div>
     </Card>
   );

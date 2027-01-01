@@ -45,7 +45,7 @@
     /* Controls are built from tiles. The gap sits between a control's body and
        its lead, and between neighbouring tiles. */
     --rush-gap: 3px;
-    /* Surfaces, fields, checkboxes and radios use the radius. Buttons, toggles,
+    /* Surfaces, fields, table rows, checkboxes and radios use the radius. Buttons, toggles,
        tabs, switches and badges use the button radius. data-rush-corners
        switches between sharp (the default), rounded and pill. */
     --rush-radius: 3px;
@@ -325,7 +325,7 @@
   .rush-radio-mark {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: 1;
     border-radius: inherit;
     background: var(--rush-lead);
   }
@@ -337,7 +337,7 @@
   }
   .rush-radio-dot {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 1rem;
     height: 1rem;
     border-radius: 50%;
@@ -347,6 +347,15 @@
   .rush-radio[data-checked] .rush-radio-dot {
     background: var(--rush-on-lead);
     box-shadow: none;
+  }
+  /* Small checkboxes, radios and switches are 28px tall. */
+  .rush-radio[data-size="sm"] {
+    width: 2.25rem;
+    height: 1.75rem;
+  }
+  .rush-radio[data-size="sm"] .rush-radio-dot {
+    width: 0.875rem;
+    height: 0.875rem;
   }
   .rush-radio[data-invalid]:not([data-checked]) .rush-radio-dot,
   .rush-radio[aria-invalid="true"]:not([data-checked]) .rush-radio-dot {
@@ -394,6 +403,12 @@
     font-size: 1rem;
     line-height: 1.5;
   }
+  /* A small field is 36px tall. A Field sets its own height, so it wins. */
+  .rush-text:where([data-size="sm"], [data-size="sm"] > *) {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+  }
   /* A read-only field drops its edge, so it reads as a value and not as an input. */
   .rush-input:where(input, textarea):where(:read-only:not(:disabled)) {
     --rush-depth: inset 0 0 transparent;
@@ -434,13 +449,8 @@
   .rush-select:is([aria-invalid="true"], [data-invalid]) > .rush-select-body {
     --rush-depth: inset 0 -3px 0 var(--rush-destructive);
   }
-  .rush-select[data-size="sm"] {
+  :is(.rush-select, .rush-combo):where([data-size="sm"]) {
     --rush-lead-size: 2.25rem;
-  }
-  .rush-select[data-size="sm"] > .rush-select-body {
-    min-height: 2.25rem;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.875rem;
   }
   .rush-select[data-placeholder] > .rush-select-body {
     color: var(--rush-secondary);
@@ -535,6 +545,7 @@
     grid-template-columns: minmax(0, 1fr) 3rem;
     gap: var(--rush-gap);
     min-height: 2.75rem;
+    font-size: 0.9375rem;
     cursor: default;
     outline: none;
   }
@@ -554,6 +565,14 @@
     justify-content: center;
     color: var(--rush-on-lead);
   }
+  [data-size="sm"] .rush-option {
+    grid-template-columns: minmax(0, 1fr) 2.25rem;
+    min-height: 2.25rem;
+    font-size: 0.875rem;
+    & > .rush-option-body {
+      padding: 0.25rem 0.75rem;
+    }
+  }
   .rush-option:is([data-highlighted], :focus-visible) > .rush-option-body {
     background: color-mix(in oklab, var(--rush-ink) 16%, var(--rush-muted));
   }
@@ -566,6 +585,11 @@
     color: var(--rush-secondary);
     border-color: currentColor;
   }
+  .rush-checkbox:where([data-size="sm"]) svg,
+  :where([data-size="sm"]) .rush-option-lead svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
   /* Off is an outlined tile. On, the lead fills it. */
   .rush-checkbox {
     --rush-depth: inset 0 0 0 2px var(--rush-input);
@@ -574,6 +598,10 @@
     border-radius: var(--rush-radius);
     background-color: var(--rush-muted);
     color: var(--rush-on-lead);
+  }
+  .rush-checkbox[data-size="sm"] {
+    width: 2.25rem;
+    height: 1.75rem;
   }
   .rush-checkbox[aria-invalid="true"] {
     --rush-depth: inset 0 0 0 2px var(--rush-destructive);
@@ -591,20 +619,49 @@
     }
   }
 
-  /* A switch is two tiles. The filled one slides across. */
+  /* A switch is one track with a square block that slides along it. Off is an
+     outlined track with a grey block, quiet but still 3:1 against the track. On,
+     the lead fills the track and the block grows to keep the same gap all
+     round. */
   .rush-switch {
-    width: calc(3.75rem + var(--rush-gap));
-    height: 2.25rem;
-    gap: var(--rush-gap);
+    --rush-off: color-mix(in oklab, var(--rush-ink) 56%, var(--rush-background));
+    --rush-depth: inset 0 0 0 2px var(--rush-off);
+    --rush-track: 4rem;
+    --rush-block: 2.25rem;
+    width: var(--rush-track);
+    height: var(--rush-block);
     border-radius: var(--rush-button-radius);
+    background-color: var(--rush-muted);
   }
-  .rush-switch-tile {
-    border-radius: var(--rush-button-radius);
-    background: var(--rush-muted);
-    box-shadow: inset 0 0 0 2px var(--rush-input);
+  .rush-switch[data-size="sm"] {
+    --rush-track: 3.125rem;
+    --rush-block: 1.75rem;
   }
-  .rush-switch[data-checked] > .rush-switch-tile {
-    box-shadow: none;
+  .rush-switch[data-checked] {
+    --rush-depth: inset 0 0 transparent;
+    background-color: var(--rush-lead);
+  }
+  @media (hover: hover) {
+    .rush-switch:not([data-checked], [data-disabled]):hover {
+      --rush-off: var(--rush-input);
+    }
+  }
+  .rush-thumb {
+    position: absolute;
+    inset-block: var(--rush-gap);
+    inset-inline-start: var(--rush-gap);
+    aspect-ratio: 1;
+    border-radius: max(2px, calc(var(--rush-button-radius) - var(--rush-gap)));
+    background-color: var(--rush-off);
+    scale: 0.85;
+  }
+  .rush-switch[data-checked] .rush-thumb {
+    background-color: var(--rush-on-lead);
+    scale: 1;
+    translate: calc(var(--rush-track) - var(--rush-block)) 0;
+  }
+  .rush-switch:dir(rtl)[data-checked] .rush-thumb {
+    translate: calc(var(--rush-block) - var(--rush-track)) 0;
   }
 
   /* A skeleton is a flat placeholder. While it waits, one faint stroke
@@ -647,36 +704,6 @@
   .rush-grip {
     --rush-depth: 0 1px 2px var(--rush-shade);
   }
-  .rush-thumb {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: calc(50% - var(--rush-gap) / 2);
-    display: grid;
-    place-items: center;
-    border-radius: var(--rush-button-radius);
-    background-color: var(--rush-input);
-  }
-  /* The dot repeats the on state without relying on colour. */
-  .rush-thumb::after {
-    content: "";
-    width: 0.625rem;
-    height: 0.625rem;
-    border-radius: 50%;
-    background: var(--rush-on-lead);
-    scale: 0;
-  }
-  .rush-switch[data-checked] .rush-thumb {
-    background-color: var(--rush-lead);
-    transform: translateX(calc(100% + var(--rush-gap)));
-  }
-  .rush-switch:dir(rtl)[data-checked] .rush-thumb {
-    transform: translateX(calc(-100% - var(--rush-gap)));
-  }
-  .rush-switch[data-checked] .rush-thumb::after {
-    scale: 1;
-  }
-
   /* Two engraved lines make the slider's grip distinct from a switch thumb. */
   .rush-grip::after {
     content: "";
@@ -707,21 +734,69 @@
     align-items: center;
     gap: 0.5rem;
   }
+  .rush-tile {
+    background-color: var(--rush-muted);
+  }
+  /* An ink edge keeps a pale lead easy to find. It sits under a tile in a row
+     and on the leading side of a tile in a column. */
+  .rush-tabs,
+  .rush-tile {
+    --rush-edge-size: 4px;
+    --rush-edge: inset 0 calc(-1 * var(--rush-edge-size)) 0 var(--rush-ink);
+  }
+  :is(.rush-tabs, .rush-tile):is([data-size="sm"], [data-size="icon-sm"]) {
+    --rush-edge-size: 3px;
+  }
+  .rush-tabs[data-orientation="vertical"],
+  [data-slot="toggle-group"][data-orientation="vertical"] .rush-tile {
+    --rush-edge: inset var(--rush-edge-size) 0 0 var(--rush-ink);
+  }
+  .rush-tabs[data-orientation="vertical"]:dir(rtl),
+  [data-slot="toggle-group"][data-orientation="vertical"] .rush-tile:dir(rtl) {
+    --rush-edge: inset calc(-1 * var(--rush-edge-size)) 0 0 var(--rush-ink);
+  }
+
+  /* A toggle or page link is a tile. Turning it on fills it with the lead, and
+     in a single choice the fill travels from the old tile to the new one. The
+     fill and labels sit above every tile, so nothing covers it on the way. */
+  .rush-tile[data-slot="toggle"] {
+    isolation: isolate;
+  }
+  @media (hover: hover) {
+    .rush-tile:not([aria-pressed="true"], [aria-current], :disabled):hover {
+      background-color: var(--rush-hover);
+    }
+  }
+  .rush-tile-mark {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: var(--rush-lead);
+    box-shadow: var(--rush-edge);
+    scale: 0;
+    pointer-events: none;
+  }
+  .rush-tile:is([aria-pressed="true"], [aria-current]) > .rush-tile-mark {
+    scale: 1;
+  }
+  .rush-tile-label {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: inherit;
+    gap: inherit;
+  }
+
   /* Tabs are tiles with their labels at the start. The lead fill slides to the
-     selected tab, and its ink edge keeps a pale lead easy to find. */
+     selected tab. */
   .rush-tabs[data-variant="default"] {
-    --rush-edge: inset 0 -4px 0 var(--rush-ink);
     gap: var(--rush-gap);
   }
   /* Tiles that no longer fit on one line stack like a wall. */
   .rush-tabs[data-variant="default"][data-orientation="horizontal"] {
     flex-wrap: wrap;
-  }
-  .rush-tabs[data-variant="default"][data-orientation="vertical"] {
-    --rush-edge: inset 4px 0 0 var(--rush-ink);
-  }
-  .rush-tabs[data-variant="default"][data-orientation="vertical"]:dir(rtl) {
-    --rush-edge: inset -4px 0 0 var(--rush-ink);
   }
   .rush-tabs[data-variant="default"] .rush-tab {
     flex: 1;
@@ -734,6 +809,12 @@
     color: var(--rush-ink);
     font-size: 0.9375rem;
     font-weight: 600;
+  }
+  .rush-tabs[data-size="sm"] .rush-tab {
+    min-height: 2.25rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.75rem 1rem;
+    font-size: 0.875rem;
   }
   @media (hover: hover) {
     .rush-tabs[data-variant="default"] .rush-tab:not([data-active], [data-disabled]):hover {
@@ -814,22 +895,11 @@
     }
   }
 
-  /* A short light bar is the only sign of an on state. It is keyed on library
-     slots, so look-alike pressed buttons elsewhere stay unmarked. */
-  :where(
-    [data-slot="toggle"],
-    [data-slot="toggle-group-item"],
-    [data-slot="pagination-link"],
-    [data-slot="dropdown-menu-segment-item"]
-  ) {
+  /* A checked menu segment draws a short bar under its label. */
+  :where([data-slot="dropdown-menu-segment-item"]) {
     position: relative;
   }
-  :where(
-    [data-slot="toggle"],
-    [data-slot="toggle-group-item"],
-    [data-slot="pagination-link"],
-    [data-slot="dropdown-menu-segment-item"]
-  )::after {
+  :where([data-slot="dropdown-menu-segment-item"])::after {
     content: "";
     position: absolute;
     inset-inline: 0;
@@ -840,52 +910,13 @@
     border-radius: 1px;
     pointer-events: none;
     background: var(--rush-light, var(--rush-signal));
-  }
-  :where(
-    [data-slot="toggle"],
-    [data-slot="toggle-group-item"],
-    [data-slot="pagination-link"],
-    [data-slot="dropdown-menu-segment-item"]
-  )::after {
     scale: 0 1;
   }
-  :where(
-    [data-slot="toggle"][aria-pressed="true"],
-    [data-slot="toggle-group-item"][aria-pressed="true"],
-    [data-slot="pagination-link"][aria-current="page"],
-    [data-slot="dropdown-menu-segment-item"][data-checked]
-  )::after {
+  :where([data-slot="dropdown-menu-segment-item"][data-checked])::after {
     scale: 1;
   }
-  :where(
-    [data-slot="toggle"],
-    [data-slot="toggle-group-item"],
-    [data-slot="pagination-link"],
-    [data-slot="dropdown-menu-segment-item"]
-  ):where([data-disabled], :disabled, [aria-disabled="true"])::after {
+  :where([data-slot="dropdown-menu-segment-item"][data-disabled])::after {
     background: var(--rush-secondary);
-  }
-
-  /* Vertical lists move the stroke to the leading edge. */
-  :where(
-    [data-slot="toggle-group"][data-orientation="vertical"] [data-slot="toggle-group-item"]
-  )::after {
-    inset-inline: 3px auto;
-    inset-block: 0;
-    margin: auto 0;
-    width: 2px;
-    height: min(1rem, 45%);
-  }
-  :where(
-    [data-slot="toggle-group"][data-orientation="vertical"] [data-slot="toggle-group-item"]
-  )::after {
-    scale: 1 0;
-  }
-  :where(
-    [data-slot="toggle-group"][data-orientation="vertical"]
-      [data-slot="toggle-group-item"][aria-pressed="true"]
-  )::after {
-    scale: 1;
   }
 
   /* Each checked menu item carries a leading stroke in place of a check or dot. */
@@ -912,26 +943,102 @@
     scale: 1;
   }
 
-  /* Table rows are a vertical list: a selected row keeps its flat tint and
-     adds the leading stroke on its first cell. */
-  :where([data-slot="table-row"] > :first-child) {
-    position: relative;
+  /* A table is a stack of row tiles, one gap apart. Rows are 48px tall, or 36px
+     when compact, like the controls beside them. */
+  .rush-table {
+    --rush-row: color-mix(in oklab, var(--rush-muted) 50%, var(--rush-background));
+    --rush-row-active: var(--rush-muted);
+    --rush-row-height: 3rem;
+    --rush-cell-x: 0.875rem;
+    border-collapse: separate;
+    border-spacing: 0 var(--rush-gap);
+    font-size: 0.875rem;
   }
-  :where([data-slot="table-row"] > :first-child)::after {
+  .rush-table[data-density="compact"] {
+    --rush-row-height: 2.25rem;
+    --rush-cell-x: 0.625rem;
+    font-size: 0.8125rem;
+  }
+  .rush-table :is(th, td) {
+    height: var(--rush-row-height);
+    padding: 0.25rem var(--rush-cell-x);
+  }
+  .rush-table :is(th, td):has([role="checkbox"], [role="radio"]) {
+    padding-inline-end: 0;
+  }
+  /* Controls sit on the middle of the row, not the text's baseline, so they
+     never make it taller. */
+  :where(.rush-table :is(th, td)) > * {
+    vertical-align: middle;
+  }
+  /* Column headings are plain text, so the rows stay the only tiles. */
+  .rush-table thead th {
+    height: 2rem;
+    color: var(--rush-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  :where(.rush-table tbody > tr) > * {
+    background-color: var(--rush-row);
+  }
+  .rush-table tbody > tr:is([data-state="selected"], :has([aria-expanded="true"])) {
+    --rush-row: var(--rush-row-active);
+  }
+  .rush-table tfoot :is(th, td) {
+    background-color: var(--rush-inlay);
+    font-weight: 700;
+  }
+  .rush-table :is(tbody, tfoot) > tr > :first-child {
+    position: relative;
+    border-start-start-radius: var(--rush-radius);
+    border-end-start-radius: var(--rush-radius);
+  }
+  .rush-table :is(tbody, tfoot) > tr > :last-child {
+    border-start-end-radius: var(--rush-radius);
+    border-end-end-radius: var(--rush-radius);
+  }
+  /* Controls in a row are a step darker than it, so they still read as tiles. */
+  :where(.rush-table tbody > tr > *) > * {
+    --rush-muted: var(--rush-inlay);
+  }
+  @media (hover: hover) {
+    .rush-table tbody > tr:hover {
+      --rush-row: var(--rush-row-active);
+    }
+  }
+  /* A selected row draws an ink edge on its leading side. It is a shadow, so
+     it follows the row's corners. */
+  .rush-table {
+    --rush-edge: inset 4px 0 0 var(--rush-ink);
+  }
+  .rush-table:dir(rtl) {
+    --rush-edge: inset -4px 0 0 var(--rush-ink);
+  }
+  :where(.rush-table tbody > tr > :first-child)::after {
     content: "";
     position: absolute;
-    inset-inline-start: 0;
-    inset-block: 0;
-    margin-block: auto;
-    width: 2px;
-    height: min(1rem, 55%);
-    border-radius: 1px;
-    background: var(--rush-signal);
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--rush-edge);
     scale: 1 0;
     pointer-events: none;
   }
-  :where([data-slot="table-row"][data-state="selected"] > :first-child)::after {
+  :where(.rush-table tbody > tr[data-state="selected"] > :first-child)::after {
     scale: 1;
+  }
+
+  /* Touch keeps 44px targets in small controls and room for them in rows. */
+  @media (pointer: coarse) {
+    .rush-text:where([data-size="sm"], [data-size="sm"] > *) {
+      min-height: 2.75rem;
+      font-size: 1rem;
+    }
+    [data-size="sm"] .rush-option {
+      min-height: 2.75rem;
+    }
+    .rush-table[data-density="compact"] {
+      --rush-row-height: 3rem;
+    }
   }
 
   /* Icons are drawn like the check: square ends and sharp joins. */
@@ -992,6 +1099,7 @@
      the lead whatever its colour. */
   .rush-control:is(
     .rush-button[data-rush-variant],
+    .rush-tile,
     .rush-checkbox,
     .rush-radio,
     .rush-switch
@@ -1761,6 +1869,9 @@
         transition: rotate var(--rush-reveal);
       }
     }
+    :where(.rush-table tbody > tr) > * {
+      transition: background-color 120ms var(--rush-ease);
+    }
     /* Fills ease between rest and hover so a pointer sweeping across a row of
        buttons reads as one gesture. The focus ring never transitions. */
     .rush-button {
@@ -1783,13 +1894,11 @@
     .rush-button[data-lead]:active > * {
       transition-duration: 90ms;
     }
-    .rush-switch .rush-thumb {
+    .rush-thumb {
       transition:
-        transform var(--rush-travel),
+        translate var(--rush-travel),
+        scale var(--rush-travel),
         background-color 120ms var(--rush-ease);
-    }
-    .rush-thumb::after {
-      transition: scale 150ms var(--rush-ease);
     }
     .rush-input,
     .rush-select-body,
@@ -1797,6 +1906,8 @@
     .rush-choice-body,
     .rush-radio,
     .rush-checkbox,
+    .rush-switch,
+    .rush-tile:not(.rush-button),
     .rush-tabs[data-variant="default"] .rush-tab {
       transition:
         background-color 120ms var(--rush-ease),
@@ -1807,20 +1918,10 @@
     }
     /* The bar draws out from its centre when a state turns on and retracts
        faster when it turns off. */
-    :where(
-      [data-slot="toggle"],
-      [data-slot="toggle-group-item"],
-      [data-slot="pagination-link"],
-      [data-slot="dropdown-menu-segment-item"]
-    )::after {
+    :where([data-slot="dropdown-menu-segment-item"])::after {
       transition: scale 100ms var(--rush-ease);
     }
-    :where(
-      [data-slot="toggle"][aria-pressed="true"],
-      [data-slot="toggle-group-item"][aria-pressed="true"],
-      [data-slot="pagination-link"][aria-current="page"],
-      [data-slot="dropdown-menu-segment-item"][data-checked]
-    )::after {
+    :where([data-slot="dropdown-menu-segment-item"][data-checked])::after {
       transition-duration: 160ms;
     }
     :where(
@@ -1835,11 +1936,8 @@
     )[data-checked]::after {
       transition-duration: 160ms;
     }
-    :where([data-slot="table-row"] > :first-child)::after {
-      transition: scale 100ms var(--rush-ease);
-    }
-    :where([data-slot="table-row"][data-state="selected"] > :first-child)::after {
-      transition-duration: 160ms;
+    :where(.rush-table tbody > tr > :first-child)::after {
+      transition: scale 150ms var(--rush-ease);
     }
     .rush-checkbox .rush-stroke {
       transition: stroke-dashoffset 90ms cubic-bezier(0.65, 0, 0.35, 1);
@@ -1847,7 +1945,8 @@
     .rush-checkbox:is([data-checked], [data-indeterminate]) .rush-stroke {
       transition-duration: 200ms;
     }
-    .rush-radio-mark {
+    .rush-radio-mark,
+    .rush-tile-mark {
       transition: scale 150ms var(--rush-ease);
     }
     .rush-spinner {
@@ -1880,16 +1979,14 @@
       transition-duration: 160ms;
     }
 
-    /* While a stroke travels to its new item, the strokes skip their own
-       grow and retract. */
+    /* While a stroke or fill travels to its new item, the others skip their
+       own grow and retract. */
     [data-rush-glide]
       :where(
-        [data-slot="toggle-group-item"],
-        [data-slot="pagination-link"],
         [data-slot="dropdown-menu-segment-item"],
         [data-slot="dropdown-menu-radio-item"]
       )::after,
-    [data-rush-glide] .rush-radio-mark {
+    [data-rush-glide] :is(.rush-radio-mark, .rush-tile-mark) {
       transition: none;
     }
   }
@@ -1910,7 +2007,7 @@
   @media (forced-colors: active) {
     /* Tiles lose their fills, so each gets an edge. The lead keeps its state. */
     .rush-button[data-lead] > *,
-    .rush-switch-tile,
+    .rush-switch,
     .rush-radio,
     .rush-checkbox,
     .rush-choice-body,
@@ -1919,8 +2016,19 @@
     .rush-field-lead,
     .rush-option-body,
     .rush-option-lead,
+    .rush-tile,
     .rush-tabs[data-variant="default"] .rush-tab {
       border: 1px solid ButtonText;
+    }
+    .rush-table :is(th, td) {
+      border-block-end: 1px solid CanvasText;
+    }
+    :where(.rush-table tbody > tr > :first-child)::after {
+      border-inline-start: 4px solid Highlight;
+    }
+    .rush-tile:is([aria-pressed="true"], [aria-current]) > .rush-tile-label {
+      forced-color-adjust: none;
+      color: HighlightText;
     }
     .rush-checkbox:is([data-checked], [data-indeterminate]),
     .rush-option[data-selected] > .rush-option-lead {
@@ -1931,8 +2039,7 @@
     .rush-radio-dot {
       border: 2px solid ButtonText;
     }
-    .rush-radio[data-checked] .rush-radio-dot,
-    .rush-thumb::after {
+    .rush-radio[data-checked] .rush-radio-dot {
       forced-color-adjust: none;
       background: HighlightText;
     }
@@ -1943,8 +2050,12 @@
       background: ButtonText;
       box-shadow: none;
     }
-    .rush-switch[data-checked] .rush-thumb {
+    .rush-switch[data-checked] {
+      forced-color-adjust: none;
       background: Highlight;
+    }
+    .rush-switch[data-checked] .rush-thumb {
+      background: HighlightText;
     }
     .rush-groove[data-slot="slider-track"] {
       outline: 1px solid ButtonText;
@@ -1972,26 +2083,17 @@
       display: none;
     }
     :where(
-      [data-slot="toggle"],
-      [data-slot="toggle-group-item"],
-      [data-slot="pagination-link"],
-      [data-slot="dropdown-menu-segment-item"]
-    )::after,
-    :where(
+      [data-slot="dropdown-menu-segment-item"],
       [data-slot="dropdown-menu-checkbox-item"],
       [data-slot="dropdown-menu-radio-item"]
     )::after,
-    :where([data-slot="table-row"] > :first-child)::after,
+    .rush-tile-mark,
     .rush-radio-mark {
       forced-color-adjust: none;
       background: Highlight;
     }
-    :where(
-      [data-slot="toggle"],
-      [data-slot="toggle-group-item"],
-      [data-slot="pagination-link"],
-      [data-slot="dropdown-menu-segment-item"]
-    ):where([data-disabled], :disabled, [aria-disabled="true"])::after,
+    :where([data-slot="dropdown-menu-segment-item"][data-disabled])::after,
+    .rush-tile:is(:disabled, [aria-disabled="true"]) > .rush-tile-mark,
     .rush-radio-mark:where([data-disabled]) {
       background: GrayText;
     }

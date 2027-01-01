@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import { token } from "./colour";
 
 const root = "/docs/v0/components/";
@@ -138,7 +138,7 @@ test("moves each slider thumb independently and reports the new range", async ({
   await expect(low).toHaveValue("11");
 });
 
-test("toggles saved state and navigates joined filters", async ({ page }) => {
+test("toggles saved state and navigates a group by keyboard", async ({ page }) => {
   await page.goto(`${root}toggle`);
   const save = page.getByRole("button", { name: "Save route" });
   await save.press("Space");
@@ -146,7 +146,6 @@ test("toggles saved state and navigates joined filters", async ({ page }) => {
   await page.goto(`${root}toggle-group`);
   const train = page.getByRole("button", { name: "Train" });
   const ferry = page.getByRole("button", { name: "Ferry" });
-  await expect(ferry).toHaveCSS("border-radius", "0px");
   await train.press("ArrowRight");
   await expect(ferry).toBeFocused();
   await ferry.press("Space");
@@ -211,36 +210,60 @@ test("keeps the selected component in view and keyboard hints visible on mobile"
   await expect(page.getByRole("searchbox")).toBeVisible();
 });
 
-test("marks the current page with a stroke on a tint, not an ink fill", async ({ page }) => {
+test("fills the current page with the lead and marks it with an ink edge", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto(`${root}pagination`);
   const pages = page.getByRole("navigation", { name: "Departures" });
   const current = pages.getByRole("link", { name: "Page 1" });
   const other = pages.getByRole("link", { name: "Page 2" });
+  const fill = (link: typeof current) => link.locator('[data-slot="tile-mark"]');
   await expect(current).toHaveAttribute("aria-current", "page");
-  const bar = (link: typeof current) =>
-    link.evaluate((el) => {
-      const after = getComputedStyle(el, "::after");
-      return { scale: after.scale, background: after.backgroundColor };
-    });
-  const signal = await token(page, "signal");
-  const ink = await token(page, "ink");
-  await expect.poll(() => bar(current)).toEqual({ scale: "1", background: signal });
-  await expect(current).not.toHaveCSS("background-color", ink);
-  await expect(current).toHaveCSS("color", ink);
-  expect((await bar(other)).scale).toBe("0 1");
-  await expect(other).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(fill(current)).toHaveCSS("scale", "1");
+  await expect(fill(current)).toHaveCSS("background-color", await token(page, "lead"));
+  await expect(fill(current)).toHaveCSS("box-shadow", /0px -3px 0px 0px inset/);
+  await expect(current).toHaveCSS("color", await token(page, "on-lead"));
+  await expect(fill(other)).toHaveCSS("scale", "0");
+  await expect(other).toHaveCSS("background-color", await token(page, "muted"));
 });
 
-test("sets the current page on a tint", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.goto(`${root}pagination`);
-  const current = page
-    .getByRole("navigation", { name: "Departures" })
-    .getByRole("link", { name: "Page 1" });
-  await expect(current).toHaveCSS("background-color", await token(page, "inlay"), {
-    timeout: 2000,
-  });
+test("small controls line up in a toolbar and fit a compact table row", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${root}table`);
+  const toolbar = page.getByRole("search", { name: "Crossings" });
+  const height = async (locator: Locator) => (await locator.boundingBox())?.height;
+  for (const control of [
+    toolbar.getByRole("searchbox", { name: "Find a crossing" }),
+    toolbar.getByRole("combobox", { name: "Harbour" }),
+    toolbar.getByRole("button", { name: "Today" }),
+    toolbar.getByRole("button", { name: "Export" }),
+  ]) {
+    expect(await height(control)).toBe(36);
+  }
+  const table = page.getByRole("table", { name: "Crossings" });
+  const row = table.getByRole("row", { name: /FL-204/ });
+  for (const control of [
+    row.getByRole("checkbox"),
+    row.getByRole("switch"),
+    row.getByRole("button", { name: "More for FL-204" }),
+  ]) {
+    expect(await height(control)).toBe(28);
+  }
+  expect(await height(row)).toBe(36);
+
+  // The toolbar filters the rows, and the header checkbox follows the rows on screen.
+  await toolbar.getByRole("combobox", { name: "Harbour" }).click();
+  const option = page.getByRole("option", { name: "Sandhamn" });
+  await expect.poll(() => height(option)).toBe(36);
+  await option.click();
+  await expect(table.getByRole("row")).toHaveCount(3);
+  await table.getByRole("checkbox", { name: "Select every crossing shown" }).click();
+  await expect(page.getByText("2 of 2 selected")).toBeVisible();
+  await expect(table.getByRole("row", { name: /FL-216/ })).toHaveAttribute(
+    "data-state",
+    "selected",
+  );
+  await toolbar.getByRole("searchbox").fill("nowhere");
+  await expect(table.getByText(/No crossings match/)).toBeVisible();
 });
 
 test("reads a slot's title and subtitle apart and colours its title", async ({ page }) => {

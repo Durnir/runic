@@ -39,6 +39,11 @@ export function CheckMark({ indeterminate, etched, ...props }: CheckMarkProps) {
   );
 }
 
+/** The lead fill of a tile that can be on, such as a toggle or the current page. */
+export function TileMark() {
+  return <span aria-hidden="true" data-slot="tile-mark" className="rush-tile-mark" />;
+}
+
 /** A small dot, used as the breadcrumb separator. Always decorative. */
 export function DotMark(props: ComponentProps<"svg">) {
   return (

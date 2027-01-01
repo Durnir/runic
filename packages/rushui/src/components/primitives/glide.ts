@@ -5,7 +5,9 @@ import { useCallback } from "react";
 
 /** Library items that mark their on state with a stroke. */
 export const STROKE_ITEMS =
-  '[data-slot="toggle-group-item"], [data-slot="pagination-link"], [data-slot="dropdown-menu-segment-item"], [data-slot="dropdown-menu-radio-item"]';
+  '[data-slot="dropdown-menu-segment-item"], [data-slot="dropdown-menu-radio-item"]';
+/** The lead fill inside a toggle or page link. */
+export const TILE_MARK = '[data-slot="tile-mark"]';
 
 const isOn = (element: Element) =>
   element.getAttribute("aria-pressed") === "true" ||

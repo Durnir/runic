@@ -15,17 +15,8 @@ const outerShadow = (locator: Locator) =>
       ),
   );
 
-// The short light bar under a toggle, pagination link, segment or tab plate.
-const bar = (locator: Locator) =>
-  locator.evaluate((el) => {
-    const style = getComputedStyle(el, "::after");
-    return {
-      content: style.content,
-      scale: style.scale,
-      background: style.backgroundColor,
-      transitionDuration: style.transitionDuration,
-    };
-  });
+/** The lead fill inside a toggle or page link. */
+const mark = (locator: Locator) => locator.locator('[data-slot="tile-mark"]');
 
 // Fields round every corner with the radius token; nothing is bevelled.
 async function expectRounded(locator: Locator, radius: string) {
@@ -156,10 +147,10 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   const toggle = preview.getByRole("switch");
   const thumb = toggle.locator('[data-slot="switch-thumb"]');
   await toggle.click();
-  await expect(thumb).toHaveCSS("transition-duration", "0.22s, 0.12s");
+  await expect(thumb).toHaveCSS("transition-duration", "0.22s, 0.22s, 0.12s");
   await toggle.press("Space");
   await expect(toggle).toBeChecked();
-  await expect(thumb).toHaveCSS("transition-duration", "0.22s, 0.12s");
+  await expect(thumb).toHaveCSS("transition-duration", "0.22s, 0.22s, 0.12s");
   // The check is etched along its path: drawn on, then erased faster.
   const checkbox = preview.getByRole("checkbox", { name: "Download on Wi-Fi only" });
   const stroke = checkbox.locator(".rush-stroke");
@@ -188,29 +179,30 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(indicator).toHaveCSS("transition-duration", "0s");
 });
 
-test("the light bar draws out and retracts on both pointer and keyboard input", async ({
-  page,
-}) => {
+test("a toggle fills and empties on both pointer and keyboard input", async ({ page }) => {
   await page.goto("/docs/v0/components/toggle");
   const toggle = page.getByRole("button", { name: "Save route" });
+  const fill = mark(toggle);
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
-  await expect.poll(() => bar(toggle)).toMatchObject({ content: '""', scale: "0 1" });
+  await expect(fill).toHaveCSS("scale", "0");
+  await expect(fill).toHaveCSS("background-color", await token(page, "lead"));
+  // An ink edge keeps the state clear on a pale lead.
+  await expect(fill).toHaveCSS("box-shadow", /0px -4px 0px 0px inset/);
+  await expect(fill).toHaveCSS("transition-property", "scale");
+  await expect(fill).toHaveCSS("transition-duration", "0.15s");
   for (const press of [() => toggle.click(), () => toggle.press("Space")]) {
     await press();
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await expect.poll(() => bar(toggle)).toMatchObject({ scale: "1", transitionDuration: "0.16s" });
+    await expect(fill).toHaveCSS("scale", "1");
+    await expect(toggle).toHaveCSS("color", await token(page, "on-lead"));
     await press();
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
-    await expect
-      .poll(() => bar(toggle))
-      .toMatchObject({ scale: "0 1", transitionDuration: "0.1s" });
+    await expect(fill).toHaveCSS("scale", "0");
   }
-  expect(await toggle.evaluate((el) => getComputedStyle(el, "::after").transitionProperty)).toBe(
-    "scale",
-  );
   await page.emulateMedia({ reducedMotion: "reduce" });
   await toggle.press("Space");
-  await expect.poll(() => bar(toggle)).toMatchObject({ scale: "1", transitionDuration: "0s" });
+  await expect(fill).toHaveCSS("scale", "1");
+  await expect(fill).toHaveCSS("transition-duration", "0s");
 });
 
 test("switching a control off clears its state mark without moving focus", async ({ page }) => {
@@ -222,22 +214,17 @@ test("switching a control off clears its state mark without moving focus", async
   ] as const) {
     await page.goto(`/docs/v0/components/${slug}`);
     const toggle = page.getByRole(role, { name });
-    const bars = role === "button";
-    const state = bars ? "aria-pressed" : "aria-checked";
-    // Toggles show a light bar. A checkbox fills its tile with the lead, a switch its thumb.
+    const tile = role === "button";
+    const state = tile ? "aria-pressed" : "aria-checked";
+    // A toggle fills from its centre. A checkbox and a switch take the lead themselves.
     const lead = await token(page, "lead");
-    const fill = role === "switch" ? toggle.locator('[data-slot="switch-thumb"]') : toggle;
     const marked = async (on: boolean) => {
-      if (bars) {
-        await expect.poll(() => bar(toggle)).toMatchObject({ scale: on ? "1" : "0 1" });
-      } else if (on) {
-        await expect(fill).toHaveCSS("background-color", lead);
-      } else {
-        await expect(fill).not.toHaveCSS("background-color", lead);
-      }
+      if (tile) await expect(mark(toggle)).toHaveCSS("scale", on ? "1" : "0");
+      else if (on) await expect(toggle).toHaveCSS("background-color", lead);
+      else await expect(toggle).not.toHaveCSS("background-color", lead);
       expect(await outerShadow(toggle)).toBe(false);
     };
-    if (!bars) await toggle.uncheck();
+    if (!tile) await toggle.uncheck();
     await toggle.click();
     await expect(toggle).toHaveAttribute(state, "true");
     await marked(true);
@@ -252,10 +239,9 @@ test("switching a control off clears its state mark without moving focus", async
     await toggle.press("Space");
     await expect(toggle).toHaveAttribute(state, "false");
     await expect(toggle).toBeFocused();
-    if (bars) await expect(toggle).toHaveCSS("box-shadow", /0px 0px 0px 2px inset/);
-    else await expectTileRing(toggle, await token(page, "ink"));
+    await expectTileRing(toggle, await token(page, "ink"));
     await marked(false);
-    if (bars) expect((await bar(toggle)).transitionDuration).toBe("0s");
+    if (tile) await expect(mark(toggle)).toHaveCSS("transition-duration", "0s");
     await page.emulateMedia({ forcedColors: "active" });
     await expect(toggle).toHaveCSS("outline-style", "solid");
     await page.emulateMedia({ reducedMotion: "no-preference", forcedColors: "none" });
@@ -420,30 +406,39 @@ test("a switch reads as on or off without its colour in every theme", async ({ p
   await page.goto("/docs/v0/theming");
   const control = page.getByRole("switch", { name: "Available offline" });
   const thumb = control.locator('[data-slot="switch-thumb"]');
-  const dot = () =>
-    thumb.evaluate((el) => {
-      const style = getComputedStyle(el, "::after");
-      return { scale: style.scale, colour: style.backgroundColor };
-    });
+  const at = async () => {
+    const [track, block] = [await control.boundingBox(), await thumb.boundingBox()];
+    if (!track || !block) throw new Error("The switch is not on screen");
+    return Math.round(block.x + block.width / 2 - track.x - track.width / 2);
+  };
   for (const mode of ["Light", "Dark"]) {
     await page.getByRole("button", { name: mode, exact: true }).click();
     await expect(page.locator("html")).toHaveClass(new RegExp(mode.toLowerCase()));
     for (const theme of ["Pine", "Ice"]) {
       await page.locator(".controls").getByRole("button", { name: theme, exact: true }).click();
+      // Off is a grey block at the start of an outlined track. It is quieter than the ink, but
+      // the block and the outline still stand out from the track and the page.
       await control.uncheck();
-      await expect.poll(async () => (await dot()).scale).toBe("0");
-      await expect(thumb).toHaveCSS("background-color", await token(page, "input"));
-      const [off, ground] = await paint(page, [
+      await page.mouse.move(0, 0);
+      await expect.poll(at).toBe(-14);
+      await expect(control).toHaveCSS("box-shadow", /0px 0px 0px 2px inset/);
+      await expect(control).toHaveCSS("background-color", await token(page, "muted"));
+      await expect(thumb).not.toHaveCSS("background-color", await token(page, "input"));
+      const [block, track, ground, ink] = await paint(page, [
         await background(thumb),
+        await background(control),
         await token(page, "background"),
+        await token(page, "ink"),
       ]);
-      expect(contrast(off, ground)).toBeGreaterThanOrEqual(3);
-      // On, the block moves to the far side and shows a dot that stands out from the lead.
+      expect(contrast(block, track)).toBeGreaterThanOrEqual(3);
+      expect(contrast(block, ground)).toBeGreaterThanOrEqual(3);
+      expect(contrast(block, ink)).toBeGreaterThanOrEqual(2);
+      // On, the lead fills the track and the block moves to the far end.
       await control.check();
-      await expect.poll(async () => (await dot()).scale).toBe("1");
-      await expect(thumb).toHaveCSS("background-color", await token(page, "lead"));
-      const [on, mark] = await paint(page, [await background(thumb), (await dot()).colour]);
-      expect(contrast(on, mark)).toBeGreaterThanOrEqual(4.5);
+      await expect.poll(at).toBe(14);
+      await expect(control).toHaveCSS("background-color", await token(page, "lead"));
+      const [on, lead] = await paint(page, [await background(thumb), await background(control)]);
+      expect(contrast(on, lead)).toBeGreaterThanOrEqual(4.5);
     }
   }
 });
@@ -593,7 +588,7 @@ test("current-page strokes draw in, tooltips grow and the spinner etches", async
   );
 });
 
-// Records every stroke glide the page starts, by item label.
+// Records every stroke or fill glide the page starts, by item label.
 async function recordGlides(page: import("@playwright/test").Page) {
   await page.addInitScript(() => {
     const log: string[] = [];
@@ -604,6 +599,8 @@ async function recordGlides(page: import("@playwright/test").Page) {
         log.push(this.textContent?.trim() ?? "");
       } else if (this.matches('[data-slot="radio-group-indicator"]')) {
         log.push(`radio ${this.closest("label")?.textContent?.trim() ?? ""}`);
+      } else if (this.matches('[data-slot="tile-mark"]')) {
+        log.push(this.parentElement?.textContent?.trim() ?? "");
       }
       return animate.call(this, keyframes, options);
     };
@@ -612,7 +609,7 @@ async function recordGlides(page: import("@playwright/test").Page) {
 const glides = (page: import("@playwright/test").Page) =>
   page.evaluate(() => (window as unknown as { glides: string[] }).glides);
 
-test("the state stroke travels to the newly current item", async ({ page }) => {
+test("the fill travels to the newly current page", async ({ page }) => {
   await recordGlides(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/docs/v0/components/pagination");
@@ -689,18 +686,27 @@ test("the section being read carries a stroke that follows the scroll", async ({
   await expect(last).toHaveAttribute("aria-current", "location");
 });
 
-test("a selected table row adds the leading stroke to its tint", async ({ page }) => {
+test("a selected table row takes a stronger tint and an ink edge", async ({ page }) => {
   await page.goto("/docs/v0/components/table");
-  const stroke = (name: string) =>
+  const cell = (name: string) =>
     page
       .getByRole("row", { name: new RegExp(name) })
       .locator("td")
-      .first()
-      .evaluate((cell) => getComputedStyle(cell, "::after").scale);
-  await expect.poll(() => stroke("Trondheim")).toBe("1");
-  await expect.poll(() => stroke("Oslo")).toBe("1 0");
+      .first();
+  const edge = (name: string) =>
+    cell(name).evaluate((el) => {
+      const style = getComputedStyle(el, "::after");
+      return { scale: style.scale, edge: style.boxShadow };
+    });
+  const ink = `${await token(page, "ink")} 4px 0px 0px 0px inset`;
+  await expect.poll(() => edge("Trondheim")).toEqual({ scale: "1", edge: ink });
+  await expect(cell("Trondheim")).toHaveCSS("background-color", await token(page, "muted"));
+  await expect.poll(() => edge("Oslo")).toEqual({ scale: "1 0", edge: ink });
+  await expect(cell("Oslo")).not.toHaveCSS("background-color", await token(page, "muted"));
   await page.getByRole("checkbox", { name: "Compare Oslo" }).click();
-  await expect.poll(() => stroke("Oslo")).toBe("1");
+  await expect.poll(() => edge("Oslo")).toEqual({ scale: "1", edge: ink });
+  await page.mouse.move(0, 0);
+  await expect(cell("Oslo")).toHaveCSS("background-color", await token(page, "muted"));
 });
 
 test("progress draws one stroke along a hairline", async ({ page }) => {

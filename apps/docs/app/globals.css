@@ -1363,7 +1363,7 @@ article > [data-slot="table-container"]:has(.timings) {
   gap: 12px;
 }
 .specimen-states [data-slot="toggle-group"] {
-  width: 96px;
+  width: 104px;
 }
 .specimen figcaption,
 .pair figcaption {
@@ -1378,9 +1378,9 @@ article > [data-slot="table-container"]:has(.timings) {
 }
 .specimen .is-focus,
 .pair .is-focus {
-  box-shadow:
-    inset 0 0 0 2px var(--rush-key),
-    var(--rush-depth);
+  z-index: 3;
+  outline: 3px solid var(--rush-ink);
+  outline-offset: 2px;
 }
 .pair {
   display: grid;
@@ -1410,49 +1410,21 @@ article > [data-slot="table-container"]:has(.timings) {
 }
 /* What RushUI avoids, drawn only as counterexamples. */
 .pair .is-glow {
-  border-color: var(--rush-signal);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--rush-signal) 40%, transparent);
+  z-index: 3;
+  outline: 3px solid var(--rush-lead);
+  outline-offset: 2px;
 }
 .pair .is-raised [aria-pressed="true"] {
-  border-color: color-mix(in oklab, var(--rush-signal) 55%, transparent);
+  box-shadow: 0 0 16px color-mix(in oklab, var(--rush-lead) 60%, transparent);
+}
+.pair .is-raised [aria-pressed="true"] > [data-slot="tile-mark"] {
   background: linear-gradient(
-    color-mix(in oklab, var(--rush-signal) 12%, var(--rush-surface)),
-    color-mix(in oklab, var(--rush-signal) 32%, var(--rush-surface))
+    color-mix(in oklab, var(--rush-lead) 70%, white),
+    color-mix(in oklab, var(--rush-lead) 85%, black)
   );
   box-shadow:
-    0 0 14px color-mix(in oklab, var(--rush-signal) 45%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 35%),
+    inset 0 1px 0 rgb(255 255 255 / 45%),
     0 2px 3px var(--rush-shade);
-}
-.pair .is-raised [aria-pressed="true"]::after {
-  display: none;
-}
-.specimen-menu {
-  display: grid;
-  width: 184px;
-  padding: 4px;
-  border-radius: calc(var(--rush-radius) * 4 / 3);
-  background: var(--rush-popover);
-  box-shadow:
-    0 0 0 1px var(--rush-border),
-    var(--rush-shadow);
-}
-.specimen-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 4px 8px 4px 10px;
-  border-radius: calc(var(--rush-radius) * 0.8);
-  font-size: 0.875rem;
-}
-.specimen-menu-check {
-  display: inline-flex;
-  width: 16px;
-}
-.specimen-menu-check svg {
-  width: 16px;
-  height: 16px;
 }
 .type-specimen {
   margin: 16px 0 24px;

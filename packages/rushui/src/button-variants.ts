@@ -29,12 +29,13 @@ export const buttonVariants = cva(
       },
       /**
        * The height and padding: 28px for `xs`, 36px for `sm`, 48px for `md` and
-       * 56px for `lg`. `icon` and `icon-sm` make a square button for a single
-       * icon: give it an `aria-label`. Coarse pointers always get a 44px target.
+       * 56px for `lg`. `icon`, `icon-sm` and `icon-xs` make a square button
+       * for a single icon: give it an `aria-label`. Coarse pointers always get a 44px target.
        */
       size: {
         icon: "size-12",
         "icon-sm": "size-9 [&_svg]:size-4.5 pointer-coarse:size-11",
+        "icon-xs": "size-7 [&_svg]:size-4 pointer-coarse:size-11",
         xs: "min-h-7 gap-1 px-2.5 text-xs [&_svg]:size-4",
         sm: "min-h-9 gap-1.5 px-3.5 text-sm [&_svg]:size-4.5",
         md: "min-h-12 gap-2 px-4.5 text-[0.9375rem]",

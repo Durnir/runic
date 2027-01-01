@@ -172,7 +172,9 @@ test("choice controls follow the radii, and only the radio's mark is round", asy
   expect(await geometry(checkbox)).toEqual(all("3px"));
   await page.goto(`${root}switch`);
   const toggle = page.getByRole("switch", { name: "Automatic backups" });
-  expect(await geometry(toggle.locator('[data-slot="switch-thumb"]'))).toEqual(all("3px"));
+  expect(await geometry(toggle)).toEqual(all("3px"));
+  // The block keeps the track's corner, less the gap between them.
+  expect(await geometry(toggle.locator('[data-slot="switch-thumb"]'))).toEqual(all("2px"));
   await page.goto(`${root}radio-group`);
   const radio = page.getByRole("radio", { name: "Weekly" });
   await expect(radio).toHaveCSS("rotate", "none");
@@ -224,6 +226,28 @@ test.describe("coarse pointers", () => {
       .getByRole("link", { name: "Page 2" });
     const size = await target(link);
     expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(44);
+  });
+
+  test("small controls keep 44px targets in a toolbar and a compact table", async ({ page }) => {
+    await page.goto(`${root}table`);
+    const toolbar = page.getByRole("search", { name: "Crossings" });
+    const row = page.getByRole("table", { name: "Crossings" }).getByRole("row", { name: /FL-204/ });
+    for (const control of [
+      toolbar.getByRole("searchbox"),
+      toolbar.getByRole("combobox"),
+      toolbar.getByRole("button", { name: "Today" }),
+      toolbar.getByRole("button", { name: "Export" }),
+      row.getByRole("checkbox"),
+      row.getByRole("switch"),
+      row.getByRole("button"),
+    ]) {
+      const size = await target(control);
+      expect(Math.min(size.width, size.height), await control.innerText()).toBeGreaterThanOrEqual(
+        44,
+      );
+    }
+    // Text stays at 16px, so iOS does not zoom in when the field takes focus.
+    await expect(toolbar.getByRole("searchbox")).toHaveCSS("font-size", "16px");
   });
 
   test("checkbox offers a 44px target", async ({ page }) => {

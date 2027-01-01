@@ -21,7 +21,7 @@ const bookings = [
 export default function Example() {
   return (
     <div className="w-full max-w-md">
-      <Table>
+      <Table density="compact">
         <TableCaption>Saturday’s bookings.</TableCaption>
         <TableHeader>
           <TableRow>
@@ -39,12 +39,12 @@ export default function Example() {
               <TableCell>{name}</TableCell>
               <TableCell>{to}</TableCell>
               <TableCell className="tabular-nums">{time}</TableCell>
-              <TableCell className="py-1 text-right">
-                <div className="inline-flex gap-1">
-                  <Button variant="ghost" size="icon-sm" aria-label={`Edit booking for ${name}`}>
+              <TableCell className="text-right">
+                <div className="inline-flex gap-(--rush-gap)">
+                  <Button variant="ghost" size="icon-xs" aria-label={`Edit booking for ${name}`}>
                     <IconPencil aria-hidden="true" />
                   </Button>
-                  <Button variant="ghost" size="icon-sm" aria-label={`Cancel booking for ${name}`}>
+                  <Button variant="ghost" size="icon-xs" aria-label={`Cancel booking for ${name}`}>
                     <IconTrash aria-hidden="true" />
                   </Button>
                 </div>

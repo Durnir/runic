@@ -31,15 +31,23 @@ export function ComboboxClear({ className, ...props }: Primitive.Clear.Props) {
 
 export function ComboboxInput({
   className,
+  size = "default",
   triggerLabel = "Show options",
   ...props
-}: Primitive.Input.Props & {
+}: Omit<Primitive.Input.Props, "size"> & {
+  /** `sm` is 36px tall, to sit beside small buttons. Touch keeps a 44px height. */
+  size?: "sm" | "default";
   /** The accessible name of the button that opens the list. */
   triggerLabel?: string;
 }) {
   return (
-    <Primitive.InputGroup className="rush-combo w-full">
-      <Primitive.Input data-slot="combobox-input" className={cn(textField, className)} {...props} />
+    <Primitive.InputGroup data-size={size} className="rush-combo w-full">
+      <Primitive.Input
+        data-slot="combobox-input"
+        data-size={size}
+        className={cn(textField, className)}
+        {...props}
+      />
       <Primitive.Trigger
         aria-label={triggerLabel}
         // In a Field, Base UI would name this button after the field, like the input.
@@ -57,8 +65,13 @@ export function ComboboxContent({
   sideOffset = 3,
   align = "start",
   side = "bottom",
+  size = "default",
   ...props
-}: Primitive.Popup.Props & Pick<Primitive.Positioner.Props, "sideOffset" | "align" | "side">) {
+}: Primitive.Popup.Props &
+  Pick<Primitive.Positioner.Props, "sideOffset" | "align" | "side"> & {
+    /** `sm` sets options 36px tall, to match a small input. Touch keeps 44px. */
+    size?: "sm" | "default";
+  }) {
   return (
     <Primitive.Portal>
       <Primitive.Positioner
@@ -69,8 +82,9 @@ export function ComboboxContent({
       >
         <Primitive.Popup
           data-slot="combobox-content"
+          data-size={size}
           className={cn(
-            "max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-auto overscroll-contain rush-panel rounded-rush-xl bg-rush-popover p-(--rush-gap) font-rush text-[0.9375rem] text-rush-ink shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0",
+            "max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-auto overscroll-contain rush-panel rounded-rush-xl bg-rush-popover p-(--rush-gap) font-rush text-rush-ink shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0",
             className,
           )}
           {...props}

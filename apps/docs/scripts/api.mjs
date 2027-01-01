@@ -23,13 +23,15 @@ const tags = {
   LI: "li",
   OList: "ol",
   Paragraph: "p",
-  TableCaption: "caption",
-  TableCell: "td",
+  TableDataCell: "td",
+  TableHeaderCell: "th",
   TableRow: "tr",
   TableSection: "tbody",
   TextArea: "textarea",
   UList: "ul",
 };
+/** Parts whose element type is shared by several tags. */
+const partTags = { TableCaption: "caption", TableFooter: "tfoot", TableHeader: "thead" };
 
 const api = new API({ cwd: library });
 try {
@@ -55,7 +57,7 @@ try {
     const name = basename(file).replace(/\.tsx?$/, "");
     sources[name] ??= readFileSync(join(primitives, `${name}.tsx`), "utf8");
     const defaults = { ...variants(sources[name]), ...destructured(sources[name], exported.name) };
-    const part = { name: exported.name, ...describe(signature, defaults) };
+    const part = { name: exported.name, ...describe(signature, defaults, exported.name) };
     modules[name] ??= [];
     modules[name].push(part);
   }
@@ -74,7 +76,7 @@ try {
   const count = Object.values(modules).flat().length;
   console.log(`API reference: ${count} parts in ${Object.keys(modules).length} modules`);
 
-  function describe(signature, defaults) {
+  function describe(signature, defaults, part) {
     if (!signature.getParameters().length) return { element: null, baseUi: null, props: [] };
     const props = [];
     let element = null;
@@ -88,7 +90,8 @@ try {
           : null;
       if (prop.name === "ref") {
         const tag = /HTML(\w*)Element/.exec(typeOf(prop))?.[1];
-        if (tag !== undefined) element = tags[tag] ?? (tag.toLowerCase() || "element");
+        if (tag !== undefined)
+          element = partTags[part] ?? tags[tag] ?? (tag.toLowerCase() || "element");
         continue;
       }
       if (!origin) continue;

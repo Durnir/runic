@@ -26,7 +26,7 @@ export function Button({ variant, size, lead, className, children, ...props }: B
   const kind = variant ?? "primary";
   const Mark = kind in LEADS ? LEADS[kind as keyof typeof LEADS] : null;
   const mark = lead === undefined ? Mark && <Mark /> : lead;
-  const square = size === "icon" || size === "icon-sm";
+  const square = size?.startsWith("icon");
   const tiled = !square && kind !== "link" && children != null && mark != null && mark !== false;
   return (
     <Primitive
