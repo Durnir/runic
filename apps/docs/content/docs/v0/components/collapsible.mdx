@@ -18,7 +18,7 @@ import ShowMore from "@/examples/v0/collapsible-show-more";
 
 <Import module="collapsible" />
 
-Put a `CollapsibleTrigger` and a `CollapsibleContent` inside `Collapsible`. Use `defaultOpen` to start open, or pair `open` with `onOpenChange` to control it from your app. Put spacing on the content inside the panel, not on the panel itself, so it can close fully.
+Put a `CollapsibleTrigger` and a `CollapsibleContent` inside `Collapsible`. The trigger is a small grey button with its own chevron, so its children are only the label. To use another control, pass it as `render`, such as `render={<Button variant="ghost" size="icon" />}`. Use `defaultOpen` to start open, or pair `open` with `onOpenChange` to control it from your app. Put spacing on the content inside the panel, not on the panel itself, so it can close fully.
 
 ## Examples
 

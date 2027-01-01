@@ -125,6 +125,84 @@ test("opens sections by keyboard and honours reduced motion", async ({ page }) =
   await expect(page.getByText("Voss")).toBeHidden();
 });
 
+test("fills the lead and turns the chevron of an open section", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${root}accordion`);
+  const lead = await token(page, "lead");
+  const plain = await token(page, "muted");
+  const open = page.getByRole("button", { name: "When does boarding start?" });
+  const closed = page.getByRole("button", { name: "Can I change my departure?" });
+  const tile = (header: Locator) => header.locator('[data-slot="accordion-lead"]');
+  await expect(tile(open)).toHaveCSS("background-color", lead);
+  await expect(open.locator("svg")).toHaveCSS("rotate", "180deg");
+  await expect(tile(closed)).toHaveCSS("background-color", plain);
+  await expect(closed.locator("svg")).toHaveCSS("rotate", "0deg");
+  // A pressed header shrinks like every other button.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await closed.hover();
+  await page.mouse.down();
+  await expect(closed).toHaveCSS("transform", "matrix(0.975, 0, 0, 0.975, 0, 0)");
+  await page.mouse.up();
+  await expect(tile(closed)).toHaveCSS("background-color", lead);
+  // The ring goes round both tiles.
+  await open.focus();
+  await page.keyboard.press("Tab");
+  const focused = page.getByRole("button", { name: "Can I bring a bicycle?" });
+  await expect(focused).toHaveCSS("outline-width", "3px");
+  await expect(focused).toHaveCSS("outline-color", await token(page, "ink"));
+  await expect(focused).toHaveCSS("outline-offset", "2px");
+
+  await page.goto(`${root}collapsible`);
+  const stops = page.getByRole("button", { name: "3 stops" });
+  await expect(stops.locator("svg")).toHaveCount(1);
+  await stops.click();
+  await expect(stops.locator('[data-slot="button-lead"]')).toHaveCSS("background-color", lead);
+  await expect(stops.locator("svg")).toHaveCSS("rotate", "180deg");
+});
+
+test("keeps a disabled section's header readable and the headers on the density", async ({
+  page,
+}) => {
+  await page.goto(`${root}accordion`);
+  const header = page.getByRole("button", { name: "Café on board" });
+  await expect(header).toBeDisabled();
+  await expect(header).toHaveCSS("opacity", "1");
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    const [text, tile] = await header
+      .locator('[data-slot="accordion-label"]')
+      .evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
+    const [a, b] = await paint(page, [text, tile]);
+    expect(contrast(a, b), colorScheme).toBeGreaterThanOrEqual(4.5);
+  }
+  const first = page.getByRole("button", { name: "When does boarding start?" });
+  expect((await first.boundingBox())?.height).toBe(44);
+  await page.evaluate(() => {
+    document.documentElement.dataset.rushDensity = "compact";
+  });
+  expect((await first.boundingBox())?.height).toBe(36);
+});
+
+test("draws keys as tiles in a tint of the text around them", async ({ page }) => {
+  await page.goto(`${root}kbd`);
+  const group = page.locator('.stage [data-slot="kbd-group"]').first();
+  const keys = group.locator('[data-slot="kbd"]');
+  await expect(keys.first()).toHaveCSS("border-top-width", "0px");
+  const [command, letter] = [await keys.nth(0).boundingBox(), await keys.nth(1).boundingBox()];
+  expect(Math.round((letter?.x ?? 0) - (command?.x ?? 0) - (command?.width ?? 0))).toBe(3);
+  await page.getByRole("button", { name: "Map view" }).click();
+  const shortcut = page.getByRole("menuitem", { name: "Zoom in" }).locator('[data-slot="kbd"]');
+  await expect(shortcut).toBeVisible();
+  // The tint is see-through, so a key stands out on whatever tile it is on.
+  const alpha = await shortcut.evaluate((el) => {
+    const context = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+    context.fillStyle = getComputedStyle(el).backgroundColor;
+    context.fillRect(0, 0, 1, 1);
+    return context.getImageData(0, 0, 1, 1).data[3] / 255;
+  });
+  expect(alpha).toBeCloseTo(0.15, 1);
+});
+
 test("moves each slider thumb independently and reports the new range", async ({ page }) => {
   await page.goto(`${root}slider`);
   const low = page.getByRole("slider", { name: "Minimum duration" });

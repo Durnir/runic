@@ -8,20 +8,14 @@ function Accordion<Value = string>({ className, ...props }: AccordionPrimitive.R
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn("flex w-full flex-col font-rush text-sm text-rush-ink", className)}
+      className={cn("flex w-full flex-col gap-(--rush-gap) font-rush text-rush-ink", className)}
       {...props}
     />
   );
 }
 
-function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
-  return (
-    <AccordionPrimitive.Item
-      data-slot="accordion-item"
-      className={cn("border-b border-dashed border-rush-border last:border-b-0", className)}
-      {...props}
-    />
-  );
+function AccordionItem({ ...props }: AccordionPrimitive.Item.Props) {
+  return <AccordionPrimitive.Item data-slot="accordion-item" {...props} />;
 }
 
 function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.Trigger.Props) {
@@ -30,16 +24,17 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger flex min-h-11 flex-1 cursor-pointer items-center justify-between gap-4 rush-panel rounded-rush px-2.5 py-2 text-start text-sm font-semibold hover:text-rush-signal rush-control data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "rush-control rush-accordion-trigger flex-1 cursor-pointer text-start font-semibold touch-manipulation data-disabled:cursor-not-allowed",
           className,
         )}
         {...props}
       >
-        {children}
-        <IconChevronDown
-          aria-hidden="true"
-          className="size-4 shrink-0 text-rush-secondary group-aria-expanded/accordion-trigger:rotate-180"
-        />
+        <span data-slot="accordion-label" className="rush-accordion-label">
+          {children}
+        </span>
+        <span data-slot="accordion-lead" className="rush-accordion-lead" aria-hidden="true">
+          <IconChevronDown />
+        </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
@@ -49,11 +44,11 @@ function AccordionContent({ className, children, ...props }: AccordionPrimitive.
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className={cn("overflow-hidden text-sm text-rush-secondary rush-disclosure", className)}
+      className={cn("overflow-hidden rush-disclosure", className)}
       {...props}
     >
       <div className="min-h-0">
-        <div className="px-2.5 pb-4 leading-relaxed [&_a]:underline [&_a]:underline-offset-2">
+        <div className="rush-accordion-body [&_a]:underline [&_a]:underline-offset-2">
           {children}
         </div>
       </div>

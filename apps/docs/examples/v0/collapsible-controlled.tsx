@@ -8,7 +8,6 @@ import {
   RadioGroup,
   RadioGroupOption,
 } from "@durnir/rushui";
-import { IconChevronDown } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 
 const options = [
@@ -32,13 +31,8 @@ export default function Example() {
         <span>
           Bicycles: <strong>{options.find((option) => option.value === bicycles)?.label}</strong>
         </span>
-        <CollapsibleTrigger
-          ref={trigger}
-          aria-label="Change bicycles"
-          className="group text-rush-signal"
-        >
+        <CollapsibleTrigger ref={trigger} aria-label="Change bicycles">
           Change
-          <IconChevronDown aria-hidden="true" className="size-4 group-aria-expanded:rotate-180" />
         </CollapsibleTrigger>
       </div>
       <CollapsibleContent>

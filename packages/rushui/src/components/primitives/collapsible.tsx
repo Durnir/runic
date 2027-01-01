@@ -1,7 +1,9 @@
 "use client";
 
 import { Collapsible as Primitive } from "@base-ui/react/collapsible";
+import { IconChevronDown } from "@tabler/icons-react";
 import { cn } from "../../classes.js";
+import { Button } from "./button.js";
 
 export function Collapsible({ className, ...props }: Primitive.Root.Props) {
   return (
@@ -13,14 +15,12 @@ export function Collapsible({ className, ...props }: Primitive.Root.Props) {
   );
 }
 
-export function CollapsibleTrigger({ className, ...props }: Primitive.Trigger.Props) {
+/** A small grey button with a chevron in its lead. Pass `render` to use another control. */
+export function CollapsibleTrigger({ ...props }: Primitive.Trigger.Props) {
   return (
     <Primitive.Trigger
       data-slot="collapsible-trigger"
-      className={cn(
-        "inline-flex min-h-8 cursor-pointer items-center gap-2 rounded-rush-button px-2.5 font-medium rush-control pointer-coarse:min-h-11 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
+      render={<Button variant="secondary" size="sm" lead={<IconChevronDown />} />}
       {...props}
     />
   );

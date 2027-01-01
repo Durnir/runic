@@ -13,6 +13,9 @@ import {
   Button,
   Card,
   Checkbox,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Input,
   Notice,
   Pagination,
@@ -239,4 +242,34 @@ it("passes a small size to the styles and keeps an input's native width", () => 
   expect(view.getByRole("table", { name: "Crossings" }).dataset.rushDensity).toBe("compact");
   // Without a density of its own, a table follows the page.
   expect(view.getByRole("table", { name: "Fares" }).dataset.rushDensity).toBeUndefined();
+});
+
+it("draws a collapsible trigger as a button with a chevron, unless it renders another control", () => {
+  const view = render(
+    <>
+      <Collapsible>
+        <CollapsibleTrigger className="mt-2">3 stops</CollapsibleTrigger>
+        <CollapsibleContent>Voss</CollapsibleContent>
+      </Collapsible>
+      <Collapsible>
+        <CollapsibleTrigger render={<Button variant="ghost" />}>Details</CollapsibleTrigger>
+        <CollapsibleContent>Platform 4</CollapsibleContent>
+      </Collapsible>
+    </>,
+  );
+  const stops = view.getByRole("button", { name: "3 stops" });
+  expect(stops.dataset.slot).toBe("collapsible-trigger");
+  expect(stops.dataset.size).toBe("sm");
+  expect(stops.classList).toContain("mt-2");
+  expect(stops.querySelectorAll("svg")).toHaveLength(1);
+  const details = view.getByRole("button", { name: "Details" });
+  expect(details.querySelector("svg")).toBeNull();
+  for (const [trigger, text] of [
+    [stops, "Voss"],
+    [details, "Platform 4"],
+  ] as const) {
+    fireEvent.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(view.getByText(text)).toBeTruthy();
+  }
 });

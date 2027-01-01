@@ -1,7 +1,6 @@
 "use client";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@durnir/rushui";
-import { IconChevronDown } from "@tabler/icons-react";
 import { useState } from "react";
 
 const sailings = [
@@ -16,7 +15,7 @@ const sailings = [
 
 function Sailing({ leaves, arrives }: { leaves: string; arrives: string }) {
   return (
-    <li className="flex justify-between border-t border-dashed border-rush-border py-2">
+    <li className="flex items-center justify-between rounded-rush bg-rush-muted px-3 py-2">
       <span className="font-rush-mono text-xs">{leaves}</span>
       <span className="text-rush-secondary">arrives {arrives}</span>
     </li>
@@ -30,21 +29,20 @@ export default function Example() {
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="w-full max-w-xs">
       <strong>Strömkajen to Vaxholm</strong>
-      <ul className="mt-2">
+      <ul className="mt-2 grid gap-(--rush-gap)">
         {first.map(([leaves, arrives]) => (
           <Sailing key={leaves} leaves={leaves} arrives={arrives} />
         ))}
       </ul>
       <CollapsibleContent>
-        <ul>
+        <ul className="grid gap-(--rush-gap) pt-(--rush-gap)">
           {more.map(([leaves, arrives]) => (
             <Sailing key={leaves} leaves={leaves} arrives={arrives} />
           ))}
         </ul>
       </CollapsibleContent>
-      <CollapsibleTrigger className="group mt-1 text-rush-signal">
+      <CollapsibleTrigger className="mt-2">
         {open ? "Show fewer sailings" : `Show ${more.length} more sailings`}
-        <IconChevronDown aria-hidden="true" className="size-4 group-aria-expanded:rotate-180" />
       </CollapsibleTrigger>
     </Collapsible>
   );

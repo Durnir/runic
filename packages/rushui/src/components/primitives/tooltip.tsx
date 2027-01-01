@@ -56,7 +56,7 @@ function TooltipContent({
           id={id}
           data-slot="tooltip-content"
           className={cn(
-            "z-50 inline-flex font-rush w-fit max-w-xs origin-(--transform-origin) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0 items-center gap-1.5 rush-panel rounded-rush-xl rounded-tl-[4px] bg-rush-ink px-3 py-1.5 text-xs text-rush-background has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
+            "z-50 inline-flex font-rush w-fit max-w-xs origin-(--transform-origin) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0 items-center gap-1.5 rush-panel rounded-rush-xl rounded-tl-[4px] bg-rush-ink px-3 py-1.5 text-xs text-rush-background has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50",
             className,
           )}
           {...props}

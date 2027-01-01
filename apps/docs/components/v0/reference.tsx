@@ -167,6 +167,9 @@ export function ApiReference({ module }: { module: string }) {
  * A table of keys and what they do. Join a combination with `+`, as in
  * "Shift+Tab", and separate alternatives with " / ".
  */
+// The first line sits where a single line would be in the middle of its row.
+const keyboardCell = "py-[calc((var(--rush-row-height)-1.25rem)/2)] align-top";
+
 export function Keyboard({ keys }: { keys: [string, string][] }) {
   return (
     <Table className="keyboard">
@@ -179,7 +182,7 @@ export function Keyboard({ keys }: { keys: [string, string][] }) {
       <TableBody>
         {keys.map(([combination, action]) => (
           <TableRow key={combination}>
-            <TableCell className="align-top">
+            <TableCell className={keyboardCell}>
               {combination.split(" / ").map((alternative, i) => (
                 <Fragment key={alternative}>
                   {i > 0 && " or "}
@@ -191,7 +194,7 @@ export function Keyboard({ keys }: { keys: [string, string][] }) {
                 </Fragment>
               ))}
             </TableCell>
-            <TableCell className="align-top whitespace-normal">{action}</TableCell>
+            <TableCell className={`${keyboardCell} whitespace-normal`}>{action}</TableCell>
           </TableRow>
         ))}
       </TableBody>

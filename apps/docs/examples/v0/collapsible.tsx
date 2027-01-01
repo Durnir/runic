@@ -1,20 +1,16 @@
 "use client";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@durnir/rushui";
-import { IconChevronDown } from "@tabler/icons-react";
 
 export default function Example() {
   return (
     <Collapsible className="w-full max-w-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <strong>Bergen to Oslo</strong>
-        <CollapsibleTrigger className="group text-rush-signal">
-          3 stops{" "}
-          <IconChevronDown aria-hidden="true" className="size-4 group-aria-expanded:rotate-180" />
-        </CollapsibleTrigger>
+        <CollapsibleTrigger>3 stops</CollapsibleTrigger>
       </div>
       <CollapsibleContent>
-        <ul className="pt-2 text-rush-secondary">
+        <ul className="grid gap-(--rush-gap) pt-2">
           {[
             ["Voss", "08:30"],
             ["Finse", "10:15"],
@@ -22,7 +18,7 @@ export default function Example() {
           ].map(([station, time]) => (
             <li
               key={station}
-              className="flex justify-between border-t border-dashed border-rush-border py-2"
+              className="flex items-center justify-between rounded-rush bg-rush-muted px-3 py-2"
             >
               {station}
               <span className="font-rush-mono text-xs">{time}</span>

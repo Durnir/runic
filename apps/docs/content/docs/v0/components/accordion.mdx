@@ -20,6 +20,8 @@ import Multiple from "@/examples/v0/accordion-multiple";
 
 Put an `AccordionItem` with a stable `value` around each `AccordionTrigger` and `AccordionContent`. The root takes an array of open values, even when only one section can open: `defaultValue` opens sections at first, as in the preview, and `value` with `onValueChange` controls them. Only one section opens at a time unless you add `multiple`.
 
+Each header is a label tile and a lead tile with a chevron. The lead fills while the section is open. Headers are 44px tall, or 36px when compact, and a long one wraps.
+
 ## Examples
 
 ### Several open at once
@@ -32,7 +34,7 @@ Add `multiple` so people can compare sections side by side. Control the open sec
 
 ### Disabled section
 
-Set `disabled` on an `AccordionItem` that has nothing to show right now. Its header stays in the list but can’t open or take focus, so put the reason in the header text.
+Set `disabled` on an `AccordionItem` that has nothing to show right now. Its header stays in the list but can’t open or take focus. Its text stays readable, so put the reason there.
 
 <ExamplePreview name="accordion-disabled">
   <Disabled />

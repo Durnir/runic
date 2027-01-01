@@ -1,11 +1,11 @@
 "use client";
 
-import { Kbd, KbdGroup, Separator } from "@durnir/rushui";
+import { Kbd, KbdGroup } from "@durnir/rushui";
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-xs gap-3 text-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="grid w-full max-w-xs gap-(--rush-gap) text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-rush bg-rush-muted px-3 py-2.5">
         Search docs
         <div className="flex flex-wrap items-center gap-2">
           <KbdGroup>
@@ -22,9 +22,9 @@ export default function Example() {
           </KbdGroup>
         </div>
       </div>
-      <Separator />
-      <div className="flex flex-wrap items-center justify-between">
-        Close search<Kbd>Esc</Kbd>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-rush bg-rush-muted px-3 py-2.5">
+        Close search
+        <Kbd>Esc</Kbd>
       </div>
     </div>
   );
