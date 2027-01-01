@@ -1136,3 +1136,97 @@ test("in forced colours a checked radio's dot stands out from its fill", async (
   ]);
   expect(contrast(fill, dot)).toBeGreaterThanOrEqual(3);
 });
+
+for (const key of ["Tab", "Shift+Tab"]) {
+  test(`${key} leaves an open combobox without landing on anything hidden`, async ({ page }) => {
+    await page.goto("/docs/v0/components/combobox");
+    const input = page.locator(".stage").first().getByRole("combobox", { name: "Menu item" });
+    await input.press("ArrowDown");
+    const list = page.locator('[data-slot="combobox-content"]');
+    await expect(list).toBeVisible();
+    // Base UI hides the rest of the page from screen readers while the list is open.
+    await expect(page.locator("header")).toHaveAttribute("aria-hidden", "true");
+    // Marks anything that takes focus while it is still hidden.
+    await page.evaluate(() =>
+      document.addEventListener("focusin", ({ target }) => {
+        if (target instanceof Element && target.closest('[aria-hidden="true"]'))
+          target.setAttribute("data-landed-hidden", "");
+      }),
+    );
+    await page.keyboard.press(key);
+    await expect(input).not.toBeFocused();
+    await expect(list).toBeHidden();
+    await expect(page.locator("header")).not.toHaveAttribute("aria-hidden");
+    await expect(page.locator("[data-landed-hidden]")).toHaveCount(0);
+  });
+}
+
+test("toasts stack from the edge, and F6 reaches them and comes back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/docs/v0/components/toast");
+  const stage = page.locator(".stage");
+  const toasts = page.getByRole("region", { name: "Notifications" });
+  await stage.getByRole("button", { name: "Info" }).press("Enter");
+  await stage.getByRole("button", { name: "Mark as served" }).press("Enter");
+  const older = toasts.getByRole("dialog", { name: "The kitchen closes at 20:00" });
+  const newer = toasts.getByRole("dialog", { name: "Table 4 served" });
+  const boxes = async () => [await older.boundingBox(), await newer.boundingBox()];
+  await expect
+    .poll(async () => {
+      const [a, b] = await boxes();
+      return a && b ? b.y - (a.y + a.height) : null;
+    })
+    .toBe(8);
+  const [, low] = await boxes();
+  const view = page.viewportSize();
+  expect((low?.y ?? 0) + (low?.height ?? 0)).toBe((view?.height ?? 0) - 16);
+
+  await page.keyboard.press("F6");
+  await expect(toasts).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(newer).toBeFocused();
+  await expect(newer).toHaveCSS("outline-width", "3px");
+  await page.keyboard.press("Tab");
+  await expect(newer.getByRole("button", { name: "Undo" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(newer).toHaveCount(0);
+  await expect(older).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(older).toHaveCount(0);
+  await expect(stage.getByRole("button", { name: "Mark as served" })).toBeFocused();
+});
+
+test("a toast undoes an action and stays above an open dialog", async ({ page }) => {
+  await page.goto("/docs/v0/components/toast");
+  const stage = page.locator(".stage");
+  await stage.getByRole("button", { name: "Mark as served" }).click();
+  await expect(stage.getByText("Next: an oat latte for table 2.")).toBeVisible();
+  const toasts = page.getByRole("region", { name: "Notifications" });
+  await toasts.getByRole("button", { name: "Undo" }).click();
+  await expect(stage.getByText(/Next: two flat whites/)).toBeVisible();
+  await expect(toasts.getByRole("dialog")).toHaveCount(0);
+
+  await stage.getByRole("button", { name: "Mark as served" }).click();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator(".component-nav").getByRole("link", { name: "Dialog", exact: true }).click();
+  await page.getByRole("button", { name: "View order" }).click();
+  const dialog = page.locator('[data-slot="dialog-content"]');
+  await expect(dialog).toBeVisible();
+  await toasts.getByRole("button", { name: "Close" }).click();
+  await expect(toasts.getByRole("dialog")).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+});
+
+test("a toast follows a task, and matches the density", async ({ page }) => {
+  await page.goto("/docs/v0/components/toast");
+  await page.getByRole("button", { name: "Send shifts" }).click();
+  const toast = page.locator('[data-slot="toast"]');
+  await expect(toast).toHaveAttribute("data-type", "loading");
+  await expect(toast).toHaveCSS("height", "44px");
+  await page.evaluate(() => {
+    document.documentElement.dataset.rushDensity = "compact";
+  });
+  await expect(toast).toHaveCSS("height", "36px");
+  await expect(toast).toHaveAttribute("data-type", "success");
+  await expect(toast).toContainText("Shifts sent");
+});

@@ -37,6 +37,7 @@ export * from "./components/primitives/table.js";
 export * from "./components/primitives/tabs.js";
 export * from "./components/primitives/tally-strip.js";
 export * from "./components/primitives/textarea.js";
+export * from "./components/primitives/toast.js";
 export * from "./components/primitives/toggle.js";
 export * from "./components/primitives/toggle-group.js";
 export * from "./components/primitives/tooltip.js";

@@ -58,6 +58,8 @@ Pair `value` with `onValueChange` to read or set the choice from your own state.
 
 Name the combobox with a visible label, through `Field` or a `Label` whose `htmlFor` matches the input’s `id`. Give the list button a `triggerLabel` that says what it lists, such as “Show staff”. Write an empty message that helps the next search, and keep option labels short so matches are easy to scan.
 
+While the list is open, the rest of the page is hidden from screen readers, so they stay with the field and its options. Tab closes the list before focus moves, so focus never lands on anything hidden. A scanner that runs while the list is open may still report `aria-hidden-focus`.
+
 ## Related
 
 - [Select](/docs/v0/components/select) when the list is short enough to scan without typing.

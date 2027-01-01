@@ -1,0 +1,107 @@
+---
+title: Toast
+description: Confirm something that just happened, without stopping the person.
+group: Feedback
+---
+
+import Example from "@/examples/v0/toast";
+import Promise from "@/examples/v0/toast-promise";
+import Types from "@/examples/v0/toast-types";
+import Undo from "@/examples/v0/toast-undo";
+
+## Preview
+
+<ExamplePreview name="toast">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+<Import module="toast" names={["ToastProvider", "useToast"]} />
+
+Put one `ToastProvider` around your app, near the root. It adds the region where toasts appear.
+
+```tsx
+<ToastProvider>
+  <App />
+</ToastProvider>
+```
+
+Then call `useToast` in any component inside it, and `add` a toast when something happens. A toast takes a `title`, and a `description` if there is more to say. It closes after five seconds. Pointing at a toast or moving focus to it pauses the count, and so does leaving the window.
+
+Set `timeout` on the provider for every toast, or on one toast for that toast alone. At `0` it stays until someone closes it. The provider shows the newest three toasts and hides the rest until there is room. Change that with `limit`.
+
+## Examples
+
+### Types
+
+Set `type` to `info`, `success`, `warning` or `error` to draw an icon in a small lead tile. Without a type, a toast is text alone. Give an urgent error `priority: "high"`, so screen readers read it at once.
+
+<ExamplePreview name="toast-types">
+  <Types />
+</ExamplePreview>
+
+### Undo
+
+Pass the button’s props as `actionProps`. Set `timeout: 0` on any toast with an action, because five seconds is not enough time for everyone to reach it. `add` returns an id: pass it to `close` once the action is done. Pass your own `id` to update a toast that is already open in place of adding another.
+
+<ExamplePreview name="toast-undo">
+  <Undo />
+</ExamplePreview>
+
+### Follow a task
+
+`promise` shows one toast for the whole task. It starts with a spinner and stays open until the promise settles, then changes to a success or an error.
+
+<ExamplePreview name="toast-promise">
+  <Promise />
+</ExamplePreview>
+
+### Outside React
+
+To raise a toast from code that isn’t a component, such as a request helper, make a manager with `createToastManager` in a file of its own.
+
+```tsx
+import { createToastManager } from "@durnir/rushui";
+
+export const toasts = createToastManager();
+```
+
+Pass it to the provider as `toastManager`. Any file can then import it and call `toasts.add`, with the same options as `useToast`.
+
+```tsx
+<ToastProvider toastManager={toasts}>
+  <App />
+</ToastProvider>
+```
+
+### Position
+
+Set `position` on the provider to `top` or `bottom`, followed by `start`, `center` or `end`. Toasts stack from that edge with the newest nearest to it, and can be swiped towards the edge or to either side. On narrow screens they fill the width.
+
+## API reference
+
+<ApiReference module="toast" />
+
+## Keyboard
+
+<Keyboard
+  keys={[
+    ["F6", "Moves focus to the toasts, and back to where it was."],
+    ["Tab / Shift+Tab", "Moves between the toasts and their buttons."],
+    ["Escape", "Closes the toast that has focus."],
+    ["Enter / Space", "Presses the focused button."],
+  ]}
+/>
+
+## Accessibility
+
+Toasts appear in a region named "Notifications" that screen readers announce without moving focus. Set `label` and `closeLabel` on the provider to translate it and the close button. When a toast closes while it has focus, focus moves to the next toast, or back to where it was.
+
+A toast is easy to miss, so never make it the only place for something people need. Show an error they must fix next to its cause, in a field or a notice.
+
+## Related
+
+- [Notice](/docs/v0/components/notice) for a message that stays in the page.
+- [Alert dialog](/docs/v0/components/alert-dialog) when someone must respond before they can go on.
+- [Progress](/docs/v0/components/progress) to show how far a long task has got.

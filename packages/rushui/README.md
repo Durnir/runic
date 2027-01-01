@@ -20,7 +20,7 @@ export function AddShift() {
 - **Forms:** Button, Checkbox, Combobox, Field, Input, Label, RadioGroup, Select, Slider, Switch, Textarea, Toggle and ToggleGroup.
 - **Navigation:** Accordion, Breadcrumb, Collapsible, Pagination and Tabs.
 - **Overlays:** AlertDialog, Dialog, DropdownMenu, Popover, Sheet and Tooltip.
-- **Display:** Avatar, Badge, Card, Kbd, Notice, Progress, Separator, Skeleton, Spinner and Table.
+- **Display:** Avatar, Badge, Card, Kbd, Notice, Progress, Separator, Skeleton, Spinner, Table and Toast.
 - **Rosters and schedules:** Checklist, DateStrip, DayLedger, SegmentedMeter, SlotGrid and TallyStrip. They need no client JavaScript and render as server components.
 
 Compound components use named exports. Import the parts you need from the package root.

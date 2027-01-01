@@ -1,6 +1,7 @@
 import { AppearanceProvider } from "@/components/appearance";
 import { appearanceScript } from "@/lib/appearance";
 import "./globals.css";
+import { ToastProvider } from "@durnir/rushui";
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 
@@ -20,7 +21,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant script, run before paint */}
         <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
         <ThemeProvider attribute="class" disableTransitionOnChange>
-          <AppearanceProvider>{children}</AppearanceProvider>
+          <AppearanceProvider>
+            <ToastProvider>{children}</ToastProvider>
+          </AppearanceProvider>
         </ThemeProvider>
       </body>
     </html>

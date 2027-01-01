@@ -1293,7 +1293,8 @@
 
   /* A notice's lead is a small tile inside it, like a button's. It stays at the
      top when the text runs to several lines. */
-  .rush-notice {
+  .rush-notice,
+  .rush-toast-content {
     display: flex;
     align-items: flex-start;
     font-size: var(--rush-row-text);
@@ -1314,10 +1315,16 @@
     width: var(--rush-icon-size);
     height: var(--rush-icon-size);
   }
+  .rush-toast[data-type="success"] .rush-notice-lead {
+    background-color: var(--rush-success);
+    color: var(--rush-on-success);
+  }
+  .rush-toast[data-type="warning"] .rush-notice-lead,
   .rush-notice[data-variant="warning"] > .rush-notice-lead {
     background-color: var(--rush-warning-fill);
     color: var(--rush-on-warning);
   }
+  .rush-toast[data-type="error"] .rush-notice-lead,
   .rush-notice[data-variant="error"] > .rush-notice-lead {
     background-color: var(--rush-destructive);
     color: var(--rush-on-destructive);
@@ -1354,6 +1361,67 @@
     padding: 2.5rem 1.5rem;
     color: var(--rush-secondary);
     text-align: center;
+  }
+
+  /* Toasts stand in a column at one edge of the window, the newest nearest the
+     edge. Base UI measures each one, so the others slide as one comes or goes.
+     The gap leaves room for the focus outline. */
+  .rush-toasts {
+    --rush-toast-gap: 0.5rem;
+    --rush-toast-away: -1;
+    position: fixed;
+    z-index: 60;
+    inset-inline: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    width: min(24rem, 100% - 2rem);
+    margin-inline: auto;
+    outline: none;
+  }
+  .rush-toasts[data-position$="start"] {
+    margin-inline-start: 0;
+  }
+  .rush-toasts[data-position$="end"] {
+    margin-inline-end: 0;
+  }
+  .rush-toasts[data-position|="top"] {
+    --rush-toast-away: 1;
+    top: calc(1rem + env(safe-area-inset-top, 0px));
+    bottom: auto;
+  }
+  .rush-toast {
+    --rush-toast-x: var(--toast-swipe-movement-x, 0px);
+    --rush-toast-y: calc(
+      var(--rush-toast-away) *
+      (var(--toast-offset-y, 0px) + var(--toast-index, 0) * var(--rush-toast-gap)) +
+      var(--toast-swipe-movement-y, 0px)
+    );
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    /* Each toast covers the shadow of the one above it. */
+    z-index: calc(-1 * var(--toast-index, 0));
+    transform: translate(var(--rush-toast-x), var(--rush-toast-y));
+    box-shadow:
+      0 0 5px color-mix(in srgb, var(--rush-theme-ink) 18%, transparent),
+      0 4px 12px color-mix(in srgb, var(--rush-theme-ink) 20%, transparent);
+    user-select: none;
+  }
+  .dark .rush-toast {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 50%);
+  }
+  .rush-toast:is([data-starting-style], [data-ending-style], [data-limited]) {
+    opacity: 0;
+  }
+  .rush-toast:focus-visible,
+  /* F6 moves focus to the whole stack first, then Tab steps through it. */
+  .rush-toasts:focus-visible > .rush-toast {
+    outline: 3px solid var(--rush-ink);
+    outline-offset: 2px;
+  }
+  .rush-toasts[data-position|="top"] > .rush-toast {
+    top: 0;
+    bottom: auto;
+    z-index: var(--toast-index, 0);
   }
 
   /* A badge's lead is a tile inside it: a square, or a circle in a pill. */
@@ -2382,6 +2450,29 @@
        at once so scanning a toolbar stays immediate. */
     .rush-overlay[data-slot="tooltip-content"][data-instant] {
       transition-duration: 0ms;
+    }
+    /* A toast slides in from its edge while the others move up to make room. A
+       swiped one leaves the way it was pushed, and a closed one shrinks away. */
+    .rush-toast.rush-overlay {
+      transition:
+        opacity 180ms var(--rush-ease),
+        scale 180ms var(--rush-ease),
+        transform var(--rush-travel);
+      &[data-starting-style] {
+        transform: translateY(calc(var(--rush-toast-away) * (-100% - 1rem)));
+      }
+      &[data-ending-style] {
+        transition-duration: 120ms;
+        &:not([data-swipe-direction]) {
+          scale: 0.96;
+        }
+        &[data-swipe-direction="left"] {
+          --rush-toast-x: calc(var(--toast-swipe-movement-x) - 50%);
+        }
+        &[data-swipe-direction="right"] {
+          --rush-toast-x: calc(var(--toast-swipe-movement-x) + 50%);
+        }
+      }
     }
     .rush-progress,
     .rush-progress-track::after {
