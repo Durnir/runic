@@ -331,6 +331,63 @@ test.describe("coarse pointers", () => {
   });
 });
 
+test("tiles inside a card step away from its fill, and sections replace its lines", async ({
+  page,
+}) => {
+  await page.goto(`${root}card`);
+  const cards = page.locator('[data-slot="card"]');
+  await expect(cards.first()).toHaveCSS("border-top-width", "0px");
+  const sectioned = cards.filter({ has: page.locator('[data-slot="card-section"]') }).first();
+  await expect(sectioned).toHaveCSS("row-gap", "3px");
+  const fills = async () =>
+    paint(
+      page,
+      await page.evaluate(() => {
+        const fill = (selector: string) =>
+          getComputedStyle(document.querySelector(selector) as Element).backgroundColor;
+        return [
+          fill("body"),
+          fill('[data-slot="card-section"]'),
+          fill('[data-slot="card-section"] [data-rush-variant="secondary"]'),
+          fill('[data-slot="card"] tbody td'),
+        ];
+      }),
+    );
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
+    const [ground, card, button, row] = (await fills()) as [Rgb, Rgb, Rgb, Rgb];
+    expect(contrast(card, ground)).toBeGreaterThan(1.1);
+    expect(contrast(button, card)).toBeGreaterThan(1.12);
+    expect(contrast(row, card)).toBeGreaterThan(1.05);
+  }
+});
+
+test("a notice and a badge nest their lead evenly, and the action keeps the same inset", async ({
+  page,
+}) => {
+  /** The gaps from the lead to its tile's start, top and bottom edges. */
+  const gaps = (lead: Locator) =>
+    lead.evaluate((el) => {
+      const own = el.getBoundingClientRect();
+      const tile = (el.closest("[data-variant]") as Element).getBoundingClientRect();
+      return [own.left - tile.left, own.top - tile.top, tile.bottom - own.bottom].map(
+        (gap) => Math.round(gap * 2) / 2,
+      );
+    });
+  await page.goto(`${root}notice`);
+  const lead = page.locator('[data-slot="notice-lead"]');
+  expect(await gaps(lead.first())).toEqual([4, 4, 4]);
+  const notice = page.locator('[data-slot="notice"]').filter({ has: page.getByRole("button") });
+  const inset = await notice.first().evaluate((el) => {
+    const button = el.querySelector('[data-slot="button"]') as Element;
+    return el.getBoundingClientRect().right - button.getBoundingClientRect().right;
+  });
+  expect(Math.round(inset)).toBe(4);
+  await page.goto(`${root}badge`);
+  expect(await gaps(page.locator('[data-slot="badge-lead"]').first())).toEqual([2, 2, 2]);
+});
+
 test("controls cast no outer shadow", async ({ page }) => {
   await page.goto("/docs/v0/theming");
   await page.getByRole("button", { name: "Save changes" }).waitFor();
@@ -458,6 +515,19 @@ test("every theme keeps its text, leads and marks readable in both modes", async
     ["destructive", "background", 4.5],
     ["destructive", "muted", 4.5],
     ["on-destructive", "destructive", 4.5],
+    ["on-success", "success", 4.5],
+    ["on-warning", "warning-fill", 4.5],
+    ["ink", "card", 7],
+    ["secondary", "card", 4.5],
+    ["signal", "card", 4.5],
+    ["destructive", "card", 4.5],
+    // Tiles inside a card step up from its fill.
+    ["ink", "card muted", 7],
+    ["ink", "card hover", 7],
+    ["secondary", "card muted", 4.5],
+    ["signal", "card muted", 4.5],
+    ["destructive", "card muted", 4.5],
+    ["input", "card muted", 3],
     // The edge of a field and the outline of an empty checkbox.
     ["input", "background", 3],
     ["input", "muted", 3],
@@ -477,9 +547,12 @@ test("every theme keeps its text, leads and marks readable in both modes", async
           if (lead) root.style.setProperty("--rush-theme-lead", lead);
           // The dark class sits on the element that carries the theme or on one around it.
           document.body.append(root);
-          root.append(probe);
+          const card = document.createElement("div");
+          card.className = "rush-card";
+          root.append(card);
           const out = names.map((name) => {
-            probe.style.color = `var(--rush-${name})`;
+            (name.startsWith("card ") ? card : root).append(probe);
+            probe.style.color = `var(--rush-${name.replace("card ", "")})`;
             return getComputedStyle(probe).color;
           });
           root.remove();

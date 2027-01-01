@@ -19,13 +19,15 @@ import Status from "@/examples/v0/badge-status";
 
 <Import module="badge" />
 
-Choose a `variant` by meaning: `success`, `warning` and `destructive` for status, `default`, `secondary`, `outline` and `ghost` for labels, and `link` for a badge that navigates. Pass an anchor through `render` to make a badge a link.
+A badge is a small tile. Choose a `variant` by meaning: `success`, `warning` and `destructive` for status, `default`, `secondary`, `outline` and `ghost` for labels, and `link` for a badge that navigates. Pass an anchor through `render` to make a badge a link.
+
+A status badge has a lead, a coloured tile with an icon: a check for `success`, a triangle for `warning` and a cross for `destructive`. The text stays in ink, so it is as easy to read as any other. Pass `lead` to change the icon or to add one to another variant, or `lead={null}` to leave it out.
 
 ## Examples
 
-### Status with an icon
+### Your own status icons
 
-Put an icon before the word in a status badge. The badge sizes it to 12px; set `aria-hidden="true"` on it, because the word already says the status.
+Pass `lead` when another icon says more than the default. The badge sizes it to 14px and hides it from screen readers, because the word already says the status. At this size a `stroke` of 2.5 keeps Tabler icons clear.
 
 <ExamplePreview name="badge-status">
   <Status />

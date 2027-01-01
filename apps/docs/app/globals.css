@@ -676,30 +676,30 @@ article > .command {
   background: var(--rush-hover);
 }
 .steps a:first-child {
-  align-items: stretch;
-  gap: var(--rush-gap);
-  padding: 0;
-  background: none;
-}
-.steps a:first-child span {
-  display: grid;
-  place-items: center;
-  min-width: 48px;
-  padding: 0 18px;
+  gap: 12px;
+  padding-inline-end: 0;
   background: var(--rush-primary);
-  border-radius: inherit;
   color: var(--rush-foreground);
 }
 .steps a:first-child span + span {
-  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   background: var(--rush-lead);
+  clip-path: inset(
+    4px round min(var(--rush-button-radius), max(2px, calc(var(--rush-button-radius) - 4px)))
+  );
   color: var(--rush-on-lead);
+}
+.steps a:first-child:hover span + span {
+  clip-path: inset(0 round var(--rush-button-radius));
 }
 .steps svg {
   width: 20px;
   height: 20px;
 }
-.steps a:first-child:hover span:first-child {
+.steps a:first-child:hover {
   background: color-mix(in oklab, var(--rush-primary) 88%, transparent);
 }
 .toolbar {
@@ -744,6 +744,15 @@ article > .command {
 }
 .toolbar .icon {
   margin-left: auto;
+}
+/* A stage on the page background, so an example looks as it would in an app. */
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--rush-background);
+  border: 1px solid var(--rush-border);
+  border-radius: var(--rush-radius);
 }
 .primitive-demo,
 .sample {
@@ -869,7 +878,7 @@ svg.tabler-icon {
   grid-template-columns: 1fr 1fr;
   gap: var(--rush-gap);
   margin-bottom: 8px;
-  background: var(--rush-background);
+  background: var(--rush-ground);
 }
 .shades i {
   height: 40px;
@@ -1105,6 +1114,9 @@ html:has(dialog[open]) {
     transition:
       opacity 200ms var(--rush-ease),
       box-shadow 200ms var(--rush-ease);
+  }
+  .steps a:first-child span + span {
+    transition: clip-path var(--rush-travel);
   }
   :where(.steps a, .icon, .segments button, .shades button, .picker button) {
     transition: transform 150ms var(--rush-ease);

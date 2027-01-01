@@ -2,7 +2,7 @@
 "@durnir/rushui": minor
 ---
 
-Give RushUI its own design, called Block. Controls are flat tiles, and a lead tile shows the action, value or state. This covers buttons, inputs, textareas, selects, comboboxes, checkboxes, radios, switches, tabs, toggles, toggle groups, pagination, dropdown menus, tables, sliders and progress bars.
+Give RushUI its own design, called Block. Controls are flat tiles, and a lead tile shows the action, value or state. This covers buttons, inputs, textareas, selects, comboboxes, checkboxes, radios, switches, tabs, toggles, toggle groups, pagination, dropdown menus, tables, sliders, progress bars, cards, notices and badges.
 
 Themes are now two colours, set with `data-rush-theme`: `pine` (the default), `pine-deep`, `pine-bright`, `ice`, `ice-pale` and `ice-clear`. For your own, set `--rush-theme-ink` and `--rush-theme-lead`. This replaces `data-rush-accent`, `data-rush-buttons`, `--rush-signal-light` and `--rush-signal-dark`.
 
@@ -17,6 +17,12 @@ Toggles now share their heights with buttons: 36px for `sm`, 44px for `default` 
 Each item of a `DropdownMenu`, `Select` or `Combobox` list is a tile, and a chosen option fills a lead tile with a check. A `Select` list grows to fit its longest option.
 
 A `Slider` has a square ink handle with a 3px gap on each side, and no longer casts a shadow. `Progress` is two tiles: what is done, with an ink end, and what is left. `--rush-bar-height` sets how thick both are: 10px, or 8px when compact.
+
+A `Card` is a flat tile in the new `--rush-card` colour, with no border. Fields, grey buttons and table rows inside it step up from that colour. Add `CardSection`, which splits a card into tiles in place of dividing lines. If you built on `Card` as a white panel, give it `bg-rush-background`.
+
+A `Notice` is a flat tile with its icon in a small lead tile: grey for a tip, amber for a warning and red for an error. Its text is always in ink.
+
+`Badge` takes a `lead`, an icon in a small tile. `success` shows a check, `warning` a triangle and `destructive` a cross unless you set another icon or `null`. If you already pass an icon as a child of one of these, move it to `lead`.
 
 In a `DropdownMenu`, checkbox items show a check and radio items a dot in the lead tile, in place of the leading stroke. A menu now grows to fit its longest item instead of matching the trigger. `DropdownMenuSegmentItem`s line up without extra classes, so remove the tray classes from their `DropdownMenuRadioGroup`.
 

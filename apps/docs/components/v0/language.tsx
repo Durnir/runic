@@ -1,5 +1,4 @@
 import {
-  Card,
   Table,
   TableBody,
   TableCaption,
@@ -31,7 +30,7 @@ const states = [
 export function StateSpecimen() {
   return (
     <figure className="specimen">
-      <Card className="specimen-states" aria-hidden="true" inert>
+      <div className="stage specimen-states" aria-hidden="true" inert>
         {states.map(({ label, on = false, frozen }) => (
           <div key={label} data-state-label={label}>
             <Toggle pressed={on} className={frozen}>
@@ -45,7 +44,7 @@ export function StateSpecimen() {
             <span className="micro">{label}</span>
           </div>
         ))}
-      </Card>
+      </div>
       <figcaption>
         Hover strengthens the tile’s tint and keyboard focus draws an ink outline around it. Only
         the on state takes the lead colour and an ink edge: under the label in a row, and on the
@@ -66,9 +65,9 @@ function Side({
 }) {
   return (
     <figure className="pair-side" data-kind={kind}>
-      <Card className="pair-stage" aria-hidden="true" inert>
+      <div className="stage pair-stage" aria-hidden="true" inert>
         {children}
-      </Card>
+      </div>
       <figcaption>
         <strong>
           {kind === "do" ? <IconCheck aria-hidden="true" /> : <IconX aria-hidden="true" />}
@@ -209,7 +208,7 @@ export function MotionTimings() {
 }
 
 const sizes = [
-  ["Buttons, fields, tabs and toggles", "44px", "36px"],
+  ["Buttons, fields, tabs, toggles and one-line notices", "44px", "36px"],
   ["Fields with the label inside", "56px", "48px"],
   ["Items in a menu, select or combobox", "40px", "32px"],
   ["Table rows", "44px", "36px"],
@@ -252,7 +251,7 @@ const departures = [
 
 export function TypeSpecimen() {
   return (
-    <Card className="type-specimen">
+    <div className="stage type-specimen">
       <div>
         <p>
           Archivo
@@ -278,6 +277,6 @@ export function TypeSpecimen() {
           ))}
         </dl>
       </div>
-    </Card>
+    </div>
   );
 }

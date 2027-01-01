@@ -1,5 +1,5 @@
 "use client";
-import { Button, Card } from "@durnir/rushui";
+import { Button } from "@durnir/rushui";
 import { IconCode, IconCopy, IconEye } from "@tabler/icons-react";
 import { useState } from "react";
 
@@ -91,7 +91,7 @@ export function Demo({
 export function Preview({ code, children }: { code: string; children: React.ReactNode }) {
   const [source, show] = useState(false);
   return (
-    <Card className="example">
+    <div className="stage example">
       <div className="toolbar">
         <button
           className="rush-control"
@@ -118,6 +118,6 @@ export function Preview({ code, children }: { code: string; children: React.Reac
       ) : (
         children
       )}
-    </Card>
+    </div>
   );
 }

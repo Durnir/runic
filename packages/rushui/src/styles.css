@@ -12,6 +12,7 @@
   --radius-rush-xl: calc(var(--rush-radius) * 4 / 3);
   --color-rush-background: var(--rush-background);
   --color-rush-surface: var(--rush-surface);
+  --color-rush-card: var(--rush-card);
   --color-rush-ink: var(--rush-ink);
   --color-rush-primary: var(--rush-primary);
   --color-rush-foreground: var(--rush-foreground);
@@ -24,7 +25,10 @@
   --color-rush-border: var(--rush-border);
   --color-rush-input: var(--rush-input);
   --color-rush-success: var(--rush-success);
+  --color-rush-on-success: var(--rush-on-success);
   --color-rush-warning: var(--rush-warning);
+  --color-rush-warning-fill: var(--rush-warning-fill);
+  --color-rush-on-warning: var(--rush-on-warning);
   --color-rush-popover: var(--rush-popover);
   --color-rush-hover: var(--rush-hover);
   --color-rush-destructive: var(--rush-destructive);
@@ -98,6 +102,9 @@
     --rush-background: #fff;
     --rush-surface: #fff;
     --rush-popover: #fff;
+    --rush-card: color-mix(in oklab, var(--rush-theme-ink) 6%, #fff);
+    /* How far a plain tile inside a card stands out from it. */
+    --rush-step: 8%;
     --rush-ink: var(--rush-theme-ink);
     --rush-muted: color-mix(in oklab, var(--rush-theme-ink) 8%, #fff);
     --rush-hover: color-mix(in oklab, var(--rush-theme-ink) 16%, #fff);
@@ -106,7 +113,12 @@
     --rush-border: color-mix(in oklab, var(--rush-theme-ink) 18%, #fff);
     --rush-input: color-mix(in oklab, var(--rush-theme-ink) 80%, #fff);
     --rush-success: #176b3a;
+    --rush-on-success: #fff;
+    /* Amber is too pale for text, so the fill of a warning's lead is a colour of
+       its own. */
     --rush-warning: #845610;
+    --rush-warning-fill: #e3a82b;
+    --rush-on-warning: #1d1403;
     --rush-destructive: #b9151c;
     --rush-on-destructive: #fff;
     --rush-lead: var(--rush-theme-lead);
@@ -119,6 +131,8 @@
   [data-rush-theme] {
     --rush-primary: var(--rush-ink);
     --rush-foreground: var(--rush-background);
+    /* What tiles sit on: the page, or the card or panel around them. */
+    --rush-ground: var(--rush-background);
     /* What sits on the lead: white, or the lead at near-black once its luminance
        passes 0.18. There both reach 4.5 to 1, so any lead keeps readable text. */
     --rush-white: clamp(0, (0.18 - y) * 100000, 1);
@@ -135,6 +149,8 @@
     --rush-background: color-mix(in oklab, var(--rush-theme-ink) 82%, #000);
     --rush-surface: var(--rush-background);
     --rush-popover: color-mix(in oklab, #fff 5%, var(--rush-background));
+    --rush-card: color-mix(in oklab, #fff 9%, var(--rush-background));
+    --rush-step: 10%;
     --rush-ink: color-mix(in oklab, var(--rush-theme-ink) 5%, #fff);
     --rush-muted: color-mix(in oklab, #fff 13%, var(--rush-background));
     --rush-hover: color-mix(in oklab, #fff 22%, var(--rush-background));
@@ -143,7 +159,10 @@
     --rush-border: color-mix(in oklab, #fff 24%, var(--rush-background));
     --rush-input: color-mix(in oklab, #fff 72%, var(--rush-background));
     --rush-success: #7fdba4;
+    --rush-on-success: #04170c;
     --rush-warning: #e2bd78;
+    --rush-warning-fill: var(--rush-warning);
+    --rush-on-warning: #1d1403;
     --rush-destructive: #ff7f6e;
     --rush-on-destructive: #2a0705;
     --rush-lead: var(--rush-theme-lead-dark);
@@ -481,7 +500,7 @@
   }
   /* The text stays readable, since it often says why the option is off. */
   .rush-choice:has([data-disabled]) > .rush-choice-body {
-    background: color-mix(in oklab, var(--rush-muted) 50%, var(--rush-background));
+    background: color-mix(in oklab, var(--rush-muted) 50%, var(--rush-ground));
     color: var(--rush-secondary);
   }
 
@@ -758,9 +777,6 @@
     --rush-depth: inset 0 0 transparent;
     background-color: var(--rush-lead);
   }
-  .rush-control[data-slot="badge"][data-variant="default"] {
-    --rush-key: var(--rush-background);
-  }
   @media (hover: hover) {
     .rush-checkbox:not([data-checked], [data-indeterminate], [data-disabled]):hover {
       background-color: var(--rush-hover);
@@ -772,7 +788,7 @@
      the lead fills the track and the block grows to keep the same gap all
      round. */
   .rush-switch {
-    --rush-off: color-mix(in oklab, var(--rush-ink) 56%, var(--rush-background));
+    --rush-off: color-mix(in oklab, var(--rush-ink) 56%, var(--rush-ground));
     --rush-depth: inset 0 0 0 2px var(--rush-off);
     --rush-track: calc(var(--rush-box-height) * 1.75);
     --rush-block: var(--rush-box-height);
@@ -927,11 +943,11 @@
   }
   /* A thin line keeps the handles of a range apart when they overlap. */
   [data-range] ~ .rush-grip::after {
-    outline: 1px solid var(--rush-background);
+    outline: 1px solid var(--rush-ground);
   }
   @media (hover: hover) {
     .rush-slider:not([data-disabled]):hover {
-      --rush-rest: color-mix(in oklab, var(--rush-ink) 26%, var(--rush-background));
+      --rush-rest: color-mix(in oklab, var(--rush-ink) 26%, var(--rush-ground));
     }
   }
 
@@ -1163,7 +1179,7 @@
   /* A table is a stack of row tiles, one gap apart. Rows are as tall as the
      controls beside them. */
   .rush-table {
-    --rush-row: color-mix(in oklab, var(--rush-muted) 50%, var(--rush-background));
+    --rush-row: color-mix(in oklab, var(--rush-muted) 50%, var(--rush-ground));
     --rush-row-active: var(--rush-muted);
     border-collapse: separate;
     border-spacing: 0 var(--rush-gap);
@@ -1237,6 +1253,140 @@
     scale: 1;
   }
 
+  /* Cards and notices are tiles that sit on the page. Everything inside one
+     steps up from its fill, so a field, a grey button or a table row still shows
+     as a tile. */
+  .rush-card,
+  .rush-notice {
+    --rush-fill: var(--rush-card);
+    --rush-ground: var(--rush-fill);
+    --rush-muted: color-mix(in oklab, var(--rush-ink) var(--rush-step), var(--rush-fill));
+    --rush-inlay: color-mix(
+      in oklab,
+      var(--rush-ink) calc(var(--rush-step) + 5%),
+      var(--rush-fill)
+    );
+    --rush-hover: color-mix(
+      in oklab,
+      var(--rush-ink) calc(var(--rush-step) + 8%),
+      var(--rush-fill)
+    );
+    --rush-border: color-mix(in oklab, var(--rush-ink) 20%, var(--rush-fill));
+    background-color: var(--rush-fill);
+  }
+  .rush-card :is(.rush-card, .rush-notice) {
+    --rush-fill: color-mix(in oklab, var(--rush-ink) var(--rush-step), var(--rush-card));
+  }
+  .rush-overlay {
+    --rush-ground: var(--rush-popover);
+    --rush-card: color-mix(in oklab, var(--rush-ink) 7%, var(--rush-popover));
+  }
+
+  /* A card in sections is a stack of tiles, so the card itself has no fill. */
+  .rush-card:has(> .rush-card-section) {
+    gap: var(--rush-gap);
+    background-color: transparent;
+  }
+  .rush-card-section {
+    background-color: var(--rush-fill);
+  }
+
+  /* A notice's lead is a small tile inside it, like a button's. It stays at the
+     top when the text runs to several lines. */
+  .rush-notice {
+    display: flex;
+    align-items: flex-start;
+    font-size: var(--rush-row-text);
+    line-height: 1.45;
+  }
+  .rush-notice-lead {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--rush-control-height) - 2 * var(--rush-lead-inset));
+    height: calc(var(--rush-control-height) - 2 * var(--rush-lead-inset));
+    margin-block: var(--rush-lead-inset);
+    margin-inline-start: var(--rush-lead-inset);
+    border-radius: max(2px, calc(var(--rush-radius) - var(--rush-lead-inset)));
+    background-color: var(--rush-hover);
+  }
+  .rush-notice-lead > svg {
+    width: var(--rush-icon-size);
+    height: var(--rush-icon-size);
+  }
+  .rush-notice[data-variant="warning"] > .rush-notice-lead {
+    background-color: var(--rush-warning-fill);
+    color: var(--rush-on-warning);
+  }
+  .rush-notice[data-variant="error"] > .rush-notice-lead {
+    background-color: var(--rush-destructive);
+    color: var(--rush-on-destructive);
+  }
+  .rush-notice-body {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+    padding-inline-start: 0.75rem;
+  }
+  .rush-notice-text {
+    flex: 1 1 10rem;
+    min-width: 0;
+    padding-block: calc((var(--rush-control-height) - 1.45em) / 2);
+    padding-inline-end: 0.75rem;
+  }
+  .rush-notice-action {
+    flex: none;
+    max-width: 100%;
+    margin: var(--rush-lead-inset);
+    margin-inline-start: 0;
+  }
+  /* A button sits as close to the edge as the lead does. A plain link needs the
+     text's inset. */
+  .rush-notice-action:not(:has([data-slot="button"])) {
+    margin-inline-end: 0.75rem;
+  }
+  .rush-notice[data-variant="empty"] {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2.5rem 1.5rem;
+    color: var(--rush-secondary);
+    text-align: center;
+  }
+
+  /* A badge's lead is a tile inside it: a square, or a circle in a pill. */
+  .rush-badge-lead {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: min(var(--rush-button-radius), max(2px, calc(var(--rush-button-radius) - 2px)));
+    background-color: color-mix(in oklab, var(--rush-ink) 16%, transparent);
+  }
+  .rush-badge-lead > svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  [data-variant="default"] > .rush-badge-lead {
+    background-color: var(--rush-lead);
+    color: var(--rush-on-lead);
+  }
+  [data-variant="success"] > .rush-badge-lead {
+    background-color: var(--rush-success);
+    color: var(--rush-on-success);
+  }
+  [data-variant="warning"] > .rush-badge-lead {
+    background-color: var(--rush-warning-fill);
+    color: var(--rush-on-warning);
+  }
+  [data-variant="destructive"] > .rush-badge-lead {
+    background-color: var(--rush-destructive);
+    color: var(--rush-on-destructive);
+  }
+
   /* Icons are drawn like the check: square ends and sharp joins. */
   :where([data-slot]) :where(svg.tabler-icon) {
     stroke-linecap: butt;
@@ -1296,7 +1446,8 @@
     .rush-tile,
     .rush-checkbox,
     .rush-radio,
-    .rush-switch
+    .rush-switch,
+    .rush-badge
   ):focus-visible,
   .rush-tabs[data-variant="default"] .rush-tab:focus-visible,
   .rush-grip:has(:focus-visible) {
@@ -2205,6 +2356,12 @@
     }
     .rush-table :is(th, td) {
       border-block-end: 1px solid CanvasText;
+    }
+    .rush-card:not(:has(> .rush-card-section)),
+    .rush-card-section,
+    .rush-notice,
+    .rush-badge:not([data-variant="ghost"], [data-variant="link"]) {
+      border: 1px solid CanvasText;
     }
     /* A floating panel loses its shadow, so an edge sets it off from the page. */
     .rush-panel.rush-overlay {

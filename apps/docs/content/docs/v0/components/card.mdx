@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Group related content on a flat surface with a fine border.
+description: Group related content on a flat tile, or a stack of them.
 group: Data display
 ---
 
@@ -19,13 +19,17 @@ import TableExample from "@/examples/v0/card-table";
 
 <Import module="card" />
 
-`Card` draws a flat surface with a hairline border and corners from `--rush-radius`. It is a flex column with no padding of its own: add `p-4` for RushUI’s 16px inset and a `gap` between its parts. Cards sit on the page, so they cast no shadow.
+`Card` is a flat tile in `--rush-card`, with corners from `--rush-radius` and no border or shadow. It is a flex column with no padding of its own: add `p-4` for RushUI’s 16px inset and a `gap` between its parts.
+
+Fields, grey buttons and table rows inside a card are a step darker than they are on the page, or a step lighter in dark mode, so they still read as tiles.
+
+For a card with distinct parts, use `CardSection` for each one. The card becomes a stack of tiles, 3px apart, and each section brings its own 16px inset.
 
 ## Examples
 
-### Heading, details and actions
+### In sections
 
-Start a card with a heading, then its content, then its actions. Divide sections with a hairline and rows with dashed rules. Put the main action last, and give each button a label that makes sense on its own.
+Give the heading, the details and the actions a `CardSection` each. The gap between the tiles divides them, so you don’t need lines. Put the main action last, and give each button a label that makes sense on its own.
 
 <ExamplePreview name="card-actions" ground>
   <Actions />
@@ -33,7 +37,7 @@ Start a card with a heading, then its content, then its actions. Divide sections
 
 ### Holding a table
 
-Keep the heading inside the card’s inset and let the table span its width. Wrap the table in `px-2` so its 8px cell padding lines up with the 16px inset. Name the table with `aria-labelledby` pointing at the heading.
+Keep the heading and the table inside the card’s 16px inset. Each row is a tile of its own, so the table needs no lines. Name the table with `aria-labelledby` pointing at the heading.
 
 <ExamplePreview name="card-table" ground>
   <TableExample />
@@ -41,7 +45,7 @@ Keep the heading inside the card’s inset and let the table span its width. Wra
 
 ### In a grid
 
-Put a set of cards in a list so screen readers announce how many there are. A grid with `repeat(auto-fit, minmax(11rem, 1fr))` fits as many columns as the space allows, and `h-full` keeps each row of cards the same height.
+Put a set of cards in a list so screen readers announce how many there are. A grid with `repeat(auto-fit, minmax(min(11rem, 100%), 1fr))` fits as many columns as the space allows, and `h-full` keeps each row of cards the same height.
 
 <ExamplePreview name="card-grid" ground>
   <Grid />

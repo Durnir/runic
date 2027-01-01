@@ -14,6 +14,7 @@ import {
   Card,
   Checkbox,
   Input,
+  Notice,
   Pagination,
   PaginationContent,
   PaginationItem,
@@ -76,6 +77,55 @@ it("supports avatar initials and renders a linked badge with a native anchor", (
   );
   expect(view.getByText("AL")).toBeTruthy();
   expect(view.getByRole("link", { name: "Departures" }).getAttribute("href")).toBe("/departures");
+});
+
+it("gives status badges a decorative icon unless told otherwise", () => {
+  const view = render(
+    <>
+      <Badge variant="warning">Delayed</Badge>
+      <Badge variant="secondary">Full</Badge>
+      <Badge variant="success" lead={null}>
+        On time
+      </Badge>
+      <Badge variant="secondary" lead={<svg data-testid="lock" />}>
+        Locked
+      </Badge>
+      <Badge variant="success" render={<a href="/arrivals" />}>
+        Arrived
+      </Badge>
+      <Badge variant="secondary" render={<a href="/tags">Tagged</a>} />
+    </>,
+  );
+  const lead = (text: string) =>
+    view.getByText(text).closest('[data-slot="badge"]')?.querySelector('[data-slot="badge-lead"]');
+  expect(lead("Delayed")?.getAttribute("aria-hidden")).toBe("true");
+  expect(lead("Delayed")?.querySelector("svg")).toBeTruthy();
+  expect(lead("Full")).toBeNull();
+  expect(lead("On time")).toBeNull();
+  expect(lead("Locked")?.contains(view.getByTestId("lock"))).toBe(true);
+  // A linked badge is named by its words alone.
+  expect(lead("Arrived")).toBeTruthy();
+  expect(view.getByRole("link", { name: "Arrived" })).toBeTruthy();
+  expect(view.getByRole("link", { name: "Tagged" })).toBeTruthy();
+});
+
+it("draws a notice's icon in a hidden lead tile, and none for an empty state", () => {
+  const view = render(
+    <>
+      <Notice role="alert" variant="error" action={<button type="button">Retry</button>}>
+        The map was not saved.
+      </Notice>
+      <Notice data-testid="empty" variant="empty">
+        No saved routes yet
+      </Notice>
+    </>,
+  );
+  const alert = view.getByRole("alert");
+  const lead = alert.querySelector('[data-slot="notice-lead"]');
+  expect(lead?.getAttribute("aria-hidden")).toBe("true");
+  expect(lead?.querySelector("svg")).toBeTruthy();
+  expect(view.getByRole("button", { name: "Retry" })).toBeTruthy();
+  expect(view.getByTestId("empty").querySelector("svg")).toBeNull();
 });
 
 it("allows consumers to override token-based corner radii", () => {

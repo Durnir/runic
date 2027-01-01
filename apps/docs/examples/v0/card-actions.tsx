@@ -1,4 +1,4 @@
-import { Badge, Button, Card } from "@durnir/rushui";
+import { Badge, Button, Card, CardSection } from "@durnir/rushui";
 
 const details = [
   ["Departs", "08:25, platform 3"],
@@ -9,30 +9,29 @@ const details = [
 export default function Example() {
   return (
     <Card className="w-full max-w-sm">
-      <div className="grid gap-1 p-4 pb-2">
+      <CardSection className="grid gap-1">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-medium">Bergen to Oslo</h3>
           <Badge variant="success">On time</Badge>
         </div>
         <p className="text-sm text-rush-secondary">Thursday, 1 adult with a bicycle</p>
-      </div>
-      <dl className="grid px-4 text-sm">
-        {details.map(([term, value]) => (
-          <div
-            key={term}
-            className="flex justify-between gap-3 border-b border-dashed border-rush-border py-2 last:border-0"
-          >
-            <dt className="text-rush-secondary">{term}</dt>
-            <dd className="tabular-nums">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="flex justify-end gap-2 border-t border-rush-border p-4">
+      </CardSection>
+      <CardSection>
+        <dl className="grid gap-3 text-sm">
+          {details.map(([term, value]) => (
+            <div key={term} className="flex flex-wrap justify-between gap-x-3">
+              <dt className="text-rush-secondary">{term}</dt>
+              <dd className="tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </CardSection>
+      <CardSection className="flex flex-wrap justify-end gap-2">
         <Button size="sm" variant="secondary">
           Change seat
         </Button>
         <Button size="sm">Show ticket</Button>
-      </div>
+      </CardSection>
     </Card>
   );
 }

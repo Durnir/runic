@@ -5,7 +5,7 @@ export * from "./components/primitives/avatar.js";
 export * from "./components/primitives/badge.js";
 export * from "./components/primitives/breadcrumb.js";
 export { Button, type ButtonProps } from "./components/primitives/button.js";
-export { Card } from "./components/primitives/card.js";
+export * from "./components/primitives/card.js";
 export * from "./components/primitives/checkbox.js";
 export * from "./components/primitives/checklist.js";
 export * from "./components/primitives/collapsible.js";

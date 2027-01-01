@@ -75,8 +75,8 @@ export default function Example() {
                     {entry.title}
                   </a>
                   {entry.locked && (
-                    <Badge variant="secondary">
-                      <IconLock aria-hidden="true" /> Locked
+                    <Badge variant="secondary" lead={<IconLock stroke={2.5} />}>
+                      Locked
                     </Badge>
                   )}
                 </span>

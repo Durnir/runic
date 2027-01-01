@@ -37,6 +37,7 @@ function label(name: string) {
 const tokens = [
   "background",
   "surface",
+  "card",
   "ink",
   "lead",
   "on-lead",
@@ -50,7 +51,10 @@ const tokens = [
   "hover",
   "inlay",
   "success",
+  "on-success",
   "warning",
+  "warning-fill",
+  "on-warning",
   "destructive",
   "on-destructive",
 ];
@@ -94,7 +98,7 @@ export function TokenTable() {
     return () => observer.disconnect();
   }, []);
   return (
-    <Card className="token-table">
+    <div className="stage token-table">
       <div className="panel-title">
         <h2>Colour tokens</h2>
         <span className="micro">
@@ -113,7 +117,7 @@ export function TokenTable() {
           </div>
         ))}
       </dl>
-    </Card>
+    </div>
   );
 }
 
@@ -230,7 +234,7 @@ export function ThemeStudio() {
             </div>
           </fieldset>
         </Card>
-        <Card className="studio-preview">
+        <div className="stage studio-preview">
           <div className="toolbar">
             <button
               className="rush-control"
@@ -373,7 +377,7 @@ export function ThemeStudio() {
               <span role="status">{note || "Changes stay in this preview."}</span>
             </form>
           )}
-        </Card>
+        </div>
       </div>
       <TokenTable />
     </>

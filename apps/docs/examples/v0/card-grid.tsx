@@ -8,14 +8,11 @@ const islands = [
 
 export default function Example() {
   return (
-    <ul className="grid w-full grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-4">
+    <ul className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(11rem,100%),1fr))] gap-4">
       {islands.map(({ name, journey, next, status }) => (
         <li key={name}>
           <Card className="h-full gap-3 p-4">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="font-medium">{name}</h3>
-              <Badge variant={status === "Delayed" ? "warning" : "success"}>{status}</Badge>
-            </div>
+            <h3 className="font-medium">{name}</h3>
             <dl className="grid gap-1 text-sm">
               <div className="flex justify-between gap-2">
                 <dt className="text-rush-secondary">Journey</dt>
@@ -26,6 +23,9 @@ export default function Example() {
                 <dd className="tabular-nums">{next}</dd>
               </div>
             </dl>
+            <Badge variant={status === "Delayed" ? "warning" : "success"} className="mt-auto">
+              {status}
+            </Badge>
           </Card>
         </li>
       ))}

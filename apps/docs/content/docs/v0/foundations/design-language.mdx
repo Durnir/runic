@@ -19,7 +19,10 @@ Controls are flat tiles. Tiles that sit side by side are 3px apart. In a button 
 - Each row of a table is a tile. A selected row takes a stronger tint instead of the lead colour, so the text in it stays easy to read.
 - A slider is a row of tiles: a fill in the lead colour, a square handle, and what is left. A progress bar is the same without the handle.
 
-Notices, cards and badges don’t follow these rules yet. They still use thin strokes and borders.
+- A card is a tile, or a stack of tiles when it has sections. Anything inside it is a step darker, or lighter in dark mode, so it still shows as a tile.
+- A notice and a status badge hold their icon in a small lead tile. It is amber for a warning and red for an error, whatever the theme, and the text stays in ink.
+
+The components for rosters and schedules, such as Slot grid and Day ledger, don’t follow these rules yet. They still use thin strokes and borders.
 
 ## More than colour
 
@@ -53,7 +56,7 @@ Focus never uses the lead colour, so a focused tile never looks selected. It mov
 
 Tiles have no borders, gradients or shadows. An outline appears only where a plain tile would not show that something is a control, such as an empty checkbox or a switch that is off. Cast shadows are kept for things that float above the page, such as menus, popovers and dialogs.
 
-Corners come from two tokens: `--rush-radius` for surfaces, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs and switches. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill. A button’s lead follows its corners: a small square when sharp, and a circle in a pill.
+Corners come from two tokens: `--rush-radius` for cards, notices, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs, switches and badges. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill. A button’s lead follows its corners: a small square when sharp, and a circle in a pill.
 
 Every colour is mixed from two: an ink for text and dark tiles, and the lead. Choose a pair in [Theming](/docs/v0/theming).
 
