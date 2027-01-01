@@ -11,6 +11,10 @@ import {
 } from "@durnir/rushui";
 
 const sides = ["top", "right", "bottom", "left"] as const;
+const items = [
+  ["Two flat whites", "Ready"],
+  ["Almond croissant", "Warming up"],
+];
 
 export default function Example() {
   return (
@@ -20,18 +24,19 @@ export default function Example() {
           <SheetTrigger render={<Button variant="secondary" />}>From {side}</SheetTrigger>
           <SheetContent side={side}>
             <SheetHeader>
-              <SheetTitle>Bergen to Oslo</SheetTitle>
+              <SheetTitle>Order for table 4</SheetTitle>
               <SheetDescription>This sheet opens from the {side} edge.</SheetDescription>
             </SheetHeader>
-            <dl className="grid gap-2 px-4 pb-4">
-              <div className="flex justify-between gap-4">
-                <dt>Leaves Bergen</dt>
-                <dd className="font-rush-mono text-xs">07:15</dd>
-              </div>
-              <div className="flex justify-between gap-4 border-t border-dashed border-rush-border pt-2">
-                <dt>Arrives Oslo Central</dt>
-                <dd className="font-rush-mono text-xs">14:05</dd>
-              </div>
+            <dl className="grid gap-(--rush-gap) px-4 pb-4">
+              {items.map(([item, status]) => (
+                <div
+                  key={item}
+                  className="flex min-h-11 items-center justify-between gap-4 rounded-rush bg-rush-muted px-3"
+                >
+                  <dt className="font-semibold">{item}</dt>
+                  <dd className="text-rush-secondary">{status}</dd>
+                </div>
+              ))}
             </dl>
           </SheetContent>
         </Sheet>

@@ -243,23 +243,23 @@ export function DensitySizes() {
   );
 }
 
-const departures = [
-  ["08:40", "Vaxholm", "Pier 3"],
-  ["11:15", "Sandhamn", "Pier 1"],
-  ["14:05", "Utö", "Pier 2"],
+const shifts = [
+  ["06:30", "Maja", "Bar"],
+  ["07:00", "Jonas", "Kitchen"],
+  ["10:15", "Priya", "Tables"],
 ];
 
 export function TypeSpecimen() {
   return (
-    <div className="stage type-specimen">
+    <div className="type-specimen">
       <div>
         <p>
           Archivo
           <small>Prose, labels and headings</small>
         </p>
         <div>
-          <p className="type-display">Book the morning crossing</p>
-          <p>Pick a departure, add a bicycle and book your seats.</p>
+          <p className="type-display">Open the café at seven</p>
+          <p>Switch on the grinder, check the till and unlock the front door.</p>
         </div>
       </div>
       <div>
@@ -268,11 +268,11 @@ export function TypeSpecimen() {
           <small>Code and data, with tabular figures</small>
         </p>
         <dl className="type-data">
-          {departures.map(([time, harbour, pier]) => (
+          {shifts.map(([time, name, place]) => (
             <div key={time}>
               <dt>{time}</dt>
-              <dd>{harbour}</dd>
-              <dd>{pier}</dd>
+              <dd>{name}</dd>
+              <dd>{place}</dd>
             </div>
           ))}
         </dl>

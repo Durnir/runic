@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@durnir/rushui";
-import { IconChevronRight } from "@tabler/icons-react";
+import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment } from "react";
 import Markdown from "react-markdown";
 import { CopyCode } from "./demo";
@@ -62,12 +62,34 @@ export function Import({ module, names }: { module: string; names?: string[] }) 
   );
 }
 
+/**
+ * Code that may break after a bracket or between the words of a long name, so a
+ * narrow column never cuts a word such as "boolean" in two.
+ */
+function Breakable({ children }: { children: string }) {
+  const pieces = children
+    .split(/(?<=[<([.])(?=\w)/)
+    .flatMap((piece) => (/\w{16,}/.test(piece) ? piece.split(/(?<=[a-z])(?=[A-Z])/) : piece));
+  return (
+    <code>
+      {pieces.map((piece, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: pieces of a fixed string
+        <Fragment key={i}>
+          {i > 0 && <wbr />}
+          {piece}
+        </Fragment>
+      ))}
+    </code>
+  );
+}
+
 /** Props every part takes. The intro names them once instead of every table. */
 const shared = new Set(["className", "style", "render"]);
 
 /**
  * One table of props per part, generated from the library's types. Each part
- * is a disclosure, open when the module has a single part.
+ * is a disclosure drawn like the library's accordion, open when the module has
+ * a single part. A native one works before the page's scripts run.
  */
 export function ApiReference({ module }: { module: string }) {
   const list = parts(module);
@@ -99,13 +121,15 @@ export function ApiReference({ module }: { module: string }) {
         const props = part.props.filter((prop) => !shared.has(prop.name));
         return (
           <details key={part.name} open={list.length === 1}>
-            <summary>
-              <IconChevronRight aria-hidden="true" />
-              <h3 id={`api-${part.name}`}>
-                <code>{part.name}</code>
+            <summary className="rush-control rush-accordion-trigger" data-rush-density="compact">
+              <h3 id={`api-${part.name}`} className="rush-accordion-label">
+                <Breakable>{part.name}</Breakable>
                 {part.element && <small>{`<${part.element}>`}</small>}
               </h3>
               <small>{props.length === 1 ? "1 prop" : `${props.length || "No"} props`}</small>
+              <span className="rush-accordion-lead" aria-hidden="true">
+                <IconChevronDown />
+              </span>
             </summary>
             {props.length ? (
               <Table>
@@ -123,10 +147,12 @@ export function ApiReference({ module }: { module: string }) {
                         <code>{prop.name}</code>
                         {prop.required && <span className="required">Required</span>}
                         {/* Narrow screens hide the Type column and show the type here. */}
-                        <code className="inline-type">{prop.type}</code>
+                        <div className="inline-type">
+                          <Breakable>{prop.type}</Breakable>
+                        </div>
                         {prop.description && (
                           <Markdown
-                            allowedElements={["p", "code", "a", "em", "strong"]}
+                            allowedElements={["p", "ul", "li", "code", "a", "em", "strong"]}
                             unwrapDisallowed
                             urlTransform={(url) =>
                               url.startsWith("/") ? `https://base-ui.com${url}` : url
@@ -137,24 +163,17 @@ export function ApiReference({ module }: { module: string }) {
                         )}
                       </TableCell>
                       <TableCell className="align-top whitespace-normal">
-                        <code>{prop.type}</code>
+                        <Breakable>{prop.type}</Breakable>
                       </TableCell>
                       <TableCell className="align-top">
-                        {prop.default ? (
-                          <code>{prop.default}</code>
-                        ) : (
-                          <>
-                            <span aria-hidden="true">–</span>
-                            <span className="sr-only">None</span>
-                          </>
-                        )}
+                        {prop.default ? <code>{prop.default}</code> : <small>None</small>}
                       </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
               </Table>
             ) : (
-              <p>No props beyond the shared ones above.</p>
+              <p className="rush-accordion-body">No props beyond the shared ones above.</p>
             )}
           </details>
         );

@@ -32,35 +32,37 @@ function label(name: string) {
   return name[0].toUpperCase() + name.slice(1);
 }
 
-const tokens = [
-  "background",
-  "surface",
-  "card",
-  "ink",
-  "lead",
-  "on-lead",
-  "signal",
-  "primary",
-  "foreground",
-  "muted",
-  "secondary",
-  "border",
-  "input",
-  "hover",
-  "inlay",
-  "success",
-  "on-success",
-  "warning",
-  "warning-fill",
-  "on-warning",
-  "destructive",
-  "on-destructive",
-];
+/** Every colour token, by what it is for. */
+const tokens = {
+  Surfaces: ["background", "surface", "card", "popover", "muted", "inlay", "hover"],
+  "Text and controls": [
+    "ink",
+    "secondary",
+    "primary",
+    "foreground",
+    "lead",
+    "on-lead",
+    "signal",
+    "input",
+    "border",
+  ],
+  Status: [
+    "success",
+    "on-success",
+    "warning",
+    "warning-fill",
+    "on-warning",
+    "destructive",
+    "on-destructive",
+  ],
+};
 /** Tokens are mixed from the theme's two colours, so paint each to read its value. */
 function reader() {
   const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   const probe = document.createElement("span");
   probe.hidden = true;
+  // Forced colours would turn every token into the system's text colour.
+  probe.style.setProperty("forced-color-adjust", "none");
   document.body.append(probe);
   return {
     read(name: string) {
@@ -79,12 +81,18 @@ function reader() {
 export function TokenTable() {
   const { settings } = useAppearance();
   const { resolvedTheme } = useTheme();
-  const [values, set] = useState<string[]>([]);
+  const [values, set] = useState<Record<string, string>>({});
   useEffect(() => {
     const root = document.documentElement;
     function read() {
       const { read: paint, done } = reader();
-      set(tokens.map(paint));
+      set(
+        Object.fromEntries(
+          Object.values(tokens)
+            .flat()
+            .map((name) => [name, paint(name)]),
+        ),
+      );
       done();
     }
     read();
@@ -96,25 +104,30 @@ export function TokenTable() {
     return () => observer.disconnect();
   }, []);
   return (
-    <div className="stage token-table">
+    <div className="token-table">
       <div className="panel-title">
         <h2>Colour tokens</h2>
         <span className="micro">
-          {settings.theme === "own" ? "your own" : settings.theme.replace("-", " ")} /{" "}
-          {values.length ? resolvedTheme : "system"}
+          {settings.theme === "own" ? "Your own" : label(settings.theme.replace("-", " "))},{" "}
+          {values.ink ? resolvedTheme : "system"}
         </span>
       </div>
-      <dl>
-        {tokens.map((name, i) => (
-          <div key={name}>
-            <dt>
-              <span style={{ backgroundColor: `var(--rush-${name})` }} />
-              <code>--rush-{name}</code>
-            </dt>
-            <dd>{values[i]}</dd>
-          </div>
-        ))}
-      </dl>
+      {Object.entries(tokens).map(([group, names]) => (
+        <section key={group}>
+          <h3>{group}</h3>
+          <dl>
+            {names.map((name) => (
+              <div key={name}>
+                <dt>
+                  <span style={{ backgroundColor: `var(--rush-${name})` }} />
+                  <code>--rush-{name}</code>
+                </dt>
+                <dd>{values[name]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
     </div>
   );
 }

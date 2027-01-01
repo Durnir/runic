@@ -1,12 +1,21 @@
 "use client";
 
-import { Button, Spinner } from "@durnir/rushui";
+import {
+  Button,
+  Spinner,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@durnir/rushui";
 import { useEffect, useState } from "react";
 
-const departures = [
-  ["08:15", "Vaxholm"],
-  ["09:40", "Sandhamn"],
-  ["11:05", "Utö"],
+const orders = [
+  ["Two flat whites", "09:12"],
+  ["Oat latte and a croissant", "09:14"],
+  ["Pot of Earl Grey", "09:15"],
 ];
 
 export default function Example() {
@@ -22,9 +31,11 @@ export default function Example() {
     return () => clearTimeout(request);
   }, [loading]);
   return (
-    <div className="grid w-full max-w-xs gap-2 text-sm">
+    <div className="grid w-full max-w-sm gap-2 text-sm">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-medium">From Strömkajen</h3>
+        <h3 id="open-orders" className="font-semibold">
+          Open orders
+        </h3>
         <Button
           size="sm"
           variant="secondary"
@@ -35,20 +46,25 @@ export default function Example() {
           Refresh
         </Button>
       </div>
-      <ul aria-busy={loading}>
-        {departures.map(([time, island]) => (
-          <li
-            key={time}
-            className="flex justify-between border-b border-dashed border-rush-border py-2"
-          >
-            {island}
-            <span className="font-rush-mono text-xs tabular-nums">{time}</span>
-          </li>
-        ))}
-      </ul>
+      <Table aria-labelledby="open-orders" aria-busy={loading}>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Order</TableHead>
+            <TableHead className="text-end">Placed</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {orders.map(([order, placed]) => (
+            <TableRow key={order}>
+              <TableCell>{order}</TableCell>
+              <TableCell className="text-end font-rush-mono tabular-nums">{placed}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
       <p role="status" className="flex min-h-5 items-center gap-2 text-rush-secondary">
         {loading && <Spinner aria-hidden="true" />}
-        {loading ? "Checking for changes…" : checked ? "No changes since your last check." : ""}
+        {loading ? "Checking for new orders…" : checked ? "No new orders since 09:15." : ""}
       </p>
     </div>
   );

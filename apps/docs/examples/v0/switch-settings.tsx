@@ -1,18 +1,18 @@
 "use client";
 
-import { Label, Switch } from "@durnir/rushui";
+import { Card, CardSection, Label, Switch } from "@durnir/rushui";
 
 const settings = [
   {
-    name: "delays",
-    label: "Delay alerts",
-    hint: "Platform changes and delays on your trips.",
+    name: "orders",
+    label: "New orders",
+    hint: "When someone orders ahead online.",
     on: true,
   },
   {
     name: "quiet",
     label: "Quiet hours",
-    hint: "Hold alerts between 22:00 and 07:00.",
+    hint: "Hold alerts between 22:00 and 06:00.",
     on: false,
   },
   {
@@ -28,14 +28,12 @@ export default function Example() {
   return (
     <div className="grid w-full max-w-sm gap-2">
       <p id="alert-settings" className="text-sm font-semibold text-rush-secondary">
-        Trip alerts
+        Café alerts
       </p>
-      <ul
-        aria-labelledby="alert-settings"
-        className="divide-y divide-dashed divide-rush-border border-y border-dashed border-rush-border"
-      >
+      {/* Each setting is a section, so the card needs no lines between them. */}
+      <Card role="group" aria-labelledby="alert-settings">
         {settings.map((setting) => (
-          <li key={setting.name} className="grid gap-1 py-3">
+          <CardSection key={setting.name} className="grid gap-1 py-3">
             <Label className="justify-between gap-4">
               {setting.label}
               <Switch
@@ -48,9 +46,9 @@ export default function Example() {
             <p id={`alert-${setting.name}-hint`} className="text-sm text-rush-secondary">
               {setting.hint}
             </p>
-          </li>
+          </CardSection>
         ))}
-      </ul>
+      </Card>
     </div>
   );
 }

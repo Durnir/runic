@@ -293,9 +293,76 @@ test("component pages group the sidebar from frontmatter and generate their API 
   const item = page.locator("details", { has: page.locator("#api-DropdownMenuItem") });
   await expect(page.locator(".reference details")).toHaveCount(16);
   await expect(page.locator(".reference details[open]")).toHaveCount(0);
+  const lead = item.locator(".rush-accordion-lead");
+  const fill = () => lead.evaluate((node) => getComputedStyle(node).backgroundColor);
+  const closed = await fill();
   await item.locator("summary").press("Enter");
   await expect(item.getByRole("row", { name: /^inset/ })).toBeVisible();
+  // An open part fills its lead, like the library's accordion.
+  await expect.poll(fill).not.toBe(closed);
   await expect(item.getByRole("row", { name: /^className/ })).toHaveCount(0);
+});
+
+test("API tables keep every word of a name or type whole", async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const name of ["dropdown-menu", "slot-grid", "accordion"]) {
+      await page.goto(`/docs/v0/components/${name}`);
+      const cut = await page.locator(".reference").evaluate((reference) => {
+        for (const part of reference.querySelectorAll("details")) part.open = true;
+        const words: string[] = [];
+        for (const code of reference.querySelectorAll("h3 code, td code")) {
+          if (code.closest("p, li")) continue;
+          const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            const text = walker.currentNode as Text;
+            for (const match of text.data.matchAll(/[A-Za-z]{2,}/g)) {
+              const range = document.createRange();
+              range.setStart(text, match.index);
+              range.setEnd(text, match.index + match[0].length);
+              const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+              if (lines.size > 1) words.push(match[0]);
+            }
+          }
+        }
+        return words;
+      });
+      expect(cut, `${name} at ${width}px`).toEqual([]);
+    }
+  }
+});
+
+test("the token table shows each colour beside its value", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/docs/v0/theming");
+  const table = page.locator(".token-table");
+  await expect(table.getByRole("heading", { level: 3 })).toHaveText([
+    "Surfaces",
+    "Text and controls",
+    "Status",
+  ]);
+  const lead = table.locator("dl > div", { hasText: /^--rush-lead#/ });
+  await expect(lead.locator("dd")).toHaveText("#1b6a4e");
+  await expect(lead.locator("dt span")).toHaveCSS("background-color", "rgb(27, 106, 78)");
+  // Forced colours replace text colours, so the values must not be read from those.
+  await page.emulateMedia({ colorScheme: "light", forcedColors: "active" });
+  await page.reload();
+  await expect(lead.locator("dd")).toHaveText("#1b6a4e");
+});
+
+test("a missing page says so and leads back to the docs", async ({ page }) => {
+  for (const path of ["/nowhere", "/docs/v0/components/nowhere"]) {
+    expect((await page.goto(path))?.status()).toBe(404);
+    await expect(page).toHaveTitle("Page not found · RushUI");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+  }
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: "Browse components" })).toHaveAttribute(
+    "href",
+    "/docs/v0/components/button",
+  );
+  await main.getByRole("link", { name: "Go to the introduction" }).click();
+  await expect(page).toHaveURL("/docs/v0");
 });
 
 test("the light canvas matches the page all the way to the end", async ({ page }) => {

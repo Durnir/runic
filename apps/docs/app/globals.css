@@ -174,7 +174,6 @@ header[data-scrolled="true"]::after {
 .form-actions,
 .segments,
 .segments button,
-.token-table dt,
 .command {
   display: flex;
   align-items: center;
@@ -547,70 +546,57 @@ article > .command {
   max-width: 76ch;
   margin-bottom: 16px;
 }
-/* Each part is a disclosure on a hairline, with its element and prop count beside the name. */
-.reference details {
-  border-top: 1px solid var(--rush-border);
+/* Each part is an accordion item made from the library's tiles. Its prop count
+   lies over the end of the label tile. */
+.reference details + details {
+  margin-top: var(--rush-gap);
 }
-.reference details:last-of-type {
-  border-bottom: 1px solid var(--rush-border);
+.reference details[open]:not(:last-child) {
+  margin-bottom: 16px;
 }
 .reference summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding-inline: 4px;
   cursor: pointer;
   list-style: none;
 }
 .reference summary::-webkit-details-marker {
   display: none;
 }
-.reference summary:hover {
-  background: var(--rush-muted);
+.reference details[open] > summary {
+  --rush-turn: 180deg;
+  --rush-lead-fill: var(--rush-lead);
+  --rush-lead-ink: var(--rush-on-lead);
 }
-.reference summary:focus-visible {
-  outline: 2px solid var(--rush-ink);
-  outline-offset: -2px;
-}
-.reference summary > svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  color: var(--rush-secondary);
-  transition: rotate 150ms cubic-bezier(0.2, 0, 0, 1);
-}
-.reference details[open] > summary > svg {
-  rotate: 90deg;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reference summary > svg {
-    transition: none;
-  }
-}
-.reference summary > small {
-  margin-inline-start: auto;
-  font-family: var(--rush-mono);
-  font-size: 0.75rem;
-  color: var(--rush-secondary);
-}
-.reference details > [data-slot="table-container"],
-.reference details > p {
-  margin-bottom: 16px;
-}
-.reference details > p {
-  color: var(--rush-secondary);
+.reference summary > * {
+  grid-row: 1;
 }
 .reference h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+  grid-column: 1;
+  flex-wrap: wrap;
+  align-content: center;
   margin: 0;
+  padding-inline-end: 5.25rem;
+  font-size: 0.875rem;
 }
 .reference h3 small {
   font-family: var(--rush-mono);
+  white-space: nowrap;
+}
+.reference summary small {
   font-size: 0.75rem;
   font-weight: 400;
+  color: var(--rush-secondary);
+}
+.reference summary > small {
+  grid-column: 1;
+  place-self: center end;
+  padding-inline-end: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.reference details > [data-slot="table-container"] {
+  margin-top: var(--rush-gap);
+}
+.reference td small {
+  font-size: 0.8125rem;
   color: var(--rush-secondary);
 }
 .reference td:first-child {
@@ -621,8 +607,18 @@ article > .command {
   max-width: 52ch;
   color: var(--rush-secondary);
 }
+.reference td ul {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+  max-width: 52ch;
+  color: var(--rush-secondary);
+}
+/* A name such as "boolean" stays whole. A longer type breaks between its words. */
 .reference td:nth-child(2) code {
-  overflow-wrap: anywhere;
+  display: inline-block;
+  max-width: 15rem;
+  overflow-wrap: break-word;
 }
 .reference .inline-type {
   display: none;
@@ -643,11 +639,11 @@ article > .command {
 }
 .reference .required {
   margin-inline-start: 8px;
-  font-family: var(--rush-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--rush-secondary);
+  padding: 1px 6px;
+  border-radius: calc(var(--rush-radius) / 3);
+  background: var(--rush-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 .reference,
 .keyboard {
@@ -794,11 +790,8 @@ article > .command {
   grid-template-columns: minmax(330px, 2fr) minmax(0, 3fr);
   gap: 16px;
 }
-.controls,
-.token-table {
-  padding: 16px;
-}
 .controls {
+  padding: 16px;
   gap: 16px;
 }
 .quick legend {
@@ -953,8 +946,6 @@ svg.tabler-icon {
 }
 .setting-row {
   justify-content: space-between;
-  border-block: 1px dashed var(--rush-border);
-  padding-block: 12px;
 }
 .studio-preview p {
   margin: 4px 0 20px;
@@ -963,38 +954,45 @@ svg.tabler-icon {
   margin: 16px 0 10px;
 }
 .token-table {
-  margin-top: 16px;
+  margin-top: 32px;
+}
+.token-table h3 {
+  margin: 16px 0 8px;
+  font-size: 0.875rem;
 }
 .token-table dl {
-  margin-top: 14px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  column-gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--rush-gap);
 }
-.token-table dl > div,
-.token-table dt {
-  gap: 10px;
+/* A token is a tile with its colour in the lead, one gap to the side. */
+.token-table dl > div {
+  --swatch: 36px;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 10px;
+  min-height: 36px;
+  margin-inline-start: calc(var(--swatch) + var(--rush-gap));
+  padding: 4px 12px;
+  border-radius: var(--rush-radius);
+  background: var(--rush-muted);
 }
 .token-table dt {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .token-table dt span {
-  flex-shrink: 0;
-}
-.token-table dl > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px dashed var(--rush-border);
-  min-height: 44px;
-}
-.token-table dt span {
-  height: 20px;
-  width: 20px;
-  border-radius: calc(var(--rush-radius) / 3);
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * (var(--swatch) + var(--rush-gap)));
+  width: var(--swatch);
+  border-radius: var(--rush-radius);
+  /* A colour close to the page still needs an edge to be seen. */
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rush-ink) 14%, transparent);
+  forced-color-adjust: none;
 }
 .token-table dd {
   color: var(--rush-secondary);
@@ -1190,8 +1188,12 @@ html:has(dialog[open]) {
     background: Canvas;
   }
   /* Tiles and panels lose their fills, so each gets an edge. */
-  :is(.icon, .search, .picker button) {
+  :is(.icon, .search, .picker button, .steps a) {
     border: 1px solid ButtonText;
+  }
+  .brand-mark {
+    background: CanvasText;
+    forced-color-adjust: none;
   }
   :is(.versions, .find, .palette-panel, .drawer) {
     border: 1px solid CanvasText;
@@ -1483,17 +1485,21 @@ article > [data-slot="table-container"]:has(.timings) {
     inset 0 1px 0 rgb(255 255 255 / 45%),
     0 2px 3px rgb(0 0 0 / 30%);
 }
+/* Each typeface is a label tile beside a sample tile. */
 .type-specimen {
+  display: grid;
+  gap: var(--rush-gap);
   margin: 16px 0 24px;
 }
 .type-specimen > div {
   display: grid;
   grid-template-columns: 184px minmax(0, 1fr);
-  gap: 16px;
-  padding: 16px;
+  gap: var(--rush-gap);
 }
-.type-specimen > div + div {
-  border-top: 1px dashed var(--rush-border);
+.type-specimen > div > * {
+  padding: 14px 16px;
+  border-radius: var(--rush-radius);
+  background: var(--rush-card);
 }
 .type-specimen > div > p:first-child {
   font-size: 0.875rem;
@@ -1529,7 +1535,38 @@ article > [data-slot="table-container"]:has(.timings) {
   .type-specimen > div {
     grid-template-columns: minmax(0, 1fr);
   }
-  .type-specimen > div {
-    gap: 8px;
+}
+/* The missing page's number, built from blocks like the logo. */
+.missing {
+  padding-block: 24px 64px;
+}
+.missing .page-heading {
+  max-width: 52ch;
+  margin-block: 28px 20px;
+}
+.missing-number {
+  --block: clamp(14px, 4vw, 26px);
+  display: flex;
+  gap: var(--block);
+}
+.missing-number > div {
+  display: grid;
+  grid-template-columns: repeat(3, var(--block));
+  grid-auto-rows: var(--block);
+  gap: var(--rush-gap);
+}
+.missing-number i {
+  border-radius: var(--rush-radius);
+}
+.missing-number i[data-block="#"] {
+  background: var(--rush-ink);
+}
+.missing-number i[data-block="o"] {
+  background: var(--rush-muted);
+}
+@media (forced-colors: active) {
+  .missing-number i[data-block="#"] {
+    background: CanvasText;
+    forced-color-adjust: none;
   }
 }

@@ -9,35 +9,46 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@durnir/rushui";
 
-const allowance = [
-  ["Suitcases", "Two"],
-  ["Hand luggage", "One bag"],
-  ["Skis or a snowboard", "One pair"],
-  ["Bicycle", "Book a space"],
+const hours = [
+  ["Monday to Thursday", "07:00 to 17:00"],
+  ["Friday", "07:00 to 21:00"],
+  ["Saturday", "08:00 to 21:00"],
+  ["Sunday", "Closed"],
 ];
 
 export default function Example() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="secondary" />}>Baggage allowance</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Opening hours</DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Baggage allowance</DialogTitle>
-          <DialogDescription>Bergen to Oslo, standard ticket.</DialogDescription>
+          <DialogTitle>Opening hours</DialogTitle>
+          <DialogDescription>The kitchen closes an hour before the café.</DialogDescription>
         </DialogHeader>
-        <dl className="grid gap-2">
-          {allowance.map(([item, amount]) => (
-            <div
-              key={item}
-              className="flex justify-between gap-4 border-t border-dashed border-rush-border pt-2"
-            >
-              <dt>{item}</dt>
-              <dd className="text-rush-secondary">{amount}</dd>
-            </div>
-          ))}
-        </dl>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Day</TableHead>
+              <TableHead>Open</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {hours.map(([day, open]) => (
+              <TableRow key={day}>
+                <TableCell>{day}</TableCell>
+                <TableCell className="tabular-nums">{open}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
         <DialogFooter showCloseButton />
       </DialogContent>
     </Dialog>

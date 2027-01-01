@@ -5,8 +5,8 @@ import { ComponentNav } from "@/components/component-nav";
 import { Shell } from "@/components/shell";
 import { Toc } from "@/components/toc";
 import { v0Components } from "@/components/v0/mdx";
-import { current, groups, isVersion, versions } from "@/lib/docs";
-import { sections } from "@/lib/sections";
+import { current, isVersion, versions } from "@/lib/docs";
+import { listPages } from "@/lib/pages";
 
 type Props = { params: Promise<{ version: string; slug?: string[] }> };
 export const dynamicParams = false;
@@ -22,7 +22,7 @@ async function resolve({ params }: Props) {
   const source = versions[version];
   const page = source.getPage(slug);
   if (!page) notFound();
-  return { version, source, page };
+  return { version, page };
 }
 export async function generateMetadata(props: Props) {
   const { version, page } = await resolve(props);
@@ -30,35 +30,9 @@ export async function generateMetadata(props: Props) {
 }
 
 const components = { v0: v0Components };
-const sectionRank = (slug: string) => sections.findIndex((s) => s.slug === slug);
-const groupRank = (group: string | null) =>
-  group ? (groups as readonly string[]).indexOf(group) : -1;
 export default async function Page(props: Props) {
-  const { version, source, page } = await resolve(props);
-
-  const pages = source
-    .getPages()
-    .map((p) => {
-      const slug = p.slugs.join("/");
-      const folder = p.slugs.length > 1 ? p.slugs[0] : null;
-      const section = sections.find((s) => s.slug === (folder ?? slug));
-      if (!section) throw new Error(`Add "${folder ?? slug}" to lib/sections.ts`);
-      return {
-        section: section.label ?? section.title,
-        folder,
-        group: p.data.group ?? null,
-        slug,
-        title: p.data.title ?? slug,
-        url: p.url,
-        description: p.data.description,
-      };
-    })
-    .sort(
-      (a, b) =>
-        sectionRank(a.folder ?? a.slug) - sectionRank(b.folder ?? b.slug) ||
-        groupRank(a.group) - groupRank(b.group) ||
-        a.title.localeCompare(b.title),
-    );
+  const { version, page } = await resolve(props);
+  const pages = listPages(version);
   const selected = pages.find((p) => p.url === page.url);
   const folder = selected?.folder ?? null;
   const siblings = pages.filter((p) => p.folder === folder);

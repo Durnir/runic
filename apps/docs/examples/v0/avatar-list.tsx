@@ -2,29 +2,26 @@
 
 import { Avatar, AvatarBadge, AvatarFallback } from "@durnir/rushui";
 
-const passengers = [
-  { name: "Ingrid Dahl", initials: "ID", seat: "12A", checkedIn: true },
-  { name: "Mikael Berg", initials: "MB", seat: "12B", checkedIn: true },
-  { name: "Sanna Lind", initials: "SL", seat: "12C", checkedIn: false },
+const staff = [
+  { name: "Maja Lind", initials: "ML", shift: "Bar from 06:30", clockedIn: true },
+  { name: "Jonas Okafor", initials: "JO", shift: "Kitchen from 07:00", clockedIn: true },
+  { name: "Priya Nair", initials: "PN", shift: "Tables from 10:15", clockedIn: false },
 ];
 
 export default function Example() {
   return (
-    <ul aria-label="Passengers" className="grid w-full max-w-xs">
-      {passengers.map(({ name, initials, seat, checkedIn }) => (
-        <li
-          key={name}
-          className="flex items-center gap-3 border-b border-dashed border-rush-border py-2 last:border-0"
-        >
+    <ul aria-label="On shift today" className="grid w-full max-w-xs gap-(--rush-gap)">
+      {staff.map(({ name, initials, shift, clockedIn }) => (
+        <li key={name} className="flex gap-(--rush-gap)">
           {/* The name is in the text beside it, so the avatar is hidden from screen readers. */}
-          <Avatar aria-hidden="true">
+          <Avatar aria-hidden="true" className="size-12">
             <AvatarFallback>{initials}</AvatarFallback>
-            {checkedIn && <AvatarBadge />}
+            {clockedIn && <AvatarBadge />}
           </Avatar>
-          <div className="grid">
-            <span className="text-sm font-medium">{name}</span>
+          <div className="grid flex-1 content-center rounded-rush bg-rush-muted px-3 py-1">
+            <span className="text-sm font-semibold">{name}</span>
             <span className="text-xs text-rush-secondary">
-              Seat {seat}, {checkedIn ? "checked in" : "not checked in"}
+              {shift}, {clockedIn ? "clocked in" : "not clocked in"}
             </span>
           </div>
         </li>
