@@ -6,7 +6,7 @@
   "description": "React components for Tailwind CSS v4 by Durnir",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Durnir/runic.git",
+    "url": "git+https://github.com/Durnir/rush-ui.git",
     "directory": "packages/rushui"
   },
   "files": [

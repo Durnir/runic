@@ -45,9 +45,9 @@ Run `pnpm changeset` for a consumer-facing change. Review the generated summary 
 
 ### One-time service setup
 
-1. Create one Vercel project for Durnir/runic. Set the root directory to apps/docs, allow source files outside the root and select Node 24. Keep the Git integration for branch previews. [vercel.json](apps/docs/vercel.json) disables automatic Git deployments from main. Keep the public domain off preview builds.
-2. Verify control of the @durnir npm scope. Follow the [Changesets first-publish instructions](https://changesets.dev/guide/versioning-and-publishing) for a new package. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for Durnir/runic, release.yml and direct publish permission.
-3. Enable GitHub Actions to create release PRs. Set the GitHub Actions variables VERCEL_ORG_ID and VERCEL_PROJECT_ID and the secret VERCEL_TOKEN. Set RUNIC_RELEASES_ENABLED to true once ready.
+1. Create one Vercel project for Durnir/rush-ui. Set the root directory to apps/docs, allow source files outside the root and select Node 24. Keep the Git integration for branch previews. [vercel.json](apps/docs/vercel.json) disables automatic Git deployments from main. Keep the public domain off preview builds.
+2. Verify control of the @durnir npm scope. Follow the [Changesets first-publish instructions](https://changesets.dev/guide/versioning-and-publishing) for a new package. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for Durnir/rush-ui, release.yml and direct publish permission.
+3. Enable GitHub Actions to create release PRs. Set the GitHub Actions variables VERCEL_ORG_ID and VERCEL_PROJECT_ID and the secret VERCEL_TOKEN. Set RUSHUI_RELEASES_ENABLED to true once ready.
 4. Check the release PR, including the changelog and package contents. Verify the production URL after publication. Documentation changes between releases remain in previews.
 
 No separate staging project, database or external content service is required.

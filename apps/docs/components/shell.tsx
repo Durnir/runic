@@ -164,7 +164,7 @@ export function Shell({
             </button>
             <a
               className="rush-control icon github"
-              href="https://github.com/Durnir/runic"
+              href="https://github.com/Durnir/rush-ui"
               aria-label="RushUI on GitHub"
             >
               <span className="sr-only">RushUI on GitHub</span>
@@ -205,7 +205,7 @@ export function Shell({
         </button>
         {nav}
         <ColourChoices />
-        <a className="repo rush-control rush-tile" href="https://github.com/Durnir/runic">
+        <a className="repo rush-control rush-tile" href="https://github.com/Durnir/rush-ui">
           RushUI on GitHub
         </a>
       </dialog>
