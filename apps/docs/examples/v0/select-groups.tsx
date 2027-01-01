@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Label,
+  Field,
   Select,
   SelectContent,
   SelectGroup,
@@ -34,10 +34,9 @@ const harbours = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-xs gap-2">
-      <Label htmlFor="arrival-harbour">Arrival harbour</Label>
+    <Field label="Arrival harbour" className="w-full max-w-xs">
       <Select items={harbours} defaultValue="sandhamn" name="harbour">
-        <SelectTrigger id="arrival-harbour" className="w-full">
+        <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -56,6 +55,6 @@ export default function Example() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

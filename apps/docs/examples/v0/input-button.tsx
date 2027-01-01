@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input, Label } from "@durnir/rushui";
+import { Button, Field, Input } from "@durnir/rushui";
 import { useState } from "react";
 
 export default function Example() {
@@ -16,18 +16,18 @@ export default function Example() {
         );
       }}
     >
-      <Label htmlFor="lookup-reference">Booking reference</Label>
-      <div className="flex gap-2">
-        <Input
-          id="lookup-reference"
-          name="reference"
-          autoComplete="off"
-          spellCheck={false}
-          defaultValue="VX4K2P"
-          required
-        />
-        <Button type="submit" variant="outline">
-          Find booking
+      <div className="flex gap-(--rush-gap)">
+        <Field label="Booking reference" className="min-w-0 flex-1">
+          <Input
+            name="reference"
+            autoComplete="off"
+            spellCheck={false}
+            defaultValue="VX4K2P"
+            required
+          />
+        </Field>
+        <Button type="submit" className="h-auto">
+          Find
         </Button>
       </div>
       <p role="status" className="min-h-5 text-sm text-rush-secondary">

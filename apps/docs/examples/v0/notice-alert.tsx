@@ -14,7 +14,7 @@ export default function Example() {
   return (
     <div className="grid w-full max-w-md justify-items-start gap-3">
       {/* The first attempt fails, to show the error. */}
-      <Button ref={save} variant="outline" onClick={() => setState("failed")}>
+      <Button ref={save} variant="secondary" onClick={() => setState("failed")}>
         Save Utö map offline
       </Button>
       {state === "failed" && (
@@ -23,7 +23,7 @@ export default function Example() {
           role="alert"
           className="w-full"
           action={
-            <Button size="sm" variant="outline" onClick={retry}>
+            <Button size="sm" variant="secondary" onClick={retry}>
               Try again
             </Button>
           }

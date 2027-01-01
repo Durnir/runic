@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Input, Label, Spinner } from "@durnir/rushui";
+import { Button, Field, Input, Spinner } from "@durnir/rushui";
+import { IconCheck } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
 export default function Example() {
@@ -25,13 +26,16 @@ export default function Example() {
         setPending(true);
       }}
     >
-      <div className="grid gap-2">
-        <Label htmlFor="trip-name">Trip name</Label>
-        <Input id="trip-name" name="trip" defaultValue="Midsummer on Utö" required />
-      </div>
+      <Field label="Trip name">
+        <Input name="trip" defaultValue="Midsummer on Utö" required />
+      </Field>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={pending} focusableWhenDisabled>
-          {pending && <Spinner aria-hidden="true" />}
+        <Button
+          type="submit"
+          disabled={pending}
+          focusableWhenDisabled
+          lead={pending ? <Spinner aria-hidden="true" /> : <IconCheck />}
+        >
           {pending ? "Saving…" : "Save trip"}
         </Button>
         <p role="status" className="min-h-5 text-sm text-rush-secondary">

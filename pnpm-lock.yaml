@@ -90,10 +90,10 @@ importers:
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource-variable/archivo':
+        specifier: 6.0.2
+        version: 6.0.2
       '@fontsource-variable/commit-mono':
-        specifier: 6.0.0
-        version: 6.0.0
-      '@fontsource-variable/familjen-grotesk':
         specifier: 6.0.0
         version: 6.0.0
       '@tabler/icons-react':
@@ -411,11 +411,11 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
+  '@fontsource-variable/archivo@6.0.2':
+    resolution: {integrity: sha512-9ymd9HLT2cNlayqv0/VfrdcAm943BlGDPW+q3HAcTBGJBHjN0GckrPo26cmkagYN80E7ltbel0FI0KQsQaoUpA==}
+
   '@fontsource-variable/commit-mono@6.0.0':
     resolution: {integrity: sha512-7vf52Syfyh4SM/t8028x8SWhUTyUSMhuWnYO3AywHx+yxMCUyOVVNB7ExcbNrEXvkf/kWtl6MDdycwI9NgGWYw==}
-
-  '@fontsource-variable/familjen-grotesk@6.0.0':
-    resolution: {integrity: sha512-hWPT/ZYeoq5FqlNn5V+gWbS9coZgfDX3JAO5hkpG2enSdJs8Gf06NcJTH78vMucI8XHcQFGQy+aPnvqLVLU5Xw==}
 
   '@fumari/image-size@0.1.3':
     resolution: {integrity: sha512-l4L3/rVPNm7G0TpuaCssQG2FRZKTN9/KtT6d8M98T1mRjJDgoOZTHziMJAdeSpRRERd4HcNP4w0HXkvQ7DJRzA==}
@@ -2717,9 +2717,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource-variable/commit-mono@6.0.0': {}
+  '@fontsource-variable/archivo@6.0.2': {}
 
-  '@fontsource-variable/familjen-grotesk@6.0.0': {}
+  '@fontsource-variable/commit-mono@6.0.0': {}
 
   '@fumari/image-size@0.1.3': {}
 

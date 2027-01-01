@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Badge,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -19,10 +18,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Field,
   Label,
   Notice,
   RadioGroup,
-  RadioGroupItem,
+  RadioGroupOption,
   Select,
   SelectContent,
   SelectItem,
@@ -33,9 +33,8 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  ToggleGroup,
-  ToggleGroupItem,
 } from "@durnir/rushui";
+import { IconCheck } from "@tabler/icons-react";
 import { useState } from "react";
 
 type Departure = { time: string; arrives: string; fare: number; seats?: number };
@@ -61,7 +60,11 @@ const legs = {
 
 type Leg = keyof typeof legs;
 
-const extraFares: Record<string, number> = { bicycle: 150, car: 790, pet: 200 };
+const extraOptions = [
+  { value: "bicycle", label: "Bicycle", fare: 150 },
+  { value: "car", label: "Car", fare: 790 },
+  { value: "breakfast", label: "Breakfast", fare: 165, each: true },
+];
 const passengerItems = ["1", "2", "3", "4", "5", "6"].map((value) => ({
   value,
   label: value === "1" ? "1 passenger" : `${value} passengers`,
@@ -75,7 +78,6 @@ export default function Example() {
   const [times, setTimes] = useState<Record<Leg, string>>({ outbound: "07:30", return: "12:30" });
   const [extras, setExtras] = useState<string[]>(["bicycle"]);
   const [passengers, setPassengers] = useState("2");
-  const [breakfast, setBreakfast] = useState(false);
   const [flexible, setFlexible] = useState(true);
   const [confirming, setConfirming] = useState(false);
   const [message, setMessage] = useState("");
@@ -83,12 +85,16 @@ export default function Example() {
   const people = Number(passengers);
   const fares = (fareFor("outbound", times.outbound) + fareFor("return", times.return)) * people;
   const addOns =
-    extras.reduce((sum, extra) => sum + (extraFares[extra] ?? 0) * 2, 0) +
-    (breakfast ? 165 * people * 2 : 0) +
+    extraOptions
+      .filter((option) => extras.includes(option.value))
+      .reduce((sum, option) => sum + option.fare * (option.each ? people : 1) * 2, 0) +
     (flexible ? 120 * people : 0);
   const total = fares + addOns;
   const travellers = people === 1 ? "1 passenger" : `${people} passengers`;
 
+  function toggle(extra: string, on: boolean) {
+    setExtras((current) => (on ? [...current, extra] : current.filter((item) => item !== extra)));
+  }
   function book() {
     setConfirming(false);
     setMessage(`Crossing booked for ${travellers}. Your tickets are on their way.`);
@@ -105,7 +111,7 @@ export default function Example() {
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbLink href="#bergen-stavanger">Bergen–Stavanger</BreadcrumbLink>
+                <BreadcrumbLink href="#bergen-stavanger">Bergen to Stavanger</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
@@ -114,7 +120,7 @@ export default function Example() {
             </BreadcrumbList>
           </Breadcrumb>
           <div className="grid gap-1">
-            <h3 className="text-xl font-semibold tracking-tight">
+            <h3 className="text-xl font-bold tracking-tight">
               Bergen <span aria-hidden="true">→</span>
               <span className="sr-only">to</span> Stavanger
             </h3>
@@ -133,7 +139,7 @@ export default function Example() {
               </TabsTrigger>
             </TabsList>
             {(Object.keys(legs) as Leg[]).map((leg) => (
-              <TabsContent key={leg} value={leg} className="grid content-start gap-1">
+              <TabsContent key={leg} value={leg} className="grid content-start gap-2">
                 <p id={`${leg}-departures`} className="text-rush-secondary">
                   {legs[leg].label}
                 </p>
@@ -142,27 +148,20 @@ export default function Example() {
                   aria-labelledby={`${leg}-departures`}
                   value={times[leg]}
                   onValueChange={(time) => setTimes((current) => ({ ...current, [leg]: time }))}
-                  className="gap-0 divide-y divide-dashed divide-rush-border"
                 >
                   {legs[leg].departures.map((departure: Departure) => (
-                    <Label
+                    <RadioGroupOption
                       key={departure.time}
-                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 py-2.5 leading-normal"
+                      value={departure.time}
+                      description={
+                        departure.seats
+                          ? `Arrives ${departure.arrives}, ${departure.seats} seats left`
+                          : `Arrives ${departure.arrives}`
+                      }
+                      detail={nok(departure.fare)}
                     >
-                      <RadioGroupItem value={departure.time} />
-                      <span className="grid min-w-0 flex-1">
-                        <span className="font-rush-mono font-semibold tabular-nums">
-                          {departure.time}
-                        </span>
-                        <span className="text-xs font-normal text-rush-secondary">
-                          Arrives {departure.arrives}
-                        </span>
-                      </span>
-                      {departure.seats ? (
-                        <Badge variant="warning">{departure.seats} seats left</Badge>
-                      ) : null}
-                      <span className="font-rush-mono tabular-nums">{nok(departure.fare)}</span>
-                    </Label>
+                      {departure.time}
+                    </RadioGroupOption>
                   ))}
                 </RadioGroup>
               </TabsContent>
@@ -170,44 +169,14 @@ export default function Example() {
           </Tabs>
 
           <div className="grid min-w-0 content-start gap-5">
-            <div className="grid gap-2">
-              <p id="travelling-with" className="text-sm font-medium">
-                Travelling with
-              </p>
-              <ToggleGroup
-                aria-labelledby="travelling-with"
-                aria-describedby="extra-fares"
-                multiple
-                value={extras}
-                onValueChange={setExtras}
-                variant="outline"
-                spacing={0}
-                className="w-full"
-              >
-                <ToggleGroupItem value="bicycle" className="flex-1 px-2">
-                  Bicycle
-                </ToggleGroupItem>
-                <ToggleGroupItem value="car" className="flex-1 px-2">
-                  Car
-                </ToggleGroupItem>
-                <ToggleGroupItem value="pet" className="flex-1 px-2">
-                  Pet
-                </ToggleGroupItem>
-              </ToggleGroup>
-              <p id="extra-fares" className="text-xs text-rush-secondary">
-                Each way: bicycle {nok(150)}, car {nok(790)}, pet {nok(200)}
-              </p>
-            </div>
-
-            <div className="grid gap-2">
-              <Label htmlFor="passengers">Passengers</Label>
+            <Field label="Passengers">
               <Select
                 items={passengerItems}
                 value={passengers}
                 onValueChange={(value) => value && setPassengers(value)}
                 name="passengers"
               >
-                <SelectTrigger id="passengers" className="w-full">
+                <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -218,29 +187,40 @@ export default function Example() {
                   ))}
                 </SelectContent>
               </Select>
-            </div>
+            </Field>
 
-            <div className="grid gap-3">
-              <div className="grid divide-y divide-dashed divide-rush-border border-y border-dashed border-rush-border">
-                <div className="flex min-h-11 items-center justify-between gap-3 py-2">
+            <fieldset className="grid gap-2">
+              <legend className="mb-3 text-[0.9375rem] font-semibold">Extras, each way</legend>
+              {extraOptions.map((option) => (
+                <div key={option.value} className="flex items-center justify-between gap-3">
                   <Label>
-                    <Checkbox name="breakfast" checked={breakfast} onCheckedChange={setBreakfast} />
-                    Breakfast
+                    <Checkbox
+                      name="extras"
+                      value={option.value}
+                      checked={extras.includes(option.value)}
+                      onCheckedChange={(on) => toggle(option.value, on)}
+                      aria-describedby={`${option.value}-fare`}
+                    />
+                    {option.label}
                   </Label>
-                  <span className="font-rush-mono text-xs text-rush-secondary tabular-nums">
-                    {nok(165)} each
+                  <span id={`${option.value}-fare`} className="tabular-nums">
+                    {nok(option.fare)}
+                    {option.each && " each"}
                   </span>
                 </div>
-                <Label className="flex min-h-11 justify-between gap-3 py-2">
-                  Flexible ticket
-                  <Switch
-                    name="flexible"
-                    checked={flexible}
-                    onCheckedChange={setFlexible}
-                    aria-describedby="change-terms"
-                  />
-                </Label>
-              </div>
+              ))}
+            </fieldset>
+
+            <div className="grid gap-3">
+              <Label className="justify-between gap-3">
+                Flexible ticket
+                <Switch
+                  name="flexible"
+                  checked={flexible}
+                  onCheckedChange={setFlexible}
+                  aria-describedby="change-terms"
+                />
+              </Label>
               <Notice id="change-terms">
                 {flexible
                   ? "Free changes until 24 h before departure."
@@ -253,14 +233,14 @@ export default function Example() {
         <div className="grid gap-4 border-t border-dashed border-rush-border pt-4 @min-[40rem]:flex @min-[40rem]:items-end @min-[40rem]:justify-between">
           <div className="grid gap-1">
             <p className="text-sm text-rush-secondary">Total for {travellers}</p>
-            <p className="font-rush-mono text-2xl font-semibold tabular-nums">{nok(total)}</p>
-            <p className="font-rush-mono text-xs text-rush-secondary tabular-nums">
-              Fares {nok(fares)} · Extras {nok(addOns)}
+            <p className="text-2xl font-extrabold tracking-tight tabular-nums">{nok(total)}</p>
+            <p className="text-sm text-rush-secondary tabular-nums">
+              Fares {nok(fares)}, extras {nok(addOns)}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
-              variant="outline"
+              variant="secondary"
               size="lg"
               onClick={() => setMessage("Saved to your trips. Prices are held for 24 hours.")}
             >
@@ -278,20 +258,22 @@ export default function Example() {
                 <dl className="grid gap-2 text-sm">
                   <div className="flex justify-between gap-4">
                     <dt>Outbound, Sat 9 Jan</dt>
-                    <dd className="font-rush-mono tabular-nums">{times.outbound}</dd>
+                    <dd className="tabular-nums">{times.outbound}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt>Return, Sun 17 Jan</dt>
-                    <dd className="font-rush-mono tabular-nums">{times.return}</dd>
+                    <dd className="tabular-nums">{times.return}</dd>
                   </div>
                   <div className="flex justify-between gap-4 border-t border-dashed border-rush-border pt-2 font-semibold">
                     <dt>Total</dt>
-                    <dd className="font-rush-mono tabular-nums">{nok(total)}</dd>
+                    <dd className="tabular-nums">{nok(total)}</dd>
                   </div>
                 </dl>
                 <DialogFooter>
-                  <DialogClose render={<Button variant="outline" />}>Go back</DialogClose>
-                  <Button onClick={book}>Confirm booking</Button>
+                  <DialogClose render={<Button variant="secondary" />}>Go back</DialogClose>
+                  <Button lead={<IconCheck />} onClick={book}>
+                    Confirm booking
+                  </Button>
                 </DialogFooter>
               </DialogContent>
             </Dialog>

@@ -1,39 +1,41 @@
 "use client";
 
-import { Label, RadioGroup, RadioGroupItem } from "@durnir/rushui";
+import { RadioGroup, RadioGroupOption } from "@durnir/rushui";
 
 const fares = [
-  { value: "standard", label: "Standard", description: "No changes or refunds." },
-  { value: "flex", label: "Flex", description: "Change or cancel for free until departure." },
+  { value: "standard", label: "Standard", price: "NOK 490", description: "No changes or refunds." },
+  {
+    value: "flex",
+    label: "Flex",
+    price: "NOK 640",
+    description: "Change or cancel for free until departure.",
+  },
   {
     value: "comfort",
     label: "Comfort",
-    description: "A quiet carriage with more room. Sold out on this train.",
+    price: "NOK 820",
+    description: "A quiet carriage. Sold out on this train.",
     disabled: true,
   },
 ];
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-xs gap-3">
-      <p id="fare-label" className="text-sm font-medium">
+    <div className="grid w-full max-w-sm gap-3">
+      <p id="fare-label" className="text-[0.9375rem] font-semibold">
         Fare, Bergen to Oslo
       </p>
       <RadioGroup name="fare" defaultValue="flex" aria-labelledby="fare-label">
         {fares.map((fare) => (
-          <div key={fare.value} className="grid gap-1">
-            <Label>
-              <RadioGroupItem
-                value={fare.value}
-                disabled={fare.disabled}
-                aria-describedby={`fare-${fare.value}-hint`}
-              />
-              {fare.label}
-            </Label>
-            <p id={`fare-${fare.value}-hint`} className="ps-6 text-sm text-rush-secondary">
-              {fare.description}
-            </p>
-          </div>
+          <RadioGroupOption
+            key={fare.value}
+            value={fare.value}
+            disabled={fare.disabled}
+            description={fare.description}
+            detail={fare.price}
+          >
+            {fare.label}
+          </RadioGroupOption>
         ))}
       </RadioGroup>
     </div>

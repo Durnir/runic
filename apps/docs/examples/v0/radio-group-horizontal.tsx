@@ -10,7 +10,7 @@ export default function Example() {
       defaultValue="window"
       aria-labelledby="seat-legend"
     >
-      <legend id="seat-legend" className="mb-3 text-sm font-medium">
+      <legend id="seat-legend" className="mb-3 text-[0.9375rem] font-semibold">
         Seat
       </legend>
       <div className="flex flex-wrap gap-x-6 gap-y-3">

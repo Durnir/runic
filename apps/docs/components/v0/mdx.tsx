@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import { release } from "@/lib/docs";
@@ -12,7 +13,7 @@ import {
   TypeSpecimen,
 } from "./language";
 import { ApiReference, Import, Keyboard } from "./reference";
-import { AccentPicker, ThemeStudio } from "./theme-studio";
+import { ColourCard, ThemeStudio } from "./theme-studio";
 
 const version = "v0";
 const install = "pnpm add @durnir/rushui@0";
@@ -45,7 +46,10 @@ function NextSteps() {
   return (
     <div className="steps">
       <Link className="rush-control" href="/docs/v0/installation">
-        Get started
+        <span>Get started</span>
+        <span aria-hidden="true">
+          <IconArrowRight />
+        </span>
       </Link>
       <Link className="rush-control" href="/docs/v0/components/button">
         Browse components
@@ -85,7 +89,7 @@ export const v0Components = {
   Install,
   NextSteps,
   ThemeStudio,
-  AccentPicker,
+  ColourCard,
   ApiReference,
   Import,
   Keyboard,

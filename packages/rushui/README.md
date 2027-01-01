@@ -17,7 +17,7 @@ export function Save() {
 
 ## Components
 
-- **Forms** — Button, Checkbox, Combobox, Input, Label, RadioGroup, Select, Slider, Switch, Textarea, Toggle and ToggleGroup.
+- **Forms** — Button, Checkbox, Combobox, Field, Input, Label, RadioGroup, Select, Slider, Switch, Textarea, Toggle and ToggleGroup.
 - **Navigation** — Accordion, Breadcrumb, Collapsible, Pagination and Tabs.
 - **Overlays** — AlertDialog, Dialog, DropdownMenu, Popover, Sheet and Tooltip.
 - **Display** — Avatar, Badge, Card, Kbd, Notice, Progress, Separator, Skeleton, Spinner and Table.
@@ -42,29 +42,30 @@ Several primitives are adapted from [shadcn/ui’s Base UI components](https://g
 
 ## Appearance
 
-The default palette pairs ink actions with blue links on pale grey-green surfaces. Dark mode uses blue-black surfaces and pale blue accents. Choose an accent independently of the primary button fill on the root element.
+A theme is two colours: an ink for text, dark tiles and greys, and a lead for the tile that holds a control's action, value or state. Choose one on the root element.
 
 ```html
-<html data-rush-accent="moss" data-rush-buttons="accent">
+<html data-rush-theme="ice" data-rush-corners="rounded">
 ```
 
-- `data-rush-accent` accepts `blue`, `brick`, `moss`, `teal`, `plum`, `latte` and `graphite`.
-- `data-rush-buttons` accepts `ink` or `accent`.
-- `data-rush-corners` accepts `sharp`, `rounded` or `pill`. The default is `sharp`.
+- `data-rush-theme` accepts `pine` (the default), `pine-deep`, `pine-bright`, `ice`, `ice-pale` and `ice-clear`.
+- `data-rush-corners` accepts `sharp` (the default), `rounded` or `pill`.
 - Add the `dark` class on the root to switch the whole palette.
-- The stylesheet includes Familjen Grotesk and Commit Mono. Set `--rush-font` and `--rush-mono` to use your own fonts; browsers then never download RushUI's font files.
+- The stylesheet includes Archivo and Commit Mono. Set `--rush-font` and `--rush-mono` to use your own fonts; browsers then never download RushUI's font files.
 
-RushUI marks state with a single stroke. Surfaces are flat, with hairlines. Pressed toggles and toggle group items, the current page, the selected segmented tab and checked menu segments show one short accent stroke, which moves to the leading edge in vertical lists, on the selected option in Select and Combobox, on checked menu items and on a selected table row. Lists and menus use the stroke instead of a check, whether one or many items can be on. Progress is one accent stroke drawn along a hairline. Off states show none. Icons inside RushUI components come from Tabler Icons and use square ends and sharp joins, and group labels use small mono capitals. Checked radios etch their ring with one accent stroke and grow an accent dot that travels between radios as a short stroke, and checkboxes draw an angular check. Destructive actions and errors use Brick red and never rely on colour alone.
-
-Keyboard focus draws a 2px ink ring inside the control's edge, and fields light their border in the accent. High contrast and forced colours use solid outlines. Checks draw, strokes grow and indicators glide the same way for pointer and keyboard activation. Reduced motion makes every change instant.
-
-`--rush-radius` rounds surfaces and fields, and `--rush-button-radius` rounds buttons and other controls. To use your own accent and radii, set them after the RushUI import.
+For your own colours, name a theme and set the two values after the RushUI import. RushUI mixes the rest, including the dark mode lead.
 
 ```css
-:root {
-  --rush-signal-light: #3f4a8c;
-  --rush-signal-dark: #b4bdec;
-  --rush-radius: 0.75rem;
-  --rush-button-radius: 0.5rem;
+[data-rush-theme="harbour"] {
+  --rush-theme-ink: #1c1c1f;
+  --rush-theme-lead: #ff7a1a;
 }
 ```
+
+The mixed colours use CSS relative colour syntax, which needs Chrome 125, Safari 18 or Firefox 128 and later.
+
+Controls are flat tiles with a 3px gap. Buttons, fields, checkboxes, radios, switches and tabs fill a lead tile to show an action or a state, and the fill slides between radios, tabs and switch positions. Selected controls also carry an ink mark, so state never rests on colour alone. Errors come with an icon and a message.
+
+Keyboard focus draws a 3px ink outline around a control and inside the edge of a field. High contrast and forced colours use solid outlines. Reduced motion makes every change instant.
+
+`--rush-radius` rounds surfaces and fields, `--rush-button-radius` rounds buttons and tabs, and `--rush-gap` sets the space between tiles.

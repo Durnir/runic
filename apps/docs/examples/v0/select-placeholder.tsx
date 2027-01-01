@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Label,
+  Field,
   Select,
   SelectContent,
   SelectItem,
@@ -18,10 +18,9 @@ const departures = [
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-xs gap-2">
-      <Label htmlFor="sandhamn-time">Boat to Sandhamn</Label>
+    <Field label="Boat to Sandhamn" className="w-full max-w-xs">
       <Select items={departures} name="time">
-        <SelectTrigger id="sandhamn-time" className="w-full">
+        <SelectTrigger className="w-full">
           <SelectValue placeholder="Choose a time" />
         </SelectTrigger>
         <SelectContent>
@@ -32,6 +31,6 @@ export default function Example() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

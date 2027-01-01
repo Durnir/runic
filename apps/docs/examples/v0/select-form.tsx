@@ -43,11 +43,11 @@ export default function Example() {
             ))}
           </SelectContent>
         </Select>
-        <Button type="submit" size="sm" variant="outline">
+        <Button type="submit" size="sm" variant="secondary">
           Update booking
         </Button>
       </div>
-      <p role="status" className="min-h-5 font-rush-mono text-xs text-rush-secondary">
+      <p role="status" className="min-h-5 text-sm text-rush-secondary">
         {submitted}
       </p>
     </form>

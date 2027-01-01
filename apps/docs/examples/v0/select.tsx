@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Label,
+  Field,
   Select,
   SelectContent,
   SelectItem,
@@ -16,10 +16,9 @@ export default function Example() {
     { value: "tos", label: "Tromsø" },
   ];
   return (
-    <div className="grid w-full max-w-xs gap-2">
-      <Label htmlFor="port">Departure port</Label>
+    <Field label="Departure port" className="w-full max-w-xs">
       <Select items={ports} defaultValue="bgo" name="port">
-        <SelectTrigger id="port" className="w-full">
+        <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -30,6 +29,6 @@ export default function Example() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

@@ -1,21 +1,15 @@
 "use client";
 
-import { Label, Textarea } from "@durnir/rushui";
+import { Field, Textarea } from "@durnir/rushui";
 
 export default function Example() {
   return (
-    <div className="grid w-full max-w-xs gap-2">
-      <Label htmlFor="notes">Travel notes</Label>
-      <Textarea
-        id="notes"
-        name="notes"
-        rows={4}
-        aria-describedby="hint"
-        placeholder="Add a stop along the way…"
-      />
-      <span id="hint" className="text-sm text-rush-secondary">
-        Only you can see these notes.
-      </span>
-    </div>
+    <Field
+      label="Travel notes"
+      description="Only you can see these notes."
+      className="w-full max-w-xs"
+    >
+      <Textarea name="notes" rows={4} placeholder="Add a stop along the way…" />
+    </Field>
   );
 }

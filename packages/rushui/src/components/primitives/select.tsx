@@ -4,7 +4,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 import type * as React from "react";
 import { cn } from "../../classes.js";
-import { field } from "../../field.js";
+import { CheckMark } from "./marks.js";
 
 const Select = SelectPrimitive.Root;
 
@@ -12,7 +12,7 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
-      className={cn("scroll-my-1 p-1", className)}
+      className={cn("scroll-my-1", className)}
       {...props}
     />
   );
@@ -22,7 +22,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("flex flex-1 text-start", className)}
+      className={cn("min-w-0 flex-1 truncate text-start", className)}
       {...props}
     />
   );
@@ -34,7 +34,7 @@ function SelectTrigger({
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
-  /** `sm` is 28px tall with a fine pointer, to sit beside small buttons. Touch keeps the full height. */
+  /** `sm` is 36px tall with a fine pointer, to sit beside small buttons. Touch keeps a 44px height. */
   size?: "sm" | "default";
 }) {
   return (
@@ -42,18 +42,16 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        field,
-        "flex w-fit cursor-pointer items-center justify-between gap-1.5 py-1 pe-2 ps-2.5 text-sm whitespace-nowrap select-none data-placeholder:text-rush-secondary min-h-8 pointer-fine:data-[size=sm]:min-h-7 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "rush-control rush-select w-fit min-w-0 cursor-pointer font-rush text-rush-ink select-none pointer-coarse:min-h-11 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       {...props}
     >
-      {children}
-      <SelectPrimitive.Icon>
-        <IconChevronDown
-          aria-hidden="true"
-          className="pointer-events-none size-4 text-rush-secondary"
-        />
+      <span data-slot="select-body" className="rush-select-body rush-text">
+        {children}
+      </span>
+      <SelectPrimitive.Icon data-slot="select-lead" className="rush-field-lead">
+        <IconChevronDown aria-hidden="true" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -63,7 +61,7 @@ function SelectContent({
   className,
   children,
   side = "bottom",
-  sideOffset = 4,
+  sideOffset = 3,
   align = "center",
   alignOffset = 0,
   alignItemWithTrigger = false,
@@ -87,13 +85,13 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rush-panel rounded-rush-xl font-rush bg-rush-popover text-rush-ink ring-1 ring-rush-border shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0 data-[align-trigger=true]:transition-none",
+            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rush-panel rounded-rush-xl font-rush bg-rush-popover p-(--rush-gap) text-rush-ink shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0 data-[align-trigger=true]:transition-none",
             className,
           )}
           {...props}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List className="p-1">{children}</SelectPrimitive.List>
+          <SelectPrimitive.List className="rush-options">{children}</SelectPrimitive.List>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -106,7 +104,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
       className={cn(
-        "px-1.5 py-1 font-rush-mono text-[0.6875rem] font-medium tracking-[0.08em] text-rush-secondary uppercase",
+        "px-3.5 pt-3 pb-1 text-[0.8125rem] font-semibold text-rush-secondary",
         className,
       )}
       {...props}
@@ -119,14 +117,17 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default pointer-coarse:min-h-11 items-center gap-1.5 rounded-rush-md py-1 pr-2 pl-2.5 text-sm rush-row select-none data-highlighted:bg-rush-hover focus:bg-rush-hover focus:text-rush-ink not-data-[variant=destructive]:focus:**:text-rush-ink data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "rush-option w-full text-[0.9375rem] font-medium select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'],[width])]:size-5",
         className,
       )}
       {...props}
     >
-      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
+      <SelectPrimitive.ItemText className="rush-option-body whitespace-nowrap">
         {children}
       </SelectPrimitive.ItemText>
+      <span aria-hidden="true" className="rush-option-lead">
+        <CheckMark etched width="20" height="20" />
+      </span>
     </SelectPrimitive.Item>
   );
 }
@@ -135,7 +136,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn("pointer-events-none -mx-1 my-1 h-px bg-rush-border", className)}
+      className={cn("pointer-events-none my-1 h-px bg-rush-border", className)}
       {...props}
     />
   );

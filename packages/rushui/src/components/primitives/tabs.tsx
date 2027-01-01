@@ -8,23 +8,23 @@ export function Tabs({ className, ...props }: Primitive.Root.Props) {
   return (
     <Primitive.Root
       data-slot="tabs"
-      className={cn("flex gap-2 data-[orientation=horizontal]:flex-col", className)}
+      className={cn("flex gap-4 data-[orientation=horizontal]:flex-col", className)}
       {...props}
     />
   );
 }
 
 export const tabsListVariants = cva(
-  "rush-tabs relative isolate font-medium inline-flex w-fit items-stretch text-rush-secondary data-[orientation=vertical]:flex-col",
+  "rush-tabs relative isolate inline-flex w-fit max-w-full items-stretch text-rush-secondary data-[orientation=vertical]:flex-col",
   {
     variants: {
       /**
-       * `default` sets segmented tabs on a tray, with the accent stroke under the
-       * selected tab. `line` sets plain tabs over a hairline, with a bar that moves
-       * to the selected tab.
+       * `default` sets each tab on a tile, and the lead fill slides to the selected
+       * one. `line` sets plain tabs over a hairline, with a bar that moves to the
+       * selected tab.
        */
       variant: {
-        default: "rush-groove rounded-[calc(var(--rush-button-radius)_+_3px)] bg-rush-muted",
+        default: "",
         line: "gap-5 border-rush-border data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-e",
       },
     },
@@ -48,22 +48,25 @@ export function TabsList({
       {children}
       <Primitive.Indicator
         data-slot="tabs-indicator"
-        className="rush-indicator pointer-events-none absolute -z-10"
+        className="rush-indicator pointer-events-none absolute"
       />
     </Primitive.List>
   );
 }
 
-export function TabsTrigger({ className, ...props }: Primitive.Tab.Props) {
+export function TabsTrigger({ className, children, ...props }: Primitive.Tab.Props) {
   return (
     <Primitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "rush-control rush-tab relative inline-flex min-h-7 cursor-pointer items-center justify-center gap-1.5 border border-transparent font-rush text-sm whitespace-nowrap hover:text-rush-ink data-active:font-semibold data-[orientation=vertical]:justify-start data-disabled:pointer-events-none data-disabled:opacity-50 pointer-coarse:min-h-11 [&_svg]:pointer-events-none [&_svg]:size-4",
+        "rush-control rush-tab relative inline-flex cursor-pointer items-center font-rush whitespace-nowrap data-disabled:pointer-events-none data-disabled:opacity-50 pointer-coarse:min-h-11 [&_svg]:pointer-events-none [&_svg]:size-5",
         className,
       )}
       {...props}
-    />
+    >
+      {/* The label sits above the sliding fill. */}
+      <span className="rush-tab-label">{children}</span>
+    </Primitive.Tab>
   );
 }
 

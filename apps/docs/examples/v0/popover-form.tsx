@@ -2,7 +2,6 @@
 
 import {
   Button,
-  Label,
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -10,7 +9,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
   RadioGroup,
-  RadioGroupItem,
+  RadioGroupOption,
 } from "@durnir/rushui";
 import { IconBell } from "@tabler/icons-react";
 import { type FormEvent, useState } from "react";
@@ -38,7 +37,7 @@ export default function Example() {
   const label = options.find((option) => option.value === saved)?.label;
   return (
     <Popover open={open} onOpenChange={openChange}>
-      <PopoverTrigger render={<Button variant="outline" />}>
+      <PopoverTrigger render={<Button variant="secondary" />}>
         <IconBell aria-hidden="true" />
         {label ? `Reminder ${label}` : "Set a reminder"}
       </PopoverTrigger>
@@ -52,10 +51,9 @@ export default function Example() {
           </PopoverHeader>
           <RadioGroup aria-label="Remind me" value={choice} onValueChange={setChoice}>
             {options.map((option) => (
-              <Label key={option.value}>
-                <RadioGroupItem value={option.value} />
+              <RadioGroupOption key={option.value} value={option.value}>
                 {option.label}
-              </Label>
+              </RadioGroupOption>
             ))}
           </RadioGroup>
           <Button type="submit" size="sm" className="justify-self-start">

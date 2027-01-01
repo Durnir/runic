@@ -2,6 +2,7 @@
 
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup as Group } from "@base-ui/react/radio-group";
+import { type ReactNode, useId } from "react";
 import { cn } from "../../classes.js";
 import { useMergedRef, useStrokeGlide } from "./glide.js";
 
@@ -9,43 +10,91 @@ const RADIO_ITEMS = '[data-slot="radio-group-item"]';
 const RADIO_MARK = '[data-slot="radio-group-indicator"]';
 
 export function RadioGroup<Value>({ className, ref, ...props }: Group.Props<Value>) {
-  // The dot travels to the newly checked radio as a short stroke.
+  // The fill travels from the old radio to the newly checked one.
   const glide = useMergedRef(ref, useStrokeGlide(RADIO_ITEMS, { mark: RADIO_MARK }));
   return (
     <Group
       ref={glide}
       data-slot="radio-group"
-      className={cn("grid gap-3 font-rush text-sm text-rush-ink", className)}
+      className={cn("rush-radio-group font-rush text-sm text-rush-ink", className)}
       {...props}
     />
   );
 }
 
+/** A radio on its own. Name it with a Label, or use RadioGroupOption for a full row. */
 export function RadioGroupItem<Value>({ className, ...props }: Radio.Root.Props<Value>) {
   return (
     <Radio.Root
       data-slot="radio-group-item"
       className={cn(
-        "rush-control rush-radio relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-rush-input bg-rush-surface after:absolute after:-inset-2 after:rounded-full pointer-coarse:after:-inset-[15px] data-checked:border-rush-signal data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-rush-destructive",
+        "rush-control rush-radio relative inline-grid shrink-0 cursor-pointer place-items-center after:absolute after:-inset-y-1 after:inset-x-0 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
       {...props}
     >
-      {/* The checked ring is etched by one accent stroke around the dot. */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 16 16"
-        width="16"
-        height="16"
-        className="rush-radio-ring pointer-events-none absolute -inset-px"
-      >
-        <circle cx="8" cy="8" r="7" pathLength={1} />
-      </svg>
       <Radio.Indicator
         keepMounted
         data-slot="radio-group-indicator"
-        className="rush-radio-mark size-1.5 rounded-full"
+        className="rush-radio-mark pointer-events-none"
       />
+      <span aria-hidden="true" className="rush-radio-dot" />
     </Radio.Root>
+  );
+}
+
+export type RadioGroupOptionProps<Value> = Omit<
+  Radio.Root.Props<Value>,
+  "children" | "className"
+> & {
+  className?: string;
+  /** The choice’s name. It names the radio for screen readers. */
+  children?: ReactNode;
+  /** A line under the name, read as the radio’s description. */
+  description?: ReactNode;
+  /** Extra detail at the end of the body, such as a price. Read with the description. */
+  detail?: ReactNode;
+};
+
+/** A choice as a row: the body tile holds the name, and the radio fills the tile beside it. */
+export function RadioGroupOption<Value>({
+  className,
+  children,
+  description,
+  detail,
+  ...props
+}: RadioGroupOptionProps<Value>) {
+  const id = useId();
+  const described = [description != null && `${id}-hint`, detail != null && `${id}-detail`]
+    .filter(Boolean)
+    .join(" ");
+  return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: the radio is inside
+    <label data-slot="radio-group-option" className={cn("rush-choice", className)}>
+      <span data-slot="radio-group-option-body" className="rush-choice-body">
+        <span className="flex items-center justify-between gap-3">
+          <span className="grid min-w-0">
+            <span id={`${id}-name`} className="text-[0.9375rem] font-semibold">
+              {children}
+            </span>
+            {description != null && (
+              <span id={`${id}-hint`} className="text-sm text-rush-secondary">
+                {description}
+              </span>
+            )}
+          </span>
+          {detail != null && (
+            <span id={`${id}-detail`} className="shrink-0 text-end tabular-nums">
+              {detail}
+            </span>
+          )}
+        </span>
+      </span>
+      <RadioGroupItem
+        aria-labelledby={`${id}-name`}
+        aria-describedby={described || undefined}
+        {...props}
+      />
+    </label>
   );
 }

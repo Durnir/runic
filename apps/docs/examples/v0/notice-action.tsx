@@ -7,7 +7,7 @@ export default function Example() {
     <div className="grid w-full max-w-md gap-3">
       <Notice
         action={
-          <Button size="sm" variant="outline">
+          <Button size="sm" variant="secondary">
             Download map
           </Button>
         }
@@ -17,7 +17,7 @@ export default function Example() {
       <Notice
         variant="warning"
         action={
-          <Button size="sm" variant="outline">
+          <Button size="sm" variant="secondary">
             Change departure
           </Button>
         }

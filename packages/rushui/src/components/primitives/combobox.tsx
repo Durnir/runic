@@ -4,19 +4,20 @@ import { Combobox as Primitive } from "@base-ui/react/combobox";
 import { IconChevronDown } from "@tabler/icons-react";
 import { cn } from "../../classes.js";
 import { textField } from "../../field.js";
+import { CheckMark } from "./marks.js";
 
 export const Combobox = Primitive.Root;
 export const ComboboxList = Primitive.List;
 export function ComboboxGroup(props: Primitive.Group.Props) {
   return <Primitive.Group data-slot="combobox-group" {...props} />;
 }
-/** A group's name, set in small mono capitals like a Select group label. */
+/** A group's name, set like a Select group label. */
 export function ComboboxGroupLabel({ className, ...props }: Primitive.GroupLabel.Props) {
   return (
     <Primitive.GroupLabel
       data-slot="combobox-group-label"
       className={cn(
-        "px-2.5 pt-2 pb-1 font-rush-mono text-[0.6875rem] font-medium tracking-[0.08em] text-rush-secondary uppercase",
+        "px-3.5 pt-3 pb-1 text-[0.8125rem] font-semibold text-rush-secondary",
         className,
       )}
       {...props}
@@ -37,17 +38,15 @@ export function ComboboxInput({
   triggerLabel?: string;
 }) {
   return (
-    <Primitive.InputGroup className="relative flex w-full items-center">
-      <Primitive.Input
-        data-slot="combobox-input"
-        className={cn(textField, "pe-9 pointer-coarse:pe-12", className)}
-        {...props}
-      />
+    <Primitive.InputGroup className="rush-combo w-full">
+      <Primitive.Input data-slot="combobox-input" className={cn(textField, className)} {...props} />
       <Primitive.Trigger
         aria-label={triggerLabel}
-        className="rush-control absolute end-0 inline-flex size-8 cursor-pointer items-center justify-center rounded-rush text-rush-secondary pointer-coarse:size-11 disabled:cursor-not-allowed"
+        // In a Field, Base UI would name this button after the field, like the input.
+        aria-labelledby={undefined}
+        className="rush-control rush-field-lead cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <IconChevronDown aria-hidden="true" className="size-4" />
+        <IconChevronDown aria-hidden="true" />
       </Primitive.Trigger>
     </Primitive.InputGroup>
   );
@@ -55,7 +54,7 @@ export function ComboboxInput({
 
 export function ComboboxContent({
   className,
-  sideOffset = 4,
+  sideOffset = 3,
   align = "start",
   side = "bottom",
   ...props
@@ -71,7 +70,7 @@ export function ComboboxContent({
         <Primitive.Popup
           data-slot="combobox-content"
           className={cn(
-            "max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-auto overscroll-contain rush-panel rounded-rush-xl bg-rush-popover p-1 font-rush text-sm text-rush-ink shadow-(--rush-shadow) ring-1 ring-rush-border rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0",
+            "max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-auto overscroll-contain rush-panel rounded-rush-xl bg-rush-popover p-(--rush-gap) font-rush text-[0.9375rem] text-rush-ink shadow-(--rush-shadow) rush-overlay data-starting-style:opacity-0 data-ending-style:opacity-0",
             className,
           )}
           {...props}
@@ -86,12 +85,15 @@ export function ComboboxItem({ className, children, ...props }: Primitive.Item.P
     <Primitive.Item
       data-slot="combobox-item"
       className={cn(
-        "flex cursor-default items-center justify-between gap-2 rounded-rush-md py-1 pr-2 pl-2.5 rush-row select-none pointer-coarse:min-h-11 data-highlighted:bg-rush-hover data-disabled:pointer-events-none data-disabled:opacity-50",
+        "rush-option font-medium select-none data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
       {...props}
     >
-      {children}
+      <span className="rush-option-body justify-between">{children}</span>
+      <span aria-hidden="true" className="rush-option-lead">
+        <CheckMark etched width="20" height="20" />
+      </span>
     </Primitive.Item>
   );
 }
@@ -99,7 +101,7 @@ export function ComboboxEmpty({ className, ...props }: Primitive.Empty.Props) {
   return (
     <Primitive.Empty
       data-slot="combobox-empty"
-      className={cn("p-2 text-rush-secondary empty:hidden", className)}
+      className={cn("px-3.5 py-3 text-rush-secondary empty:hidden", className)}
       {...props}
     />
   );

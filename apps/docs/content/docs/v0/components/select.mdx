@@ -19,7 +19,7 @@ import Placeholder from "@/examples/v0/select-placeholder";
 
 <Import module="select" />
 
-Pass the options to `items` so `SelectValue` shows the chosen label, not the raw value. Use `defaultValue` or pair `value` with `onValueChange`. Name the trigger with a `Label` whose `htmlFor` matches the trigger’s `id`.
+Pass the options to `items` so `SelectValue` shows the chosen label, not the raw value. Use `defaultValue` or pair `value` with `onValueChange`. Put the select in a [Field](/docs/v0/components/field) with a `label`. Outside a `Field`, name the trigger with a `Label` whose `htmlFor` matches the trigger’s `id`.
 
 ## Examples
 
@@ -41,7 +41,7 @@ Leave out `defaultValue` and set `placeholder` on `SelectValue` to ask for a cho
 
 ### In a form
 
-Give `Select` a `name` and the chosen value submits with the form, like a native field. `size="sm"` makes the trigger 28px tall with a fine pointer, to sit beside small buttons.
+Give `Select` a `name` and the chosen value submits with the form, like a native field. `size="sm"` makes the trigger 36px tall with a fine pointer, to sit beside small buttons.
 
 <ExamplePreview name="select-form">
   <Form />
@@ -66,7 +66,7 @@ Give `Select` a `name` and the chosen value submits with the form, like a native
 
 ## Accessibility
 
-Label the trigger with a visible `Label`. Keep option text short and distinct, so typing its first letters finds it. Disabled options can still be highlighted, so their text should say why they can’t be chosen. Options grow to a 44px row on touch screens.
+Name the select with a visible label. Keep option text short and distinct, so typing its first letters finds it. Disabled options can still be highlighted, so their text should say why they can’t be chosen. Options grow to a 44px row on touch screens.
 
 ## Related
 

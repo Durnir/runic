@@ -10,7 +10,7 @@ export default function Example() {
   const all = selected.length === harbours.length;
   return (
     <fieldset className="grid gap-3">
-      <legend className="mb-3 text-sm font-medium">Departure alerts</legend>
+      <legend className="mb-3 text-sm font-semibold">Departure alerts</legend>
       <Label>
         <Checkbox
           checked={all}
@@ -19,7 +19,7 @@ export default function Example() {
         />
         All harbours
       </Label>
-      <div className="grid gap-3 ps-6">
+      <div className="grid gap-3 ps-14">
         {harbours.map((harbour) => (
           <Label key={harbour}>
             <Checkbox

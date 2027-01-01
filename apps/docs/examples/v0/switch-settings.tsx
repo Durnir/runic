@@ -27,10 +27,7 @@ const settings = [
 export default function Example() {
   return (
     <div className="grid w-full max-w-sm gap-2">
-      <p
-        id="alert-settings"
-        className="font-rush-mono text-[0.6875rem] font-medium tracking-[0.08em] text-rush-secondary uppercase"
-      >
+      <p id="alert-settings" className="text-sm font-semibold text-rush-secondary">
         Trip alerts
       </p>
       <ul

@@ -10,7 +10,7 @@ export default function Example() {
       <Tooltip>
         <TooltipTrigger
           render={
-            <Button variant="outline" aria-pressed={saved} onClick={() => setSaved(!saved)} />
+            <Button variant="secondary" aria-pressed={saved} onClick={() => setSaved(!saved)} />
           }
         >
           {saved ? "Saved" : "Save route"}

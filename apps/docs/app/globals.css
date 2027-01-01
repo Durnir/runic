@@ -11,6 +11,7 @@ body {
   background: var(--rush-background);
   color: var(--rush-ink);
   font: 1rem / 1.5 var(--rush-font);
+  font-variation-settings: "wdth" 112;
 }
 .dark {
   color-scheme: dark;
@@ -30,7 +31,7 @@ button:disabled {
    slate ink, so the accent only ever means state. */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--rush-ink);
+    outline: 3px solid var(--rush-ink);
     outline-offset: 2px;
   }
 }
@@ -40,20 +41,20 @@ button:disabled {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
-  font-weight: 600;
+  line-height: 1.2;
+  font-weight: 750;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 h1 {
   font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
   line-height: 1.05;
-  letter-spacing: -0.04em;
-  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-weight: 800;
 }
 h2 {
-  font-size: 1.375rem;
-  letter-spacing: -0.02em;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
 }
 h3 {
   font-size: 1rem;
@@ -61,17 +62,14 @@ h3 {
 code,
 pre,
 .search kbd,
-dd,
-.micro {
+.token-table dd {
   font-family: var(--rush-mono);
   font-variant-numeric: tabular-nums;
 }
 .micro,
 .toc .micro {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--rush-secondary);
 }
 .skip {
@@ -164,8 +162,6 @@ header[data-scrolled="true"]::after {
 .form-actions,
 .segments,
 .segments button,
-.swatches,
-.swatches button,
 .token-table dt,
 .find > div,
 .find a,
@@ -263,8 +259,7 @@ header[data-scrolled="true"]::after {
 .search kbd::after {
   content: "K";
 }
-.bar nav,
-.segments {
+.bar nav {
   padding: 4px;
   gap: 2px;
   background: var(--rush-muted);
@@ -281,8 +276,7 @@ header[data-scrolled="true"] .bar nav {
     0 4px 14px rgb(20 28 24 / 9%);
 }
 .bar nav a,
-.drawer nav a,
-.segments button {
+.drawer nav a {
   display: flex;
   align-items: center;
   min-height: 32px;
@@ -293,30 +287,23 @@ header[data-scrolled="true"] .bar nav {
   font-weight: 500;
   white-space: nowrap;
 }
-.steps a:first-child {
-  --rush-key: var(--rush-background);
-}
 .bar nav a:hover,
-.drawer nav a:hover,
-.segments button:hover {
+.drawer nav a:hover {
   color: var(--rush-ink);
 }
 /* Docs chrome follows the library's state language: a flat tint plus one
    short stroke, never a solid fill. */
 .bar nav a,
-.drawer nav a,
-.segments button {
+.drawer nav a {
   position: relative;
 }
 .bar nav a[aria-current],
-.drawer nav a[aria-current],
-.segments button[aria-pressed="true"] {
+.drawer nav a[aria-current] {
   background: var(--rush-inlay);
   color: var(--rush-ink);
 }
 .bar nav a[aria-current]::after,
-.drawer nav a[aria-current]::after,
-.segments button[aria-pressed="true"]::after {
+.drawer nav a[aria-current]::after {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -330,8 +317,7 @@ header[data-scrolled="true"] .bar nav {
 }
 @media (forced-colors: active) {
   .bar nav a[aria-current]::after,
-  .drawer nav a[aria-current]::after,
-  .segments button[aria-pressed="true"]::after {
+  .drawer nav a[aria-current]::after {
     forced-color-adjust: none;
     background: Highlight;
   }
@@ -340,8 +326,7 @@ header[data-scrolled="true"] .bar nav {
 .picker button:hover,
 .search:hover,
 .versions a:hover,
-.find a:hover,
-.steps a:hover {
+.find a:hover {
   background: var(--rush-muted);
   color: var(--rush-ink);
 }
@@ -678,21 +663,44 @@ article > .command {
   flex-wrap: wrap;
   gap: 8px;
 }
+/* Links drawn like the library's buttons: the main one has a lead tile. */
 .steps a {
-  border: 1px solid var(--rush-border);
+  min-height: 48px;
+  padding: 0 18px;
+  background: var(--rush-muted);
   border-radius: var(--rush-button-radius);
-  min-height: 32px;
-  padding: 0 14px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.steps a:hover {
+  background: var(--rush-hover);
 }
 .steps a:first-child {
-  background: var(--rush-primary);
-  color: var(--rush-foreground);
-  border-color: transparent;
+  align-items: stretch;
+  gap: var(--rush-gap);
+  padding: 0;
+  background: none;
 }
-.steps a:first-child:hover {
-  opacity: 0.92;
+.steps a:first-child span {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  padding: 0 18px;
+  background: var(--rush-primary);
+  border-radius: inherit;
+  color: var(--rush-foreground);
+}
+.steps a:first-child span + span {
+  padding: 0;
+  background: var(--rush-lead);
+  color: var(--rush-on-lead);
+}
+.steps svg {
+  width: 20px;
+  height: 20px;
+}
+.steps a:first-child:hover span:first-child {
+  background: color-mix(in oklab, var(--rush-primary) 88%, transparent);
 }
 .toolbar {
   container: toolbar / inline-size;
@@ -748,12 +756,12 @@ article > .command {
   gap: 10px;
   min-height: 150px;
 }
-.sample span,
+.sample > span,
 .studio-preview [role="status"] {
   font-size: 0.8125rem;
   color: var(--rush-secondary);
 }
-.sample span {
+.sample > span {
   position: absolute;
   bottom: 10px;
 }
@@ -782,30 +790,19 @@ article > .command {
 .token-table {
   padding: 16px;
 }
-.controls,
-.quick {
-  container: choices / inline-size;
-}
-.quick fieldset {
-  min-width: 0;
-}
 .controls {
   gap: 16px;
 }
-.quick legend,
-.studio-preview label[for] {
+.quick legend {
   font-size: 0.875rem;
   font-weight: 500;
   margin-bottom: 8px;
 }
-/* Section labels are small spaced capitals in the mono face. */
 .controls legend,
+.colours legend,
 .component-nav h2 {
-  font-family: var(--rush-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--rush-secondary);
   margin-bottom: 8px;
 }
@@ -814,63 +811,132 @@ svg.tabler-icon {
   stroke-linecap: butt;
   stroke-linejoin: miter;
 }
-.controls fieldset {
-  border-top: 1px dashed var(--rush-border);
-  padding-top: 14px;
-  min-width: 0;
-}
-.controls legend {
-  float: left;
-  width: 100%;
-}
 .controls .panel-title button {
   margin-right: -8px;
 }
-.segments {
-  clear: both;
-  width: 100%;
-}
-.segments button {
-  flex: 1;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 8px;
-}
-/* Seven presets fit one row in the studio and wrap as the card narrows. */
-.swatches {
-  clear: both;
+/* Choices are tiles, like the library's tabs: the lead fills the chosen one
+   and an ink edge marks it when the lead is pale. */
+.segments,
+.shades,
+.pair-inputs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
-  max-width: 26rem;
-  gap: 12px 0;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--rush-gap);
 }
-.swatches button {
-  border-radius: calc(var(--rush-radius) * 2 / 3);
-  padding-top: 6px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  color: var(--rush-secondary);
+.segments button,
+.shades button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--rush-muted);
+  border-radius: var(--rush-button-radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: start;
+}
+.segments button:hover,
+.shades button:hover {
+  background: var(--rush-hover);
+}
+.segments button[aria-pressed="true"] {
+  background: var(--rush-lead);
+  color: var(--rush-on-lead);
+  box-shadow: inset 0 -4px 0 var(--rush-ink);
+}
+.colours {
+  display: grid;
+  gap: 16px;
+}
+:is(.colours, .controls) > fieldset {
+  container: choices / inline-size;
   min-width: 0;
 }
-.swatches button[aria-pressed="true"],
-.swatches button:hover {
-  color: var(--rush-ink);
+.shades button {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0 0 8px;
+  overflow: hidden;
+  border-radius: var(--rush-radius);
+  text-align: center;
 }
-.swatches span {
+.shades span {
   display: grid;
-  place-items: center;
-  background: var(--rush-signal);
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  margin-block: 3px;
-  color: var(--rush-background);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--rush-gap);
+  margin-bottom: 8px;
+  background: var(--rush-background);
 }
-.swatches [aria-pressed="true"] span {
-  outline: 1px solid var(--rush-signal);
-  outline-offset: 3px;
+.shades i {
+  height: 40px;
+  background: var(--lead, var(--rush-primary));
+}
+.dark .shades i {
+  background: var(--dark-lead, var(--rush-primary));
+}
+.shades button[aria-pressed="true"] {
+  box-shadow: inset 0 -4px 0 var(--rush-ink);
+  background: var(--rush-hover);
+}
+.pair-inputs label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  background: var(--rush-muted);
+  border-radius: var(--rush-radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pair-inputs input {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--rush-radius) * 2 / 3);
+  background: none;
+  cursor: pointer;
+}
+.pair-inputs input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.pair-inputs input::-webkit-color-swatch,
+.pair-inputs input::-moz-color-swatch {
+  border: 1px solid var(--rush-input);
+  border-radius: inherit;
+}
+.pair-inputs code {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--rush-secondary);
+}
+.colours p {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--rush-secondary);
+}
+.palette {
+  position: relative;
+}
+.palette-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px;
+  background: var(--rush-popover);
+  border-radius: var(--rush-radius);
+  box-shadow: var(--rush-shadow);
+}
+.drawer .colours {
+  margin-top: 16px;
+  padding: 16px;
 }
 .studio-preview form,
 .snippet {
@@ -880,9 +946,6 @@ svg.tabler-icon {
   container: workspace / inline-size;
   display: flex;
   flex-direction: column;
-}
-.studio-preview label[for] {
-  margin-bottom: 0;
 }
 .setting-row {
   justify-content: space-between;
@@ -951,7 +1014,7 @@ html:has(dialog[open]) {
   width: min(320px, 90vw);
   padding: 12px;
 }
-.drawer button {
+.drawer > button {
   margin-left: auto;
 }
 .drawer nav a,
@@ -1020,8 +1083,7 @@ html:has(dialog[open]) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bar nav a[aria-current]::after,
-  .segments button[aria-pressed="true"]::after {
+  .bar nav a[aria-current]::after {
     animation: draw-x 160ms var(--rush-ease);
   }
   .component-nav a[aria-current]::after,
@@ -1044,15 +1106,11 @@ html:has(dialog[open]) {
       opacity 200ms var(--rush-ease),
       box-shadow 200ms var(--rush-ease);
   }
-  :where(.steps a, .icon, .segments button, .swatches span, .picker button) {
+  :where(.steps a, .icon, .segments button, .shades button, .picker button) {
     transition: transform 150ms var(--rush-ease);
   }
-  :where(.steps a, .icon, .segments button, .picker button):active,
-  .swatches button:active span {
+  :where(.steps a, .icon, .segments button, .shades button, .picker button):active {
     transform: translateY(1px);
-  }
-  .swatches button:hover:not(:active):not(:focus-visible) span {
-    transform: scale(1.05);
   }
 }
 /* Without translucency, the header falls back to a solid surface when scrolled. */
@@ -1091,8 +1149,16 @@ html:has(dialog[open]) {
     background: Canvas;
   }
   /* Swatches are colour samples, so they keep their colour. */
-  .swatches span {
+  .shades i {
     forced-color-adjust: none;
+  }
+  :is(.segments, .shades) button {
+    border: 1px solid ButtonText;
+  }
+  :is(.segments, .shades) button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
   }
 }
 @media (prefers-contrast: more) {
@@ -1100,6 +1166,11 @@ html:has(dialog[open]) {
     --rush-secondary: var(--rush-ink);
     --rush-border: var(--rush-ink);
     --rush-input: var(--rush-ink);
+  }
+}
+@container docs (width <= 72rem) {
+  .bar nav a {
+    padding: 0 9px;
   }
 }
 @container docs (width <= 65.625rem) {
@@ -1116,10 +1187,10 @@ html:has(dialog[open]) {
     gap: 24px;
   }
 }
-@container docs (width <= 56.25rem) {
+@container docs (width <= 62rem) {
   .bar nav,
   .github,
-  .toc {
+  .palette {
     display: none;
   }
   .mobile {
@@ -1130,6 +1201,11 @@ html:has(dialog[open]) {
     display: flex;
     justify-content: space-between;
     height: 56px;
+  }
+}
+@container docs (width <= 56.25rem) {
+  .toc {
+    display: none;
   }
   .columns {
     display: block;
@@ -1223,11 +1299,10 @@ html:has(dialog[open]) {
   }
 }
 @container choices (width < 10rem) {
-  .segments {
-    flex-direction: column;
-  }
-  .segments button {
-    width: 100%;
+  .segments,
+  .shades,
+  .pair-inputs {
+    grid-auto-flow: row;
   }
 }
 @container toolbar (width < 12rem) {
@@ -1236,6 +1311,10 @@ html:has(dialog[open]) {
   }
 }
 @container workspace (width < 14rem) {
+  .studio-preview label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .rush-tab svg {
     display: none;
   }
@@ -1246,9 +1325,12 @@ html:has(dialog[open]) {
     max-width: 100%;
   }
 }
-@container docs (width < 11rem) {
+@container docs (width < 12rem) {
   h1 {
     font-size: 1.5rem;
+  }
+  .bar {
+    padding: 0 6px;
   }
   .brand-mark {
     display: none;

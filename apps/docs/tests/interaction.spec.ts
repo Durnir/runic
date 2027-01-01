@@ -1,7 +1,8 @@
 import { expect, type Locator, test } from "@playwright/test";
+import { background, contrast, paint, token } from "./colour";
 
-// RushUI marks states with a single stroke on flat surfaces. Only overlays and the slider grip
-// cast a shadow, so any visible layer that is not inset counts as an outer one.
+// Controls are flat tiles. Only overlays and the slider grip cast a shadow, so any visible
+// layer that is not inset counts as an outer one.
 const outerShadow = (locator: Locator) =>
   locator.evaluate((el) =>
     getComputedStyle(el)
@@ -44,70 +45,101 @@ async function expectRounded(locator: Locator, radius: string) {
   expect(["", "round", "superellipse(1)"]).toContain(corner.shape);
 }
 
-const moss = "rgb(73, 103, 42)";
-const blue = "rgb(36, 95, 134)";
+/** Tiles draw keyboard focus as a 3px ink outline, 2px outside their edge. */
+async function expectTileRing(locator: Locator, ink: string) {
+  await expect(locator).toHaveCSS("outline-style", "solid");
+  await expect(locator).toHaveCSS("outline-width", "3px");
+  await expect(locator).toHaveCSS("outline-offset", "2px");
+  await expect(locator).toHaveCSS("outline-color", ink);
+}
 
-test("keyboard focus draws a slate inner ring, and on states show only their fill or stroke", async ({
-  page,
-}) => {
+test("keyboard focus is an ink ring: outside a tile, inside a field", async ({ page }) => {
   await page.goto("/docs/v0/theming");
-  await page.getByRole("button", { name: "Light", exact: true }).click();
-  await page.getByRole("button", { name: "Moss", exact: true }).click();
   const preview = page.locator(".studio-preview");
   const controls = [
-    [preview.getByRole("tab", { name: "Workspace", exact: true }), false],
-    [preview.getByRole("textbox"), false],
-    [preview.getByRole("switch"), true],
-    [preview.getByRole("slider", { name: "Local storage limit" }), false],
-    [preview.getByRole("checkbox"), true],
-    [preview.getByRole("button", { name: "Save changes" }), false],
-  ] as const;
-  await expect(preview.getByRole("switch")).toBeChecked();
-  await expect(preview.getByRole("checkbox")).toBeChecked();
-  // The selected tab sits on a flat plate whose stroke carries the accent.
-  await expect
-    .poll(() => bar(preview.locator('[data-slot="tabs-indicator"]')))
-    .toMatchObject({ content: '""', background: moss });
-  await page.keyboard.press("Tab");
-  for (const [control, filled] of controls) {
-    await control.focus();
-    const surface = control.locator(
-      'xpath=ancestor-or-self::*[contains(@class,"rush-control")][1]',
-    );
-    await expect(surface).toHaveCSS("outline-style", "none");
-    const className = (await surface.getAttribute("class")) ?? "";
-    const field = className.includes("rush-input");
-    await expect(surface).toHaveCSS(
-      "box-shadow",
-      field ? /0px -1px 0px 0px inset/ : /0px 0px 0px 2px inset/,
-    );
-    // The slider grip is the one control that keeps a small cast shadow.
-    expect(await outerShadow(surface)).toBe(className.includes("rush-grip"));
-    if (filled) await expect(surface).toHaveCSS("background-color", moss);
-    else await expect(surface).not.toHaveCSS("background-color", moss);
-    const [accent, key] = await surface.evaluate((el) =>
-      ["--rush-light", "--rush-key"].map((name) =>
-        getComputedStyle(el).getPropertyValue(name).trim(),
-      ),
-    );
-    expect(accent).toBe("#49672a");
-    // Fields light their border in the accent. Every other control keeps focus off the accent.
-    if (field) expect(key).toBe(accent);
-    else expect(key).not.toBe(accent);
+    preview.getByRole("tab", { name: "Workspace", exact: true }),
+    preview.getByRole("textbox"),
+    preview.getByRole("switch"),
+    preview.getByRole("slider", { name: "Local storage limit" }),
+    preview.getByRole("checkbox"),
+    preview.getByRole("button", { name: "Save changes" }),
+    preview.getByRole("button", { name: "Cancel" }),
+  ];
+  const surfaceOf = (control: Locator) =>
+    control.locator('xpath=ancestor-or-self::*[contains(@class,"rush-control")][1]');
+  for (const [mode, theme] of [
+    ["Light", "Pine"],
+    ["Dark", "Ice"],
+  ]) {
+    await page.getByRole("button", { name: mode, exact: true }).click();
+    await page.locator(".controls").getByRole("button", { name: theme, exact: true }).click();
+    await expect(page.locator("html")).toHaveClass(new RegExp(mode.toLowerCase()));
+    const ink = await token(page, "ink");
+    // The ring never uses the lead, which marks state.
+    expect(ink).not.toBe(await token(page, "lead"));
+    await page.keyboard.press("Tab");
+    for (const control of controls) {
+      await control.focus();
+      const surface = surfaceOf(control);
+      const className = (await surface.getAttribute("class")) ?? "";
+      if (className.includes("rush-input")) {
+        await expect(surface).toHaveCSS("outline-style", "none");
+        await expect(surface).toHaveCSS("box-shadow", `${ink} 0px 0px 0px 3px inset`);
+      } else if (className.includes("rush-grip")) {
+        await expect(surface).toHaveCSS("box-shadow", /0px 0px 0px 2px inset/);
+      } else {
+        await expectTileRing(surface, ink);
+      }
+      // The slider grip is the one control that keeps a small cast shadow.
+      expect(await outerShadow(surface)).toBe(className.includes("rush-grip"));
+    }
   }
   await page.emulateMedia({ forcedColors: "active" });
-  for (const [control] of controls) {
+  for (const control of controls) {
     await control.focus();
-    await expect(
-      control.locator('xpath=ancestor-or-self::*[contains(@class,"rush-control")][1]'),
-    ).toHaveCSS("outline-style", "solid");
+    await expect(surfaceOf(control)).toHaveCSS("outline-style", "solid");
   }
+});
+
+test("a pointer click leaves no focus ring on a tile", async ({ page }) => {
+  await page.goto("/docs/v0/theming");
+  const cancel = page.locator(".studio-preview").getByRole("button", { name: "Cancel" });
+  await cancel.click();
+  await expect(cancel).toBeFocused();
+  await expect(cancel).toHaveCSS("outline-style", "none");
 });
 
 test("pointer and keyboard activation share the same brief motion", async ({ page }) => {
   await page.goto("/docs/v0/theming");
   const preview = page.locator(".studio-preview");
-  const button = preview.getByRole("button", { name: "Save changes" });
+  // A two-tile button moves the cut between its tiles: the lead reaches out on hover and
+  // the gap closes on press. The button itself keeps its size.
+  const save = preview.getByRole("button", { name: "Save changes" });
+  const label = save.locator('[data-slot="button-label"]');
+  const lead = save.locator('[data-slot="button-lead"]');
+  const cut = async (tile: Locator) => {
+    const value = await tile.evaluate((el) => getComputedStyle(el).clipPath);
+    return value.replace(/ round.*/, ")");
+  };
+  const size = await save.boundingBox();
+  await expect.poll(() => cut(label)).toBe("inset(0px 3px 0px 0px)");
+  await expect(label).toHaveCSS("transition-duration", "0.22s, 0.12s");
+  await save.hover();
+  await expect.poll(() => cut(label)).toBe("inset(0px 11px 0px 0px)");
+  await expect.poll(() => cut(lead)).toBe("inset(0px)");
+  await page.mouse.down();
+  await expect.poll(() => cut(label)).toBe("inset(0px)");
+  await expect(label).toHaveCSS("transition-duration", "0.09s");
+  expect(await save.boundingBox()).toEqual(size);
+  await page.mouse.up();
+  await page.mouse.move(0, 0);
+  await expect.poll(() => cut(label)).toBe("inset(0px 3px 0px 0px)");
+  await save.focus();
+  await page.keyboard.down("Space");
+  await expect.poll(() => cut(label)).toBe("inset(0px)");
+  await page.keyboard.up("Space");
+  await expect.poll(() => cut(label)).toBe("inset(0px 3px 0px 0px)");
+  const button = preview.getByRole("button", { name: "Cancel" });
   await button.hover();
   await page.mouse.down();
   await expect(button).toHaveCSS("transition-duration", "0.09s");
@@ -124,10 +156,10 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   const toggle = preview.getByRole("switch");
   const thumb = toggle.locator('[data-slot="switch-thumb"]');
   await toggle.click();
-  await expect(thumb).toHaveCSS("transition-duration", "0.22s");
+  await expect(thumb).toHaveCSS("transition-duration", "0.22s, 0.12s");
   await toggle.press("Space");
   await expect(toggle).toBeChecked();
-  await expect(thumb).toHaveCSS("transition-duration", "0.22s");
+  await expect(thumb).toHaveCSS("transition-duration", "0.22s, 0.12s");
   // The check is etched along its path: drawn on, then erased faster.
   const checkbox = preview.getByRole("checkbox", { name: "Download on Wi-Fi only" });
   const stroke = checkbox.locator(".rush-stroke");
@@ -138,7 +170,7 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(stroke).toHaveCSS("stroke-dashoffset", "1px");
   await checkbox.click();
   await expect(checkbox).toBeChecked();
-  await expect(stroke).toHaveCSS("transition-duration", "0.18s");
+  await expect(stroke).toHaveCSS("transition-duration", "0.2s");
   await expect(stroke).toHaveCSS("stroke-dashoffset", "0px");
   await checkbox.press("Space");
   await expect(checkbox).not.toBeChecked();
@@ -152,6 +184,8 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await expect(checkbox).not.toBeChecked();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(stroke).toHaveCSS("transition-duration", "0s");
+  await expect(label).toHaveCSS("transition-duration", "0s");
+  await expect(indicator).toHaveCSS("transition-duration", "0s");
 });
 
 test("the light bar draws out and retracts on both pointer and keyboard input", async ({
@@ -190,14 +224,16 @@ test("switching a control off clears its state mark without moving focus", async
     const toggle = page.getByRole(role, { name });
     const bars = role === "button";
     const state = bars ? "aria-pressed" : "aria-checked";
-    // Toggles show a light bar. Switches and checkboxes fill with the accent.
+    // Toggles show a light bar. A checkbox fills its tile with the lead, a switch its thumb.
+    const lead = await token(page, "lead");
+    const fill = role === "switch" ? toggle.locator('[data-slot="switch-thumb"]') : toggle;
     const marked = async (on: boolean) => {
       if (bars) {
         await expect.poll(() => bar(toggle)).toMatchObject({ scale: on ? "1" : "0 1" });
       } else if (on) {
-        await expect(toggle).toHaveCSS("background-color", blue);
+        await expect(fill).toHaveCSS("background-color", lead);
       } else {
-        await expect(toggle).not.toHaveCSS("background-color", blue);
+        await expect(fill).not.toHaveCSS("background-color", lead);
       }
       expect(await outerShadow(toggle)).toBe(false);
     };
@@ -216,7 +252,8 @@ test("switching a control off clears its state mark without moving focus", async
     await toggle.press("Space");
     await expect(toggle).toHaveAttribute(state, "false");
     await expect(toggle).toBeFocused();
-    await expect(toggle).toHaveCSS("box-shadow", /0px 0px 0px 2px inset/);
+    if (bars) await expect(toggle).toHaveCSS("box-shadow", /0px 0px 0px 2px inset/);
+    else await expectTileRing(toggle, await token(page, "ink"));
     await marked(false);
     if (bars) expect((await bar(toggle)).transitionDuration).toBe("0s");
     await page.emulateMedia({ forcedColors: "active" });
@@ -225,24 +262,38 @@ test("switching a control off clears its state mark without moving focus", async
   }
 });
 
-test("a round radio keeps its keyboard cue and grows its dot once selected", async ({ page }) => {
+test("a radio option rings its whole row and fills its lead once selected", async ({ page }) => {
   await page.goto("/docs/v0/components/radio-group");
   const daily = page.getByRole("radio", { name: "Daily" });
+  const row = page.locator(".rush-choice").filter({ hasText: "Daily" });
   const mark = daily.locator('[data-slot="radio-group-indicator"]');
+  const dot = daily.locator(".rush-radio-dot");
   await page.keyboard.press("Tab");
   await daily.focus();
   await expect(daily).not.toBeChecked();
-  await expect(daily).toHaveCSS("rotate", "none");
-  await expect(daily).toHaveCSS("box-shadow", /0px 0px 0px 2px inset/);
-  expect(await outerShadow(daily)).toBe(false);
+  // One ring, around both tiles.
+  await expectTileRing(row, await token(page, "ink"));
+  await expect(daily).toHaveCSS("outline-style", "none");
   await expect(mark).toHaveCSS("scale", "0");
   await expect(mark).toHaveCSS("transition-property", "scale");
   await daily.press("Space");
   await expect(daily).toBeChecked();
   await expect(mark).toHaveCSS("scale", "1");
-  await expect(mark).toHaveCSS("background-color", blue);
-  await expect(daily).toHaveCSS("border-color", blue);
+  await expect(mark).toHaveCSS("background-color", await token(page, "lead"));
+  await expect(dot).toHaveCSS("background-color", await token(page, "on-lead"));
   expect(await outerShadow(daily)).toBe(false);
+});
+
+test("a disabled option keeps its reason readable", async ({ page }) => {
+  await page.goto("/docs/v0/components/radio-group");
+  const row = page.locator(".rush-choice:has([data-disabled])").first();
+  const [text, tile] = await row.locator(".rush-choice-body").evaluate((el) => {
+    const style = getComputedStyle(el);
+    return [style.color, style.backgroundColor];
+  });
+  await expect(row.locator(".rush-choice-body")).toHaveCSS("opacity", "1");
+  const [a, b] = await paint(page, [text, tile]);
+  expect(contrast(a, b)).toBeGreaterThanOrEqual(4.5);
 });
 
 test("workspace changes are reversible with reduced motion on a compact screen", async ({
@@ -277,44 +328,41 @@ test("workspace changes are reversible with reduced motion on a compact screen",
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
-test("textarea uses a single accent edge, rounded corners and a solid high-contrast fallback", async ({
-  page,
-}) => {
+test("textarea takes the field ring, with a solid high-contrast fallback", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/docs/v0/theming");
-  await page.getByRole("button", { name: "Latte", exact: true }).click();
   await page.goto("/docs/v0/components/textarea");
+  await expect(page.locator("html")).toHaveClass(/dark/);
   const notes = page.getByRole("textbox", { name: "Travel notes" });
+  const ring = `${await token(page, "ink")} 0px 0px 0px 3px inset`;
   await notes.click();
   await expect(notes).toHaveCSS("outline-style", "none");
-  await expect(notes).toHaveCSS("border-color", "rgb(208, 164, 127)");
-  await expectRounded(notes, "2px");
-  expect(await outerShadow(notes)).toBe(false);
+  await expect(notes).toHaveCSS("box-shadow", ring);
+  await expectRounded(notes, "3px");
   await notes.press("Shift+Tab");
   await page.keyboard.press("Tab");
   await expect(notes).toBeFocused();
-  await expect(notes).toHaveCSS("outline-style", "none");
+  await expect(notes).toHaveCSS("box-shadow", ring);
   await page.emulateMedia({ forcedColors: "active" });
   await expect(notes).toHaveCSS("outline-style", "solid");
 });
 
-test("fields share one focus edge, with a solid high-contrast alternative", async ({ page }) => {
+test("fields share one focus ring, with a solid high-contrast alternative", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/docs/v0/theming");
-  await page.getByRole("button", { name: "Latte", exact: true }).click();
   for (const [slug, slot] of [
     ["input", "input"],
     ["combobox", "combobox-input"],
     ["select", "select-trigger"],
   ]) {
     await page.goto(`/docs/v0/components/${slug}`);
+    await expect(page.locator("html")).toHaveClass(/dark/);
     const field = page.locator(`article [data-slot="${slot}"]`).first();
+    // A select's trigger holds two tiles, and the ring sits in its body.
+    const body = slug === "select" ? field.locator(".rush-select-body") : field;
     await page.keyboard.press("Tab");
     await field.focus();
-    await expectRounded(field, "2px");
-    await expect(field).toHaveCSS("border-color", "rgb(208, 164, 127)");
+    await expectRounded(body, "3px");
+    await expect(body).toHaveCSS("box-shadow", `${await token(page, "ink")} 0px 0px 0px 3px inset`);
     await expect(field).toHaveCSS("outline-style", "none");
-    expect(await outerShadow(field)).toBe(false);
     await page.emulateMedia({ forcedColors: "active" });
     await expect(field).toHaveCSS("outline-style", "solid");
     await page.emulateMedia({ forcedColors: "none" });
@@ -322,7 +370,7 @@ test("fields share one focus edge, with a solid high-contrast alternative", asyn
   await page.keyboard.press("Enter");
   await page.keyboard.press("ArrowDown");
   const popup = page.locator('[data-slot="select-content"]');
-  await expectRounded(popup, "2.66667px");
+  await expectRounded(popup, "4px");
   await expect(popup).toHaveCSS("transition-duration", "0.18s, 0.18s");
   const row = popup.locator("[data-highlighted]");
   await expect(row).toHaveCSS("outline-style", "none");
@@ -331,7 +379,7 @@ test("fields share one focus edge, with a solid high-contrast alternative", asyn
   await expect(row).toHaveCSS("outline-style", "solid");
 });
 
-test("hovered options and menu rows use only the neutral background", async ({ page }) => {
+test("hovered options and menu rows darken without using the lead", async ({ page }) => {
   for (const [slug, trigger, label] of [
     ["combobox", "Show options", "Oslo"],
     ["select", "Departure port", "Oslo"],
@@ -341,60 +389,62 @@ test("hovered options and menu rows use only the neutral background", async ({ p
     await page
       .locator("article")
       .getByRole(slug === "select" ? "combobox" : "button", { name: trigger })
+      .first()
       .click();
-    const item = page.locator(".rush-row").filter({ hasText: label });
+    const menu = slug === "dropdown-menu";
+    const item = page.locator(menu ? ".rush-row" : ".rush-option").filter({ hasText: label });
+    const tile = menu ? item : item.locator(".rush-option-body");
+    const rest = await background(tile);
     await item.hover();
     await expect(item).toHaveAttribute("data-highlighted", "");
     for (const colorScheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme });
       await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
-      await expect(item).toHaveCSS(
-        "background-color",
-        colorScheme === "light" ? "rgb(221, 225, 217)" : "rgb(47, 53, 61)",
-      );
-      await expect(item).toHaveCSS("box-shadow", "none");
+      expect(await background(tile)).not.toBe(rest);
+      expect(await background(tile)).not.toBe(await token(page, "lead"));
+      if (menu) await expect(tile).toHaveCSS("background-color", await token(page, "hover"));
+      await expect(tile).toHaveCSS("box-shadow", "none");
       await expect(item).toHaveCSS("outline-style", "none");
     }
   }
 });
 
-function contrast(first: string, second: string) {
-  function luminance(color: string) {
-    const [r, g, b] = (color.match(/\d+/g) ?? []).map((n) => {
-      const v = Number(n) / 255;
-      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-    });
-    return r * 0.2126 + g * 0.7152 + b * 0.0722;
-  }
-  const a = luminance(first);
-  const b = luminance(second);
-  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-}
+test("a combobox's button has its own name beside the field's", async ({ page }) => {
+  await page.goto("/docs/v0/components/combobox");
+  const field = page.locator('article [data-slot="field"]').first();
+  await expect(field.getByRole("combobox", { name: "Destination" })).toHaveCount(1);
+  await expect(field.getByRole("button")).toHaveAccessibleName("Show options");
+});
 
-test("the off track stays neutral and distinct from Blue and Teal", async ({ page }) => {
+test("a switch reads as on or off without its colour in every theme", async ({ page }) => {
   await page.goto("/docs/v0/theming");
   const control = page.getByRole("switch", { name: "Available offline" });
-  const colours = () =>
-    control.evaluate((el) => [
-      getComputedStyle(el).backgroundColor,
-      getComputedStyle(el.querySelector('[data-slot="switch-thumb"]') as HTMLElement)
-        .backgroundColor,
-    ]);
-  for (const theme of ["Light", "Dark"]) {
-    await page.getByRole("button", { name: theme, exact: true }).click();
-    const offTracks = new Set<string>();
-    for (const accent of ["Blue", "Teal"]) {
-      await page.getByRole("button", { name: accent, exact: true }).click();
+  const thumb = control.locator('[data-slot="switch-thumb"]');
+  const dot = () =>
+    thumb.evaluate((el) => {
+      const style = getComputedStyle(el, "::after");
+      return { scale: style.scale, colour: style.backgroundColor };
+    });
+  for (const mode of ["Light", "Dark"]) {
+    await page.getByRole("button", { name: mode, exact: true }).click();
+    await expect(page.locator("html")).toHaveClass(new RegExp(mode.toLowerCase()));
+    for (const theme of ["Pine", "Ice"]) {
+      await page.locator(".controls").getByRole("button", { name: theme, exact: true }).click();
       await control.uncheck();
-      const [off, offThumb] = await colours();
-      offTracks.add(off);
+      await expect.poll(async () => (await dot()).scale).toBe("0");
+      await expect(thumb).toHaveCSS("background-color", await token(page, "input"));
+      const [off, ground] = await paint(page, [
+        await background(thumb),
+        await token(page, "background"),
+      ]);
+      expect(contrast(off, ground)).toBeGreaterThanOrEqual(3);
+      // On, the block moves to the far side and shows a dot that stands out from the lead.
       await control.check();
-      const [on, onThumb] = await colours();
-      expect(contrast(on, off)).toBeGreaterThanOrEqual(3);
-      expect(contrast(off, offThumb)).toBeGreaterThanOrEqual(3);
-      expect(contrast(on, onThumb)).toBeGreaterThanOrEqual(3);
+      await expect.poll(async () => (await dot()).scale).toBe("1");
+      await expect(thumb).toHaveCSS("background-color", await token(page, "lead"));
+      const [on, mark] = await paint(page, [await background(thumb), (await dot()).colour]);
+      expect(contrast(on, mark)).toBeGreaterThanOrEqual(4.5);
     }
-    expect(offTracks.size).toBe(1);
   }
 });
 
@@ -420,19 +470,21 @@ test("line tabs use a moving bar with no shadow around the label", async ({ page
   await expect(outbound).toHaveCSS("outline-style", "solid");
 });
 
-test("input borders have 3:1 contrast against their surface in both themes", async ({ page }) => {
+test("a field's lower edge has 3:1 contrast against its tile and the page", async ({ page }) => {
   await page.goto("/docs/v0/theming");
-  const field = page.locator("#workspace");
+  const field = page.locator(".studio-preview").getByRole("textbox");
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
     await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
-    await expect(field).toHaveCSS("border-top-width", "1px");
-    const [border, surface] = await field.evaluate((el) => {
-      const style = getComputedStyle(el);
-      return [style.borderTopColor, style.backgroundColor];
-    });
-    const ratio = contrast(border, surface);
-    expect(ratio).toBeGreaterThanOrEqual(3);
+    const edge = await token(page, "input");
+    await expect(field).toHaveCSS("box-shadow", `${edge} 0px -2px 0px 0px inset`);
+    const [line, tile, ground] = await paint(page, [
+      edge,
+      await token(page, "muted"),
+      await token(page, "background"),
+    ]);
+    expect(contrast(line, tile)).toBeGreaterThanOrEqual(3);
+    expect(contrast(line, ground)).toBeGreaterThanOrEqual(3);
   }
 });
 
@@ -448,7 +500,7 @@ test("enlarged text reflows the workspace and keeps tab navigation aligned", asy
     );
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const overflow = await page
-      .locator(".swatches button, .segments button, .bar, .studio-preview form")
+      .locator(".shades button, .segments button, .bar, .studio-preview form")
       .evaluateAll((els) =>
         els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent),
       );
@@ -575,16 +627,6 @@ test("the state stroke travels to the newly current item", async ({ page }) => {
   expect(await glides(page)).not.toContain("1");
 });
 
-test("theme segments glide, but a restored setting does not", async ({ page }) => {
-  await recordGlides(page);
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/docs/v0/theming");
-  await page.waitForTimeout(300);
-  expect(await glides(page)).toEqual([]);
-  await page.getByRole("button", { name: "Pill" }).click();
-  await expect.poll(() => glides(page)).toContain("Pill");
-});
-
 test("the sidebar stroke travels to the next page", async ({ page }) => {
   await recordGlides(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -608,14 +650,14 @@ test("a skeleton waits with one faint stroke instead of pulsing", async ({ page 
   );
 });
 
-test("the radio dot travels to the newly checked radio as a stroke", async ({ page }) => {
+test("the radio fill travels to the newly checked radio", async ({ page }) => {
   await recordGlides(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/docs/v0/components/radio-group");
   const group = page.getByRole("radiogroup", { name: "Delivery schedule" });
   await group.getByRole("radio", { name: "Monthly" }).click();
   await expect.poll(() => glides(page)).toContain("radio Monthly");
-  // Arrow keys check the next radio, and the dot follows the same way.
+  // Arrow keys check the next radio, and the fill follows the same way.
   await page.keyboard.press("ArrowUp");
   await expect(group.getByRole("radio", { name: "Weekly" })).toBeChecked();
   await expect.poll(() => glides(page)).toContain("radio Weekly");
@@ -669,12 +711,13 @@ test("progress draws one stroke along a hairline", async ({ page }) => {
     "background-color",
     "rgba(0, 0, 0, 0)",
   );
-  await expect(bar.locator('[data-slot="progress-indicator"]')).toHaveCSS("background-color", blue);
+  await expect(bar.locator('[data-slot="progress-indicator"]')).toHaveCSS(
+    "background-color",
+    await token(page, "signal"),
+  );
 });
 
-test("checked menu items and selected options carry the leading stroke, not a check", async ({
-  page,
-}) => {
+test("checked menu items carry the leading stroke, not a check", async ({ page }) => {
   await recordGlides(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const stroke = (item: import("@playwright/test").Locator) =>
@@ -697,56 +740,16 @@ test("checked menu items and selected options carry the leading stroke, not a ch
   await expect(satellite).toHaveAttribute("aria-checked", "true");
   await expect.poll(() => stroke(satellite)).toBe("1");
   await expect.poll(() => glides(page)).toContain("Satellite");
-  await page.keyboard.press("Escape");
-  await page.goto("/docs/v0/components/select");
-  await page.getByRole("combobox").first().click();
-  const selected = page.locator('[data-slot="select-item"][data-selected]');
-  await expect(selected).toHaveCount(1);
-  await expect.poll(() => stroke(selected)).toBe("1");
-  await expect(selected.locator("svg")).toHaveCount(0);
 });
 
-test("a checked radio etches its ring, and the ring takes the ink on keyboard focus", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/docs/v0/components/radio-group");
-  const group = page.getByRole("radiogroup", { name: "Delivery schedule" });
-  const weekly = group.getByRole("radio", { name: "Weekly" });
-  const monthly = group.getByRole("radio", { name: "Monthly" });
-  const ring = (radio: import("@playwright/test").Locator) =>
-    radio.locator(".rush-radio-ring circle");
-  await expect(weekly).toBeChecked();
-  await expect(ring(weekly)).toHaveCSS("stroke-dashoffset", "0px");
-  await expect(ring(weekly)).toHaveCSS("stroke", blue);
-  await expect(ring(weekly)).toHaveCSS("stroke-width", "2px");
-  await expect(ring(monthly)).toHaveCSS("stroke-dashoffset", "1px");
-  await expect(weekly.locator("svg")).toHaveCSS("transition-property", "stroke-dashoffset");
-  await monthly.click();
-  await expect(ring(monthly)).toHaveCSS("stroke-dashoffset", "0px");
-  await expect(ring(weekly)).toHaveCSS("stroke-dashoffset", "1px");
-  // Keyboard focus never uses the accent: the checked ring turns ink.
-  await page.keyboard.press("ArrowUp");
-  await expect(weekly).toBeChecked();
-  await expect(weekly).toBeFocused();
-  await expect(ring(weekly)).not.toHaveCSS("stroke", blue);
-  await expect(weekly.locator('[data-slot="radio-group-indicator"]')).toHaveCSS(
-    "background-color",
-    blue,
-  );
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(weekly.locator("svg")).toHaveCSS("transition-duration", "0s");
-});
-
-test("in forced colours the radio ring and dot share the highlight colour", async ({ page }) => {
+test("in forced colours a checked radio's dot stands out from its fill", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/docs/v0/components/radio-group");
   const weekly = page.getByRole("radio", { name: "Weekly" });
-  const stroke = await weekly
-    .locator(".rush-radio-ring circle")
-    .evaluate((circle) => getComputedStyle(circle).stroke);
-  await expect(weekly.locator('[data-slot="radio-group-indicator"]')).toHaveCSS(
-    "background-color",
-    stroke,
-  );
+  await expect(weekly).toBeChecked();
+  const [fill, dot] = await paint(page, [
+    await background(weekly.locator('[data-slot="radio-group-indicator"]')),
+    await background(weekly.locator(".rush-radio-dot")),
+  ]);
+  expect(contrast(fill, dot)).toBeGreaterThanOrEqual(3);
 });

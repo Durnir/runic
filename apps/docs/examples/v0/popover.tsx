@@ -13,7 +13,7 @@ import {
 export default function Example() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>Fare details</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="secondary" />}>Fare details</PopoverTrigger>
       <PopoverContent className="p-4">
         <PopoverHeader>
           <PopoverTitle>Flexible fare</PopoverTitle>

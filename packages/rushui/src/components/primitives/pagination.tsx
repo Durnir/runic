@@ -41,7 +41,7 @@ type PaginationLinkProps = {
 } & Pick<ButtonProps, "size"> &
   React.ComponentProps<"a">;
 
-function PaginationLink({ className, isActive, size = "icon", ...props }: PaginationLinkProps) {
+function PaginationLink({ className, isActive, size = "icon-sm", ...props }: PaginationLinkProps) {
   return (
     <a
       data-slot="pagination-link"
@@ -67,8 +67,8 @@ function PaginationPrevious({
 }) {
   return (
     <PaginationLink
-      size="md"
-      className={cn("max-sm:size-8 max-sm:p-0 pointer-coarse:max-sm:size-11", className)}
+      size="sm"
+      className={cn("max-sm:size-9 max-sm:p-0 pointer-coarse:max-sm:size-11", className)}
       {...props}
     >
       <IconChevronLeft aria-hidden="true" className="rtl:rotate-180" />
@@ -87,8 +87,8 @@ function PaginationNext({
 }) {
   return (
     <PaginationLink
-      size="md"
-      className={cn("max-sm:size-8 max-sm:p-0 pointer-coarse:max-sm:size-11", className)}
+      size="sm"
+      className={cn("max-sm:size-9 max-sm:p-0 pointer-coarse:max-sm:size-11", className)}
       {...props}
     >
       <span className="max-sm:sr-only">{text}</span>
@@ -102,7 +102,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
     <span
       aria-hidden
       data-slot="pagination-ellipsis"
-      className={cn("flex size-8 items-center justify-center text-rush-secondary", className)}
+      className={cn("flex size-9 items-center justify-center text-rush-secondary", className)}
       {...props}
     >
       <IconDots aria-hidden="true" className="size-4" />

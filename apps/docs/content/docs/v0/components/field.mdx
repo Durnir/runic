@@ -1,0 +1,62 @@
+---
+title: Field
+description: Put a label, a hint and an error around one form control.
+group: Forms
+---
+
+import Example from "@/examples/v0/input";
+import Invalid from "@/examples/v0/input-invalid";
+import Lead from "@/examples/v0/input-lead";
+import Choice from "@/examples/v0/select";
+
+## Preview
+
+<ExamplePreview name="input">
+  <Example />
+</ExamplePreview>
+
+## Usage
+
+<Import module="field" />
+
+Wrap one `Input`, `Textarea`, `Select` or `Combobox` in a `Field` and give it a `label`. The label sits inside the tile above the value and stays there while people type. `Field` connects the label, hint and error to the control, so you don’t write any `id`s.
+
+## Examples
+
+### Lead tile
+
+Set `lead` to a short value or an icon, such as a unit or the characters left. The tile fills with the lead colour while the field is in use.
+
+<ExamplePreview name="input-lead">
+  <Lead />
+</ExamplePreview>
+
+### Around a select
+
+`Select` and `Combobox` bring their own lead tile with the arrow, so leave `lead` out.
+
+<ExamplePreview name="select">
+  <Choice />
+</ExamplePreview>
+
+### Error
+
+Pass a message to `error` to mark the control as invalid and show the message with an icon under the field. Pass nothing when the value is fine. The hint stays visible next to the error.
+
+<ExamplePreview name="input-invalid">
+  <Invalid />
+</ExamplePreview>
+
+## API reference
+
+<ApiReference module="field" />
+
+## Accessibility
+
+The label names the control, and screen readers read the hint and the error after it. Write errors that say what to fix, such as “Enter a 5-digit postcode”. Use `RadioGroup` or a `fieldset` with a `legend` for a set of choices, because `Field` names one control.
+
+## Related
+
+- [Input](/docs/v0/components/input) and [Textarea](/docs/v0/components/textarea) for text.
+- [Select](/docs/v0/components/select) and [Combobox](/docs/v0/components/combobox) for a value from a list.
+- [Label](/docs/v0/components/label) for a checkbox, radio or switch, or a label outside the field.

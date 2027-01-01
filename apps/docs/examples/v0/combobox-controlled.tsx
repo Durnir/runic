@@ -7,7 +7,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-  Label,
+  Field,
 } from "@durnir/rushui";
 import { useState } from "react";
 
@@ -26,10 +26,13 @@ const stations = [
 export default function Example() {
   const [station, setStation] = useState<string | null>("Myrdal");
   return (
-    <div className="grid w-full max-w-xs gap-2">
-      <Label htmlFor="get-off">Get off at</Label>
+    <Field
+      label="Get off at"
+      description={station ? `Bergen to ${station}` : "Choose where you get off."}
+      className="w-full max-w-xs"
+    >
       <Combobox items={stations} value={station} onValueChange={setStation} name="to">
-        <ComboboxInput id="get-off" triggerLabel="Show stations" placeholder="Find a station…" />
+        <ComboboxInput triggerLabel="Show stations" placeholder="Find a station…" />
         <ComboboxContent>
           <ComboboxEmpty>No stations on this line match.</ComboboxEmpty>
           <ComboboxList>
@@ -41,9 +44,6 @@ export default function Example() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <p className="text-sm text-rush-secondary">
-        {station ? `Bergen to ${station}` : "Choose where you get off."}
-      </p>
-    </div>
+    </Field>
   );
 }

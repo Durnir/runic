@@ -8,7 +8,7 @@ export default function Example() {
       variant="empty"
       className="w-full max-w-sm"
       action={
-        <Button size="sm" variant="outline">
+        <Button size="sm" variant="secondary">
           Browse timetables
         </Button>
       }

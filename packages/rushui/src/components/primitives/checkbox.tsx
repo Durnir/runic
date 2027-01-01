@@ -9,7 +9,7 @@ export function Checkbox({ className, ...props }: Primitive.Root.Props) {
     <Primitive.Root
       data-slot="checkbox"
       className={cn(
-        "rush-control rush-checkbox peer relative inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-rush-sm border border-rush-secondary text-rush-background after:absolute after:-inset-[6px] pointer-coarse:after:-inset-[14px] data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-rush-destructive data-checked:border-rush-signal data-checked:bg-rush-signal data-indeterminate:bg-rush-signal data-indeterminate:border-rush-signal",
+        "rush-control rush-checkbox peer relative inline-grid shrink-0 cursor-pointer place-items-center after:absolute after:-inset-y-1 after:inset-x-0 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
       {...props}
@@ -19,7 +19,13 @@ export function Checkbox({ className, ...props }: Primitive.Root.Props) {
         data-slot="checkbox-indicator"
         className="grid place-content-center"
       >
-        <CheckMark etched indeterminate={props.indeterminate} />
+        <CheckMark
+          etched
+          indeterminate={props.indeterminate}
+          width="22"
+          height="22"
+          strokeWidth={2.25}
+        />
       </Primitive.Indicator>
     </Primitive.Root>
   );

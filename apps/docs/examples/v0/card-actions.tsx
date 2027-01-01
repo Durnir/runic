@@ -28,7 +28,7 @@ export default function Example() {
         ))}
       </dl>
       <div className="flex justify-end gap-2 border-t border-rush-border p-4">
-        <Button size="sm" variant="outline">
+        <Button size="sm" variant="secondary">
           Change seat
         </Button>
         <Button size="sm">Show ticket</Button>

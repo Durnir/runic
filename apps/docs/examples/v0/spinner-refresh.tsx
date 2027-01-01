@@ -27,7 +27,7 @@ export default function Example() {
         <h3 className="font-medium">From Strömkajen</h3>
         <Button
           size="sm"
-          variant="outline"
+          variant="secondary"
           disabled={loading}
           focusableWhenDisabled
           onClick={() => setLoading(true)}

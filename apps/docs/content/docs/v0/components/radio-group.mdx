@@ -18,13 +18,13 @@ import Horizontal from "@/examples/v0/radio-group-horizontal";
 
 <Import module="radio-group" />
 
-Put the form field `name` and `defaultValue` on `RadioGroup`, or pair `value` with `onValueChange`. Give each `RadioGroupItem` a unique `value` and wrap it with its text in a `Label`.
+Put the form field `name` and `defaultValue` on `RadioGroup`, or pair `value` with `onValueChange`. Give each `RadioGroupOption` a unique `value` and its text. An option is a full-width row, and the whole row is the click target. For radios in a line or in your own layout, wrap a `RadioGroupItem` and its text in a `Label`.
 
 ## Examples
 
 ### Descriptions and disabled options
 
-Put a description under each label and point the radio’s `aria-describedby` at it. A `disabled` radio keeps its description to say why it can’t be chosen, and the arrow keys skip it.
+Set `description` for a line under the name and `detail` for a short value at the end, such as a price. Screen readers read both after the name. A `disabled` option keeps its description to say why it can’t be chosen, and the arrow keys skip it.
 
 <ExamplePreview name="radio-group-description">
   <Description />
@@ -55,7 +55,7 @@ For a few short options, set the radios in a row. `render={<fieldset />}` render
 
 ## Accessibility
 
-Name the group with `aria-labelledby` pointing at visible text, and label every radio. The whole label is a click target, and on touch screens the radio’s own hit area grows to 44px. Never use colour alone to show an error: put the message in text and connect it with `aria-describedby`.
+Name the group with `aria-labelledby` pointing at visible text, and label every radio. `RadioGroupOption` does this for you. Never use colour alone to show an error: put the message in text and connect it with `aria-describedby`.
 
 ## Related
 

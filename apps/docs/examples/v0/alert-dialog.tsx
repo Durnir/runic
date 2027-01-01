@@ -17,7 +17,7 @@ import { useState } from "react";
 export default function Example() {
   const [archived, setArchived] = useState(false);
   return archived ? (
-    <Button variant="outline" onClick={() => setArchived(false)}>
+    <Button variant="secondary" onClick={() => setArchived(false)}>
       Restore route
     </Button>
   ) : (

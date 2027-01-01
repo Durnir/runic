@@ -1,4 +1,5 @@
+/** A field tile: the plain fill, the lower edge and the focus ring. */
 export const field =
-  "rush-control rush-input min-w-0 rounded-rush border bg-rush-surface font-rush text-rush-ink pointer-coarse:min-h-11 disabled:cursor-not-allowed disabled:bg-rush-muted disabled:opacity-50 aria-invalid:border-rush-destructive";
+  "rush-control rush-input min-w-0 font-rush text-rush-ink disabled:cursor-not-allowed disabled:opacity-50";
 
-export const textField = `${field} min-h-8 w-full px-2.5 py-1 text-base placeholder:text-rush-secondary md:text-sm`;
+export const textField = `${field} rush-text w-full placeholder:text-rush-secondary`;

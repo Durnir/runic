@@ -28,7 +28,7 @@ export default function Example() {
       <AlertDialog>
         {cancelled ? (
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => {
               setCancelled(false);
               summary.current?.focus();

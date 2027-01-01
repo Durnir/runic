@@ -4,7 +4,7 @@ import {
   Button,
   Label,
   RadioGroup,
-  RadioGroupItem,
+  RadioGroupOption,
   Sheet,
   SheetClose,
   SheetContent,
@@ -45,7 +45,7 @@ export default function Example() {
   return (
     <div className="grid justify-items-center gap-3">
       <Sheet>
-        <SheetTrigger render={<Button variant="outline" />}>
+        <SheetTrigger render={<Button variant="secondary" />}>
           {active ? `Filter sailings (${active})` : "Filter sailings"}
         </SheetTrigger>
         <SheetContent>
@@ -62,10 +62,9 @@ export default function Example() {
               </span>
               <RadioGroup aria-labelledby={label} value={time} onValueChange={setTime}>
                 {times.map((option) => (
-                  <Label key={option.value}>
-                    <RadioGroupItem value={option.value} />
+                  <RadioGroupOption key={option.value} value={option.value}>
                     {option.label}
-                  </Label>
+                  </RadioGroupOption>
                 ))}
               </RadioGroup>
             </div>
@@ -82,7 +81,7 @@ export default function Example() {
           </div>
           <SheetFooter>
             <SheetClose render={<Button />}>Show sailings</SheetClose>
-            <Button variant="outline" onClick={reset}>
+            <Button variant="secondary" onClick={reset}>
               Reset filters
             </Button>
           </SheetFooter>

@@ -8,6 +8,7 @@ import Example from "@/examples/v0/input";
 import WithButton from "@/examples/v0/input-button";
 import Disabled from "@/examples/v0/input-disabled";
 import Invalid from "@/examples/v0/input-invalid";
+import Lead from "@/examples/v0/input-lead";
 
 ## Preview
 
@@ -19,13 +20,21 @@ import Invalid from "@/examples/v0/input-invalid";
 
 <Import module="input" />
 
-Pair every input with a visible `Label`, and set `type` and `autoComplete` so browsers offer the right keyboard and saved values. `Input` renders a native `input`, so `name`, `required` and `defaultValue` work as usual. Put a hint under the field and point `aria-describedby` at it.
+Put each input in a [Field](/docs/v0/components/field) with a `label`, and set `type` and `autoComplete` so browsers offer the right keyboard and saved values. `Input` renders a native `input`, so `name`, `required` and `defaultValue` work as usual. On its own, name it with a `Label` whose `htmlFor` matches the input’s `id`.
 
 ## Examples
 
+### Lead tile
+
+Set `lead` on the `Field` for a unit or an icon beside the value.
+
+<ExamplePreview name="input-lead">
+  <Lead />
+</ExamplePreview>
+
 ### Error message
 
-Set `aria-invalid` to draw the border in the error colour, and say what to fix in text under the field. Point `aria-describedby` at the message so it is read with the field. The icon and the words carry the error, not the colour.
+Pass `error` to the `Field` with what to fix. It marks the input as invalid and shows the message under it. The icon and the words carry the error, not the colour. Without a `Field`, set `aria-invalid` and point `aria-describedby` at your message.
 
 <ExamplePreview name="input-invalid">
   <Invalid />
@@ -41,7 +50,7 @@ A `readOnly` field can still be focused, selected and copied, and its value subm
 
 ### With a button
 
-Put the field and a submit button in a row inside a form. They share a height, so they line up, and pressing Enter in the field submits the form too.
+Put the field and a submit button in a row inside a form, with `--rush-gap` between them so they read as one control. Pressing Enter in the field submits the form too.
 
 <ExamplePreview name="input-button">
   <WithButton />
@@ -62,10 +71,11 @@ Put the field and a submit button in a row inside a form. They share a height, s
 
 ## Accessibility
 
-Keep the label visible: a placeholder disappears as soon as someone types, so it can’t stand in for one. Connect hints and errors with `aria-describedby`, and never show an error by colour alone. Use `type` or `inputMode` to bring up the right keyboard on phones. Fields grow to a 44px height on touch screens.
+Keep the label visible: a placeholder disappears as soon as someone types, so it can’t stand in for one. `Field` connects the hint and the error to the input. Never show an error by colour alone. Use `type` or `inputMode` to bring up the right keyboard on phones.
 
 ## Related
 
+- [Field](/docs/v0/components/field) for the label, hint and error around an input.
 - [Textarea](/docs/v0/components/textarea) for answers longer than one line.
 - [Select](/docs/v0/components/select) when the answer comes from a fixed list.
 - [Combobox](/docs/v0/components/combobox) when typing should filter a list of suggestions.

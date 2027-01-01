@@ -22,7 +22,7 @@ export default function Example() {
         <span className="text-sm">Bergen to Oslo, Saturday 07:15</span>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={<Button variant="outline" size="icon" aria-label="Booking actions" />}
+            render={<Button variant="secondary" size="icon" aria-label="Booking actions" />}
           >
             <IconDots aria-hidden="true" />
           </DropdownMenuTrigger>

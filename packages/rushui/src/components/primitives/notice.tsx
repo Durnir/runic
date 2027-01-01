@@ -30,7 +30,7 @@ const ICONS = { tip: IconInfoCircle, warning: IconAlertTriangle, error: IconAler
 
 type NoticeProps = ComponentProps<"div"> &
   VariantProps<typeof noticeVariants> & {
-    /** On the right: a link or button that resolves the notice. */
+    /** At the end, or under the text on narrow screens: a link or button that resolves the notice. */
     action?: ReactNode;
   };
 
@@ -39,12 +39,20 @@ type NoticeProps = ComponentProps<"div"> &
  * `role="alert"`; a tip or warning that appears after an action takes `role="status"`.
  */
 export function Notice({ variant = "tip", action, className, children, ...props }: NoticeProps) {
-  const Icon = variant === "empty" ? null : ICONS[variant ?? "tip"];
+  const empty = variant === "empty";
+  const Icon = empty ? null : ICONS[variant ?? "tip"];
   return (
     <div data-slot="notice" className={cn(noticeVariants({ variant }), className)} {...props}>
       {Icon && <Icon aria-hidden />}
-      <div className="min-w-0 flex-1">{children}</div>
-      {action && <div className="shrink-0 self-center">{action}</div>}
+      {/* The action drops under the text when the two no longer fit side by side. */}
+      <div
+        className={
+          empty ? "contents" : "flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2"
+        }
+      >
+        <div className={empty ? "min-w-0" : "min-w-0 flex-1 basis-40"}>{children}</div>
+        {action && <div className="shrink-0">{action}</div>}
+      </div>
     </div>
   );
 }

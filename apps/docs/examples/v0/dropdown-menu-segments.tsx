@@ -21,7 +21,7 @@ export default function Example() {
   return (
     <div className="grid justify-items-center gap-3">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>
+        <DropdownMenuTrigger render={<Button variant="secondary" />}>
           Timetable view
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-60">

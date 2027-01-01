@@ -22,7 +22,7 @@ export default function Example() {
               <TooltipTrigger
                 render={
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     size="icon"
                     aria-label={label}
                     onClick={() => setZoom(Math.min(14, Math.max(6, zoom + step)))}

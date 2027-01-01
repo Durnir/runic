@@ -50,7 +50,7 @@ export default function Example() {
         </SlotGroup>
       </SlotGrid>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" variant="outline" size="sm">
+        <Button type="submit" variant="secondary" size="sm">
           Move selected to waiting
         </Button>
         <span role="status" className="text-xs text-rush-secondary">

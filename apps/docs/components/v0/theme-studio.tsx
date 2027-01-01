@@ -3,6 +3,7 @@ import {
   Button,
   Card,
   Checkbox,
+  Field,
   Input,
   Label,
   Slider,
@@ -11,10 +12,8 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  useStrokeGlide,
 } from "@durnir/rushui";
 import {
-  IconCheck,
   IconCode,
   IconDeviceDesktop,
   IconEye,
@@ -27,7 +26,8 @@ import {
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
-import { accents, corners, defaults, useAppearance } from "../appearance";
+import { corners, defaults, useAppearance } from "../appearance";
+import { ColourChoices } from "../colour-picker";
 import { CopyCode } from "./demo";
 
 function label(name: string) {
@@ -38,9 +38,11 @@ const tokens = [
   "background",
   "surface",
   "ink",
+  "lead",
+  "on-lead",
+  "signal",
   "primary",
   "foreground",
-  "signal",
   "muted",
   "secondary",
   "border",
@@ -50,7 +52,28 @@ const tokens = [
   "success",
   "warning",
   "destructive",
+  "on-destructive",
 ];
+/** Tokens are mixed from the theme's two colours, so paint each to read its value. */
+function reader() {
+  const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const probe = document.createElement("span");
+  probe.hidden = true;
+  document.body.append(probe);
+  return {
+    read(name: string) {
+      if (!context) return "";
+      probe.style.color = `var(--rush-${name})`;
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = getComputedStyle(probe).color;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+      return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+    },
+    done: () => probe.remove(),
+  };
+}
+
 export function TokenTable() {
   const { settings } = useAppearance();
   const { resolvedTheme } = useTheme();
@@ -58,14 +81,15 @@ export function TokenTable() {
   useEffect(() => {
     const root = document.documentElement;
     function read() {
-      const styles = getComputedStyle(root);
-      set(tokens.map((name) => styles.getPropertyValue(`--rush-${name}`).trim()));
+      const { read: paint, done } = reader();
+      set(tokens.map(paint));
+      done();
     }
     read();
     const observer = new MutationObserver(read);
     observer.observe(root, {
       attributes: true,
-      attributeFilter: ["class", "data-rush-accent", "data-rush-buttons", "data-rush-corners"],
+      attributeFilter: ["class", "style", "data-rush-theme"],
     });
     return () => observer.disconnect();
   }, []);
@@ -74,7 +98,8 @@ export function TokenTable() {
       <div className="panel-title">
         <h2>Colour tokens</h2>
         <span className="micro">
-          {settings.accent} / {values.length ? resolvedTheme : "system"}
+          {settings.theme === "own" ? "your own" : settings.theme.replace("-", " ")} /{" "}
+          {values.length ? resolvedTheme : "system"}
         </span>
       </div>
       <dl>
@@ -108,7 +133,6 @@ const initialWorkspace = {
 
 export function ThemeStudio() {
   const { settings, update } = useAppearance();
-  const glide = useStrokeGlide("button");
   const { theme, setTheme } = useTheme();
   const [ready, mount] = useState(false);
   useEffect(() => mount(true), []);
@@ -132,7 +156,11 @@ export function ThemeStudio() {
     tell("");
   }
   const [note, tell] = useState("");
-  const snippet = `<html${ready && theme === "dark" ? '\n  class="dark"' : ""}\n  data-rush-accent="${settings.accent}"\n  data-rush-buttons="${settings.buttons}"\n  data-rush-corners="${settings.corners}"\n>`;
+  const own =
+    settings.theme === "own"
+      ? `/* After the RushUI import */\n[data-rush-theme="own"] {\n  --rush-theme-ink: ${settings.ink};\n  --rush-theme-lead: ${settings.lead};\n}\n\n`
+      : "";
+  const snippet = `${own}<html${ready && theme === "dark" ? '\n  class="dark"' : ""}\n  data-rush-theme="${settings.theme}"\n  data-rush-corners="${settings.corners}"\n>`;
   return (
     <>
       <div className="studio">
@@ -153,7 +181,7 @@ export function ThemeStudio() {
           </div>
           <fieldset>
             <legend>Mode</legend>
-            <div ref={glide} className="segments">
+            <div className="segments">
               {modes.map(([mode, Icon]) => (
                 <button
                   className="rush-control"
@@ -168,26 +196,10 @@ export function ThemeStudio() {
               ))}
             </div>
           </fieldset>
-          <AccentChoices />
-          <fieldset>
-            <legend>Primary buttons</legend>
-            <div ref={glide} className="segments">
-              {(["ink", "accent"] as const).map((style) => (
-                <button
-                  className="rush-control"
-                  type="button"
-                  key={style}
-                  aria-pressed={settings.buttons === style}
-                  onClick={() => update({ ...settings, buttons: style })}
-                >
-                  {label(style)}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+          <ColourChoices />
           <fieldset>
             <legend>Corners</legend>
-            <div ref={glide} className="segments">
+            <div className="segments">
               {corners.map((shape) => (
                 <button
                   className="rush-control"
@@ -227,8 +239,10 @@ export function ThemeStudio() {
           {code ? (
             <div className="snippet">
               <p>
-                Set these attributes on your root element. Use the <code>dark</code> class for dark
-                mode.
+                {own
+                  ? "Add the pair to your stylesheet and set these attributes on your root element."
+                  : "Set these attributes on your root element."}{" "}
+                Use the <code>dark</code> class for dark mode.
               </p>
               <pre>
                 <code>{snippet}</code>
@@ -264,17 +278,15 @@ export function ThemeStudio() {
                   </TabsTrigger>
                 </TabsList>
                 <TabsContent value="workspace" className="grid content-start gap-3">
-                  <div className="grid gap-2">
-                    <label htmlFor="workspace">Workspace name</label>
+                  <Field label="Workspace name" lead={40 - draft.name.length}>
                     <Input
-                      id="workspace"
                       name="workspace"
                       autoComplete="off"
                       value={draft.name}
                       onChange={(event) => change({ name: event.target.value })}
-                      maxLength={70}
+                      maxLength={40}
                     />
-                  </div>
+                  </Field>
                   <Label className="setting-row">
                     Available offline
                     <Switch
@@ -285,7 +297,7 @@ export function ThemeStudio() {
                   <div className="grid gap-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span id="storage-label">Local storage limit</span>
-                      <span className="font-rush-mono text-xs tabular-nums whitespace-nowrap">
+                      <span className="text-sm font-semibold tabular-nums whitespace-nowrap">
                         {draft.storage} GB
                       </span>
                     </div>
@@ -330,7 +342,7 @@ export function ThemeStudio() {
                 </Button>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => {
                     edit(saved);
                     tell("Changes discarded.");
@@ -352,33 +364,10 @@ export function ThemeStudio() {
   );
 }
 
-function AccentChoices() {
-  const { settings, update } = useAppearance();
-  return (
-    <fieldset>
-      <legend>Accent colour</legend>
-      <div className="swatches">
-        {accents.map((accent) => (
-          <button
-            className="rush-control"
-            type="button"
-            key={accent}
-            data-rush-accent={accent}
-            aria-pressed={settings.accent === accent}
-            onClick={() => update({ ...settings, accent })}
-          >
-            <span>{settings.accent === accent && <IconCheck aria-hidden="true" size={16} />}</span>
-            {label(accent)}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-export function AccentPicker() {
+export function ColourCard() {
   return (
     <Card className="quick">
-      <AccentChoices />
+      <ColourChoices />
       <Link href="/docs/v0/theming">Customise the theme</Link>
     </Card>
   );

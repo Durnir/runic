@@ -32,7 +32,9 @@ export default function Example() {
             {actions.map(({ label, icon: Icon, run }) => (
               <Tooltip key={label}>
                 <TooltipTrigger
-                  render={<Button variant="outline" size="icon" aria-label={label} onClick={run} />}
+                  render={
+                    <Button variant="secondary" size="icon" aria-label={label} onClick={run} />
+                  }
                 >
                   <Icon aria-hidden="true" />
                 </TooltipTrigger>

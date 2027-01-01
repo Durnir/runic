@@ -21,7 +21,7 @@ const allowance = [
 export default function Example() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Baggage allowance</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Baggage allowance</DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Baggage allowance</DialogTitle>

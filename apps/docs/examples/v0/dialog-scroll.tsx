@@ -60,7 +60,7 @@ export default function Example() {
   const popup = useRef<HTMLDivElement>(null);
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>Read ticket terms</DialogTrigger>
+      <DialogTrigger render={<Button variant="secondary" />}>Read ticket terms</DialogTrigger>
       {/* Start on the dialog itself, so the reader begins at the top instead of at the button. */}
       <DialogContent ref={popup} initialFocus={popup}>
         <DialogHeader>

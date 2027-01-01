@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { AxeBuilder } from "@axe-core/playwright";
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { token } from "./colour";
 
 test("opens the current major and keeps search and links within it", async ({ page }) => {
   await page.goto("/docs");
@@ -32,6 +33,19 @@ test("mobile navigation and theme", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Theming");
   await page.getByRole("button", { name: "Toggle theme" }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
+  // The colours live in the drawer here, since the header has no room for them.
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  const drawer = page.getByRole("dialog", { name: "Navigation" });
+  // The three choices share the row evenly.
+  const widths = await drawer
+    .getByRole("group", { name: "Colour" })
+    .getByRole("button")
+    .evaluateAll((buttons) => buttons.map((button) => Math.round(button.clientWidth)));
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+  expect(Math.min(...widths)).toBeGreaterThan(70);
+  await drawer.getByRole("button", { name: "Ice", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-rush-theme", "ice");
+  await drawer.getByRole("button", { name: "Close navigation" }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
@@ -78,35 +92,129 @@ test("reduced motion keeps the home scene usable", async ({ page }) => {
   );
 });
 
-test("accents stay independent of ink actions and persist across pages", async ({ page }) => {
+/** The two tiles of a main button: its label is the ink and its lead is the theme's colour. */
+const tiles = (page: Page, name: string) => {
+  const button = page.getByRole("button", { name, exact: true });
+  return {
+    label: button.locator('[data-slot="button-label"]'),
+    lead: button.locator('[data-slot="button-lead"]'),
+  };
+};
+
+test("the docs start in Pine, and a chosen theme follows the reader", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/docs/v0/theming");
-  const action = page.getByRole("button", { name: "Save changes" });
-  const link = page.getByRole("button", { name: "View code" });
-  const choose = async (name: string) => page.getByRole("button", { name, exact: true }).click();
-  await expect(action).toHaveCSS("background-color", "rgb(34, 39, 42)");
-  await expect(link).toHaveCSS("color", "rgb(36, 95, 134)");
-  await choose("Teal");
-  await expect(link).toHaveCSS("color", "rgb(22, 100, 110)");
-  await expect(action).toHaveCSS("background-color", "rgb(34, 39, 42)");
-  await choose("Accent");
-  await expect(action).toHaveCSS("background-color", "rgb(22, 100, 110)");
-  await choose("Dark");
-  await expect(action).toHaveCSS("background-color", "rgb(159, 216, 222)");
-  await choose("Code");
-  await expect(page.locator(".snippet pre")).toContainText('data-rush-accent="teal"');
-  await page.goto("/docs/v0/components/button");
-  await expect(page.getByRole("button", { name: "Primary" })).toHaveCSS(
-    "background-color",
-    "rgb(159, 216, 222)",
+  const html = page.locator("html");
+  const controls = page.locator(".controls");
+  const colour = controls.getByRole("group", { name: "Colour" });
+  const save = tiles(page, "Save changes");
+  await expect(html).toHaveAttribute("data-rush-theme", "pine");
+  await expect(colour.getByRole("button")).toHaveText(["Pine", "Ice", "Your own"]);
+  await expect(colour.getByRole("button", { name: "Pine" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
   );
+  await expect(save.label).toHaveCSS("background-color", "rgb(16, 33, 27)");
+  await expect(save.lead).toHaveCSS("background-color", "rgb(27, 106, 78)");
+
+  await colour.getByRole("button", { name: "Ice" }).click();
+  await expect(html).toHaveAttribute("data-rush-theme", "ice");
+  await expect(save.label).toHaveCSS("background-color", "rgb(15, 39, 51)");
+  await expect(save.lead).toHaveCSS("background-color", "rgb(159, 220, 242)");
+  await controls.getByRole("button", { name: "Clear shade" }).click();
+  await expect(save.lead).toHaveCSS("background-color", "rgb(120, 205, 236)");
+  await page.getByRole("button", { name: "Code", exact: true }).click();
+  await expect(page.locator(".snippet pre")).toContainText('data-rush-theme="ice-clear"');
+
+  await page.goto("/docs/v0/components/button");
+  await expect(tiles(page, "Primary").lead).toHaveCSS("background-color", "rgb(120, 205, 236)");
   await page.goto("/docs/v0/theming");
-  await choose("Reset");
-  await expect(action).toHaveCSS("background-color", "rgb(34, 39, 42)");
-  await expect(link).toHaveCSS("color", "rgb(36, 95, 134)");
+  await controls.getByRole("button", { name: "Reset" }).click();
+  await expect(html).toHaveAttribute("data-rush-theme", "pine");
+  await expect(save.lead).toHaveCSS("background-color", "rgb(27, 106, 78)");
+  // Dark mode lightens the lead and swaps the label to the light ink.
+  await controls.getByRole("button", { name: "Dark", exact: true }).click();
+  await expect(save.lead).toHaveCSS("background-color", "rgb(98, 196, 156)");
+  await expect(save.label).toHaveCSS("background-color", await token(page, "ink"));
   expect(errors).toEqual([]);
+});
+
+test("the header's colour menu works by pointer and keyboard on any page", async ({ page }) => {
+  await page.goto("/docs/v0/components/checkbox");
+  const html = page.locator("html");
+  const menu = page.locator("header").getByRole("button", { name: "Colours" });
+  const panel = page.locator(".palette-panel");
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await menu.click();
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await panel.getByRole("button", { name: "Ice", exact: true }).click();
+  await expect(html).toHaveAttribute("data-rush-theme", "ice");
+  await expect(panel).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(menu).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(panel.getByRole("button", { name: "Pine", exact: true })).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(html).toHaveAttribute("data-rush-theme", "pine");
+  await page.locator("h1").click();
+  await expect(panel).toBeHidden();
+});
+
+test("a pair of your own starts from the colours on screen and themes every page", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/docs/v0/theming");
+  const controls = page.locator(".controls");
+  await controls.getByRole("button", { name: "Ice", exact: true }).click();
+  await controls.getByRole("button", { name: "Your own" }).click();
+  const ink = controls.getByLabel("Ink");
+  const lead = controls.getByLabel("Lead");
+  await expect(ink).toHaveValue("#0f2733");
+  await expect(lead).toHaveValue("#9fdcf2");
+  await ink.fill("#1c1c1f");
+  await lead.fill("#ff7a1a");
+  await expect(controls.getByText(/^Text reads at 17\.\d to 1 on white\.$/)).toBeVisible();
+  await page.getByRole("button", { name: "Code", exact: true }).click();
+  await expect(page.locator(".snippet pre")).toContainText("--rush-theme-lead: #ff7a1a;");
+  await page.goto("/docs/v0/components/button");
+  const primary = tiles(page, "Primary");
+  await expect(primary.label).toHaveCSS("background-color", "rgb(28, 28, 31)");
+  await expect(primary.lead).toHaveCSS("background-color", "rgb(255, 122, 26)");
+  await page.goto("/docs/v0/theming");
+  await ink.fill("#8a8a8a");
+  await expect(controls.getByText(/light for body text.*Try a darker one/)).toBeVisible();
+  // A named theme drops the pair, and picking the pair again brings it back.
+  await controls.getByRole("button", { name: "Pine", exact: true }).click();
+  await expect(tiles(page, "Save changes").lead).toHaveCSS("background-color", "rgb(27, 106, 78)");
+  await controls.getByRole("button", { name: "Your own" }).click();
+  await expect(lead).toHaveValue("#ff7a1a");
+});
+
+test("a saved theme is set before the page's scripts run", async ({ page }) => {
+  const save = (value: string) =>
+    page.evaluate((saved) => localStorage.setItem("rushui-appearance", saved), value);
+  await page.goto("/docs/v0");
+  await save(JSON.stringify({ theme: "own", ink: "#1c1c1f", lead: "#ff7a1a", corners: "rounded" }));
+  await page.route("**/_next/static/**/*.js*", (route) => route.abort());
+  await page.goto("/docs/v0");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-rush-theme", "own");
+  await expect(html).toHaveAttribute("data-rush-corners", "rounded");
+  expect(await token(page, "lead")).toBe("rgb(255, 122, 26)");
+  await page.unrouteAll();
+  // Storage can hold anything. A retired or broken value falls back to Pine.
+  for (const value of ["{", "null", '{"theme":"moss","ink":"red","corners":"cut"}']) {
+    await save(value);
+    await page.goto("/docs/v0");
+    await expect(html).toHaveAttribute("data-rush-theme", "pine");
+    await expect(html).toHaveAttribute("data-rush-corners", "sharp");
+    expect(await token(page, "lead")).toBe("rgb(27, 106, 78)");
+  }
 });
 
 test("header controls float over a gradient blur instead of a bar", async ({ page }) => {
@@ -186,8 +294,8 @@ test("the light canvas matches the page all the way to the end", async ({ page }
       ),
     )
     .toBe(true);
-  await expect(page.locator("html")).toHaveCSS("background-color", "rgb(238, 240, 236)");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(238, 240, 236)");
+  await expect(page.locator("html")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 });
 
 test("code is set in Commit Mono", async ({ page }) => {
@@ -213,17 +321,21 @@ test("header nav links use the button radius and the current page is a tint with
   await page.goto("/docs/v0/theming");
   const links = page.locator("header .bar nav a");
   for (const link of await links.all()) {
-    await expect(link).toHaveCSS("border-top-left-radius", "0px");
+    await expect(link).toHaveCSS("border-top-left-radius", "3px");
   }
   const current = links.and(page.locator('[aria-current="page"]'));
   await expect(current).toHaveText("Theming");
-  await expect(current).toHaveCSS("background-color", "rgb(217, 221, 213)");
-  await expect(current).toHaveCSS("color", "rgb(34, 39, 42)");
+  await expect(current).toHaveCSS("background-color", await token(page, "inlay"));
+  await expect(current).toHaveCSS("color", await token(page, "ink"));
   const bar = await current.evaluate((el) => {
     const after = getComputedStyle(el, "::after");
     return { content: after.content, background: after.backgroundColor, height: after.height };
   });
-  expect(bar).toEqual({ content: '""', background: "rgb(36, 95, 134)", height: "2px" });
+  expect(bar).toEqual({
+    content: '""',
+    background: await token(page, "signal"),
+    height: "2px",
+  });
   const other = links.filter({ hasText: "Installation" });
   await expect(other).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   expect(await other.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");

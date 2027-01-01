@@ -8,9 +8,7 @@ function Passenger({ number }: { number: number }) {
   const id = useId();
   return (
     <fieldset className="grid gap-2">
-      <legend className="mb-2 font-rush-mono text-[0.6875rem] font-medium tracking-[0.08em] text-rush-secondary uppercase">
-        Passenger {number}
-      </legend>
+      <legend className="mb-2 text-sm font-semibold text-rush-secondary">Passenger {number}</legend>
       <Label htmlFor={id}>Full name</Label>
       <Input id={id} name={`passenger-${number}`} />
     </fieldset>

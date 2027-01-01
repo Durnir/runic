@@ -17,7 +17,7 @@ import {
 export default function Example() {
   return (
     <Sheet>
-      <SheetTrigger render={<Button variant="outline" />}>Route filters</SheetTrigger>
+      <SheetTrigger render={<Button variant="secondary" />}>Route filters</SheetTrigger>
       <SheetContent side="right" keepMounted>
         <SheetHeader>
           <SheetTitle>Route filters</SheetTitle>

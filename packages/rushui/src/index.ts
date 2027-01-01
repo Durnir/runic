@@ -14,6 +14,7 @@ export * from "./components/primitives/date-strip.js";
 export * from "./components/primitives/day-ledger.js";
 export * from "./components/primitives/dialog.js";
 export * from "./components/primitives/dropdown-menu.js";
+export * from "./components/primitives/field.js";
 export { useStrokeGlide } from "./components/primitives/glide.js";
 export { Input } from "./components/primitives/input.js";
 export * from "./components/primitives/kbd.js";

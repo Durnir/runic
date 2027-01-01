@@ -5,6 +5,7 @@ group: Actions
 ---
 
 import Icons from "@/examples/v0/button-icons";
+import Lead from "@/examples/v0/button-lead";
 import Pending from "@/examples/v0/button-pending";
 
 ## Preview
@@ -15,25 +16,33 @@ import Pending from "@/examples/v0/button-pending";
 
 <Import module="button" />
 
-Choose `primary` for the main action, `outline` or `secondary` for other actions and `ghost` for a quiet one. `Button` renders a native `button` with `type="button"`, so set `type="submit"` on the button that sends a form.
+Choose `primary` for the main action, `secondary` for other actions and `ghost` for a quiet one. Use `outline` where a plain tile would not show, such as on a tinted panel. A main button has a second tile, the lead, with an icon for what happens next. `Button` renders a native `button` with `type="button"`, so set `type="submit"` on the button that sends a form.
 
 ## Examples
 
 ### Sizes
 
-Set `size` to match the button to what sits around it: `sm` in dense rows, `lg` for a main action on its own. Sizes run from `xs` to `lg`, plus `icon` and `icon-sm` for square buttons. On touch screens every size grows to a 44px target.
+Set `size` to match the button to what sits around it: `sm` (36px) in dense rows, `md` (48px) in forms, `lg` (56px) for a main action on its own. Sizes run from `xs` to `lg`, plus `icon` and `icon-sm` for square buttons. On touch screens every size grows to a 44px target.
 
 <Demo sizes />
 
 ### More variants
 
-Use `secondary` for a muted action, `link` for an action inside text and `destructive` for one that deletes or cancels something.
+Use `outline` on a tinted panel, `link` for an action inside text and `destructive` for one that deletes or cancels something.
 
 <Demo additional />
 
+### Lead tile
+
+`primary` shows an arrow and `destructive` a cross. Pass another icon to `lead` when the arrow would mislead, such as a check for a button that finishes a task. Pass `null` for a single tile.
+
+<ExamplePreview name="button-lead">
+  <Lead />
+</ExamplePreview>
+
 ### With icons
 
-Put the icon before the text and hide it with `aria-hidden`, since the text already names the action. For an icon-only button, set `size="icon"` and name the action with `aria-label`.
+Any variant except `link` takes a `lead` icon. It is hidden from screen readers, since the text already names the action. For an icon-only button, set `size="icon"` and name the action with `aria-label`.
 
 <ExamplePreview name="button-icons">
   <Icons />
@@ -41,7 +50,7 @@ Put the icon before the text and hide it with `aria-hidden`, since the text alre
 
 ### Pending submission
 
-While a form is saving, set `disabled` on its submit button and change the text to say what is happening. `focusableWhenDisabled` keeps focus on the button instead of dropping it, and a `role="status"` region announces when the save is done.
+While a form is saving, set `disabled` on its submit button, put a `Spinner` in the lead and change the text to say what is happening. `focusableWhenDisabled` keeps focus on the button instead of dropping it, and a `role="status"` region announces when the save is done.
 
 <ExamplePreview name="button-pending">
   <Pending />

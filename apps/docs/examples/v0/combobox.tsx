@@ -7,16 +7,15 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-  Label,
+  Field,
 } from "@durnir/rushui";
 
 export default function Example() {
   const cities = ["Bergen", "Helsinki", "Oslo", "Reykjavík", "Stockholm", "Tromsø"];
   return (
-    <div className="grid w-full max-w-xs gap-2">
-      <Label htmlFor="destination">Destination</Label>
+    <Field label="Destination" className="w-full max-w-xs">
       <Combobox items={cities} name="destination">
-        <ComboboxInput id="destination" placeholder="Find a city…" />
+        <ComboboxInput placeholder="Find a city…" />
         <ComboboxContent>
           <ComboboxEmpty>No matching cities</ComboboxEmpty>
           <ComboboxList>
@@ -28,6 +27,6 @@ export default function Example() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-    </div>
+    </Field>
   );
 }

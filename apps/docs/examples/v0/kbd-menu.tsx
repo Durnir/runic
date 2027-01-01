@@ -16,7 +16,7 @@ import {
 export default function Example() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>Map view</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="secondary" />}>Map view</DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-56">
         <DropdownMenuItem aria-keyshortcuts="+">
           Zoom in

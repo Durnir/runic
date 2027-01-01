@@ -1,45 +1,50 @@
 ---
 title: Theming
-description: Choose an accent, button style and corners. Your preferences follow you across the docs.
+description: Choose Pine, Ice or two colours of your own. Your choice follows you across the docs.
 ---
 
 <ThemeStudio />
 
-## Using a preset
+## How a theme works
 
-After importing RushUI’s styles, choose **Code** in the preview and copy the attributes to your root element. RushUI defaults to Blue, with ink buttons on pale grey-green surfaces in light mode and blue-black surfaces in dark mode. The presets are Blue, Brick, Moss, Teal, Plum, Latte and Graphite. The accent colours links, light bars, checked controls, field focus borders, slider fills and the active line tab. Select **Accent** under primary buttons to use the same colour for actions.
+A theme is two colours. The **ink** sets text, dark tiles, greys and the dark mode background. The **lead** fills the tile that holds a control’s action, value or state, such as the arrow on a main button or a checked box. RushUI mixes every other colour from those two.
 
-Brick is a deep iron-oxide red. Destructive actions and errors use the same red, so with the Brick preset the accent and errors share a hue. Errors never rely on colour alone: error notices carry an icon, and invalid fields need a visible message linked with `aria-describedby`.
+Set `data-rush-theme` on the root element. The default is `pine`.
 
-## Custom colours
+- `pine-deep`, `pine` and `pine-bright` put a green lead on a green-black ink.
+- `ice-pale`, `ice` and `ice-clear` put a pale blue lead on a blue-black ink.
 
-Set your own light and dark values after the imports. Aim for at least 4.5:1 contrast for links, light bars and button labels against their backgrounds, including the tint behind pressed controls. Keep the 1px field border (`--rush-input`) at 3:1 or higher against adjacent surfaces.
+Choose **Code** in the preview above to copy the attributes for your selection.
+
+## Your own colours
+
+Give your theme a name and set the two colours after the RushUI import. Add `--rush-theme-lead-dark` to choose the dark mode lead yourself. Without it, RushUI lightens yours.
 
 ```css
-:root {
-  --rush-signal-light: #3f4a8c;
-  --rush-signal-dark: #b4bdec;
-  --rush-radius: 0.75rem;
-  --rush-button-radius: 0.5rem;
+[data-rush-theme="harbour"] {
+  --rush-theme-ink: #1c1c1f;
+  --rush-theme-lead: #ff7a1a;
 }
 ```
+
+Pick an ink with at least 7:1 contrast on white, because it sets body text. The lead can be any strength. Text and icons on it switch between white and near-black, and links use a darker version when the lead is too pale to read. A pale lead can sit close to a plain tile, so selected controls also carry an ink mark: a dot, a check or an edge.
+
+The mixed colours use CSS relative colour syntax, which needs Chrome 125, Safari 18 or Firefox 128 and later.
 
 ## Shape
 
 Choose **Corners** above, or set `data-rush-corners` on the root element. It accepts `sharp`, `rounded` or `pill`, and defaults to `sharp`.
 
-- `sharp`: 2px surfaces and fields, square buttons and controls.
-- `rounded`: 8px surfaces and fields, 6px buttons and controls.
-- `pill`: 12px surfaces and fields, fully rounded buttons and controls.
+- `sharp`: 3px corners on everything.
+- `rounded`: 8px corners on everything.
+- `pill`: 12px surfaces and fields, fully rounded buttons and tabs.
 
-For other values, set the two tokens directly. `--rush-radius` rounds cards, notices, fields, popovers, menus, dialogs and sheets. `--rush-button-radius` rounds buttons, toggles, segmented tabs, switches, badges and the slider thumb. Checkboxes and keys use a third of `--rush-radius`.
-
-Radios are round, and their accent dot grows from the centre when selected. Checkboxes draw an angular check.
+For other values, set the two tokens directly. `--rush-radius` rounds cards, notices, fields, checkboxes, radios, menus, dialogs and sheets. `--rush-button-radius` rounds buttons, toggles, tabs, switches and badges. `--rush-gap` sets the space between tiles and defaults to 3px.
 
 ## State, focus and motion
 
-RushUI marks state with one accent stroke, shows keyboard focus as a 2px ink ring inside each control’s edge and animates by drawing. Move through the workspace preview with Tab to see it, and read [Design language](/docs/v0/foundations/design-language) for each rule with examples. When the workspace tabs stack, use the up and down arrow keys to navigate.
+A control is a plain tile with a lead tile beside or inside it. Turning a control on fills its lead tile, and in a radio group, a set of tabs or a switch the fill slides over from the last choice. Keyboard focus draws a 3px ink outline around a control, and inside the edge of a field. Move through the workspace preview with Tab to see it. Reduced motion makes every change instant.
 
 ## Dark mode
 
-Apply the `dark` class to the root element. Dark mode uses blue-black surfaces, and each preset has a light and a dark colour. Mode and accent can change independently.
+Add the `dark` class to the root element. The background becomes a darker version of the ink, and the lead gets lighter. Mode and theme change independently.

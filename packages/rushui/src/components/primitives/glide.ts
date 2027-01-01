@@ -21,16 +21,17 @@ function offset(element: Element, pseudo?: string) {
 
 /**
  * Where an item's stroke sits: bottom centre, or the leading edge when it is
- * vertical. A mark, such as a radio dot, sits at its own centre. Both include
- * their current offset, so a stroke still in flight is measured where it is
- * drawn.
+ * vertical. A mark, such as a radio's fill, sits at its own centre. A stroke or
+ * mark still in flight is measured where it is drawn.
  */
-function anchor(element: Element, vertical: boolean, mark?: string) {
+function anchor(element: Element, vertical: boolean, mark?: string): Place {
   const dot = mark ? element.querySelector(mark) : null;
   if (dot) {
+    // The box already includes a flight's offset. The size is read from layout,
+    // because a mark that has just turned off is scaled to nothing.
     const box = dot.getBoundingClientRect();
-    const moved = offset(dot);
-    return { x: box.left + box.width / 2 + moved.x, y: box.top + box.height / 2 + moved.y };
+    const { offsetWidth: width, offsetHeight: height } = dot as HTMLElement;
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2, width, height };
   }
   const box = element.getBoundingClientRect();
   const moved = offset(element, "::after");
@@ -41,7 +42,8 @@ function anchor(element: Element, vertical: boolean, mark?: string) {
   };
 }
 
-type Handoff = { x: number; y: number; id: string; at: number };
+type Place = { x: number; y: number; width?: number; height?: number };
+type Handoff = Place & { id: string; at: number };
 /**
  * The last stroke of a group that was replaced, such as a page's navigation
  * after a route change, so the new group's stroke can travel from it.
@@ -59,8 +61,8 @@ const identify = (element: Element) =>
  *
  * Returns a callback ref for the group element. `items` selects the marked
  * items inside it; their `::after` must draw the stroke. Pass `mark` to move
- * an element inside each item instead, such as a radio dot: it stretches into
- * a short stroke in flight and lands as itself. Pass `follow: "scroll"` for a
+ * an element inside each item instead, such as a radio's fill: it slides over
+ * and takes the new item's size on the way. Pass `follow: "scroll"` for a
  * list that tracks the page, so scrolling also moves its stroke. A group that is
  * replaced right after a person acts in it, such as navigation rendered by
  * each page, hands its stroke to the next group with the same `aria-label`.
@@ -90,14 +92,14 @@ export function useStrokeGlide(
       const scrolls = follow === "scroll" ? (["wheel", "touchmove", "keydown"] as const) : [];
       for (const type of scrolls) window.addEventListener(type, act, { passive: true });
 
-      // Strokes keep their direction; a mark stretches along its path.
+      // Strokes keep their direction. A mark is a fill, so it has none.
       const upright = (item: Element) => {
         if (mark) return false;
         const stroke = getComputedStyle(item, "::after");
         return Number.parseFloat(stroke.height) > Number.parseFloat(stroke.width);
       };
 
-      function fly(next: Element, start: { x: number; y: number }, vertical: boolean) {
+      function fly(next: Element, start: Place, vertical: boolean) {
         const target = mark ? next.querySelector(mark) : next;
         if (!target || typeof target.animate !== "function" || !root) return;
         if (flight) {
@@ -107,22 +109,20 @@ export function useStrokeGlide(
         const end = anchor(next, vertical, mark);
         const dx = start.x - end.x;
         const dy = start.y - end.y;
-        const along = mark ? Math.abs(dy) >= Math.abs(dx) : vertical;
-        // A stroke stretches a little. A mark thins into a stroke for most of
-        // its flight: about the 2px weight of the state stroke.
-        const [length, weight] = mark ? [2.8, 0.4] : [1.6, 1];
-        const shape = along ? `${weight} ${length}` : `${length} ${weight}`;
+        const from = `${dx}px ${dy}px`;
+        const size =
+          start.width && start.height && end.width && end.height
+            ? `${start.width / end.width} ${start.height / end.height}`
+            : "1";
         flight = target.animate(
           mark
             ? [
-                { translate: `${dx}px ${dy}px`, scale: "1" },
-                { scale: shape, offset: 0.25 },
-                { scale: shape, offset: 0.7 },
+                { translate: from, scale: size },
                 { translate: "0 0", scale: "1" },
               ]
             : [
-                { translate: `${dx}px ${dy}px`, scale: "1" },
-                { scale: shape, offset: 0.45 },
+                { translate: from, scale: "1" },
+                { scale: vertical ? "1 1.6" : "1.6 1", offset: 0.45 },
                 { translate: "0 0", scale: "1" },
               ],
           {

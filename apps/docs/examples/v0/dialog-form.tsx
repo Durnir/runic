@@ -10,8 +10,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Field,
   Input,
-  Label,
 } from "@durnir/rushui";
 import { type FormEvent, useState } from "react";
 
@@ -26,23 +26,21 @@ export default function Example() {
   return (
     <div className="grid justify-items-center gap-3">
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger render={<Button variant="outline" />}>Add passenger</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>Add passenger</DialogTrigger>
         <DialogContent>
           <form onSubmit={save} className="grid gap-4">
             <DialogHeader>
               <DialogTitle>Add a passenger</DialogTitle>
               <DialogDescription>They travel with you on the 09:15 ferry to Utö.</DialogDescription>
             </DialogHeader>
-            <div className="grid gap-2">
-              <Label htmlFor="passenger-name">Full name</Label>
-              <Input id="passenger-name" name="name" autoComplete="name" required />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="passenger-email">Email for tickets (optional)</Label>
-              <Input id="passenger-email" name="email" type="email" autoComplete="email" />
-            </div>
+            <Field label="Full name">
+              <Input name="name" autoComplete="name" required />
+            </Field>
+            <Field label="Email for tickets (optional)">
+              <Input name="email" type="email" autoComplete="email" />
+            </Field>
             <DialogFooter>
-              <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+              <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
               <Button type="submit">Add to booking</Button>
             </DialogFooter>
           </form>

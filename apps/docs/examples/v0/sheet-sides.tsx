@@ -17,7 +17,7 @@ export default function Example() {
     <div className="flex flex-wrap justify-center gap-2">
       {sides.map((side) => (
         <Sheet key={side}>
-          <SheetTrigger render={<Button variant="outline" />}>From {side}</SheetTrigger>
+          <SheetTrigger render={<Button variant="secondary" />}>From {side}</SheetTrigger>
           <SheetContent side={side}>
             <SheetHeader>
               <SheetTitle>Bergen to Oslo</SheetTitle>

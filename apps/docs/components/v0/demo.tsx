@@ -50,7 +50,7 @@ export function CopyCode({ code }: { code: string }) {
   );
 }
 
-const standard = ["primary", "outline", "ghost"] as const;
+const standard = ["primary", "secondary", "ghost"] as const;
 const heights = ["sm", "md", "lg"] as const;
 export function Demo({
   sizes = false,
@@ -59,7 +59,7 @@ export function Demo({
   sizes?: boolean;
   additional?: boolean;
 }) {
-  const variants = additional ? (["secondary", "link", "destructive"] as const) : standard;
+  const variants = additional ? (["outline", "link", "destructive"] as const) : standard;
   const [message, update] = useState("");
   function report(label: string) {
     update(`${label} pressed`);

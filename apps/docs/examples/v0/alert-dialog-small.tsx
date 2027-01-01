@@ -24,7 +24,7 @@ export default function Example() {
     <div className="grid justify-items-center gap-3">
       <AlertDialog>
         <AlertDialogTrigger
-          render={<Button variant="outline" />}
+          render={<Button variant="secondary" />}
           onClick={() => setOffer(sailing === "09:15" ? "10:15" : "09:15")}
         >
           Change sailing

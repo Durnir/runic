@@ -21,7 +21,9 @@ export default function Example() {
   return (
     <div className="grid justify-items-center gap-3">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>Map layers</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="secondary" />}>
+          Map layers
+        </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Transport</DropdownMenuLabel>

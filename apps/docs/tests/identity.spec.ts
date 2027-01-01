@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { contrast, paint, type Rgb, token } from "./colour";
 
 const root = "/docs/v0/components/";
 const corners = ["top-left", "top-right", "bottom-right", "bottom-left"] as const;
@@ -52,37 +53,58 @@ test("nothing is drawn as a diamond", async ({ page }) => {
   }
 });
 
-test("corners are sharp by default: square buttons, barely rounded surfaces", async ({ page }) => {
+test("corners are sharp by default: 3px on tiles and surfaces alike", async ({ page }) => {
   await page.goto(`${root}button`);
   await expect(page.locator("html")).toHaveAttribute("data-rush-corners", "sharp");
-  expect(await geometry(page.getByRole("button", { name: "Primary" }))).toEqual(all("0px"));
+  const primary = page.getByRole("button", { name: "Primary" });
+  expect(await geometry(primary)).toEqual(all("3px"));
+  for (const tile of await primary.locator("> span").all())
+    await expect(tile).toHaveCSS("clip-path", /round 3px/);
   await page.goto(`${root}card`);
-  expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("2px"));
+  expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("3px"));
+});
+
+test("a control is a body tile and a lead tile, 3px apart", async ({ page }) => {
+  await page.goto(`${root}select`);
+  const gap = (body: Locator, lead: Locator) =>
+    Promise.all([body.boundingBox(), lead.boundingBox()]).then(
+      ([a, b]) => (b?.x ?? 0) - ((a?.x ?? 0) + (a?.width ?? 0)),
+    );
+  const select = page.locator("article").getByRole("combobox").first();
+  expect(await gap(select.locator(".rush-select-body"), select.locator(".rush-field-lead"))).toBe(
+    3,
+  );
+  await page.goto(`${root}radio-group`);
+  const option = page.locator(".rush-choice").first();
+  expect(await gap(option.locator(".rush-choice-body"), option.getByRole("radio"))).toBe(3);
 });
 
 test("controls are flat: no carved or raised edges", async ({ page }) => {
   await page.goto("/docs/v0");
-  const flat = /^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px inset)$/;
-  const bicycle = page.getByRole("button", { name: "Bicycle" });
-  await expect(bicycle).toHaveAttribute("aria-pressed", "true");
-  await expect(bicycle).toHaveCSS("box-shadow", flat);
+  // A layer that moves, blurs or spreads has a length other than 0px.
+  const raised = /[1-9]\d*px|\.\d+px/;
+  const bicycle = page.getByRole("checkbox", { name: "Bicycle" });
+  await expect(bicycle).toBeChecked();
+  await expect(bicycle).not.toHaveCSS("box-shadow", raised);
   const book = page.getByRole("button", { name: "Book crossing" });
-  await expect(book).toHaveCSS("box-shadow", flat);
-  await expect(book).toHaveCSS("background-image", "none");
-  await expect(page.getByRole("combobox", { name: "Passengers" })).toHaveCSS("box-shadow", flat);
+  for (const part of [book, book.locator("> span").first(), book.locator("> span").last()]) {
+    await expect(part).not.toHaveCSS("box-shadow", raised);
+    await expect(part).toHaveCSS("background-image", "none");
+  }
+  await expect(page.getByRole("combobox", { name: "Passengers" })).not.toHaveCSS(
+    "box-shadow",
+    raised,
+  );
 });
 
-test("the selected option in a list carries a leading stroke", async ({ page }) => {
+test("the selected option in a list fills its lead and draws a check", async ({ page }) => {
   await page.goto(`${root}select`);
   await page.locator("article").getByRole("combobox").first().click();
-  const stroke = (name: string) =>
-    page.getByRole("option", { name }).evaluate((el) => {
-      const after = getComputedStyle(el, "::after");
-      return { content: after.content, width: after.width, scale: after.scale };
-    });
-  await expect.poll(async () => (await stroke("Bergen")).scale).toBe("1");
-  expect(await stroke("Bergen")).toMatchObject({ content: '""', width: "2px" });
-  expect((await stroke("Oslo")).scale).toBe("1 0");
+  const lead = (name: string) => page.getByRole("option", { name }).locator(".rush-option-lead");
+  await expect(lead("Bergen")).toHaveCSS("background-color", await token(page, "lead"));
+  await expect(lead("Bergen").locator("path")).toHaveCSS("stroke-dashoffset", "0px");
+  await expect(lead("Oslo")).toHaveCSS("background-color", await token(page, "muted"));
+  await expect(lead("Oslo").locator("path")).toHaveCSS("stroke-dashoffset", "1px");
 });
 
 test("the docs sidebar marks the current page with a leading stroke", async ({ page }) => {
@@ -96,7 +118,7 @@ test("the docs sidebar marks the current page with a leading stroke", async ({ p
   expect(after).toEqual({ content: '""', width: "2px", left: "2px" });
 });
 
-test("icons have square ends and sharp joins, and section labels are mono capitals", async ({
+test("icons have square ends and sharp joins, and labels are plain sentence case", async ({
   page,
 }) => {
   await page.goto("/docs/v0/theming");
@@ -104,8 +126,8 @@ test("icons have square ends and sharp joins, and section labels are mono capita
   await expect(icon).toHaveCSS("stroke-linecap", "butt");
   await expect(icon).toHaveCSS("stroke-linejoin", "miter");
   const legend = page.locator(".controls legend").first();
-  await expect(legend).toHaveCSS("text-transform", "uppercase");
-  await expect(legend).toHaveCSS("font-family", /Commit Mono/);
+  await expect(legend).toHaveCSS("text-transform", "none");
+  await expect(legend).toHaveCSS("font-family", /Archivo/);
 });
 
 test("the corners preset sets surface and button radii", async ({ page }) => {
@@ -115,8 +137,8 @@ test("the corners preset sets surface and button radii", async ({ page }) => {
   const html = page.locator("html");
   for (const [preset, surface, control] of [
     ["pill", "12px", "9999px"],
-    ["sharp", "2px", "0px"],
-    ["rounded", "8px", "6px"],
+    ["sharp", "3px", "3px"],
+    ["rounded", "8px", "8px"],
   ] as const) {
     await html.evaluate((el, value) => el.setAttribute("data-rush-corners", value), preset);
     expect(await geometry(card)).toEqual(all(surface));
@@ -144,23 +166,21 @@ test("the corners choice on the theming page is saved", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-rush-corners", "pill");
 });
 
-test("checkbox and switch follow the radii and radio is round", async ({ page }) => {
+test("choice controls follow the radii, and only the radio's mark is round", async ({ page }) => {
   await page.goto(`${root}checkbox`);
-  for (const radius of await geometry(page.getByRole("checkbox", { name: "Email updates" })))
-    expect(Number.parseFloat(radius)).toBeCloseTo(2 / 3, 1);
+  const checkbox = page.getByRole("checkbox", { name: "Email updates" });
+  expect(await geometry(checkbox)).toEqual(all("3px"));
   await page.goto(`${root}switch`);
   const toggle = page.getByRole("switch", { name: "Automatic backups" });
-  expect(await geometry(toggle)).toEqual(all("0px"));
-  expect(await geometry(toggle.locator('[data-slot="switch-thumb"]'))).toEqual(all("0px"));
+  expect(await geometry(toggle.locator('[data-slot="switch-thumb"]'))).toEqual(all("3px"));
   await page.goto(`${root}radio-group`);
   const radio = page.getByRole("radio", { name: "Weekly" });
   await expect(radio).toHaveCSS("rotate", "none");
-  // Fully round: every radius at least half the box.
-  for (const radius of await geometry(radio))
-    expect(Number.parseFloat(radius)).toBeGreaterThanOrEqual(8);
-  const dot = radio.locator('[data-slot="radio-group-indicator"]');
-  for (const radius of await geometry(dot))
-    expect(Number.parseFloat(radius)).toBeGreaterThanOrEqual(3);
+  expect(await geometry(radio)).toEqual(all("3px"));
+  const dot = radio.locator(".rush-radio-dot");
+  expect(await geometry(dot)).toEqual(all("50%"));
+  const box = await dot.boundingBox();
+  expect(box?.width).toBe(box?.height);
 });
 
 test.describe("coarse pointers", () => {
@@ -189,7 +209,7 @@ test.describe("coarse pointers", () => {
       ferry.getByRole("button", { name: "Save for later" }),
       ferry.getByRole("tab", { name: "Return" }),
       ferry.getByRole("radio").first(),
-      ferry.getByRole("button", { name: "Car" }),
+      ferry.getByRole("checkbox", { name: "Car" }),
       ferry.getByRole("combobox", { name: "Passengers" }),
       ferry.getByRole("switch", { name: "Flexible ticket" }),
     ]) {
@@ -250,14 +270,11 @@ test("controls cast no outer shadow, except the slider grip", async ({ page }) =
 test("docs chrome stays isolated from the library's state styles", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/docs/v0/theming");
-  const swatches = page.locator(".swatches button");
-  await expect(swatches).toHaveCount(7);
-  const pressed = page.locator('.swatches button[aria-pressed="true"]');
-  await expect(pressed).toHaveCount(1);
-  for (const swatch of [pressed, swatches.filter({ hasNot: page.locator("svg") }).first()]) {
-    expect(await swatch.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
-    await expect(swatch).toHaveCSS("box-shadow", "rgba(0, 0, 0, 0) 0px 0px 0px 0px inset");
-  }
+  const segments = page.locator(".controls .segments button, .controls .shades button");
+  await expect(segments).toHaveCount(12);
+  await expect(page.locator('.controls [aria-pressed="true"]')).toHaveCount(4);
+  for (const segment of await segments.all())
+    expect(await segment.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
   // Preview and Code keep the toolbar's own underline rather than the library bar.
   const preview = page.locator(".toolbar").getByRole("button", { name: "Preview" });
   await expect(preview).toHaveAttribute("aria-pressed", "true");
@@ -269,71 +286,81 @@ test("docs chrome stays isolated from the library's state styles", async ({ page
   const slots = await page.evaluate(
     () =>
       document.querySelectorAll(
-        ":is(header, .drawer, .find, .segments, .swatches, .toolbar) :is([data-slot]), :is(.segments, .swatches, .toolbar)[data-slot]",
+        ":is(header, .drawer, .find, .colours, .toolbar) :is([data-slot]), :is(.colours, .toolbar)[data-slot]",
       ).length,
   );
   expect(slots).toBe(0);
 });
 
-type Rgb = [number, number, number];
-function luminance([r, g, b]: Rgb) {
-  const [R, G, B] = [r, g, b].map((v) => {
-    const c = v / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * R + 0.7152 * G + 0.0722 * B;
-}
-function contrast(a: Rgb, b: Rgb) {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-test("every accent preset keeps 4.5:1 signal contrast in both themes", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
+test("every theme keeps its text, leads and marks readable in both modes", async ({ page }) => {
   await page.goto("/docs/v0/theming");
-  const presets = await page
-    .locator(".swatches button")
-    .evaluateAll((buttons) => buttons.map((b) => b.getAttribute("data-rush-accent") ?? ""));
-  expect(presets).toHaveLength(7);
-  const surfaces = ["background", "surface", "popover", "inlay"] as const;
-  // Each probe carries the theme class and preset itself, as the root element does.
-  type Row = { preset: string; theme: string } & Record<(typeof surfaces)[number] | "signal", Rgb>;
-  const results = (await page.evaluate(
-    ({ presets, tokens }) => {
-      const probe = document.createElement("div");
-      document.body.append(probe);
-      const read = (token: string) => {
-        probe.style.color = `var(--rush-${token})`;
-        return (
-          getComputedStyle(probe)
-            .color.match(/[\d.]+/g)
-            ?.slice(0, 3)
-            .map(Number) ?? []
-        );
-      };
-      const out = [];
-      for (const theme of ["light", "dark"]) {
-        for (const preset of presets) {
-          probe.className = theme === "dark" ? "dark" : "";
-          probe.dataset.rushAccent = preset;
-          out.push({ preset, theme, ...Object.fromEntries(tokens.map((t) => [t, read(t)])) });
-        }
-      }
-      probe.remove();
-      return out;
-    },
-    { presets, tokens: ["signal", ...surfaces] },
-  )) as Row[];
-  expect(results).toHaveLength(14);
+  // The named themes, then pairs of the reader's own: a light, a mid and a dark lead.
+  const themes: { theme: string; ink?: string; lead?: string }[] = [
+    ..."pine-deep pine pine-bright ice-pale ice ice-clear".split(" ").map((theme) => ({ theme })),
+    { theme: "own", ink: "#1c1c1f", lead: "#ff7a1a" },
+    { theme: "own", ink: "#1d1a33", lead: "#ffe14d" },
+    { theme: "own", ink: "#1a1a1a", lead: "#7a7a7a" },
+    { theme: "own", ink: "#101820", lead: "#1f2a8f" },
+    { theme: "own", ink: "#101820", lead: "#1f8a3b" },
+    { theme: "own", ink: "#101820", lead: "#e0218a" },
+    { theme: "own", ink: "#101820", lead: "#ff0000" },
+  ];
+  // Text on what it sits on, with the least contrast it needs.
+  const pairs = [
+    ["ink", "background", 7],
+    ["ink", "muted", 7],
+    ["ink", "hover", 7],
+    ["secondary", "background", 4.5],
+    ["secondary", "muted", 4.5],
+    ["foreground", "primary", 7],
+    ["on-lead", "lead", 4.5],
+    ["signal", "background", 4.5],
+    ["signal", "popover", 4.5],
+    ["signal", "muted", 4.5],
+    ["destructive", "background", 4.5],
+    ["destructive", "muted", 4.5],
+    ["on-destructive", "destructive", 4.5],
+    // The edge of a field and the outline of an empty checkbox.
+    ["input", "background", 3],
+    ["input", "muted", 3],
+  ] as const;
+  const names = [...new Set([...pairs.map((pair) => pair[0]), ...pairs.map((pair) => pair[1])])];
   const failures: string[] = [];
-  for (const entry of results) {
-    for (const surface of surfaces) {
-      const ratio = contrast(entry.signal, entry[surface]);
-      if (ratio < 4.5)
-        failures.push(`${entry.preset}/${entry.theme} vs ${surface}: ${ratio.toFixed(2)}`);
+  const leads = new Set<string>();
+  for (const { theme, ink, lead } of themes) {
+    for (const mode of ["light", "dark"]) {
+      const values = await page.evaluate(
+        ({ theme, mode, ink, lead, names }) => {
+          const root = document.createElement("div");
+          const probe = document.createElement("i");
+          root.className = mode;
+          root.dataset.rushTheme = theme;
+          if (ink) root.style.setProperty("--rush-theme-ink", ink);
+          if (lead) root.style.setProperty("--rush-theme-lead", lead);
+          // The dark class sits on the element that carries the theme or on one around it.
+          document.body.append(root);
+          root.append(probe);
+          const out = names.map((name) => {
+            probe.style.color = `var(--rush-${name})`;
+            return getComputedStyle(probe).color;
+          });
+          root.remove();
+          return out;
+        },
+        { theme, mode, ink, lead, names },
+      );
+      const painted = await paint(page, values);
+      const colour = (name: string) =>
+        painted[names.indexOf(name as (typeof names)[number])] as Rgb;
+      leads.add(`${mode} ${colour("lead")}`);
+      for (const [text, ground, least] of pairs) {
+        const ratio = contrast(colour(text), colour(ground));
+        if (ratio < least)
+          failures.push(`${lead ?? theme} ${mode}: ${text} on ${ground} is ${ratio.toFixed(2)}`);
+      }
     }
   }
   expect(failures).toEqual([]);
-  // Light and dark resolve to different signals, so the probe really switched themes.
-  expect(results[0].signal).not.toEqual(results[7].signal);
+  // Each theme resolved to its own lead, so the probe really switched.
+  expect(leads.size).toBe(themes.length * 2);
 });

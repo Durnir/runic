@@ -8,15 +8,14 @@ export function Switch({ className, ...props }: Primitive.Root.Props) {
     <Primitive.Root
       data-slot="switch"
       className={cn(
-        "rush-control rush-switch relative inline-flex h-[22px] w-[40px] shrink-0 cursor-pointer items-center rounded-rush-button bg-rush-muted p-[2px] after:absolute after:-inset-x-0.5 after:-inset-y-[11px] data-checked:bg-rush-signal data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "rush-control rush-switch relative inline-grid shrink-0 cursor-pointer grid-cols-2 after:absolute after:-inset-y-1 after:inset-x-0 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
       {...props}
     >
-      <Primitive.Thumb
-        data-slot="switch-thumb"
-        className="rush-thumb size-[18px] rounded-[max(0px,calc(var(--rush-button-radius)_-_2px))]"
-      />
+      <span aria-hidden="true" className="rush-switch-tile" />
+      <span aria-hidden="true" className="rush-switch-tile" />
+      <Primitive.Thumb data-slot="switch-thumb" className="rush-thumb" />
     </Primitive.Root>
   );
 }

@@ -5,9 +5,8 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-  Label,
   RadioGroup,
-  RadioGroupItem,
+  RadioGroupOption,
 } from "@durnir/rushui";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useRef, useState } from "react";
@@ -46,10 +45,9 @@ export default function Example() {
         <div className="grid justify-items-start gap-4 pt-3">
           <RadioGroup aria-label="Bicycles" value={bicycles} onValueChange={setBicycles}>
             {options.map((option) => (
-              <Label key={option.value}>
-                <RadioGroupItem value={option.value} />
+              <RadioGroupOption key={option.value} value={option.value}>
                 {option.label}
-              </Label>
+              </RadioGroupOption>
             ))}
           </RadioGroup>
           <Button size="sm" onClick={done}>

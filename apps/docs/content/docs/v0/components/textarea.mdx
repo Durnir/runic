@@ -18,13 +18,13 @@ import Invalid from "@/examples/v0/textarea-invalid";
 
 <Import module="textarea" />
 
-Set `rows` for the starting height. People can drag the corner to make the field taller. `Textarea` renders a native `textarea`, so `name`, `maxLength` and `required` work as usual.
+Put it in a [Field](/docs/v0/components/field) with a `label`, and set `rows` for the starting height. People can drag the corner to make the field taller. `Textarea` renders a native `textarea`, so `name`, `maxLength` and `required` work as usual.
 
 ## Examples
 
 ### Character count
 
-Show how many characters are left, and add the count’s `id` to `aria-describedby` so screen readers read it with the field. `maxLength` stops typing at the limit.
+Show how many characters are left in the field’s `lead`. The number alone means little to a screen reader, so hide it and spell out the count in the `description`. `maxLength` stops typing at the limit.
 
 <ExamplePreview name="textarea-count">
   <Count />
@@ -32,7 +32,7 @@ Show how many characters are left, and add the count’s `id` to `aria-described
 
 ### Error message
 
-Set `aria-invalid` and say what to fix in text under the field, linked with `aria-describedby`. Keep the hint visible next to the error, since it explains what a good answer looks like.
+Pass `error` to the `Field` with what to fix. The hint stays visible next to it, since it explains what a good answer looks like.
 
 <ExamplePreview name="textarea-invalid">
   <Invalid />
@@ -53,9 +53,9 @@ Set `aria-invalid` and say what to fix in text under the field, linked with `ari
 
 ## Accessibility
 
-Use a visible label and connect hints, counts and errors with `aria-describedby`. Don’t announce the count on every keystroke: screen reader users hear it when they come back to the field. Never show an error by colour alone.
+`Field` connects the label, hint and error to the textarea. Don’t announce the count on every keystroke: screen reader users hear it when they come back to the field. Never show an error by colour alone.
 
 ## Related
 
 - [Input](/docs/v0/components/input) for a short answer on one line.
-- [Label](/docs/v0/components/label) for naming the field and marking it required.
+- [Field](/docs/v0/components/field) for the label, hint and error around a textarea.

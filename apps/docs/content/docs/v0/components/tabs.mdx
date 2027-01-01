@@ -19,13 +19,13 @@ import Vertical from "@/examples/v0/tabs-vertical";
 
 <Import module="tabs" />
 
-Put a `TabsList` of `TabsTrigger`s and one `TabsContent` per trigger inside `Tabs`, and match each trigger’s `value` to its panel. Use `defaultValue` for the first view, or pair `value` with `onValueChange` to control it. Set `variant="line"` on `TabsList` for plain tabs over a hairline, as in the preview, or leave the default for a segmented tray.
+Put a `TabsList` of `TabsTrigger`s and one `TabsContent` per trigger inside `Tabs`, and match each trigger’s `value` to its panel. Use `defaultValue` for the first view, or pair `value` with `onValueChange` to control it. Set `variant="line"` on `TabsList` for plain tabs over a hairline, as in the preview, or leave the default for a row of tiles.
 
 ## Examples
 
-### Segmented
+### Tiles
 
-The default variant sets the tabs on a tray. The selected tab sits on a flat plate with the accent stroke under its label, and the plate glides to the next tab. Add an icon before a label with `aria-hidden="true"`.
+The default variant sets each tab on a tile. The lead fill slides to the selected tab, with an ink edge under it. Add an icon before a label with `aria-hidden="true"`.
 
 <ExamplePreview name="tabs-segmented">
   <Segmented />
@@ -33,7 +33,7 @@ The default variant sets the tabs on a tray. The selected tab sits on a flat pla
 
 ### Vertical
 
-Set `orientation="vertical"` on `Tabs` to stack the list beside its panels. The stroke moves to the leading edge of the selected tab, and the up and down arrow keys move between tabs instead of left and right.
+Set `orientation="vertical"` on `Tabs` to stack the list beside its panels. The up and down arrow keys move between tabs instead of left and right.
 
 <ExamplePreview name="tabs-vertical">
   <Vertical />
@@ -65,7 +65,7 @@ Set `disabled` on a `TabsTrigger` that can’t be chosen right now. It still tak
 
 ## Accessibility
 
-Name every `TabsList` with `aria-label`, or with `aria-labelledby` pointing at a visible heading. The arrow keys only move focus, and Enter or Space selects, so people can look across the tabs without loading each panel. Set `activateOnFocus` on `TabsList` to select on focus when panels are quick to show. The selected tab is also set in a heavier weight, so its state never rests on colour alone.
+Name every `TabsList` with `aria-label`, or with `aria-labelledby` pointing at a visible heading. The arrow keys only move focus, and Enter or Space selects, so people can look across the tabs without loading each panel. Set `activateOnFocus` on `TabsList` to select on focus when panels are quick to show. The selected tab also has an ink edge, so its state never rests on colour alone.
 
 ## Related
 
