@@ -2,19 +2,21 @@
 "@durnir/rushui": minor
 ---
 
-Give RushUI its own design, called Block. Controls are flat tiles with a 3px gap, and a lead tile shows the action, value or state. This covers buttons, inputs, textareas, selects, comboboxes, checkboxes, radios, switches, tabs, toggles, toggle groups, pagination, dropdown menus and tables.
+Give RushUI its own design, called Block. Controls are flat tiles, and a lead tile shows the action, value or state. This covers buttons, inputs, textareas, selects, comboboxes, checkboxes, radios, switches, tabs, toggles, toggle groups, pagination, dropdown menus, tables, sliders and progress bars.
 
 Themes are now two colours, set with `data-rush-theme`: `pine` (the default), `pine-deep`, `pine-bright`, `ice`, `ice-pale` and `ice-clear`. For your own, set `--rush-theme-ink` and `--rush-theme-lead`. This replaces `data-rush-accent`, `data-rush-buttons`, `--rush-signal-light` and `--rush-signal-dark`.
 
 Add `Field`, which puts a label inside the field and links its hint and error for screen readers, and `RadioGroupOption`, a full-width choice with a description and a detail such as a price.
 
-`Button` takes a `lead` icon for its second tile. `primary` shows an arrow and `destructive` a cross unless you set another icon or `null`. With rounded or pill corners the lead sits inside the button, and `--rush-lead-nest` sets this on its own. Buttons and fields are taller: 44px for `md` buttons, and 36px for `sm`.
+`Button` takes a `lead` icon for its second tile. `primary` shows an arrow and `destructive` a cross unless you set another icon or `null`. The lead sits inside the button: a square, or a circle with pill corners. It grows to the button’s full height on hover. Buttons and fields are taller: 44px for `md` buttons, and 36px for `sm`.
 
 Add two densities. Set `data-rush-density` to `comfortable` (the default) or `compact` on the root element, or on part of a page. Controls are 44px or 36px tall, and fields, lists, table rows, checkboxes, radios and switches step down with them. `Table`, `DropdownMenuContent`, `SelectContent` and `ComboboxContent` take `density` to set their own. `size="sm"` gives a single `Input`, `ComboboxInput`, `TabsList`, `Checkbox`, `RadioGroupItem` or `Switch` its compact size, and `Button` has an `icon-xs` size. On touch screens every target stays at least 44px.
 
 Toggles now share their heights with buttons: 36px for `sm`, 44px for `default` and 52px for `lg`. They were 28px, 32px and 36px. A `ToggleGroup` leaves the 3px tile gap between its items unless you set `spacing`. Each row of a `Table` is a tile, in place of dashed rules and capital headings.
 
 Each item of a `DropdownMenu`, `Select` or `Combobox` list is a tile, and a chosen option fills a lead tile with a check. A `Select` list grows to fit its longest option.
+
+A `Slider` has a square ink handle with a 3px gap on each side, and no longer casts a shadow. `Progress` is two tiles: what is done, with an ink end, and what is left. `--rush-bar-height` sets how thick both are: 10px, or 8px when compact.
 
 In a `DropdownMenu`, checkbox items show a check and radio items a dot in the lead tile, in place of the leading stroke. A menu now grows to fit its longest item instead of matching the trigger. `DropdownMenuSegmentItem`s line up without extra classes, so remove the tray classes from their `DropdownMenuRadioGroup`.
 

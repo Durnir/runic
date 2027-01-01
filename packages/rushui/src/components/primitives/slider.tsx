@@ -1,10 +1,17 @@
 "use client";
 
 import { Slider as Primitive } from "@base-ui/react/slider";
+import type { CSSProperties } from "react";
 import { cn } from "../../classes.js";
 
 type SliderProps<Value extends number | readonly number[]> = Primitive.Root.Props<Value> &
   Pick<Primitive.Thumb.Props, "getAriaLabel" | "getAriaValueText">;
+
+/** Tells the track's tiles where the first and last handles are, from 0 to 1. */
+function trackStyle({ values, min, max }: Primitive.Track.State) {
+  const at = (value = min) => (max > min ? (value - min) / (max - min) : 0);
+  return { "--rush-from": at(values[0]), "--rush-to": at(values.at(-1)) } as CSSProperties;
+}
 
 export function Slider<Value extends number | readonly number[] = number>({
   className,
@@ -30,16 +37,15 @@ export function Slider<Value extends number | readonly number[] = number>({
     >
       <Primitive.Control
         data-slot="slider-control"
-        className="relative flex h-8 w-full touch-none select-none items-center pointer-coarse:min-h-11 data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-8 data-[orientation=vertical]:flex-col pointer-coarse:data-[orientation=vertical]:min-w-11"
+        className="rush-slider relative flex h-(--rush-box-height) w-full touch-none select-none items-center pointer-coarse:min-h-11 data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-(--rush-box-height) data-[orientation=vertical]:flex-col pointer-coarse:data-[orientation=vertical]:min-w-11"
       >
         <Primitive.Track
           data-slot="slider-track"
-          className="rush-groove relative h-1 w-full overflow-hidden rounded-full bg-rush-muted data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1"
+          data-range={count > 1 ? "" : undefined}
+          className="rush-slider-track"
+          style={trackStyle}
         >
-          <Primitive.Indicator
-            data-slot="slider-range"
-            className="h-full rounded-full bg-rush-signal data-[orientation=vertical]:w-full"
-          />
+          <Primitive.Indicator data-slot="slider-range" className="rush-slider-range" />
         </Primitive.Track>
         {Array.from({ length: count }, (_, index) => (
           <Primitive.Thumb
@@ -52,7 +58,7 @@ export function Slider<Value extends number | readonly number[] = number>({
             aria-describedby={props["aria-describedby"]}
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
-            className="rush-control rush-grip block h-5 w-4 shrink-0 rounded-rush-button border data-[orientation=vertical]:h-4 data-[orientation=vertical]:w-5"
+            className="rush-control rush-grip shrink-0"
           />
         ))}
       </Primitive.Control>

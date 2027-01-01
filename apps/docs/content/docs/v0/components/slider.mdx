@@ -18,7 +18,7 @@ import Steps from "@/examples/v0/slider-steps";
 
 <Import module="slider" />
 
-Use a number for one thumb and an array for a range, as in the preview. Set `min`, `max` and `step` to constrain values, `largeStep` for the Page Up and Page Down keys, and `minStepsBetweenValues` to keep a range’s thumbs apart. Use `onValueChange` for live feedback and `onValueCommitted` to save a finished change.
+Use a number for one thumb and an array for a range, as in the preview. Set `min`, `max` and `step` to constrain values, `largeStep` for the Page Up and Page Down keys, and `minStepsBetweenValues` to keep a range’s thumbs apart. Use `onValueChange` for live feedback and `onValueCommitted` to save a finished change. In a right-to-left app, wrap the page in [Base UI’s DirectionProvider](https://base-ui.com/react/utils/direction-provider) so the thumb and the arrow keys run from the right.
 
 ## Examples
 

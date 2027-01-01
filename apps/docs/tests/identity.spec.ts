@@ -58,8 +58,8 @@ test("corners are sharp by default: 3px on tiles and surfaces alike", async ({ p
   await expect(page.locator("html")).toHaveAttribute("data-rush-corners", "sharp");
   const primary = page.getByRole("button", { name: "Primary" });
   expect(await geometry(primary)).toEqual(all("3px"));
-  for (const tile of await primary.locator("> span").all())
-    await expect(tile).toHaveCSS("clip-path", /round 3px/);
+  await expect(primary.locator('[data-slot="button-label"]')).toHaveCSS("clip-path", /round 3px/);
+  await expect(primary.locator('[data-slot="button-lead"]')).toHaveCSS("clip-path", /round 2px/);
   await page.goto(`${root}card`);
   expect(await geometry(page.locator('[data-slot="card"]').first())).toEqual(all("3px"));
 });
@@ -87,14 +87,14 @@ const leadEdges = (button: Locator) =>
     return { end, width, top, height, corner: hit(end + 2, top + 2) };
   });
 
-test("rounded and pill corners set a button's lead inside it", async ({ page }) => {
+test("a button's lead sits inside it and grows to its full height on hover", async ({ page }) => {
   await page.goto(`${root}button`);
   const sizes = [
-    { name: "Small", height: 36, inset: 3, reach: 6 },
-    { name: "Medium", height: 44, inset: 4, reach: 8 },
-    { name: "Large", height: 52, inset: 5, reach: 8 },
+    { name: "Small", height: 36, inset: 3 },
+    { name: "Medium", height: 44, inset: 4 },
+    { name: "Large", height: 52, inset: 5 },
   ];
-  for (const preset of ["rounded", "pill"]) {
+  for (const preset of ["sharp", "rounded", "pill"]) {
     for (const [lang, dir] of [
       ["en", "ltr"],
       ["ar", "rtl"],
@@ -105,7 +105,7 @@ test("rounded and pill corners set a button's lead inside it", async ({ page }) 
         },
         { "data-rush-corners": preset, lang, dir },
       );
-      for (const { name, height, inset, reach } of sizes) {
+      for (const { name, height, inset } of sizes) {
         const button = page.locator("article").getByRole("button", { name, exact: true }).first();
         await button.scrollIntoViewIfNeeded();
         await page.mouse.move(0, 0);
@@ -114,14 +114,14 @@ test("rounded and pill corners set a button's lead inside it", async ({ page }) 
         // At rest the lead is evenly inset and as wide as it is tall. A pill makes it a circle.
         const size = height - 2 * inset;
         const rest = { end: inset, top: inset, width: size, height: size };
-        const corner = preset === "rounded";
+        const corner = preset !== "pill";
         const where = `${name} ${preset} ${dir}`;
         await expect.poll(() => leadEdges(button), where).toEqual({ ...rest, corner });
-        // On hover it stretches towards the label, and the other three sides stay put.
+        // On hover it grows evenly until it is as tall as the button, and takes its corners.
         await button.hover();
         await expect
           .poll(() => leadEdges(button), `${where} hover`)
-          .toEqual({ ...rest, width: size + reach, corner });
+          .toEqual({ end: 0, top: 0, width: height, height, corner: preset === "sharp" });
       }
     }
   }
@@ -331,7 +331,7 @@ test.describe("coarse pointers", () => {
   });
 });
 
-test("controls cast no outer shadow, except the slider grip", async ({ page }) => {
+test("controls cast no outer shadow", async ({ page }) => {
   await page.goto("/docs/v0/theming");
   await page.getByRole("button", { name: "Save changes" }).waitFor();
   for (const colorScheme of ["light", "dark"] as const) {
@@ -347,7 +347,7 @@ test("controls cast no outer shadow, except the slider grip", async ({ page }) =
         );
         return !/rgba\([^)]*,\s*0\)/.test(colour) && lengths.some((n) => n !== 0);
       };
-      return [...document.querySelectorAll<HTMLElement>(".rush-control:not(.rush-grip)")]
+      return [...document.querySelectorAll<HTMLElement>(".rush-control")]
         .map((el) => ({
           el: el.outerHTML.slice(0, 100),
           outer: layers(getComputedStyle(el).boxShadow).filter(
@@ -358,11 +358,50 @@ test("controls cast no outer shadow, except the slider grip", async ({ page }) =
     });
     expect(shadows).toEqual([]);
   }
-  // The grip keeps a small cast shadow so it reads as something to hold.
-  await expect(page.locator(".rush-grip").first()).toHaveCSS(
-    "box-shadow",
-    /\d+px \d+px \d+px 0px(?!.*inset)/,
-  );
+});
+
+test("a slider is a row of tiles, 3px either side of an ink handle", async ({ page }) => {
+  await page.goto(`${root}slider`);
+  const control = page.locator('[data-slot="slider-control"]').first();
+  const layout = () =>
+    control.evaluate((el) => {
+      const part = (slot: string) => [...el.querySelectorAll(`[data-slot="${slot}"]`)];
+      const [low, high] = part("slider-thumb").map((thumb) => thumb.getBoundingClientRect());
+      const tile = (slot: string, pseudo: string) => {
+        const box = part(slot)[0].getBoundingClientRect();
+        const style = getComputedStyle(part(slot)[0], pseudo);
+        return {
+          left: box.left + Number.parseFloat(style.left),
+          right: box.right - Number.parseFloat(style.right),
+          height: style.height,
+        };
+      };
+      const before = tile("slider-track", "::before");
+      const fill = tile("slider-range", "::before");
+      const after = tile("slider-track", "::after");
+      return {
+        handle: [low.width, low.height],
+        bar: fill.height,
+        gaps: [
+          low.left - before.right,
+          fill.left - low.right,
+          high.left - fill.right,
+          after.left - high.right,
+        ].map((gap) => Math.round(gap * 10) / 10),
+      };
+    });
+  await expect.poll(layout).toEqual({ handle: [24, 24], bar: "10px", gaps: [3, 3, 3, 3] });
+  await page.getByRole("slider", { name: "Minimum duration" }).press("ArrowRight");
+  await expect.poll(async () => (await layout()).gaps).toEqual([3, 3, 3, 3]);
+  const block = await control
+    .locator('[data-slot="slider-thumb"]')
+    .first()
+    .evaluate((el) => getComputedStyle(el, "::after").backgroundColor);
+  expect(block).toBe(await token(page, "ink"));
+  await page.evaluate(() => {
+    document.documentElement.dataset.rushDensity = "compact";
+  });
+  await expect.poll(layout).toEqual({ handle: [20, 20], bar: "8px", gaps: [3, 3, 3, 3] });
 });
 
 test("docs chrome stays isolated from the library's state styles", async ({ page }) => {

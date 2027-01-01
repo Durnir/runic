@@ -19,7 +19,7 @@ import Steps from "@/examples/v0/progress-steps";
 
 <Import module="progress" />
 
-Pass a numeric `value` between `min` and `max`; the range is 0 to 100 by default. `Progress` draws its own track and indicator, so add only a `ProgressLabel` and, if you want the number on screen, a `ProgressValue`. The indicator is one accent stroke drawn along a hairline.
+Pass a numeric `value` between `min` and `max`; the range is 0 to 100 by default. `Progress` draws its own track and indicator, so add only a `ProgressLabel` and, if you want the number on screen, a `ProgressValue`. What is done fills with the lead colour and ends in ink, and what is left is a plain tile.
 
 ## Examples
 
@@ -33,7 +33,7 @@ Set `max` to the number of steps when people think in steps. Pass a function to 
 
 ### Unknown duration
 
-Pass `value={null}` when you can’t tell how long a task will take. The stroke moves back and forth along the track, and holds still with reduced motion. Switch to a numeric value as soon as you know one.
+Pass `value={null}` when you can’t tell how long a task will take. A shorter tile moves back and forth along the track, and holds still with reduced motion. Switch to a numeric value as soon as you know one.
 
 <ExamplePreview name="progress-indeterminate">
   <Indeterminate />

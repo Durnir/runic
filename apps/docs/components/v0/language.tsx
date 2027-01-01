@@ -176,12 +176,13 @@ export function MenuPair() {
 
 const timings = [
   ["A button shrinks slightly on press", "90ms"],
-  ["A button’s lead stretches on hover", "220ms"],
-  ["A tab’s fill or a switch’s block slides", "220ms"],
+  ["A button’s lead grows on hover", "220ms"],
+  ["A tab’s fill, a switch’s block or a progress bar’s end slides", "220ms"],
   ["A fill travels to a new toggle, page, radio or menu choice", "240ms"],
   ["A fill grows from its centre", "150ms"],
   ["A check draws along its path", "200ms"],
   ["A menu or popover grows out of its trigger", "180ms"],
+  ["A slider’s handle moves", "Instant"],
   ["Focus moves", "Instant"],
 ];
 
@@ -213,6 +214,7 @@ const sizes = [
   ["Items in a menu, select or combobox", "40px", "32px"],
   ["Table rows", "44px", "36px"],
   ["Checkboxes, radios and switches", "32px", "28px"],
+  ["Progress bars and slider tracks", "10px", "8px"],
 ];
 
 export function DensitySizes() {

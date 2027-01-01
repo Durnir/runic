@@ -9,7 +9,7 @@ import MotionTiles from "@/examples/v0/motion-tiles";
 
 ## Tiles and a lead
 
-Controls are flat tiles, set 3px apart. In a button or a select, one tile holds the label or value and a second tile, the lead, holds the action. Anything you can turn on fills with the lead colour when it is on.
+Controls are flat tiles. Tiles that sit side by side are 3px apart. In a button or a select, one tile holds the label or value and a second tile, the lead, holds the action. A button’s lead sits inside the button. Anything you can turn on fills with the lead colour when it is on.
 
 <StateSpecimen />
 
@@ -17,8 +17,9 @@ Controls are flat tiles, set 3px apart. In a button or a select, one tile holds 
 - A switch is one track with a square block. Turning it on fills the track and slides the block to the far end.
 - An item in a menu or an open list is a tile. If it can be chosen or opens a submenu, it has a lead tile beside it.
 - Each row of a table is a tile. A selected row takes a stronger tint instead of the lead colour, so the text in it stays easy to read.
+- A slider is a row of tiles: a fill in the lead colour, a square handle, and what is left. A progress bar is the same without the handle.
 
-The slider, progress, notices, cards and badges don’t follow these rules yet. They still use thin strokes and borders.
+Notices, cards and badges don’t follow these rules yet. They still use thin strokes and borders.
 
 ## More than colour
 
@@ -28,6 +29,7 @@ A pale lead can look close to a plain tile, so a filled tile always carries a se
 - A radio shows a dot, and a checkbox or a chosen option shows a check. Menu items do the same: a check when several can be on, a dot when only one can.
 - A switch moves its block.
 - A selected table row has an ink edge on its leading side.
+- A progress bar’s fill ends in ink, and a slider’s handle is solid ink.
 
 <SelectedPair />
 
@@ -49,9 +51,9 @@ Focus never uses the lead colour, so a focused tile never looks selected. It mov
 
 ## Flat surfaces
 
-Tiles have no borders, gradients or shadows. An outline appears only where a plain tile would not show that something is a control, such as an empty checkbox or a switch that is off. Cast shadows are kept for things that float above the page, such as menus, popovers and dialogs, and for the slider grip.
+Tiles have no borders, gradients or shadows. An outline appears only where a plain tile would not show that something is a control, such as an empty checkbox or a switch that is off. Cast shadows are kept for things that float above the page, such as menus, popovers and dialogs.
 
-Corners come from two tokens: `--rush-radius` for surfaces, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs and switches. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill. With rounded or pill corners, a button’s lead sits inside the button instead of beside the label: a smaller rounded tile, or a circle.
+Corners come from two tokens: `--rush-radius` for surfaces, fields and table rows, and `--rush-button-radius` for buttons, toggles, tabs and switches. Both are sharp by default, and [Theming](/docs/v0/theming#shape) switches them to rounded or pill. A button’s lead follows its corners: a small square when sharp, and a circle in a pill.
 
 Every colour is mixed from two: an ink for text and dark tiles, and the lead. Choose a pair in [Theming](/docs/v0/theming).
 
@@ -61,7 +63,7 @@ Controls that sit in a row share a height: 44px when comfortable, which is the d
 
 ## Motion moves the tiles
 
-Motion shows which tile changed. Every button shrinks slightly while it is pressed. A button’s lead stretches towards its label on hover. Fills and blocks slide to their new place, and checks draw along their path.
+Motion shows which tile changed. Every button shrinks slightly while it is pressed. A button’s lead grows to the button’s full height on hover. Fills, blocks and the end of a progress bar slide to their new place, and checks draw along their path. A slider’s handle follows the pointer at once.
 
 - Pointer and keyboard play the same animations.
 - Only a person’s action moves a fill. A value set in code, such as a restored setting, appears in place.

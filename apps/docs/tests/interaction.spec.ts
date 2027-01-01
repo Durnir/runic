@@ -1,8 +1,8 @@
 import { expect, type Locator, test } from "@playwright/test";
 import { background, contrast, paint, token } from "./colour";
 
-// Controls are flat tiles. Only overlays and the slider grip cast a shadow, so any visible
-// layer that is not inset counts as an outer one.
+// Controls are flat tiles. Only overlays cast a shadow, so any visible layer that is not
+// inset counts as an outer one.
 const outerShadow = (locator: Locator) =>
   locator.evaluate((el) =>
     getComputedStyle(el)
@@ -76,13 +76,10 @@ test("keyboard focus is an ink ring: outside a tile, inside a field", async ({ p
       if (className.includes("rush-input")) {
         await expect(surface).toHaveCSS("outline-style", "none");
         await expect(surface).toHaveCSS("box-shadow", `${ink} 0px 0px 0px 3px inset`);
-      } else if (className.includes("rush-grip")) {
-        await expect(surface).toHaveCSS("box-shadow", /0px 0px 0px 2px inset/);
       } else {
         await expectTileRing(surface, ink);
       }
-      // The slider grip is the one control that keeps a small cast shadow.
-      expect(await outerShadow(surface)).toBe(className.includes("rush-grip"));
+      expect(await outerShadow(surface)).toBe(false);
     }
   }
   await page.emulateMedia({ forcedColors: "active" });
@@ -104,7 +101,7 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
   await page.goto("/docs/v0/theming");
   const preview = page.locator(".studio-preview");
   // Every button shrinks by the same amount while pressed, whether it has a lead or not.
-  // The lead reaches out on hover, and pressing leaves the gap alone.
+  // The lead grows to the button's edges on hover, and pressing leaves it alone.
   const save = preview.getByRole("button", { name: "Save changes" });
   const label = save.locator('[data-slot="button-label"]');
   const lead = save.locator('[data-slot="button-lead"]');
@@ -112,18 +109,20 @@ test("pointer and keyboard activation share the same brief motion", async ({ pag
     const value = await tile.evaluate((el) => getComputedStyle(el).clipPath);
     return value.replace(/ round.*/, ")").replace("0% 0px", "0px");
   };
-  await expect.poll(() => cut(label)).toBe("inset(0px 3px 0px 0px)");
-  await expect(label).toHaveCSS("transition-duration", "0.22s, 0.12s");
+  const atRest = "inset(calc(50% - 18px) 4px)";
+  const grown = "inset(calc(50% - 22px) 0px)";
+  await expect.poll(() => cut(lead)).toBe(atRest);
+  await expect(lead).toHaveCSS("transition-duration", "0.22s, 0.12s");
   await save.hover();
-  await expect.poll(() => cut(label)).toBe("inset(0px 11px 0px 0px)");
-  await expect.poll(() => cut(lead)).toBe("inset(0px)");
+  await expect.poll(() => cut(label)).toBe("inset(0px 1px 0px 0px)");
+  await expect.poll(() => cut(lead)).toBe(grown);
   await page.mouse.down();
   await expect(save).toHaveCSS("transform", "matrix(0.975, 0, 0, 0.975, 0, 0)");
   await expect(save).toHaveCSS("transition-duration", "0.09s");
-  expect(await cut(label)).toBe("inset(0px 11px 0px 0px)");
+  expect(await cut(lead)).toBe(grown);
   await page.mouse.up();
   await page.mouse.move(0, 0);
-  await expect.poll(() => cut(label)).toBe("inset(0px 3px 0px 0px)");
+  await expect.poll(() => cut(lead)).toBe(atRest);
   await save.focus();
   await page.keyboard.down("Space");
   await expect(save).toHaveCSS("transform", "matrix(0.975, 0, 0, 0.975, 0, 0)");
@@ -510,7 +509,7 @@ test("panels slide and fade on both pointer and keyboard input", async ({ page }
   for (const [slug, name, slot, property] of [
     ["accordion", "Can I bring a bicycle?", "accordion-content", "grid-template-rows, opacity"],
     ["collapsible", "3 stops", "collapsible-content", "grid-template-rows, opacity"],
-    ["progress", "Advance", "progress-indicator", "transform"],
+    ["progress", "Advance", "progress-indicator", "translate"],
   ] as const) {
     await page.goto(`/docs/v0/components/${slug}`);
     // The page's preview: later examples add more panels and bars.
@@ -529,7 +528,7 @@ test("panels slide and fade on both pointer and keyboard input", async ({ page }
     await expect(target).not.toHaveCSS("transition-duration", "0s");
     await trigger.press("Enter");
     if (slug === "progress") {
-      await expect(target).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+      await expect(target).toHaveCSS("translate", "0%");
     } else {
       await expect(trigger).toHaveAttribute("aria-expanded", "false");
     }
@@ -707,18 +706,30 @@ test("a selected table row takes a stronger tint and an ink edge", async ({ page
   await expect(cell("Oslo")).toHaveCSS("background-color", await token(page, "muted"));
 });
 
-test("progress draws one stroke along a hairline", async ({ page }) => {
+test("progress fills with the lead, ends in ink and leaves a gap", async ({ page }) => {
   await page.goto("/docs/v0/components/progress");
   const bar = page.getByRole("progressbar", { name: "Map download" });
-  await expect(bar.locator('[data-slot="progress-track"]')).toHaveCSS("height", "2px");
-  await expect(bar.locator('[data-slot="progress-track"]')).toHaveCSS(
-    "background-color",
-    "rgba(0, 0, 0, 0)",
-  );
-  await expect(bar.locator('[data-slot="progress-indicator"]')).toHaveCSS(
-    "background-color",
-    await token(page, "signal"),
-  );
+  const track = bar.locator('[data-slot="progress-track"]');
+  const fill = bar.locator('[data-slot="progress-indicator"]');
+  await expect(track).toHaveCSS("height", "10px");
+  await expect(fill).toHaveCSS("background-color", await token(page, "lead"));
+  const end = await fill.evaluate((el) => {
+    const style = getComputedStyle(el, "::after");
+    const box = el.getBoundingClientRect();
+    const all = (el.parentElement as HTMLElement).getBoundingClientRect();
+    return {
+      colour: style.backgroundColor,
+      width: style.width,
+      at: Math.round(((box.right - all.left) / all.width) * 100),
+    };
+  });
+  expect(end).toEqual({ colour: await token(page, "ink"), width: "4px", at: 60 });
+  const rest = () => track.evaluate((el) => getComputedStyle(el, "::after").translate);
+  expect(await rest()).toMatch(/60%.*3px/);
+  // With nothing done yet, what is left takes the whole track.
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect(bar).toHaveAttribute("aria-valuenow", "0");
+  await expect.poll(rest).not.toMatch(/[1-9]\d*%/);
 });
 
 test("menu choices fill their square and show a check or a dot", async ({ page }) => {
