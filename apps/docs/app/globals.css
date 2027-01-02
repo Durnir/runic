@@ -1198,12 +1198,12 @@ html:has(dialog[open]) {
     --rush-input: var(--rush-ink);
   }
 }
-@container docs (width <= 74rem) {
+@container docs (width <= 78rem) {
   .bar nav a {
     padding-inline: 9px;
   }
 }
-@container docs (width <= 70rem) {
+@container docs (width <= 73.5rem) {
   .search span,
   .search kbd {
     display: none;
@@ -1219,7 +1219,7 @@ html:has(dialog[open]) {
     gap: 24px;
   }
 }
-@container docs (width <= 63rem) {
+@container docs (width <= 67rem) {
   .bar nav,
   .github,
   .palette {
@@ -1418,7 +1418,13 @@ article > [data-slot="table-container"]:has(.timings) {
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  column-gap: 16px;
+}
+/* The two stages share a height, so their captions line up. */
+.pair-side {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
 }
 .pair-stage {
   align-items: center;
@@ -1514,6 +1520,9 @@ article > [data-slot="table-container"]:has(.timings) {
   .pair,
   .type-specimen > div {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .pair-side + .pair-side {
+    margin-top: 16px;
   }
 }
 /* The missing page's number, built from blocks like the logo. */

@@ -1,0 +1,67 @@
+---
+title: Forms
+description: Ask for little, point out mistakes once people are done, and keep what they typed.
+---
+
+import Booking from "@/examples/v0/form-booking";
+import Retry from "@/examples/v0/form-retry";
+
+## A full form
+
+Press Book table straight away to see the errors. Then fill in the form and choose 12:00, which someone else has just taken.
+
+<ExamplePreview name="form-booking" scene>
+  <Booking />
+</ExamplePreview>
+
+## Ask for less
+
+- Leave out anything you can work out, look up or ask for later.
+- Put fields in one column, in the order people think of them. Share a row only between short fields that belong together, such as guests and time.
+- Most fields should be required, so mark the optional ones: “Requests (optional)”.
+- Fill in the likely answer, such as 2 guests. Leave a field empty when a wrong guess could slip through, such as the time.
+- Set `autoComplete` and `type`, so browsers can fill in a phone number and phones show the right keyboard.
+
+## Check when people are done
+
+Mark nothing as wrong while someone is still filling in the form for the first time. Check every field when they press the button, and move focus to the first one with a problem. From then on, check as they type, so each error goes as soon as it is fixed.
+
+Pass the message to `error` on a [Field](/docs/v0/components/field). It appears under the value with an icon, and screen readers read it with the field.
+
+<ErrorPair />
+
+Your server can find problems that the page can’t, such as a table someone else has just booked. Show those in the same place, on the field that can fix them.
+
+## Keep the button on
+
+A button that is off can’t say why. Leave it on, and let pressing it show what is missing.
+
+<SubmitPair />
+
+Turn it off only while the form is being sent, so that it can’t be sent twice. Set `focusableWhenDisabled` to keep keyboard focus where it is, and change the label to say what is happening, such as “Booking…”.
+
+## When saving fails
+
+Keep everything people typed. Say what happened and what to do next in an error [Notice](/docs/v0/components/notice) beside the button. Don’t use a toast, which can close before it is read. Here the first save fails and the second one works.
+
+<ExamplePreview name="form-retry">
+  <Retry />
+</ExamplePreview>
+
+## Say that it worked
+
+- If people stay on the form, such as in settings, confirm with a [Toast](/docs/v0/components/toast).
+- If the form is finished, replace it with what they need next. The booking shows its time and details, with a way to change them.
+- Use the same words throughout: “Book table”, “Booking…”, “Table booked”.
+
+## Accessibility
+
+Use a real `form` with a submit button, so Enter sends it. Give the form a name by pointing `aria-labelledby` at its heading. With `noValidate`, your messages replace the browser’s, so set `aria-required` on the fields that need a value.
+
+When you replace the form, move focus to the new heading. Otherwise it is lost along with the button. Give an error notice that appears after saving `role="alert"`, so it is read at once.
+
+## Related
+
+- [Field](/docs/v0/components/field) for the label, hint and error around a control.
+- [Dialog](/docs/v0/components/dialog#a-short-form) for a short form on top of a page.
+- [Lists and tables](/docs/v0/patterns/lists-and-tables) for changing several things at once.

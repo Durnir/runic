@@ -54,7 +54,8 @@ export function StateSpecimen() {
   );
 }
 
-function Side({
+/** One half of a do and don’t pair. Its stage is frozen, and the caption says what it shows. */
+export function Side({
   kind,
   children,
   text,

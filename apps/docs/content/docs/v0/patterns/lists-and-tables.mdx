@@ -1,0 +1,66 @@
+---
+title: Lists and tables
+description: Help people find a few rows, act on them together and recover from a mistake.
+---
+
+import Requests from "@/examples/v0/list-requests";
+import States from "@/examples/v0/list-states";
+
+## A full list
+
+Choose some requests and answer them, then undo it. Search for a name that isn’t there to see the empty list.
+
+<ExamplePreview name="list-requests" scene>
+  <Requests />
+</ExamplePreview>
+
+## Filter in place
+
+- Put the search and filters right above the list, and apply each one as it changes. There is no need for a Search button.
+- Say how many rows are left, in a line that screen readers announce.
+- In your app, keep the filters in the address, so the Back button and a shared link show the same rows.
+
+## Act on several rows
+
+- Put the actions above the table, and keep them there when nothing is chosen. Then the rows don’t jump, and keyboard focus has somewhere to stay after an action.
+- Say how many rows an action will change, on the button itself: “Approve 2”.
+- Change only the rows on screen. Someone who filters the list has stopped looking at the rest.
+- The checkbox in the header chooses every row shown, and draws a dash while only some are chosen.
+
+## Undo, or ask first
+
+If an action can be undone, do it at once and offer Undo in a [Toast](/docs/v0/components/toast#undo). Set `timeout: 0`, so there is always time to reach it. If it can’t be undone, ask first in an [Alert dialog](/docs/v0/components/alert-dialog). Don’t do both: a question before every action teaches people to agree without reading.
+
+## Plan for every state
+
+A list can be loading, full, empty or broken. Design all four, and keep its title in place so that only the rows change.
+
+<ExamplePreview name="list-states">
+  <States />
+</ExamplePreview>
+
+- **Loading:** set a [Skeleton](/docs/v0/components/skeleton) in each cell, at the size of the text to come. When you refresh a list that already has rows, keep the rows.
+- **Empty:** say what will appear here, and how.
+- **Failed:** say what didn’t load, and offer to try again. Never show a failed list as an empty one.
+
+An empty list after a filter is a different case. Nothing is missing, so name the cause and offer a way back.
+
+<EmptyPair />
+
+## On a narrow screen
+
+Keep the name, the checkbox and the one number people compare. Fold the other columns into a second line under the name, as the requests do. Query the width of the list’s container, not the window, so it also works in a side panel.
+
+If people need to compare every column, keep the table whole. It scrolls sideways in its own box, and the page stays still.
+
+## Accessibility
+
+Name the table with `aria-label`, or point `aria-labelledby` at its heading. Name each checkbox after its row, such as “Choose Theo Marsh”. A chosen row has an ink edge and a check as well as a stronger tint, so it never relies on colour.
+
+Put the count in an element with `role="status"` that stays on the page while its text changes. Set `focusableWhenDisabled` on the action buttons, because they turn off as soon as their rows leave. If the button someone pressed disappears, as Try again does, move focus to the list’s heading.
+
+## Related
+
+- [Table](/docs/v0/components/table) for totals, row actions and a compact toolbar.
+- [Pagination](/docs/v0/components/pagination) for more rows than fit on a page.
+- [Notice](/docs/v0/components/notice) for empty and failed lists.

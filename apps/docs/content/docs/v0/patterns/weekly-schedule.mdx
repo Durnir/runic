@@ -1,0 +1,70 @@
+---
+title: Weekly schedule
+description: Show who works when, and make open shifts the easiest thing to find.
+---
+
+import Empty from "@/examples/v0/notice-empty";
+import Day from "@/examples/v0/schedule-day";
+import Week from "@/examples/v0/schedule-week";
+
+## The week
+
+Start with the question people open a schedule to answer: is every shift covered? A [Date strip](/docs/v0/components/date-strip) answers it for the whole week, and each day links to its place in the [Day ledger](/docs/v0/components/day-ledger) below.
+
+<ExamplePreview name="schedule-week" scene>
+  <Week />
+</ExamplePreview>
+
+- Lead with “2 shifts open”. A count such as 5/7 can sit beside the meter, but nobody should have to subtract.
+- Keep a day when you are closed. Leave it empty and say why in the caption.
+- Name the open shifts in words under the meter. The meter shows how many are open, but not which.
+
+## One day
+
+A [Slot grid](/docs/v0/components/slot-grid) shows one day with a column for each station. Every shift has a place, whether or not someone has taken it. Assign someone to an open shift, then undo it.
+
+<ExamplePreview name="schedule-day" scene>
+  <Day />
+</ExamplePreview>
+
+- Put the action in the open place, where people notice the gap.
+- List only people who are free then, so every choice works.
+- Assign at once and offer Undo. Nothing is final until the schedule is sent.
+
+## Keep open places in view
+
+Draw an open shift as a tile of its own, with its time. A shift that is missing from the list looks the same as one that was never planned.
+
+<OpenPlacePair />
+
+## Give each station more than a colour
+
+Pick one colour for each station, and use it on every screen. Put it in the lead tile, never on the edge, which marks a selected tile. Add an icon and the name, because some people can’t tell the colours apart.
+
+<StationPair />
+
+## Dates and times
+
+- Start the week on the day your readers expect, and pass their `locale` for the names of days and months.
+- Pass `today` from your server in the café’s time zone. A phone in another country may already be on tomorrow.
+- Write a shift as a start and an end, “14:00 to 20:30”. If a shift ends after midnight, keep it on the day it starts.
+
+## An empty week
+
+A new week has no shifts yet. Offer the quickest way to fill it, which is usually a copy of this week.
+
+<ExamplePreview name="notice-empty">
+  <Empty />
+</ExamplePreview>
+
+## Accessibility
+
+Each day in the ledger is a heading, so screen reader users can move from day to day. A linked day in the strip reads its full date and then its content, such as “Friday 8 January: 2 open”.
+
+Give each Assign button a name that says which shift it fills, such as “Assign kitchen, 14:00 to 20:30”. The button leaves once the shift is taken, so move focus to the line that says how many are still open.
+
+## Related
+
+- [Tally strip](/docs/v0/components/tally-strip) for a count of people in each role.
+- [Segmented meter](/docs/v0/components/segmented-meter) for filled and open places in one bar.
+- [Lists and tables](/docs/v0/patterns/lists-and-tables) for answering time off requests.

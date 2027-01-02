@@ -57,6 +57,7 @@ for (const path of [
   "",
   ...folder("foundations"),
   ...folder("components"),
+  ...folder("patterns"),
   "/installation",
   "/theming",
   "/changelog",
@@ -409,7 +410,7 @@ test("header links are tiles, and the current page fills with the lead", async (
 
 test("the header fits every width without its tiles touching", async ({ page }) => {
   await page.goto("/docs/v0/components/checkbox");
-  for (const width of [320, 360, 390, 768, 1007, 1010, 1119, 1122, 1183, 1186, 1440]) {
+  for (const width of [320, 360, 390, 768, 1010, 1071, 1074, 1175, 1178, 1247, 1250, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     const { gaps, end } = await page.evaluate(() => {
       const parts = [

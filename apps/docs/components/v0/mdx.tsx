@@ -12,6 +12,7 @@ import {
   StateSpecimen,
   TypeSpecimen,
 } from "./language";
+import { EmptyPair, ErrorPair, OpenPlacePair, StationPair, SubmitPair } from "./patterns";
 import { ApiReference, Import, Keyboard } from "./reference";
 import { ColourCard, ThemeStudio } from "./theme-studio";
 
@@ -97,4 +98,9 @@ export const v0Components = {
   DensitySizes,
   MotionTimings,
   TypeSpecimen,
+  ErrorPair,
+  SubmitPair,
+  EmptyPair,
+  OpenPlacePair,
+  StationPair,
 };
